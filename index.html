@@ -11,8 +11,17 @@
   <div class="gate-card">
     <i class="logo" aria-hidden="true"></i>
     <h1>Atlas Masterclass</h1>
-    <p id="gateMsg">Sign in to start your training. Your progress saves to your account, so it follows you to any phone.</p>
-    <button type="button" class="btn" id="signIn">Sign in with Google</button>
+    <p>Sign in to start your training. Your progress saves to your account, so it follows you to any phone.</p>
+    <form id="emailForm" class="gate-form" novalidate>
+      <input id="gName" type="text" autocomplete="name" placeholder="Your full name" hidden>
+      <input id="gEmail" type="email" autocomplete="email" placeholder="Email" required>
+      <input id="gPass" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" required>
+      <button type="submit" class="btn" id="gSubmit">Sign in</button>
+    </form>
+    <p id="gateMsg" class="gate-msg" role="status"></p>
+    <p class="gate-links"><button type="button" id="gToggle">New here? Create an account</button> · <button type="button" id="gForgot">Forgot password?</button></p>
+    <div class="gate-or"><span>or</span></div>
+    <button type="button" class="btn btn-ghost" id="signIn">Continue with Google</button>
   </div>
 </div>
 <title>Atlas Masterclass</title>
@@ -248,6 +257,17 @@ button { font: inherit; }
 .gate-card h1 { font-size: 2.2rem; font-weight: 800; }
 .gate-card p { color: var(--on-wine-soft); }
 .gate-card .btn { background: var(--on-wine); color: var(--wine); border-color: var(--on-wine); }
+.gate-form { display: grid; gap: 10px; width: 100%; }
+.gate-form input { font: inherit; padding: 12px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: var(--on-wine); width: 100%; box-sizing: border-box; }
+.gate-form input::placeholder { color: var(--on-wine-soft); }
+.gate-form .btn { width: 100%; justify-content: center; text-align: center; }
+.gate-msg { min-height: 1.2em; font-weight: 600; }
+.gate-msg:empty { display: none; }
+.gate-links button, .gate-links { background: none; border: 0; color: var(--on-wine-soft); font: inherit; font-size: .9rem; cursor: pointer; padding: 0; }
+.gate-links button { text-decoration: underline; }
+.gate-or { width: 100%; display: flex; align-items: center; gap: 10px; color: var(--on-wine-soft); font-size: .85rem; }
+.gate-or::before, .gate-or::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,.25); }
+.gate-card .btn.btn-ghost { background: transparent; color: var(--on-wine); }
 .who-chip { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--on-wine-soft); }
 .who-chip button { background: none; border: 1px solid rgba(255,255,255,.3); color: var(--on-wine); border-radius: 4px; padding: 3px 8px; cursor: pointer; font-size: 0.8rem; }
 @media (max-width: 560px) { .who-chip span { display: none; } }

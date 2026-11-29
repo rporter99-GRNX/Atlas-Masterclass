@@ -1,4 +1,4 @@
-// Atlas Masterclass: sign-in and live progress sync (Firebase Auth + Firestore).
+// Atlas Masterclass: sign-in (email/password or Google) and live progress sync (Firebase Auth + Firestore).
 (function () {
   var A = window.__atlas, gate = document.getElementById('gate'), msg = document.getElementById('gateMsg');
   var cfg = window.ATLAS_FIREBASE;
@@ -10,20 +10,61 @@
   var coaches = (window.ATLAS_COACHES || []).map(function (e) { return String(e).toLowerCase(); });
   var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null;
 
-  document.getElementById('signIn').addEventListener('click', function () {
+  // Email + password sign-in (with create account and reset), plus Google as an option.
+  var $ = function (id) { return document.getElementById(id); };
+  var creating = false;
+  function setMode(c) {
+    creating = c; $('gName').hidden = !c;
+    $('gSubmit').textContent = c ? 'Create account' : 'Sign in';
+    $('gToggle').textContent = c ? 'Have an account? Sign in' : 'New here? Create an account';
+    $('gPass').autocomplete = c ? 'new-password' : 'current-password';
+    msg.textContent = '';
+  }
+  function friendly(e) {
+    var c = (e && e.code) || '';
+    if (c === 'auth/invalid-email') return 'That email doesn’t look right.';
+    if (c === 'auth/missing-password' || c === 'auth/weak-password') return 'Use a password with at least 6 characters.';
+    if (c === 'auth/email-already-in-use') return 'That email already has an account. Tap “Sign in” instead.';
+    if (c === 'auth/user-not-found' || c === 'auth/wrong-password' || c === 'auth/invalid-credential' || c === 'auth/invalid-login-credentials') return 'Email or password is wrong. New here? Tap “Create an account”.';
+    if (c === 'auth/too-many-requests') return 'Too many tries. Wait a minute and try again.';
+    if (c === 'auth/network-request-failed') return 'No connection. Check your internet and try again.';
+    return 'Sign-in didn’t work. Try again.';
+  }
+  $('gToggle').addEventListener('click', function () { setMode(!creating); });
+  $('emailForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var email = $('gEmail').value.trim(), pass = $('gPass').value, name = $('gName').value.trim();
+    if (creating && !name) { msg.textContent = 'Add your name so your coach knows who you are.'; return; }
+    $('gSubmit').disabled = true; msg.textContent = '';
+    var p = creating
+      ? auth.createUserWithEmailAndPassword(email, pass).then(function (c) {
+          pendingName = name;
+          return c.user.updateProfile({ displayName: name }).then(function () { c.user.sendEmailVerification().catch(function () {}); if (ref) push(true); });
+        })
+      : auth.signInWithEmailAndPassword(email, pass);
+    p.catch(function (e) { msg.textContent = friendly(e); }).then(function () { $('gSubmit').disabled = false; });
+  });
+  $('gForgot').addEventListener('click', function () {
+    var email = $('gEmail').value.trim();
+    if (!email) { msg.textContent = 'Type your email above, then tap “Forgot password?” again.'; return; }
+    auth.sendPasswordResetEmail(email).then(function () { msg.textContent = 'Check your email for a link to reset your password.'; })
+      .catch(function (e) { msg.textContent = friendly(e); });
+  });
+  var pendingName = '';
+  $('signIn').addEventListener('click', function () {
     var p = new firebase.auth.GoogleAuthProvider();
     auth.signInWithPopup(p).catch(function (e) {
       if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) return auth.signInWithRedirect(p);
-      msg.textContent = 'Sign-in didn’t finish. Tap the button to try again.';
+      msg.textContent = 'Google sign-in didn’t finish. Try again, or use your email above.';
     });
   });
   document.getElementById('signOut').addEventListener('click', function () { auth.signOut(); });
 
-  function push() {
+  function push(force) {
     if (!ref) return;
-    var st = A.get(), body = { name: me.displayName || me.email || 'Rep', email: me.email || '', done: st.done, fields: st.fields, summary: A.summary(), updatedAt: Date.now() };
+    var st = A.get(), body = { name: me.displayName || pendingName || me.email || 'Rep', email: me.email || '', done: st.done, fields: st.fields, summary: A.summary(), updatedAt: Date.now() };
     var key = JSON.stringify([body.done, body.fields]);
-    if (key === lastSent) return;
+    if (key === lastSent && !force) return;
     note('Saving…');
     ref.set(body).then(function () { lastSent = key; note('Progress saved to your account.'); })
       .catch(function () { note('Couldn’t save. Check your connection; it will retry on your next tap.'); });
@@ -42,8 +83,8 @@
     document.getElementById('whoChip').hidden = !u;
     if (!u) { ref = null; gate.hidden = false; return; }
     gate.hidden = true;
-    document.getElementById('whoName').textContent = u.displayName || u.email || '';
-    window.__atlasIsCoach = coaches.indexOf(String(u.email || '').toLowerCase()) >= 0;
+    document.getElementById('whoName').textContent = u.displayName || pendingName || u.email || '';
+    window.__atlasIsCoach = !!u.emailVerified && coaches.indexOf(String(u.email || '').toLowerCase()) >= 0;
     ref = db.collection('progress').doc(u.uid);
     note('Loading your progress…');
     ref.get().then(function (d) {

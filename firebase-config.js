@@ -7,5 +7,5 @@ window.ATLAS_FIREBASE = null; /* e.g. {
   appId: "..."
 } */
 
-// Google account emails that can see the Team progress page.
+// Leader emails that can see the Team progress page (any number). Keep in sync with firestore.rules.
 window.ATLAS_COACHES = [];

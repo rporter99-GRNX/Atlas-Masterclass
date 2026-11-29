@@ -1,12 +1,15 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Coaches (listed by email) can read everyone; each rep reads and writes only their own progress.
-    function isCoach() {
-      return request.auth != null && request.auth.token.email in ['COACH_EMAIL_HERE'];
+    // Leaders (listed by email, verified only) can read everyone; each rep reads and writes only their own progress.
+    // Keep this list the same as ATLAS_COACHES in firebase-config.js.
+    function isLeader() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['LEADER_EMAILS_HERE'];
     }
     match /progress/{uid} {
-      allow read: if request.auth != null && (request.auth.uid == uid || isCoach());
+      allow read: if request.auth != null && (request.auth.uid == uid || isLeader());
       allow write: if request.auth != null && request.auth.uid == uid;
     }
   }
