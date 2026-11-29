@@ -7,5 +7,4 @@ window.ATLAS_FIREBASE = null; /* e.g. {
   appId: "..."
 } */
 
-// Leader emails that can see the Team progress page (any number). Keep in sync with firestore.rules.
-window.ATLAS_COACHES = [];
+// Leaders are set in the Firestore rules (Firebase console), not here, so their emails stay private.

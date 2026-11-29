@@ -7,7 +7,6 @@
 
   firebase.initializeApp(cfg);
   var auth = firebase.auth(), db = firebase.firestore();
-  var coaches = (window.ATLAS_COACHES || []).map(function (e) { return String(e).toLowerCase(); });
   var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null;
 
   // Email + password sign-in (with create account and reset), plus Google as an option.
@@ -84,7 +83,10 @@
     if (!u) { ref = null; gate.hidden = false; return; }
     gate.hidden = true;
     document.getElementById('whoName').textContent = u.displayName || pendingName || u.email || '';
-    window.__atlasIsCoach = !!u.emailVerified && coaches.indexOf(String(u.email || '').toLowerCase()) >= 0;
+    // Leader check: the database rules decide. Only leaders are allowed to read the whole team list,
+    // so leader emails never have to appear in this public code.
+    window.__atlasIsCoach = false;
+    db.collection('progress').limit(1).get().then(function () { window.__atlasIsCoach = true; A.route(); }).catch(function () {});
     ref = db.collection('progress').doc(u.uid);
     note('Loading your progress…');
     ref.get().then(function (d) {
