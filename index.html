@@ -649,7 +649,7 @@ button { font: inherit; }
     var cta = firstOpen ? '<a class="btn" href="#' + firstOpen.id + '">' + (started ? 'Continue: ' : 'Start: ') + esc(firstOpen.n ? 'Training ' + firstOpen.n : 'Onboarding') + ' →</a>' : '<a class="btn" href="#pitch">Review the pitch →</a>';
     var nm = window.__atlasName || '', tot = 0, dn = 0; L.forEach(function (l) { var p = lessonProgress(l); tot += p.of; dn += p.n; });
     var pc = Math.round(dn / tot * 100), status;
-    if (firstOpen) { var fp = lessonProgress(firstOpen); status = 'Up next: <b>' + esc(firstOpen.n ? 'Training ' + firstOpen.n : 'Onboarding') + '</b> · ' + fp.n + ' of ' + fp.of + (firstOpen.n ? ' homework' : ' tasks') + ' done'; }
+    if (firstOpen) { var fp = lessonProgress(firstOpen); status = 'Up next: <b>' + esc(firstOpen.n ? 'Training ' + firstOpen.n : 'Onboarding') + '</b> · ' + fp.n + ' of ' + fp.of + ' steps' + ' done'; }
     else status = '<b>Course complete.</b> Keep the pitch sharp.';
     var h = '<div class="view"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">The Atlas Masterclass</span><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ',<br>' + esc(nm) : '') + '.</h1>' +
       '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p><span>' + status + '</span><span class="hero-pc">' + pc + '% of the course</span></p></div>' + cta + '</section>';
@@ -818,7 +818,7 @@ button { font: inherit; }
 
   setInterval(function () { if (lastRows.length && (document.getElementById('calOut') || document.getElementById('coachOut') || document.getElementById('vidOut'))) window.__atlasRenderCoach(lastRows); }, 10 * 60000); // keep dots fresh
   function videosView() {
-    pane.innerHTML = '<div class="view coach"><div class="lhead"><span class="eyebrow">Coach</span><h1>Videos</h1><p>Every homework video your reps have submitted, newest first, updating live.</p></div>' +
+    pane.innerHTML = '<div class="view coach"><div class="lhead"><span class="eyebrow">Coach</span><h1>Videos</h1><p>Every practice video your reps have submitted, newest first, updating live.</p></div>' +
       '<div class="cal-filter" id="calFilter"></div><div id="vidOut"><p class="hint">Loading the team…</p></div></div>';
     renderCalFilter();
     if (window.__atlasCoach) window.__atlasCoach();
