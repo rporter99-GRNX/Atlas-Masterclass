@@ -651,7 +651,7 @@ button { font: inherit; }
     var pc = Math.round(dn / tot * 100), status;
     if (firstOpen) { var fp = lessonProgress(firstOpen); status = 'Up next: <b>' + esc(firstOpen.n ? 'Training ' + firstOpen.n : 'Onboarding') + '</b> · ' + fp.n + ' of ' + fp.of + (firstOpen.n ? ' homework' : ' tasks') + ' done'; }
     else status = '<b>Course complete.</b> Keep the pitch sharp.';
-    var h = '<div class="view"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">' + (started ? 'Welcome back' : 'Welcome') + (nm ? ', ' + esc(nm) : '') + '</span><h1>From your first knock to your first signed home.</h1>' +
+    var h = '<div class="view"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">The Atlas Masterclass</span><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ',<br>' + esc(nm) : '') + '.</h1>' +
       '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p><span>' + status + '</span><span class="hero-pc">' + pc + '% of the course</span></p></div>' + cta + '</section>';
     h += '<div class="lhead"><span class="eyebrow">Lessons</span></div><div class="overview">';
     L.forEach(function (l) { var p = lessonProgress(l), d = p.n === p.of;
