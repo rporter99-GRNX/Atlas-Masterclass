@@ -166,6 +166,9 @@ button { font: inherit; }
 .range-ends { display: flex; justify-content: space-between; max-width: 320px; font-size: .8rem; color: var(--mauve); margin-top: 2px; }
 .task .field.choose { flex-wrap: wrap; }
 .pick { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
+.pick.sm { padding: 7px 12px; font-size: .9rem; }
+.task .field select#meetTime { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); appearance: auto; -webkit-appearance: auto; width: auto; height: auto; margin: 0; }
+.meet-sum { font-weight: 700; color: var(--wine); }
 .pick.on { background: var(--wine); border-color: var(--wine); color: #fff; }
 
 .practice-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--btn); text-decoration: none; border: 1px solid var(--rule); border-radius: 6px; padding: 10px 16px; width: fit-content; }
@@ -346,7 +349,7 @@ button { font: inherit; }
       groups: [
         { name: 'Your goal list', tasks: [
           { id: 'goal-revenue', t: 'Set your revenue goal', d: 'The number you are working toward this season. Slide to set it.', range: [50000, 500000, 50000] },
-          { id: 'goal-meeting', t: 'Get your weekly meeting scheduled', d: 'A standing check-in to review progress and follow up.', field: 'e.g. Tuesdays at 7 PM' },
+          { id: 'goal-meeting', t: 'Get your weekly meeting scheduled', d: 'A standing check-in with your leader to review progress and follow up. Pick a day and time.', meeting: true },
           { id: 'goal-leader', t: 'Pick your leader', d: 'The leader you\u2019ll check in with and who tracks your progress.', choose: ['Reinhardt', 'Qaiden', 'Simon'] } ] },
         { name: 'Onboarding checklist', tasks: [
           { id: 'ob-enzy', t: 'Download Enzy', d: 'This is the leaderboards. See where you stand against the team.', link: 'https://apps.apple.com/app/id1554333386', linkText: 'Get Enzy on the App Store' },
@@ -425,7 +428,7 @@ button { font: inherit; }
   function makeCode() {
     var n = 0n; allIds().forEach(function (id, i) { if (S.done[id]) n |= (1n << BigInt(i)); });
     var lv = parseInt(S.fields.lsLevel || '0', 10) || 0;
-    var f = {}; ['goal-revenue', 'goal-meeting', 'goal-comfy', 'goal-leader'].forEach(function (k) { if (S.fields[k]) f[k] = S.fields[k]; });
+    var f = {}; ['goal-revenue', 'goal-meeting', 'goal-comfy', 'goal-leader', 'meet-day', 'meet-time'].forEach(function (k) { if (S.fields[k]) f[k] = S.fields[k]; });
     var extra = Object.keys(f).length ? '.' + btoa(unescape(encodeURIComponent(JSON.stringify(f)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') : '';
     return 'A' + lv + '-' + n.toString(36).toUpperCase() + extra;
   }
@@ -436,7 +439,7 @@ button { font: inherit; }
     var n = 0n; for (var i = 0; i < m[2].length; i++) n = n * 36n + BigInt(parseInt(m[2][i], 36));
     var d = {}; allIds().forEach(function (id, i) { if ((n >> BigInt(i)) & 1n) d[id] = true; });
     var fields = { lsLevel: m[1] };
-    ['goal-revenue', 'goal-meeting', 'goal-comfy', 'goal-leader'].forEach(function (k) { if (typeof f[k] === 'string') fields[k] = f[k].slice(0, 200); });
+    ['goal-revenue', 'goal-meeting', 'goal-comfy', 'goal-leader', 'meet-day', 'meet-time'].forEach(function (k) { if (typeof f[k] === 'string') fields[k] = f[k].slice(0, 200); });
     return { done: d, fields: fields };
   }
   function readCode(c) {
@@ -488,7 +491,7 @@ button { font: inherit; }
 
   // ---- views ----
   function taskHTML(t) {
-    var f = t.range ? rangeHTML(t) : t.choose ? chooseHTML(t) : t.field ? '<div class="field"><input type="text" id="f-' + t.id + '" data-field="' + t.id + '" placeholder="' + esc(t.field) + '" value="' + esc(S.fields[t.id] || '') + '" aria-label="' + esc(t.t) + '"></div>' : '';
+    var f = t.meeting ? meetingHTML(t) : t.range ? rangeHTML(t) : t.choose ? chooseHTML(t) : t.field ? '<div class="field"><input type="text" id="f-' + t.id + '" data-field="' + t.id + '" placeholder="' + esc(t.field) + '" value="' + esc(S.fields[t.id] || '') + '" aria-label="' + esc(t.t) + '"></div>' : '';
     return '<label class="task" for="c-' + t.id + '"><input type="checkbox" id="c-' + t.id + '" data-task="' + t.id + '"' + (S.done[t.id] ? ' checked' : '') + '><div><b>' + esc(t.t) + (t.star ? ' <span class="s">' + '★'.repeat(t.star) + '</span>' : '') + '</b>' + (t.d ? '<small>' + esc(t.d) + (t.ls ? ' <a href="https://vt.lightspeedvt.com/index.cfm" target="_blank" rel="noopener" style="font-weight:600;color:var(--mauve)">Open LightSpeed ↗</a>' : '') + (t.link ? ' <a href="' + t.link + '" target="_blank" rel="noopener" style="font-weight:600;color:var(--mauve)">' + esc(t.linkText) + ' ↗</a>' : '') + '</small>' : '') + f + '</div></label>';
   }
   function money(v) { return '$' + Math.round(v / 1000) + 'K'; }
@@ -496,6 +499,21 @@ button { font: inherit; }
     var v = parseInt(S.fields[t.id], 10), has = v >= t.range[0] && v <= t.range[1];
     return '<div class="field range"><input type="range" data-field="' + t.id + '" min="' + t.range[0] + '" max="' + t.range[1] + '" step="' + t.range[2] + '" value="' + (has ? v : t.range[0]) + '" aria-label="' + esc(t.t) + '"><output id="o-' + t.id + '">' + (has ? money(v) : 'Slide to set') + '</output></div>' +
       '<div class="range-ends"><span>' + money(t.range[0]) + '</span><span>' + money(t.range[1]) + '</span></div>';
+  }
+  var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], FULLDAY = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
+  function hourLabel(h) { return (h % 12 || 12) + ' ' + (h < 12 ? 'AM' : 'PM'); }
+  function meetingHTML(t) {
+    var d = S.fields['meet-day'] || '', tm = S.fields['meet-time'] || '';
+    var days = DAYS.map(function (x) { return '<button type="button" class="pick sm' + (d === x ? ' on' : '') + '" data-meet-day="' + x + '" aria-pressed="' + (d === x) + '">' + x + '</button>'; }).join('');
+    var opts = '<option value="">Time</option>';
+    for (var h = 9; h <= 21; h++) { var lb = hourLabel(h); opts += '<option' + (tm === lb ? ' selected' : '') + '>' + lb + '</option>'; }
+    return '<div class="field choose">' + days + '</div><div class="field"><select id="meetTime" aria-label="Meeting time">' + opts + '</select>' +
+      (d && tm ? '<span class="meet-sum">' + FULLDAY[d] + 's at ' + tm + '</span>' : '') + '</div>';
+  }
+  function setMeeting() {
+    var d = S.fields['meet-day'], tm = S.fields['meet-time'];
+    if (d && tm) { S.fields['goal-meeting'] = FULLDAY[d] + 's at ' + tm; S.done['goal-meeting'] = true; }
+    save(); route();
   }
   function chooseHTML(t) {
     var cur = S.fields[t.id] || '';
@@ -586,7 +604,10 @@ button { font: inherit; }
     if (e.target.type === 'range') { var o = document.getElementById('o-' + id); if (o) o.textContent = money(+e.target.value); S.done[id] = true; var c = document.getElementById('c-' + id); if (c) c.checked = true; }
     save();
   });
+  pane.addEventListener('change', function (e) { if (e.target.id === 'meetTime') { S.fields['meet-time'] = e.target.value; setMeeting(); } });
   pane.addEventListener('click', function (e) {
+    var md = e.target.closest && e.target.closest('[data-meet-day]');
+    if (md) { e.preventDefault(); S.fields['meet-day'] = md.dataset.meetDay; setMeeting(); return; }
     var b = e.target.closest && e.target.closest('[data-pick]'); if (!b) return;
     e.preventDefault();
     S.fields[b.dataset.pick] = b.dataset.val; S.done[b.dataset.pick] = true; save(); route();
