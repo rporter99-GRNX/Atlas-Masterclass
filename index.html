@@ -193,6 +193,13 @@ button { font: inherit; }
 .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; max-width: 16ch; position: relative; }
 .hero p { color: var(--on-wine-soft); max-width: 52ch; position: relative; }
 .hero .eyebrow { color: var(--on-wine-soft); }
+.hero .eyebrow { font-size: .85rem; letter-spacing: .12em; }
+.hero-status { display: grid; gap: 10px; max-width: 460px; position: relative; }
+.hero-bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.18); overflow: hidden; }
+.hero-bar i { display: block; height: 100%; background: #fff; border-radius: 4px; min-width: 4px; }
+.hero-status p { color: var(--on-wine-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0; }
+.hero-status p b { color: var(--on-wine); }
+.hero-pc { font-variant-numeric: tabular-nums; }
 .hero .btn { background: var(--on-wine); color: var(--wine); border-color: var(--on-wine); width: fit-content; position: relative; }
 .overview { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .ov { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--rule); border-radius: 8px; text-decoration: none; align-content: start; }
@@ -640,7 +647,12 @@ button { font: inherit; }
     var firstOpen = L.filter(function (l) { var p = lessonProgress(l); return p.n < p.of; })[0];
     var started = L.some(function (l) { return lessonProgress(l).n > 0; });
     var cta = firstOpen ? '<a class="btn" href="#' + firstOpen.id + '">' + (started ? 'Continue: ' : 'Start: ') + esc(firstOpen.n ? 'Training ' + firstOpen.n : 'Onboarding') + ' →</a>' : '<a class="btn" href="#pitch">Review the pitch →</a>';
-    var h = '<div class="view"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">The Atlas Masterclass · Door-to-door pest control sales</span><h1>From your first knock to your first signed home.</h1><p>Onboarding, then twelve trainings. Open each deck, tick off your tasks. Your progress saves to your account, on any device.</p>' + cta + '</section>';
+    var nm = window.__atlasName || '', tot = 0, dn = 0; L.forEach(function (l) { var p = lessonProgress(l); tot += p.of; dn += p.n; });
+    var pc = Math.round(dn / tot * 100), status;
+    if (firstOpen) { var fp = lessonProgress(firstOpen); status = 'Up next: <b>' + esc(firstOpen.n ? 'Training ' + firstOpen.n : 'Onboarding') + '</b> · ' + fp.n + ' of ' + fp.of + (firstOpen.n ? ' homework' : ' tasks') + ' done'; }
+    else status = '<b>Course complete.</b> Keep the pitch sharp.';
+    var h = '<div class="view"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">' + (started ? 'Welcome back' : 'Welcome') + (nm ? ', ' + esc(nm) : '') + '</span><h1>From your first knock to your first signed home.</h1>' +
+      '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p><span>' + status + '</span><span class="hero-pc">' + pc + '% of the course</span></p></div>' + cta + '</section>';
     h += '<div class="lhead"><span class="eyebrow">Lessons</span></div><div class="overview">';
     L.forEach(function (l) { var p = lessonProgress(l), d = p.n === p.of;
       h += '<a class="ov' + (d ? ' done' : '') + '" href="#' + l.id + '"><span class="k"><span>' + (l.n ? 'Training ' + l.n : 'Day one') + '</span><span>' + (d ? 'Done' : p.n + '/' + p.of) + '</span></span><b>' + esc(l.n ? l.title : 'Onboarding') + '</b><span class="mini"><i style="width:' + Math.round(p.n / p.of * 100) + '%"></i></span></a>'; });

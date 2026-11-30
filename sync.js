@@ -96,6 +96,7 @@
     if (!u) { ref = null; gate.hidden = false; return; }
     gate.hidden = true;
     document.getElementById('whoName').textContent = u.displayName || pendingName || u.email || '';
+    window.__atlasName = String(u.displayName || pendingName || '').trim().split(/\s+/)[0] || '';
     // Leader check: the database rules decide. Only leaders are allowed to read the whole team list,
     // so leader emails never have to appear in this public code.
     window.__atlasIsCoach = false;
