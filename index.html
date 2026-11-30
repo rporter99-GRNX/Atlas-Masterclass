@@ -286,7 +286,11 @@ button { font: inherit; }
 .adot.green { background: #2E9E5B; } .adot.yellow { background: #E0B323; } .adot.red { background: #D2453A; }
 .mchip .adot { width: 8px; height: 8px; margin-right: 5px; box-shadow: 0 0 0 1.5px #fff; }
 .adot-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; color: var(--mauve); margin: 14px 0 10px; }
-.vid { margin-top: 10px; display: grid; gap: 8px; justify-items: start; }
+.vid { margin-top: 10px; display: grid; gap: 8px; justify-items: start; min-width: 0; max-width: 100%; }
+.vid > * { max-width: 100%; min-width: 0; }
+.vid .vid-or { white-space: normal; overflow-wrap: anywhere; }
+.vid .vid-link { display: flex; flex-wrap: nowrap; gap: 8px; }
+.vid .vid-link .pick { flex: none; }
 .vid .vid-link { margin-top: 0; width: 100%; }
 .vid .vid-link input[type="text"] { appearance: auto; -webkit-appearance: auto; height: auto; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); padding: 8px 10px; font: inherit; flex: 1 1 auto; min-width: 0; max-width: 320px; display: block; margin: 0; }
 .vid .vid-link input[type="text"]::after { content: none; }
