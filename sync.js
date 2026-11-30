@@ -68,17 +68,47 @@
     ref.set(body).then(function () { lastSent = key; note('Progress saved to your account.'); })
       .catch(function () { note('Couldn’t save. Check your connection; it will retry on your next tap.'); });
   }
-  // Video uploads (Firebase Storage). Turned on by ATLAS_UPLOADS in firebase-config.js.
-  if (window.ATLAS_UPLOADS && firebase.storage) {
+  // Video uploads straight from the device into the owner's Google Drive (free).
+  // A small Google Apps Script (see drive-upload.gs) checks the rep is signed in and opens an upload;
+  // the video then goes from the device straight to Drive in pieces, and comes back as a Drive link.
+  if (window.ATLAS_DRIVE_UPLOAD) {
+    var CHUNK = 8 * 1024 * 1024; // must be a multiple of 256 KB
+    var callScript = function (body) {
+      return me.getIdToken().then(function (tok) {
+        body.idToken = tok;
+        return fetch(window.ATLAS_DRIVE_UPLOAD, { method: 'POST', body: JSON.stringify(body) }); // text/plain: no CORS preflight
+      }).then(function (r) { return r.json(); }).then(function (j) { if (j.error) throw new Error(j.error); return j; });
+    };
+    var putChunk = function (url, file, start, onPart) {
+      var end = Math.min(start + CHUNK, file.size);
+      return new Promise(function (resolve, reject) {
+        var x = new XMLHttpRequest();
+        x.open('PUT', url);
+        x.setRequestHeader('Content-Range', 'bytes ' + start + '-' + (end - 1) + '/' + file.size);
+        x.upload.onprogress = function (e) { onPart(start + e.loaded); };
+        x.onload = function () {
+          if (x.status === 308) resolve({ next: end });
+          else if (x.status === 200 || x.status === 201) { try { resolve({ file: JSON.parse(x.responseText) }); } catch (er) { reject(er); } }
+          else reject(new Error('Drive upload ' + x.status));
+        };
+        x.onerror = function () { reject(new Error('network')); };
+        x.send(file.slice(start, end));
+      });
+    };
     window.__atlasUpload = function (file, taskId, onProgress) {
       if (!me) return Promise.reject(new Error('signed out'));
+      var task = (window.__atlasVideoTasks || []).filter(function (v) { return v.id === taskId; })[0];
       var ext = (file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'mp4';
-      var ref = firebase.storage().ref('videos/' + me.uid + '/' + taskId + '-' + Date.now() + '.' + ext);
-      var task = ref.put(file, { contentType: file.type || 'video/mp4' });
-      return new Promise(function (resolve, reject) {
-        task.on('state_changed', function (snap) { if (snap.totalBytes) onProgress(snap.bytesTransferred / snap.totalBytes * 100); }, reject,
-          function () { task.snapshot.ref.getDownloadURL().then(resolve, reject); });
-      });
+      var who = me.displayName || pendingName || me.email || 'Rep';
+      var name = who + ' - ' + (task ? task.lesson + ' - ' + task.label : taskId) + ' - ' + new Date().toLocaleDateString() + '.' + ext;
+      return callScript({ action: 'start', name: name, type: file.type || 'video/mp4', size: file.size }).then(function (s) {
+        var step = function (start) {
+          return putChunk(s.url, file, start, function (sent) { onProgress(Math.min(99, sent / file.size * 100)); })
+            .then(function (r) { return r.file ? r.file : step(r.next); });
+        };
+        return step(0);
+      }).then(function (f) { return callScript({ action: 'finish', id: f.id }); })
+        .then(function (j) { onProgress(100); return j.link; });
     };
   }
   window.__atlasChanged = function () { clearTimeout(timer); timer = setTimeout(push, 800); };

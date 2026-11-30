@@ -8,5 +8,6 @@ window.ATLAS_FIREBASE = {
   appId: "1:510490513191:web:81b92144d2e86446646302"
 };
 // Leaders are set in the Firestore rules (Firebase console), not here, so their emails stay private.
-// Turn on video uploads once Firebase Storage is set up (Blaze plan).
-window.ATLAS_UPLOADS = false;
+// Video uploads go to Reinhardt's Google Drive through a free Google Apps Script web app.
+// Paste the web app URL between the quotes. Leave it empty to only allow pasted links.
+window.ATLAS_DRIVE_UPLOAD = "";
