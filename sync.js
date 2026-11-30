@@ -68,6 +68,19 @@
     ref.set(body).then(function () { lastSent = key; note('Progress saved to your account.'); })
       .catch(function () { note('Couldn’t save. Check your connection; it will retry on your next tap.'); });
   }
+  // Video uploads (Firebase Storage). Turned on by ATLAS_UPLOADS in firebase-config.js.
+  if (window.ATLAS_UPLOADS && firebase.storage) {
+    window.__atlasUpload = function (file, taskId, onProgress) {
+      if (!me) return Promise.reject(new Error('signed out'));
+      var ext = (file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'mp4';
+      var ref = firebase.storage().ref('videos/' + me.uid + '/' + taskId + '-' + Date.now() + '.' + ext);
+      var task = ref.put(file, { contentType: file.type || 'video/mp4' });
+      return new Promise(function (resolve, reject) {
+        task.on('state_changed', function (snap) { if (snap.totalBytes) onProgress(snap.bytesTransferred / snap.totalBytes * 100); }, reject,
+          function () { task.snapshot.ref.getDownloadURL().then(resolve, reject); });
+      });
+    };
+  }
   window.__atlasChanged = function () { clearTimeout(timer); timer = setTimeout(push, 800); };
 
   window.__atlasCoach = function () {

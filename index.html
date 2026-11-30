@@ -279,6 +279,28 @@ button { font: inherit; }
 .adot.green { background: #2E9E5B; } .adot.yellow { background: #E0B323; } .adot.red { background: #D2453A; }
 .mchip .adot { width: 8px; height: 8px; margin-right: 5px; box-shadow: 0 0 0 1.5px #fff; }
 .adot-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; color: var(--mauve); margin: 14px 0 10px; }
+.vid { margin-top: 10px; display: grid; gap: 8px; justify-items: start; }
+.vid .vid-link { margin-top: 0; width: 100%; }
+.vid .vid-link input[type="text"] { appearance: auto; -webkit-appearance: auto; height: auto; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); padding: 8px 10px; font: inherit; flex: 1 1 auto; min-width: 0; max-width: 320px; display: block; margin: 0; }
+.vid .vid-link input[type="text"]::after { content: none; }
+.vid-or { font-size: .85rem; color: var(--mauve); }
+.vid-msg { color: #B0412E; font-weight: 600; }
+.vid-msg:empty { display: none; }
+.vid.done { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.vid-ok { font-weight: 700; color: #2E7D4F; }
+.vid a { font-weight: 600; color: var(--wine); }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--mauve); text-decoration: underline; cursor: pointer; }
+.vid-prog { width: 100%; max-width: 320px; height: 8px; border-radius: 4px; background: var(--blush-2); overflow: hidden; }
+.vid-prog i { display: block; height: 100%; background: var(--wine); transition: width .2s; }
+.vrep { border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; margin-top: 14px; }
+.vrep h3 { margin: 0 0 8px; font-size: 1.05rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; }
+.vrep h3 small { font-family: var(--f-body, inherit); font-weight: 500; font-size: .82rem; color: var(--mauve); }
+.vlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.vlist li { display: flex; gap: 12px; align-items: flex-start; border-top: 1px solid var(--rule); padding-top: 10px; }
+.vlist li:first-child { border-top: 0; padding-top: 0; }
+.vlist video { width: 200px; max-width: 45%; aspect-ratio: 9 / 16; max-height: 240px; background: #000; border-radius: 8px; object-fit: contain; flex: none; }
+.vlist small { color: var(--mauve); }
+.vlist a { font-weight: 600; color: var(--wine); }
 .coach-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
 .coach-sum div { padding: 14px 16px; display: grid; gap: 2px; border-right: 1px solid var(--rule); }
 .coach-sum div:last-child { border-right: 0; }
@@ -503,11 +525,11 @@ button { font: inherit; }
     h += '<div class="group">Trainings</div>';
     L.slice(1).forEach(function (l) { h += link(l, l.short, 'Training ' + l.n, cur); });
     h += '<div class="group">Study</div>' + link({ id: 'pitch' }, 'The pitch', 'Study and practice', cur);
-    if (window.__atlasIsCoach) h += '<div class="group">Coach</div>' + link({ id: 'coach' }, 'Team progress', 'Everyone, live', cur) + link({ id: 'meetings' }, 'Meetings calendar', 'Every rep\u2019s weekly meeting', cur);
+    if (window.__atlasIsCoach) h += '<div class="group">Coach</div>' + link({ id: 'coach' }, 'Team progress', 'Everyone, live', cur) + link({ id: 'meetings' }, 'Meetings calendar', 'Every rep\u2019s weekly meeting', cur) + link({ id: 'videos' }, 'Videos', 'Every video submitted', cur);
     sideNav.innerHTML = h;
     var o = '<option value="home">Course overview</option><option value="onboarding">Onboarding</option>';
     L.slice(1).forEach(function (l) { o += '<option value="' + l.id + '">Training ' + l.n + ': ' + esc(l.short) + '</option>'; });
-    o += '<option value="pitch">The pitch</option>' + (window.__atlasIsCoach ? '<option value="coach">Coach: team progress</option><option value="meetings">Coach: meetings calendar</option>' : '');
+    o += '<option value="pitch">The pitch</option>' + (window.__atlasIsCoach ? '<option value="coach">Coach: team progress</option><option value="meetings">Coach: meetings calendar</option><option value="videos">Coach: videos</option>' : '');
     sel.innerHTML = o; sel.value = cur.indexOf('pitch') === 0 ? 'pitch' : cur;
     var total = 0, done = 0; L.forEach(function (l) { var p = lessonProgress(l); total += p.of; done += p.n; });
     var pc = Math.round(done / total * 100);
@@ -523,16 +545,35 @@ button { font: inherit; }
       if (p.n === p.of) { cls += ' done'; dot = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5 10 17l9-10"/></svg>'; }
       else if (p.n > 0) { cls += ' part'; style = ' style="--p:' + Math.round(p.n / p.of * 100) + '%"'; dot = '<span>' + (l.n || '·') + '</span>'; }
       else dot = l.n || '·';
-    } else dot = l.id === 'home' ? '⌂' : (l.id === 'coach' ? '☰' : l.id === 'meetings' ? '▦' : '¶');
+    } else dot = l.id === 'home' ? '⌂' : (l.id === 'coach' ? '☰' : l.id === 'meetings' ? '▦' : l.id === 'videos' ? '▶' : '¶');
     return '<a class="' + cls + '" href="#' + l.id + '"' + (isCur ? ' aria-current="page"' : '') + '><span class="dot"' + style + '>' + dot + '</span><span class="nm">' + esc(name) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></a>';
   }
   sel.addEventListener('change', function () { location.hash = sel.value; });
 
   // ---- views ----
   function taskHTML(t) {
-    var f = t.meeting ? meetingHTML(t) : t.range ? rangeHTML(t) : t.choose ? chooseHTML(t) : t.field ? '<div class="field"><input type="text" id="f-' + t.id + '" data-field="' + t.id + '" placeholder="' + esc(t.field) + '" value="' + esc(S.fields[t.id] || '') + '" aria-label="' + esc(t.t) + '"></div>' : '';
+    var f = isVideoTask(t) ? videoHTML(t) : t.meeting ? meetingHTML(t) : t.range ? rangeHTML(t) : t.choose ? chooseHTML(t) : t.field ? '<div class="field"><input type="text" id="f-' + t.id + '" data-field="' + t.id + '" placeholder="' + esc(t.field) + '" value="' + esc(S.fields[t.id] || '') + '" aria-label="' + esc(t.t) + '"></div>' : '';
     return '<label class="task" for="c-' + t.id + '"><input type="checkbox" id="c-' + t.id + '" data-task="' + t.id + '"' + (S.done[t.id] ? ' checked' : '') + '><div><b>' + esc(t.t) + (t.star ? ' <span class="s">' + '★'.repeat(t.star) + '</span>' : '') + '</b>' + (t.d ? '<small>' + esc(t.d) + (t.ls ? ' <a href="https://vt.lightspeedvt.com/index.cfm" target="_blank" rel="noopener" style="font-weight:600;color:var(--mauve)">Open LightSpeed ↗</a>' : '') + (t.link ? ' <a href="' + t.link + '" target="_blank" rel="noopener" style="font-weight:600;color:var(--mauve)">' + esc(t.linkText) + ' ↗</a>' : '') + '</small>' : '') + f + '</div></label>';
   }
+  // ---- homework videos ----
+  function isVideoTask(t) { return /^Send your trainer a video/.test(t.t || ''); }
+  var VIDEO_TASKS = []; // [{id, label, lesson}]
+  L.forEach(function (l) { (l.tasks || []).forEach(function (t) { if (isVideoTask(t)) VIDEO_TASKS.push({ id: t.id, label: t.t.replace(/^Send your trainer a video of /, ''), lesson: l.n ? 'Training ' + l.n : l.short || '' }); }); });
+  function agoShort(t) { if (!t) return ''; var m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; var h = Math.round(m / 60); if (h < 24) return h + ' hr ago'; return Math.round(h / 24) + ' days ago'; }
+  var vidBusy = {};
+  function videoHTML(t) {
+    var url = S.fields['vid-' + t.id], at = +S.fields['vidat-' + t.id] || 0, busy = vidBusy[t.id];
+    if (busy) return '<div class="vid"><div class="vid-prog"><i style="width:' + busy + '%"></i></div><small>Uploading… ' + busy + '%. Keep this page open.</small></div>';
+    if (url) return '<div class="vid done"><span class="vid-ok">✓ Video submitted' + (at ? ' · ' + agoShort(at) : '') + '</span><a href="' + esc(url) + '" target="_blank" rel="noopener">Watch ↗</a><button type="button" class="linkbtn" data-vid-replace="' + t.id + '">Replace</button></div>';
+    var up = window.__atlasUpload ? '<button type="button" class="pick sm on" data-vid-up="' + t.id + '">⬆ Upload video</button><input type="file" accept="video/*" hidden id="vf-' + t.id + '" data-vid-file="' + t.id + '"><span class="vid-or">or paste a link</span>' : '<span class="vid-or">Upload it to Google Drive or YouTube (Unlisted), set it so anyone with the link can view, then paste the link here.</span>';
+    return '<div class="vid">' + up + '<div class="field vid-link"><input type="text" inputmode="url" id="vl-' + t.id + '" placeholder="https://…" aria-label="Video link"><button type="button" class="pick sm" data-vid-link="' + t.id + '">Submit</button></div><small class="vid-msg" id="vm-' + t.id + '"></small></div>';
+  }
+  function setVideo(id, url) {
+    S.fields['vid-' + id] = url; S.fields['vidat-' + id] = Date.now();
+    S.done[id] = true; S.fields['progress-at'] = Date.now();
+    save(); var y = window.scrollY; route(); window.scrollTo(0, y);
+  }
+  window.__atlasVideoTasks = VIDEO_TASKS;
   function money(v) { return '$' + Math.round(v / 1000) + 'K'; }
   function rangeHTML(t) {
     var v = parseInt(S.fields[t.id], 10), has = v >= t.range[0] && v <= t.range[1];
@@ -658,6 +699,26 @@ button { font: inherit; }
     if (e.target.type === 'range') { var o = document.getElementById('o-' + id); if (o) o.textContent = money(+e.target.value); S.done[id] = true; var c = document.getElementById('c-' + id); if (c) c.checked = true; }
     save();
   });
+  pane.addEventListener('change', function (e) {
+    var id = e.target.dataset && e.target.dataset.vidFile; if (!id || !e.target.files || !e.target.files[0]) return;
+    var file = e.target.files[0];
+    if (file.size > 1024 * 1024 * 1024) { var m0 = document.getElementById('vm-' + id); if (m0) m0.textContent = 'That video is over 1 GB. Trim it or send a link instead.'; return; }
+    vidBusy[id] = 1; route();
+    window.__atlasUpload(file, id, function (pc) { vidBusy[id] = Math.max(1, Math.round(pc)); var bar = document.querySelector('.vid-prog i'); if (bar) { bar.style.width = vidBusy[id] + '%'; bar.parentNode.nextSibling.textContent = 'Uploading… ' + vidBusy[id] + '%. Keep this page open.'; } })
+      .then(function (url) { delete vidBusy[id]; setVideo(id, url); })
+      .catch(function () { delete vidBusy[id]; route(); var m = document.getElementById('vm-' + id); if (m) m.textContent = 'Upload didn’t finish. Check your connection and try again, or paste a link.'; });
+  });
+  pane.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var up = t.closest('[data-vid-up]'), ln = t.closest('[data-vid-link]'), rp = t.closest('[data-vid-replace]');
+    if (up) { e.preventDefault(); var fi = document.getElementById('vf-' + up.dataset.vidUp); if (fi) fi.click(); }
+    else if (ln) {
+      e.preventDefault(); var id = ln.dataset.vidLink, v = (document.getElementById('vl-' + id).value || '').trim();
+      if (!/^https?:\/\/\S+\.\S+/.test(v)) { document.getElementById('vm-' + id).textContent = 'Paste the full link, starting with https://'; return; }
+      setVideo(id, v);
+    }
+    else if (rp) { e.preventDefault(); delete S.fields['vid-' + rp.dataset.vidReplace]; delete S.fields['vidat-' + rp.dataset.vidReplace]; save(); var y = window.scrollY; route(); window.scrollTo(0, y); }
+  });
   pane.addEventListener('change', function (e) { if (e.target.id === 'meetTime') { pendTime = e.target.value; route(); } });
   pane.addEventListener('click', function (e) {
     var md = e.target.closest && e.target.closest('[data-meet-day]');
@@ -755,10 +816,41 @@ button { font: inherit; }
     calFilter = b.dataset.cal; renderCalFilter(); window.__atlasRenderCoach(lastRows);
   });
 
-  setInterval(function () { if (lastRows.length && (document.getElementById('calOut') || document.getElementById('coachOut'))) window.__atlasRenderCoach(lastRows); }, 10 * 60000); // keep dots fresh
+  setInterval(function () { if (lastRows.length && (document.getElementById('calOut') || document.getElementById('coachOut') || document.getElementById('vidOut'))) window.__atlasRenderCoach(lastRows); }, 10 * 60000); // keep dots fresh
+  function videosView() {
+    pane.innerHTML = '<div class="view coach"><div class="lhead"><span class="eyebrow">Coach</span><h1>Videos</h1><p>Every homework video your reps have submitted, newest first, updating live.</p></div>' +
+      '<div class="cal-filter" id="calFilter"></div><div id="vidOut"><p class="hint">Loading the team…</p></div></div>';
+    renderCalFilter();
+    if (window.__atlasCoach) window.__atlasCoach();
+  }
+  function isUploaded(u) { return /firebasestorage\.googleapis\.com|\.firebasestorage\.app/.test(u || ''); }
+  function renderVideos(rows) {
+    var out = document.getElementById('vidOut'); if (!out) return;
+    var reps = rows.filter(function (r) { return calFilter === 'All' || (r.fields || {})['goal-leader'] === calFilter; }).map(function (r) {
+      var f = r.fields || {}, vids = [];
+      VIDEO_TASKS.forEach(function (v) { if (f['vid-' + v.id]) vids.push({ v: v, url: f['vid-' + v.id], at: +f['vidat-' + v.id] || 0 }); });
+      vids.sort(function (a, b) { return b.at - a.at; });
+      return { name: r.name || 'Rep', leader: f['goal-leader'] || '', act: lastProgress(r), vids: vids, latest: vids.length ? vids[0].at : 0 };
+    });
+    reps.sort(function (a, b) { return b.latest - a.latest; });
+    if (!reps.length) { out.innerHTML = '<p class="hint">' + (calFilter === 'All' ? 'No reps have signed in yet.' : 'No reps have picked ' + esc(calFilter) + ' as their leader yet.') + '</p>'; return; }
+    var total = reps.reduce(function (a, r) { return a + r.vids.length; }, 0), week = reps.reduce(function (a, r) { return a + r.vids.filter(function (x) { return Date.now() - x.at < 7 * 864e5; }).length; }, 0);
+    var h = '<div class="coach-sum"><div><b>' + total + '</b><span>Videos submitted</span></div><div><b>' + week + '</b><span>In the last 7 days</span></div><div><b>' + reps.filter(function (r) { return !r.vids.length; }).length + '</b><span>Reps with none yet</span></div></div>';
+    reps.forEach(function (r) {
+      h += '<section class="vrep"><h3>' + dotHTML(r.act) + esc(r.name) + '<small>' + (r.leader ? esc(r.leader) + '’s team · ' : '') + r.vids.length + ' of ' + VIDEO_TASKS.length + ' videos</small></h3>';
+      if (!r.vids.length) h += '<p class="hint">No videos yet.</p>';
+      else h += '<ul class="vlist">' + r.vids.map(function (x) {
+        return '<li>' + (isUploaded(x.url) ? '<video controls preload="metadata" playsinline src="' + esc(x.url) + '"></video>' : '') + '<div><b>' + esc(x.v.lesson) + '</b> · ' + esc(x.v.label) + '<br><small>' + agoShort(x.at) + '</small> <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open ↗</a></div></li>';
+      }).join('') + '</ul>';
+      h += '</section>';
+    });
+    out.innerHTML = h;
+  }
+
   window.__atlasRenderCoach = function (rows) {
     lastRows = rows;
     if (document.getElementById('calOut')) return renderCalendar(rows);
+    if (document.getElementById('vidOut')) return renderVideos(rows);
     var out = document.getElementById('coachOut'); if (!out) return;
     var good = rows.filter(function (r) { return calFilter === 'All' || (r.fields || {})['goal-leader'] === calFilter; }).map(function (r) { var st = { done: r.done || {}, fields: r.fields || {} }; return { name: r.name || 'Rep', st: st, sum: summarize(st), updated: r.updatedAt || 0, act: lastProgress(r) }; });
     good.sort(function (a, b) { return (b.sum.stars - a.sum.stars) || (b.sum.pct - a.sum.pct); });
@@ -779,6 +871,7 @@ button { font: inherit; }
     var l = L.filter(function (x) { return x.id === h; })[0];
     if (h === 'coach') coachView();
     else if (h === 'meetings') meetingsView();
+    else if (h === 'videos') videosView();
     else if (h.indexOf('pitch') === 0) pitchView(h);
     else if (l) pane.innerHTML = lessonView(l);
     else { h = 'home'; pane.innerHTML = homeView(); }

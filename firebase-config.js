@@ -8,3 +8,5 @@ window.ATLAS_FIREBASE = {
   appId: "1:510490513191:web:81b92144d2e86446646302"
 };
 // Leaders are set in the Firestore rules (Firebase console), not here, so their emails stay private.
+// Turn on video uploads once Firebase Storage is set up (Blaze plan).
+window.ATLAS_UPLOADS = false;
