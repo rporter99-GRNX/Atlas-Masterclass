@@ -595,7 +595,7 @@ button { font: inherit; }
   function renderChrome(cur) {
     var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
     h += '<div class="group">Trainings</div>';
-    L.filter(function (x) { return x.n; }).forEach(function (l) { h += link(l, l.short, 'Training ' + l.n, cur); });
+    L.filter(function (x) { return x.n; }).forEach(function (l) { h += link(l, l.short, '', cur); });
     h += '<div class="group">Study</div>' + link({ id: 'pitch' }, 'The pitch', 'Study and practice', cur);
     if (window.__atlasIsCoach) h += '<div class="group">Coach</div>' + link({ id: 'coach' }, 'Team progress', 'Everyone, live', cur) + link({ id: 'meetings' }, 'Meetings calendar', 'Every rep\u2019s weekly meeting', cur) + link({ id: 'videos' }, 'Videos', 'Every video submitted', cur);
     sideNav.innerHTML = h;
@@ -1105,10 +1105,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=20261130b"></script>
+<script src="firebase-config.js?v=20261130c"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=20261130b"></script>
+<script src="sync.js?v=20261130c"></script>
 </body>
 </html>
