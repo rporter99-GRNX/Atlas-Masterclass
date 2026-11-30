@@ -366,6 +366,22 @@ button { font: inherit; }
 .switch.on i::after { left: 21px; }
 .switch[disabled] { opacity: .6; }
 .acc-owner { font-size: .85rem; color: var(--mauve); }
+.ann { border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; margin-top: 14px; background: var(--bg); }
+.ann.pinned { border-color: var(--wine); box-shadow: inset 4px 0 0 var(--wine); }
+.ann h3 { font-size: 1.2rem; margin: 0 0 6px; }
+.ann p { margin: 0 0 8px; white-space: normal; overflow-wrap: anywhere; }
+.ann small { color: var(--mauve); font-size: .85rem; }
+.ann-pin { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--wine); color: #fff; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
+.ann-act { display: flex; gap: 16px; margin-top: 8px; font-size: .88rem; }
+.ann-new { border: 1px solid var(--rule); border-radius: 12px; padding: 16px; display: grid; gap: 10px; background: var(--blush-2, #F7EEF0); }
+.ann-new input[type=text], .ann-new textarea { font: inherit; width: 100%; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; background: var(--bg); color: var(--ink); resize: vertical; }
+.ann-new input[type=text] { font-weight: 600; }
+.ann-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ann-chk { display: flex; align-items: center; gap: 8px; font-size: .95rem; color: var(--ink); cursor: pointer; }
+.ann-chk input { width: 18px; height: 18px; accent-color: var(--wine); appearance: auto; -webkit-appearance: auto; margin: 0; }
+.home-ann { display: block; text-decoration: none; color: inherit; border: 1px solid var(--rule); border-left: 4px solid var(--wine); border-radius: 10px; padding: 12px 16px; margin-top: 18px; }
+.home-ann span { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mauve); }
+.home-ann b { display: block; font-size: 1.05rem; }
 .coach-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
 .coach-sum div { padding: 14px 16px; display: grid; gap: 2px; border-right: 1px solid var(--rule); }
 .coach-sum div:last-child { border-right: 0; }
@@ -593,13 +609,14 @@ button { font: inherit; }
   // ---- chrome ----
   var sideNav = document.getElementById('sideNav'), sel = document.getElementById('lessonSelect'), pane = document.getElementById('pane');
   function renderChrome(cur) {
-    var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
+    var nn = newsUnread();
+    var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + link({ id: 'news' }, 'Announcements', nn ? nn + ' new' : '', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
     h += '<div class="group">Trainings</div>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { h += link(l, l.short, '', cur); });
     h += '<div class="group">Study</div>' + link({ id: 'pitch' }, 'The pitch', 'Study and practice', cur);
     if (window.__atlasIsCoach) h += '<div class="group">Coach</div>' + link({ id: 'coach' }, 'Team progress', 'Everyone, live', cur) + link({ id: 'meetings' }, 'Meetings calendar', 'Every rep\u2019s weekly meeting', cur) + link({ id: 'videos' }, 'Videos', 'Every video submitted', cur);
     sideNav.innerHTML = h;
-    var o = '<option value="home">Course overview</option><option value="onboarding">Onboarding 1: Your goals</option><option value="setup">Onboarding 2: Get set up</option>';
+    var o = '<option value="home">Course overview</option><option value="news">Announcements' + (nn ? ' (' + nn + ' new)' : '') + '</option><option value="onboarding">Onboarding 1: Your goals</option><option value="setup">Onboarding 2: Get set up</option>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { o += '<option value="' + l.id + '">Training ' + l.n + ': ' + esc(l.short) + '</option>'; });
     o += '<option value="pitch">The pitch</option>' + (window.__atlasIsCoach ? '<option value="coach">Coach: team progress</option><option value="meetings">Coach: meetings calendar</option><option value="videos">Coach: videos</option>' : '');
     sel.innerHTML = o; sel.value = cur.indexOf('pitch') === 0 ? 'pitch' : cur;
@@ -616,7 +633,7 @@ button { font: inherit; }
       if (p.n === p.of) { cls += ' done'; dot = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5 10 17l9-10"/></svg>'; }
       else if (p.n > 0) { cls += ' part'; style = ' style="--p:' + Math.round(p.n / p.of * 100) + '%"'; dot = '<span>' + (l.n || '·') + '</span>'; }
       else dot = l.n || '·';
-    } else dot = l.id === 'home' ? '⌂' : (l.id === 'coach' ? '☰' : l.id === 'meetings' ? '▦' : l.id === 'videos' ? '▶' : '¶');
+    } else dot = l.id === 'home' ? '⌂' : (l.id === 'news' ? '✉' : l.id === 'coach' ? '☰' : l.id === 'meetings' ? '▦' : l.id === 'videos' ? '▶' : '¶');
     return '<a class="' + cls + '" href="#' + l.id + '"' + (isCur ? ' aria-current="page"' : '') + '><span class="dot"' + style + '>' + dot + '</span><span class="nm">' + esc(name) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></a>';
   }
   sel.addEventListener('change', function () { location.hash = sel.value; });
@@ -717,6 +734,8 @@ button { font: inherit; }
     else status = '<b>Course complete.</b> Keep the pitch sharp.';
     var h = '<div class="view"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">The Atlas Masterclass</span><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ',<br>' + esc(nm) : '') + '.</h1>' +
       '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p><span>' + status + '</span><span class="hero-pc">' + pc + '% of the course</span></p></div>' + cta + '</section>';
+    var top = newsSorted().filter(function (x) { return x.pinned || Date.now() - x.at < 14 * 864e5; })[0];
+    if (top) h += '<a class="home-ann" href="#news"><span>' + (top.pinned ? 'Pinned announcement' : 'Latest announcement') + '</span><b>' + esc(top.title || 'Announcement') + '</b><small class="hint">' + (top.by ? esc(top.by) + ' · ' : '') + agoShort(top.at) + ' · Read more →</small></a>';
     h += '<div class="lhead"><span class="eyebrow">Lessons</span></div><div class="overview">';
     L.forEach(function (l) { var p = lessonProgress(l), d = p.n === p.of;
       h += '<a class="ov' + (d ? ' done' : '') + '" href="#' + l.id + '"><span class="k"><span>' + (l.n ? 'Training ' + l.n : l.tag) + '</span><span>' + (d ? 'Done' : p.n + '/' + p.of) + '</span></span><b>' + esc(l.title) + '</b><span class="mini"><i style="width:' + Math.round(p.n / p.of * 100) + '%"></i></span></a>'; });
@@ -1082,10 +1101,69 @@ button { font: inherit; }
     out.innerHTML = h + '</tbody></table></div>';
   };
 
+  // ---- announcements (leaders post, everyone reads; saved in Firestore /announcements) ----
+  window.__atlasNews = window.__atlasNews || null; // null = still loading
+  var NEWS_SEEN = 'atlas-news-seen', newsDel = '';
+  function newsSeen() { try { return +localStorage.getItem(NEWS_SEEN) || 0; } catch (e) { return 0; } }
+  function newsUnread() { var seen = newsSeen(); return (window.__atlasNews || []).filter(function (a) { return a.at > seen; }).length; }
+  function newsSorted() { return (window.__atlasNews || []).slice().sort(function (a, b) { return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.at - a.at; }); }
+  if (!window.__atlasNewsPost) { // preview fallback; sync.js replaces these with Firestore
+    window.__atlasNews = window.__atlasNews || [];
+    var fake = function () { window.__atlasNewsChanged(); return Promise.resolve(); };
+    window.__atlasNewsPost = function (a) { window.__atlasNews.push(Object.assign({ id: 'n' + Date.now(), at: Date.now(), by: 'You' }, a)); return fake(); };
+    window.__atlasNewsUpdate = function (id, patch) { window.__atlasNews.forEach(function (a) { if (a.id === id) Object.assign(a, patch); }); return fake(); };
+    window.__atlasNewsDelete = function (id) { window.__atlasNews = window.__atlasNews.filter(function (a) { return a.id !== id; }); return fake(); };
+  }
+  function newsItem(a, lead) {
+    return '<article class="ann' + (a.pinned ? ' pinned' : '') + '">' + (a.pinned ? '<span class="ann-pin">Pinned</span>' : '') +
+      '<h3>' + esc(a.title || 'Announcement') + '</h3>' + (a.body ? '<p>' + esc(a.body).replace(/\n/g, '<br>') + '</p>' : '') +
+      '<small>' + (a.by ? esc(a.by) + ' · ' : '') + agoShort(a.at) + '</small>' +
+      (lead ? '<div class="ann-act"><button type="button" class="linkbtn" data-news-pin="' + esc(a.id) + '">' + (a.pinned ? 'Unpin' : 'Pin to top') + '</button>' +
+        '<button type="button" class="linkbtn" data-news-del="' + esc(a.id) + '">' + (newsDel === a.id ? 'Tap again to delete' : 'Delete') + '</button></div>' : '') + '</article>';
+  }
+  function renderNews() {
+    var out = document.getElementById('newsOut'); if (!out) return;
+    var list = newsSorted(), lead = !!window.__atlasIsCoach;
+    if (window.__atlasNews === null) out.innerHTML = '<p class="hint">Loading…</p>';
+    else if (!list.length) out.innerHTML = '<p class="hint">No announcements yet.' + (lead ? ' Post the first one above.' : '') + '</p>';
+    else out.innerHTML = list.map(function (a) { return newsItem(a, lead); }).join('');
+    if (window.__atlasNews && window.__atlasNews.length) { try { localStorage.setItem(NEWS_SEEN, String(Math.max.apply(null, window.__atlasNews.map(function (a) { return a.at || 0; })))); } catch (e) {} }
+  }
+  function newsView() {
+    var lead = !!window.__atlasIsCoach;
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Team</span><h1>Announcements</h1><p>News and updates from your leaders.</p></div>' +
+      (lead ? '<form class="ann-new" id="annForm"><input type="text" id="annTitle" maxlength="120" placeholder="Title" aria-label="Title" required>' +
+        '<textarea id="annBody" rows="4" maxlength="4000" placeholder="Write your announcement…" aria-label="Announcement"></textarea>' +
+        '<div class="ann-row"><label class="ann-chk"><input type="checkbox" id="annPin"> Pin to top</label><button type="submit" class="pick on">Post</button></div><p class="coach-bad" id="annMsg" hidden></p></form>' : '') +
+      '<div id="newsOut"></div></div>';
+    renderNews();
+  }
+  window.__atlasNewsChanged = function () {
+    var h = (location.hash || '#home').slice(1);
+    if (h === 'news') renderNews();
+    else if (h === 'home' || !h) { var y = window.scrollY; route(); window.scrollTo(0, y); return; }
+    renderChrome(h);
+  };
+  pane.addEventListener('submit', function (e) {
+    if (e.target.id !== 'annForm') return; e.preventDefault();
+    var t = document.getElementById('annTitle'), b = document.getElementById('annBody'), pin = document.getElementById('annPin'), m = document.getElementById('annMsg'), btn = e.target.querySelector('button[type=submit]');
+    if (!t.value.trim()) { t.focus(); return; }
+    btn.disabled = true; m.hidden = true;
+    window.__atlasNewsPost({ title: t.value.trim(), body: b.value.trim(), pinned: pin.checked })
+      .then(function () { t.value = ''; b.value = ''; pin.checked = false; btn.disabled = false; })
+      .catch(function () { btn.disabled = false; m.hidden = false; m.textContent = 'Couldn’t post. Only leaders can post announcements.'; });
+  });
+  pane.addEventListener('click', function (e) {
+    var p = e.target.closest && e.target.closest('[data-news-pin]'), d = e.target.closest && e.target.closest('[data-news-del]');
+    if (p) { var a = (window.__atlasNews || []).filter(function (x) { return x.id === p.dataset.newsPin; })[0]; if (a) window.__atlasNewsUpdate(a.id, { pinned: !a.pinned }); }
+    if (d) { var id = d.dataset.newsDel; if (newsDel === id) { newsDel = ''; window.__atlasNewsDelete(id); } else { newsDel = id; renderNews(); } }
+  });
+
   function route() {
     var h = (location.hash || '#home').slice(1);
     var l = L.filter(function (x) { return x.id === h; })[0];
-    if (h === 'coach') coachView();
+    if (h === 'news') newsView();
+    else if (h === 'coach') coachView();
     else if (h === 'meetings') meetingsView();
     else if (h === 'videos') videosView();
     else if (h.indexOf('pitch') === 0) pitchView(h);

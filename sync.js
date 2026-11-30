@@ -7,7 +7,7 @@
 
   firebase.initializeApp(cfg);
   var auth = firebase.auth(), db = firebase.firestore();
-  var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null, unsubMeet = null, unsubMgr = null;
+  var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null, unsubMeet = null, unsubMgr = null, unsubNews = null;
 
   // Email + password sign-in (with create account and reset), plus Google as an option.
   var $ = function (id) { return document.getElementById(id); };
@@ -144,6 +144,12 @@
     var ref = db.collection('managers').doc(uid);
     return on ? ref.set({ name: (info && info.name) || '', by: (me && me.email) || '', at: Date.now() }) : ref.delete();
   };
+  // Announcements: everyone signed in reads them; leaders post, pin and delete (the rules enforce it).
+  window.__atlasNewsPost = function (a) {
+    return db.collection('announcements').add({ title: a.title, body: a.body || '', pinned: !!a.pinned, by: (me && (me.displayName || me.email)) || '', byUid: me ? me.uid : '', at: Date.now() });
+  };
+  window.__atlasNewsUpdate = function (id, patch) { return db.collection('announcements').doc(id).update(patch); };
+  window.__atlasNewsDelete = function (id) { return db.collection('announcements').doc(id).delete(); };
   window.__atlasMeetSave = function (id, patch) {
     return db.collection('meetings').doc(id).set(Object.assign({}, patch, { by: (me && me.email) || '', updatedAt: Date.now() }), { merge: true });
   };
@@ -151,7 +157,7 @@
   auth.onAuthStateChanged(function (u) {
     me = u;
     document.getElementById('whoChip').hidden = !u;
-    if (!u) { ref = null; gate.hidden = false; return; }
+    if (!u) { ref = null; gate.hidden = false; if (unsubNews) { unsubNews(); unsubNews = null; } return; }
     gate.hidden = true;
     document.getElementById('whoName').textContent = u.displayName || pendingName || u.email || '';
     window.__atlasName = String(u.displayName || pendingName || '').trim().split(/\s+/)[0] || '';
@@ -162,6 +168,12 @@
     (u.emailVerified ? Promise.resolve() : u.reload().then(function () { return auth.currentUser && auth.currentUser.emailVerified ? auth.currentUser.getIdToken(true) : null; }).catch(function () {}))
       .then(function () { return db.collection('progress').limit(1).get(); })
       .then(function () { window.__atlasIsCoach = true; A.route(); }).catch(function () {});
+    if (unsubNews) unsubNews();
+    window.__atlasNews = null;
+    unsubNews = db.collection('announcements').orderBy('at', 'desc').limit(50).onSnapshot(function (snap) {
+      window.__atlasNews = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+      if (window.__atlasNewsChanged) window.__atlasNewsChanged();
+    }, function () { window.__atlasNews = []; if (window.__atlasNewsChanged) window.__atlasNewsChanged(); });
     ref = db.collection('progress').doc(u.uid);
     note('Loading your progress…');
     ref.get().then(function (d) {
