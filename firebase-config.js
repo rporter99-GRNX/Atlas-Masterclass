@@ -10,4 +10,4 @@ window.ATLAS_FIREBASE = {
 // Leaders are set in the Firestore rules (Firebase console), not here, so their emails stay private.
 // Video uploads go to Reinhardt's Google Drive through a free Google Apps Script web app.
 // Paste the web app URL between the quotes. Leave it empty to only allow pasted links.
-window.ATLAS_DRIVE_UPLOAD = "";
+window.ATLAS_DRIVE_UPLOAD = "https://script.google.com/macros/s/AKfycbwRPXBbWfIt3VsEScG6N3dmzyaAcE8F9cGV3OcrvySMOq-fYKwi7xh4rXsvzS3kgEbA/exec";
