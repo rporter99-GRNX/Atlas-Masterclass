@@ -506,7 +506,7 @@ button { font: inherit; }
     var d = S.fields['meet-day'] || '', tm = S.fields['meet-time'] || '';
     var days = DAYS.map(function (x) { return '<button type="button" class="pick sm' + (d === x ? ' on' : '') + '" data-meet-day="' + x + '" aria-pressed="' + (d === x) + '">' + x + '</button>'; }).join('');
     var opts = '<option value="">Time</option>';
-    for (var h = 9; h <= 21; h++) { var lb = hourLabel(h); opts += '<option' + (tm === lb ? ' selected' : '') + '>' + lb + '</option>'; }
+    for (var h = 9; h <= 21; h++) { [hourLabel(h), h < 21 ? hourLabel(h).replace(' ', ':30 ') : ''].forEach(function (lb) { if (lb) opts += '<option' + (tm === lb ? ' selected' : '') + '>' + lb + '</option>'; }); }
     return '<div class="field choose">' + days + '</div><div class="field"><select id="meetTime" aria-label="Meeting time">' + opts + '</select>' +
       (d && tm ? '<span class="meet-sum">' + FULLDAY[d] + 's at ' + tm + '</span>' : '') + '</div>';
   }
