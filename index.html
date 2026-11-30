@@ -377,7 +377,6 @@ button { font: inherit; }
       <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
       <span class="pct" id="pct">0% complete</span>
       <div class="who-chip" id="whoChip" hidden><span id="whoName"></span><button type="button" id="signOut">Sign out</button></div>
-      <div class="stars" title="Stars earned"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9L12 2.8Z"/></svg><b id="starCount">0</b><span>Your stars</span></div>
     </div>
   </div>
 </header>
@@ -535,7 +534,6 @@ button { font: inherit; }
     var pc = Math.round(done / total * 100);
     document.getElementById('barFill').style.width = pc + '%';
     document.getElementById('pct').textContent = pc + '% complete';
-    document.getElementById('starCount').textContent = starsEarned();
   }
   function link(l, name, sub, cur) {
     var isCur = cur === l.id || (l.id === 'pitch' && cur.indexOf('pitch') === 0);
@@ -642,17 +640,7 @@ button { font: inherit; }
     var firstOpen = L.filter(function (l) { var p = lessonProgress(l); return p.n < p.of; })[0];
     var started = L.some(function (l) { return lessonProgress(l).n > 0; });
     var cta = firstOpen ? '<a class="btn" href="#' + firstOpen.id + '">' + (started ? 'Continue: ' : 'Start: ') + esc(firstOpen.n ? 'Training ' + firstOpen.n : 'Onboarding') + ' →</a>' : '<a class="btn" href="#pitch">Review the pitch →</a>';
-    var h = '<div class="view"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">The Atlas Masterclass · Door-to-door pest control sales</span><h1>From your first knock to your first signed home.</h1><p>Onboarding, then twelve trainings. Open each deck, tick off your tasks and earn your stars. Your progress saves to your account, on any device.</p>' + cta + '</section>';
-    var s = starsEarned();
-    var lv = parseInt(S.fields.lsLevel || '0', 10) || 0;
-    h += '<div class="lhead"><span class="eyebrow">Star levels</span></div><div class="lvl"><label for="lsLevel">My LightSpeed level</label><select id="lsLevel">' + [0,1,2,3,4,5].map(function (n) { return '<option value="' + n + '"' + (n === lv ? ' selected' : '') + '>' + n + ' star' + '</option>'; }).join('') + '</select><a href="https://vt.lightspeedvt.com/index.cfm" target="_blank" rel="noopener">Open LightSpeed ↗</a><small>Check your level on LightSpeed and set it here. Ticking a star task in a training also updates it.</small></div><div class="ladder">' +
-      [['', '0 star', '0 Star course: 4 videos'], ['★', '1 star', '1 Star course, plus a video of the intro memorized'], ['★★', '2 star', '2 Star course, plus the intro with paraverbals'], ['★★★', '3 star', '3 Star course, plus the 4 smoke screens'], ['★★★★', '4 star', '4 Star course, plus the full service'], ['★★★★★', '5 star', '5 Star course, plus intro through pricing']].map(function (r, i) {
-        var on = i === 0 ? (S.done['ob-lightspeed'] || s > 0) : s >= i;
-        var base = (S.done['ob-lightspeed'] || s > 0) ? s : -1;
-        var cls = on ? 'on' : (i === base + 1 ? 'next' : 'locked');
-        var note = cls === 'next' ? '<em>Up next</em>' : (cls === 'locked' ? '<em>🔒 Locked</em>' : '');
-        return '<div class="' + cls + '"><span class="s">' + (r[0] || '☆') + '</span><b>' + r[1] + '</b><small>' + r[2] + '</small>' + note + '</div>';
-      }).join('') + '</div>';
+    var h = '<div class="view"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">The Atlas Masterclass · Door-to-door pest control sales</span><h1>From your first knock to your first signed home.</h1><p>Onboarding, then twelve trainings. Open each deck, tick off your tasks. Your progress saves to your account, on any device.</p>' + cta + '</section>';
     h += '<div class="lhead"><span class="eyebrow">Lessons</span></div><div class="overview">';
     L.forEach(function (l) { var p = lessonProgress(l), d = p.n === p.of;
       h += '<a class="ov' + (d ? ' done' : '') + '" href="#' + l.id + '"><span class="k"><span>' + (l.n ? 'Training ' + l.n : 'Day one') + '</span><span>' + (d ? 'Done' : p.n + '/' + p.of) + '</span></span><b>' + esc(l.n ? l.title : 'Onboarding') + '</b><span class="mini"><i style="width:' + Math.round(p.n / p.of * 100) + '%"></i></span></a>'; });
