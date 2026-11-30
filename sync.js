@@ -111,7 +111,10 @@
     // Leader check: the database rules decide. Only leaders are allowed to read the whole team list,
     // so leader emails never have to appear in this public code.
     window.__atlasIsCoach = false;
-    db.collection('progress').limit(1).get().then(function () { window.__atlasIsCoach = true; A.route(); }).catch(function () {});
+    // If they confirmed their email since signing in, refresh so the database sees it (leaders must be verified).
+    (u.emailVerified ? Promise.resolve() : u.reload().then(function () { return auth.currentUser && auth.currentUser.emailVerified ? auth.currentUser.getIdToken(true) : null; }).catch(function () {}))
+      .then(function () { return db.collection('progress').limit(1).get(); })
+      .then(function () { window.__atlasIsCoach = true; A.route(); }).catch(function () {});
     ref = db.collection('progress').doc(u.uid);
     note('Loading your progress…');
     ref.get().then(function (d) {
