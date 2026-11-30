@@ -551,10 +551,10 @@ button { font: inherit; }
   try { localStorage.setItem('atlas-probe', '1'); storageOK = localStorage.getItem('atlas-probe') === '1'; localStorage.removeItem('atlas-probe'); } catch (e) {}
   // Progress code: every task as one bit, plus the LightSpeed level, so a rep can carry progress to any browser
   // Fixed order for progress codes. Append new task ids at the end; never reorder or remove, or old codes break.
-  // Training task order (Reinhardt): LightSpeed star course, then the book, then videos, then anything else.
+  // Training task order (Reinhardt): LightSpeed star course, then videos, then anything else. Book reading removed (Nov 30).
   (function () {
     function rank(t) { return t.ls ? 0 : /-read$/.test(t.id) ? 1 : /^Record a video/.test(t.t) ? 2 : 3; }
-    L.forEach(function (l) { if (l.n && l.tasks) l.tasks = l.tasks.map(function (t, i) { return [t, i]; }).sort(function (a, b) { return (rank(a[0]) - rank(b[0])) || (a[1] - b[1]); }).map(function (x) { return x[0]; }); });
+    L.forEach(function (l) { if (l.n && l.tasks) l.all = l.tasks = l.tasks.filter(function (t) { return !/-read$/.test(t.id); }).map(function (t, i) { return [t, i]; }).sort(function (a, b) { return (rank(a[0]) - rank(b[0])) || (a[1] - b[1]); }).map(function (x) { return x[0]; }); });
   })();
   var CODE_ORDER = ['goal-revenue', 'goal-meeting', 'goal-comfy', 'ob-clothing', 'ob-lightspeed', 'ob-rippling', 'ob-enzy', 'ob-audible', 'ob-weekly', 't1-slides', 't1-intro', 't1-star', 't2-slides', 't2-service', 't2-star', 't3-slides', 't3-smoke', 't4-slides', 't4-pitch', 't4-star', 't5-slides', 't6-slides', 't7-slides', 't7-garage', 't7-deck', 't7-initial', 't7-contract', 't7-monthly', 't8-slides', 't1-roleplay', 't1-read', 't1-video', 't2-video', 't2-read', 't3-video', 't3-read', 't4-video', 't4-read', 't4-star4', 't5-video', 't5-read', 't5-star', 't6-video', 't6-read', 't6-simon', 't7-read', 't7-stack', 't8-read', 't8-stack', 't9-video', 't9-read', 't9-stack', 't10-video', 't10-read', 't10-stack', 't11-video', 't11-read', 't11-stack', 't12-video', 't12-read', 't12-final', 't12-simon', 'goal-leader'];
   function allIds() { var ids = CODE_ORDER.slice(); L.forEach(function (l) { l.all.forEach(function (t) { if (ids.indexOf(t.id) < 0) ids.push(t.id); }); }); return ids; }
@@ -1105,10 +1105,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796023359"></script>
+<script src="firebase-config.js?v=1796066657"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796023359"></script>
+<script src="sync.js?v=1796066657"></script>
 </body>
 </html>
