@@ -275,6 +275,10 @@ button { font: inherit; }
 .cal-unset h3 { font-size: .95rem; margin: 0 0 6px; }
 .cal-unset small { color: var(--mauve); }
 @media (max-width: 760px) { .cal-grid { display: none; } .cal-list { display: block; } }
+.adot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: 0; flex: none; box-shadow: 0 0 0 2px var(--bg); }
+.adot.green { background: #2E9E5B; } .adot.yellow { background: #E0B323; } .adot.red { background: #D2453A; }
+.mchip .adot { width: 8px; height: 8px; margin-right: 5px; box-shadow: 0 0 0 1.5px #fff; }
+.adot-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; color: var(--mauve); margin: 14px 0 10px; }
 .coach-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
 .coach-sum div { padding: 14px 16px; display: grid; gap: 2px; border-right: 1px solid var(--rule); }
 .coach-sum div:last-child { border-right: 0; }
@@ -631,10 +635,10 @@ button { font: inherit; }
   });
   pane.addEventListener('change', function (e) {
     var id = e.target.dataset.task; if (!id) return;
-    S.done[id] = e.target.checked; save();
+    S.done[id] = e.target.checked; if (e.target.checked) S.fields['progress-at'] = Date.now(); save();
     var y = window.scrollY; route(); window.scrollTo(0, y);
   });
-  pane.addEventListener('change', function (e) { if (e.target.id === 'lsLevel') { S.fields.lsLevel = e.target.value; save(); route(); } });
+  pane.addEventListener('change', function (e) { if (e.target.id === 'lsLevel') { if ((+e.target.value || 0) > (+S.fields.lsLevel || 0)) S.fields['progress-at'] = Date.now(); S.fields.lsLevel = e.target.value; save(); route(); } });
   pane.addEventListener('click', function (e) {
     var msg = document.getElementById('codeMsg');
     if (e.target.id === 'copyCode') {
@@ -687,6 +691,16 @@ button { font: inherit; }
     pane.innerHTML = '<div class="view coach"><div class="lhead"><span class="eyebrow">Coach</span><h1>Team progress</h1><p>Every rep who has signed in, updating live as they tick off tasks.</p></div><div id="coachOut"><p class="hint">Loading the team…</p></div></div>';
     if (window.__atlasCoach) window.__atlasCoach();
   }
+  // ---- activity dot: green < 36 hr since last progress, yellow 36 hr to 3 days, red over 3 days ----
+  function lastProgress(r) { var f = r.fields || (r.st && r.st.fields) || {}; return +f['progress-at'] || r.updatedAt || r.updated || 0; }
+  function activity(t) {
+    if (!t) return { c: 'red', w: 'No progress yet' };
+    var hrs = (Date.now() - t) / 3600000, when = hrs < 1 ? 'within the hour' : hrs < 48 ? Math.round(hrs) + ' hr ago' : Math.round(hrs / 24) + ' days ago';
+    return { c: hrs <= 36 ? 'green' : hrs <= 72 ? 'yellow' : 'red', w: 'Last progress ' + when };
+  }
+  function dotHTML(t) { var a = activity(t); return '<i class="adot ' + a.c + '" title="' + a.w + '" aria-label="' + a.w + '"></i>'; }
+  var DOT_LEGEND = '<div class="adot-legend"><span><i class="adot green"></i>Progress in last 36 hr</span><span><i class="adot yellow"></i>36 hr to 3 days</span><span><i class="adot red"></i>Over 3 days</span></div>';
+
   // ---- meetings calendar (leaders only) ----
   var LEADERS = ['Reinhardt', 'Qaiden', 'Simon'], calFilter = 'All', lastRows = [];
   function leaderClass(n) { var i = LEADERS.indexOf(n); return i < 0 ? 'ld-none' : 'ld-' + i; }
@@ -704,7 +718,7 @@ button { font: inherit; }
   }
   function renderCalendar(rows) {
     var out = document.getElementById('calOut'); if (!out) return;
-    var reps = rows.map(function (r) { var f = r.fields || {}; return { name: r.name || 'Rep', leader: f['goal-leader'] || '', list: meetingsOf(f), text: f['goal-meeting'] || '' }; })
+    var reps = rows.map(function (r) { var f = r.fields || {}; return { name: r.name || 'Rep', leader: f['goal-leader'] || '', list: meetingsOf(f), text: f['goal-meeting'] || '', act: lastProgress(r) }; })
       .filter(function (r) { return calFilter === 'All' || r.leader === calFilter; });
     var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], FULL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     var grid = {}, unset = [], count = 0;
@@ -713,9 +727,9 @@ button { font: inherit; }
       r.list.forEach(function (m) { var d = DAYS.indexOf(m.day), sl = slotOf(m.time); if (d < 0 || sl < 0 || sl > 24) return; (grid[d + '-' + sl] = grid[d + '-' + sl] || []).push(r); count++; placed++; });
       if (!placed) unset.push(r);
     });
-    function chip(r) { return '<span class="mchip ' + leaderClass(r.leader) + '" title="' + esc(r.name + (r.leader ? ' · ' + r.leader + '\u2019s team' : '')) + '">' + esc(r.name) + '</span>'; }
+    function chip(r) { return '<span class="mchip ' + leaderClass(r.leader) + '" title="' + esc(r.name + (r.leader ? ' · ' + r.leader + '\u2019s team' : '')) + '">' + dotHTML(r.act) + esc(r.name) + '</span>'; }
     var today = (new Date().getDay() + 6) % 7; // Mon = 0
-    var h = '<div class="cal-legend">' + LEADERS.map(function (n) { return '<span><i class="sw ' + leaderClass(n) + '"></i>' + n + '</span>'; }).join('') + '<span><i class="sw ld-none"></i>No leader picked</span><span class="cal-count">' + count + ' meeting' + (count === 1 ? '' : 's') + ' this week</span></div>';
+    var h = DOT_LEGEND + '<div class="cal-legend">' + LEADERS.map(function (n) { return '<span><i class="sw ' + leaderClass(n) + '"></i>' + n + '</span>'; }).join('') + '<span><i class="sw ld-none"></i>No leader picked</span><span class="cal-count">' + count + ' meeting' + (count === 1 ? '' : 's') + ' this week</span></div>';
     // week grid (wide screens)
     h += '<div class="cal-grid" role="table" aria-label="Weekly meetings"><div class="cal-h cal-corner"></div>';
     DAYS.forEach(function (d, i) { h += '<div class="cal-h' + (i === today ? ' today' : '') + '" role="columnheader">' + d + '</div>'; });
@@ -740,20 +754,21 @@ button { font: inherit; }
     calFilter = b.dataset.cal; renderCalFilter(); renderCalendar(lastRows);
   });
 
+  setInterval(function () { if (lastRows.length && (document.getElementById('calOut') || document.getElementById('coachOut'))) window.__atlasRenderCoach(lastRows); }, 10 * 60000); // keep dots fresh
   window.__atlasRenderCoach = function (rows) {
     lastRows = rows;
     if (document.getElementById('calOut')) return renderCalendar(rows);
     var out = document.getElementById('coachOut'); if (!out) return;
-    var good = rows.map(function (r) { var st = { done: r.done || {}, fields: r.fields || {} }; return { name: r.name || 'Rep', st: st, sum: summarize(st), updated: r.updatedAt || 0 }; });
+    var good = rows.map(function (r) { var st = { done: r.done || {}, fields: r.fields || {} }; return { name: r.name || 'Rep', st: st, sum: summarize(st), updated: r.updatedAt || 0, act: lastProgress(r) }; });
     good.sort(function (a, b) { return (b.sum.stars - a.sum.stars) || (b.sum.pct - a.sum.pct); });
     if (!good.length) { out.innerHTML = '<p class="hint">No reps have signed in yet. Send them the link.</p>'; return; }
     var avg = Math.round(good.reduce(function (a, r) { return a + r.sum.pct; }, 0) / good.length);
     function ago(t) { if (!t) return ''; var m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; var h = Math.round(m / 60); if (h < 24) return h + ' hr ago'; return Math.round(h / 24) + ' days ago'; }
     var h = '<div class="coach-sum"><div><b>' + good.length + '</b><span>Reps</span></div><div><b>' + avg + '%</b><span>Average complete</span></div><div><b>' + good.filter(function (r) { return r.sum.stars >= 3; }).length + '</b><span>At 3 stars or more</span></div><div><b>' + good.filter(function (r) { return r.sum.current === 'Finished'; }).length + '</b><span>Finished</span></div></div>';
-    h += '<div class="tbl-wrap"><table class="coach-tbl"><thead><tr><th>Rep</th><th>Stars</th><th>Progress</th><th>Weekly meeting</th></tr></thead><tbody>';
+    h += DOT_LEGEND + '<div class="tbl-wrap"><table class="coach-tbl"><thead><tr><th>Rep</th><th>Stars</th><th>Progress</th><th>Weekly meeting</th></tr></thead><tbody>';
     good.forEach(function (r) {
       var f = r.st.fields, stars = ''; for (var i = 1; i <= 5; i++) stars += i <= r.sum.stars ? '★' : '<i>★</i>';
-      h += '<tr><td class="nm">' + esc(r.name) + '<br><small>' + (f['goal-leader'] ? esc(f['goal-leader']) + '\u2019s team · ' : '') + esc(r.sum.current) + (r.updated ? ' · ' + ago(r.updated) : '') + '</small></td><td class="st">' + stars + '</td><td><div class="pbw"><span class="pb"><i style="width:' + r.sum.pct + '%"></i></span><span class="pc">' + r.sum.pct + '%</span></div><small>' + r.sum.lessons + ' of ' + r.sum.of + ' lessons</small></td><td>' + esc(f['goal-meeting'] || '–') + '</td></tr>';
+      h += '<tr><td class="nm">' + dotHTML(r.act) + esc(r.name) + '<br><small>' + (f['goal-leader'] ? esc(f['goal-leader']) + '\u2019s team · ' : '') + esc(r.sum.current) + ' · ' + esc(activity(r.act).w.replace('Last progress ', 'progress ')) + '</small></td><td class="st">' + stars + '</td><td><div class="pbw"><span class="pb"><i style="width:' + r.sum.pct + '%"></i></span><span class="pc">' + r.sum.pct + '%</span></div><small>' + r.sum.lessons + ' of ' + r.sum.of + ' lessons</small></td><td>' + esc(f['goal-meeting'] || meetingsOf(f).map(meetText).join(', ') || '–') + '</td></tr>';
     });
     out.innerHTML = h + '</tbody></table></div>';
   };
