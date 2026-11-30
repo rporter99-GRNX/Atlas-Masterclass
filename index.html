@@ -355,6 +355,17 @@ button { font: inherit; }
 .occ-resched input, .occ-resched select { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); appearance: auto; -webkit-appearance: auto; width: auto; height: auto; margin: 0; }
 .occ-resched input::after { content: none; }
 .occ-by { margin: 16px 0 0; font-size: .8rem; color: var(--mauve); }
+.role { font-family: var(--f-body, inherit); font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; vertical-align: 2px; margin-left: 4px; }
+.role-rep { background: var(--blush-2); color: var(--mauve); }
+.role-manager { background: #2F6B5E; color: #fff; }
+.role-owner { background: var(--wine); color: #fff; }
+.switch { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+.switch i { width: 40px; height: 22px; border-radius: 999px; background: var(--rule); position: relative; transition: background .15s; flex: none; }
+.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .15s; }
+.switch.on i { background: #2E9E5B; }
+.switch.on i::after { left: 21px; }
+.switch[disabled] { opacity: .6; }
+.acc-owner { font-size: .85rem; color: var(--mauve); }
 .coach-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
 .coach-sum div { padding: 14px 16px; display: grid; gap: 2px; border-right: 1px solid var(--rule); }
 .coach-sum div:last-child { border-right: 0; }
@@ -1026,6 +1037,25 @@ button { font: inherit; }
     out.innerHTML = h;
   }
 
+  // ---- coach access (owners grant or remove it; the database rules enforce it) ----
+  window.__atlasManagers = window.__atlasManagers || {};
+  window.__atlasSetManager = window.__atlasSetManager || function (uid, on, info) { // preview fallback; sync.js replaces it
+    if (on) window.__atlasManagers[uid] = Object.assign({ at: Date.now() }, info); else delete window.__atlasManagers[uid];
+    window.__atlasRenderCoach(lastRows); return Promise.resolve();
+  };
+  function accessToggle(r, mg) {
+    if (!r.uid) return '';
+    if (mg && mg.owner) return '<span class="acc-owner">Always on</span>';
+    var on = !!mg;
+    return '<button type="button" class="switch' + (on ? ' on' : '') + '" role="switch" aria-checked="' + on + '" data-access="' + esc(r.uid) + '" data-name="' + esc(r.name) + '" aria-label="Coach access for ' + esc(r.name) + '"><i></i><span>' + (on ? 'On' : 'Off') + '</span></button>';
+  }
+  pane.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-access]'); if (!b) return;
+    var uid = b.dataset.access, on = !(window.__atlasManagers || {})[uid];
+    b.disabled = true;
+    window.__atlasSetManager(uid, on, { name: b.dataset.name }).catch(function () { b.disabled = false; alertBox('Couldn\u2019t change access. Only owners can do this.'); });
+  });
+  function alertBox(t) { var o = document.getElementById('coachOut'); if (o) { var p = document.createElement('p'); p.className = 'coach-bad'; p.textContent = t; o.prepend(p); } }
   function missedNote(uid) {
     if (!uid) return '';
     var M = window.__atlasMeet, n = 0, open = 0;
@@ -1043,10 +1073,11 @@ button { font: inherit; }
     var avg = Math.round(good.reduce(function (a, r) { return a + r.sum.pct; }, 0) / good.length);
     function ago(t) { if (!t) return ''; var m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; var h = Math.round(m / 60); if (h < 24) return h + ' hr ago'; return Math.round(h / 24) + ' days ago'; }
     var h = '<div class="coach-sum"><div><b>' + good.length + '</b><span>Reps</span></div><div><b>' + avg + '%</b><span>Average complete</span></div><div><b>' + good.filter(function (r) { return r.sum.stars >= 3; }).length + '</b><span>At 3 stars or more</span></div><div><b>' + good.filter(function (r) { return r.sum.current === 'Finished'; }).length + '</b><span>Finished</span></div></div>';
-    h += DOT_LEGEND + '<div class="tbl-wrap"><table class="coach-tbl"><thead><tr><th>Rep</th><th>Stars</th><th>Progress</th><th>Weekly meeting</th></tr></thead><tbody>';
+    h += DOT_LEGEND + '<div class="tbl-wrap"><table class="coach-tbl"><thead><tr><th>Name</th><th>Stars</th><th>Progress</th><th>Weekly meeting</th>' + (window.__atlasIsOwner ? '<th>Coach access</th>' : '') + '</tr></thead><tbody>';
     good.forEach(function (r) {
       var f = r.st.fields, stars = ''; for (var i = 1; i <= 5; i++) stars += i <= r.sum.stars ? '★' : '<i>★</i>';
-      h += '<tr><td class="nm">' + dotHTML(r.act) + esc(r.name) + '<br><small>' + (f['goal-leader'] ? esc(f['goal-leader']) + '\u2019s team · ' : '') + esc(r.sum.current) + ' · ' + esc(activity(r.act).w.replace('Last progress ', 'progress ')) + missedNote(r.uid) + '</small></td><td class="st">' + stars + '</td><td><div class="pbw"><span class="pb"><i style="width:' + r.sum.pct + '%"></i></span><span class="pc">' + r.sum.pct + '%</span></div><small>' + r.sum.lessons + ' of ' + r.sum.of + ' lessons</small></td><td>' + esc(f['goal-meeting'] || meetingsOf(f).map(meetText).join(', ') || '–') + '</td></tr>';
+      var mg = (window.__atlasManagers || {})[r.uid] || null, role = mg ? (mg.owner ? 'Owner' : 'Manager') : 'Rep';
+      h += '<tr><td class="nm">' + dotHTML(r.act) + esc(r.name) + ' <span class="role role-' + role.toLowerCase() + '">' + role + '</span><br><small>' + (f['goal-leader'] ? esc(f['goal-leader']) + '\u2019s team · ' : '') + esc(r.sum.current) + ' · ' + esc(activity(r.act).w.replace('Last progress ', 'progress ')) + missedNote(r.uid) + '</small></td><td class="st">' + stars + '</td><td><div class="pbw"><span class="pb"><i style="width:' + r.sum.pct + '%"></i></span><span class="pc">' + r.sum.pct + '%</span></div><small>' + r.sum.lessons + ' of ' + r.sum.of + ' lessons</small></td><td>' + esc(f['goal-meeting'] || meetingsOf(f).map(meetText).join(', ') || '–') + '</td>' + (window.__atlasIsOwner ? '<td>' + accessToggle(r, mg) + '</td>' : '') + '</tr>';
     });
     out.innerHTML = h + '</tbody></table></div>';
   };

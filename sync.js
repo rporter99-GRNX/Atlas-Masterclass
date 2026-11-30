@@ -7,7 +7,7 @@
 
   firebase.initializeApp(cfg);
   var auth = firebase.auth(), db = firebase.firestore();
-  var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null, unsubMeet = null;
+  var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null, unsubMeet = null, unsubMgr = null;
 
   // Email + password sign-in (with create account and reset), plus Google as an option.
   var $ = function (id) { return document.getElementById(id); };
@@ -90,12 +90,29 @@
       rowsNow = snap.docs.map(function (d) { return Object.assign({ uid: d.id }, d.data()); });
       window.__atlasRenderCoach(rowsNow);
     }, function () { var o = document.getElementById('coachOut'); if (o) o.innerHTML = '<p class="coach-bad">You don’t have access to the team view.</p>'; });
+    // who has coach access (managers) and whether I'm an owner who can change it
+    if (unsubMgr) unsubMgr();
+    unsubMgr = db.collection('managers').onSnapshot(function (snap) {
+      var m = {}; snap.forEach(function (d) { m[d.id] = d.data(); });
+      window.__atlasManagers = m; window.__atlasRenderCoach(rowsNow);
+    }, function () {});
+    db.collection('ownercheck').doc('me').get().then(function () {
+      window.__atlasIsOwner = true;
+      // mark myself as an owner so my row shows it
+      db.collection('managers').doc(me.uid).set({ owner: true, name: me.displayName || me.email || '', at: Date.now() }, { merge: true }).catch(function () {});
+      window.__atlasRenderCoach(rowsNow);
+    }).catch(function () { window.__atlasIsOwner = false; });
     // leaders' meeting tracking (outcomes, confirmation texts, reschedules)
     if (unsubMeet) unsubMeet();
     unsubMeet = db.collection('meetings').onSnapshot(function (snap) {
       var m = {}; snap.forEach(function (d) { m[d.id] = d.data(); });
       window.__atlasMeet = m; window.__atlasRenderCoach(rowsNow);
     }, function () {});
+  };
+  // Coach access: owners (the 3 emails in the rules) can turn it on or off for anyone.
+  window.__atlasSetManager = function (uid, on, info) {
+    var ref = db.collection('managers').doc(uid);
+    return on ? ref.set({ name: (info && info.name) || '', by: (me && me.email) || '', at: Date.now() }) : ref.delete();
   };
   window.__atlasMeetSave = function (id, patch) {
     return db.collection('meetings').doc(id).set(Object.assign({}, patch, { by: (me && me.email) || '', updatedAt: Date.now() }), { merge: true });
