@@ -168,7 +168,10 @@ button { font: inherit; }
 .pick { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
 .pick.sm { padding: 7px 12px; font-size: .9rem; }
 .task .field select#meetTime { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); appearance: auto; -webkit-appearance: auto; width: auto; height: auto; margin: 0; }
-.meet-sum { font-weight: 700; color: var(--wine); }
+.meet-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--wine); color: #fff; font-weight: 600; font-size: .9rem; padding: 5px 6px 5px 12px; border-radius: 999px; }
+.meet-tag button { background: rgba(255,255,255,.2); color: #fff; border: 0; width: 22px; height: 22px; border-radius: 50%; font-size: 1rem; line-height: 1; cursor: pointer; padding: 0; }
+.meet-add-label { margin-top: 12px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--mauve); }
+#meetAdd[disabled] { opacity: .45; cursor: default; }
 .pick.on { background: var(--wine); border-color: var(--wine); color: #fff; }
 
 .practice-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--btn); text-decoration: none; border: 1px solid var(--rule); border-radius: 6px; padding: 10px 16px; width: fit-content; }
@@ -381,7 +384,7 @@ button { font: inherit; }
       groups: [
         { name: 'Your goal list', tasks: [
           { id: 'goal-revenue', t: 'Set your revenue goal', d: 'The number you are working toward this season. Slide to set it.', range: [50000, 500000, 50000] },
-          { id: 'goal-meeting', t: 'Get your weekly meeting scheduled', d: 'A standing check-in with your leader to review progress and follow up. Pick a day and time.', meeting: true },
+          { id: 'goal-meeting', t: 'Get your weekly meeting scheduled', d: 'A standing check-in with your leader to review progress and follow up. Add as many as you like.', meeting: true },
           { id: 'goal-leader', t: 'Pick your leader', d: 'The leader you\u2019ll check in with and who tracks your progress.', choose: ['Reinhardt', 'Qaiden', 'Simon'] } ] },
         { name: 'Onboarding checklist', tasks: [
           { id: 'ob-enzy', t: 'Download Enzy', d: 'This is the leaderboards. See where you stand against the team.', link: 'https://apps.apple.com/app/id1554333386', linkText: 'Get Enzy on the App Store' },
@@ -460,7 +463,7 @@ button { font: inherit; }
   function makeCode() {
     var n = 0n; allIds().forEach(function (id, i) { if (S.done[id]) n |= (1n << BigInt(i)); });
     var lv = parseInt(S.fields.lsLevel || '0', 10) || 0;
-    var f = {}; ['goal-revenue', 'goal-meeting', 'goal-comfy', 'goal-leader', 'meet-day', 'meet-time'].forEach(function (k) { if (S.fields[k]) f[k] = S.fields[k]; });
+    var f = {}; ['goal-revenue', 'goal-meeting', 'goal-comfy', 'goal-leader', 'meet-day', 'meet-time', 'meet-list', 'meet-list-set'].forEach(function (k) { if (S.fields[k]) f[k] = S.fields[k]; });
     var extra = Object.keys(f).length ? '.' + btoa(unescape(encodeURIComponent(JSON.stringify(f)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') : '';
     return 'A' + lv + '-' + n.toString(36).toUpperCase() + extra;
   }
@@ -471,7 +474,7 @@ button { font: inherit; }
     var n = 0n; for (var i = 0; i < m[2].length; i++) n = n * 36n + BigInt(parseInt(m[2][i], 36));
     var d = {}; allIds().forEach(function (id, i) { if ((n >> BigInt(i)) & 1n) d[id] = true; });
     var fields = { lsLevel: m[1] };
-    ['goal-revenue', 'goal-meeting', 'goal-comfy', 'goal-leader', 'meet-day', 'meet-time'].forEach(function (k) { if (typeof f[k] === 'string') fields[k] = f[k].slice(0, 200); });
+    ['goal-revenue', 'goal-meeting', 'goal-comfy', 'goal-leader', 'meet-day', 'meet-time', 'meet-list', 'meet-list-set'].forEach(function (k) { if (typeof f[k] === 'string') fields[k] = f[k].slice(0, 200); });
     return { done: d, fields: fields };
   }
   function readCode(c) {
@@ -534,18 +537,33 @@ button { font: inherit; }
   }
   var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], FULLDAY = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
   function hourLabel(h) { return (h % 12 || 12) + ' ' + (h < 12 ? 'AM' : 'PM'); }
-  function meetingHTML(t) {
-    var d = S.fields['meet-day'] || '', tm = S.fields['meet-time'] || '';
-    var days = DAYS.map(function (x) { return '<button type="button" class="pick sm' + (d === x ? ' on' : '') + '" data-meet-day="' + x + '" aria-pressed="' + (d === x) + '">' + x + '</button>'; }).join('');
-    var opts = '<option value="">Time</option>';
-    for (var h = 9; h <= 21; h++) { [hourLabel(h), h < 21 ? hourLabel(h).replace(' ', ':30 ') : ''].forEach(function (lb) { if (lb) opts += '<option' + (tm === lb ? ' selected' : '') + '>' + lb + '</option>'; }); }
-    return '<div class="field choose">' + days + '</div><div class="field"><select id="meetTime" aria-label="Meeting time">' + opts + '</select>' +
-      (d && tm ? '<span class="meet-sum">' + FULLDAY[d] + 's at ' + tm + '</span>' : '') + '</div>';
+  // Weekly meetings: a rep can have several. Stored as fields['meet-list'] = 'Tue@7 PM;Thu@9:30 AM'.
+  var pendDay = '', pendTime = '';
+  function meetingsOf(f) {
+    var out = [];
+    (f['meet-list'] || '').split(';').forEach(function (x) { var p = x.split('@'); if (p[0] && p[1]) out.push({ day: p[0], time: p[1] }); });
+    if (!out.length && f['meet-day'] && f['meet-time'] && !f['meet-list-set']) out.push({ day: f['meet-day'], time: f['meet-time'] });
+    return out;
   }
-  function setMeeting() {
-    var d = S.fields['meet-day'], tm = S.fields['meet-time'];
-    if (d && tm) { S.fields['goal-meeting'] = FULLDAY[d] + 's at ' + tm; S.done['goal-meeting'] = true; }
+  window.__atlasMeetingsOf = meetingsOf;
+  function meetText(m) { return FULLDAY[m.day] + 's at ' + m.time; }
+  function saveMeetings(list) {
+    list.sort(function (a, b) { return (DAYS.indexOf(a.day) - DAYS.indexOf(b.day)) || (slotOfTime(a.time) - slotOfTime(b.time)); });
+    S.fields['meet-list'] = list.map(function (m) { return m.day + '@' + m.time; }).join(';');
+    S.fields['meet-list-set'] = '1';
+    S.fields['goal-meeting'] = list.map(meetText).join(', ');
+    if (list.length) S.done['goal-meeting'] = true; else delete S.done['goal-meeting'];
     save(); route();
+  }
+  function slotOfTime(tm) { var m = /^(\d+)(?::(\d+))?\s*(AM|PM)$/.exec(tm || ''); if (!m) return 99; return ((+m[1] % 12) + (m[3] === 'PM' ? 12 : 0)) * 2 + (m[2] === '30' ? 1 : 0); }
+  function meetingHTML(t) {
+    var list = meetingsOf(S.fields);
+    var cur = list.length ? '<div class="field choose meet-list">' + list.map(function (m, i) { return '<span class="meet-tag">' + esc(meetText(m)) + '<button type="button" data-meet-del="' + i + '" aria-label="Remove ' + esc(meetText(m)) + '">×</button></span>'; }).join('') + '</div>' : '';
+    var days = DAYS.map(function (x) { return '<button type="button" class="pick sm' + (pendDay === x ? ' on' : '') + '" data-meet-day="' + x + '" aria-pressed="' + (pendDay === x) + '">' + x + '</button>'; }).join('');
+    var opts = '<option value="">Time</option>';
+    for (var h = 9; h <= 21; h++) { [hourLabel(h), h < 21 ? hourLabel(h).replace(' ', ':30 ') : ''].forEach(function (lb) { if (lb) opts += '<option' + (pendTime === lb ? ' selected' : '') + '>' + lb + '</option>'; }); }
+    return cur + '<div class="meet-add-label">' + (list.length ? 'Add another meeting' : 'Pick a day and time') + '</div><div class="field choose">' + days + '</div><div class="field"><select id="meetTime" aria-label="Meeting time">' + opts + '</select>' +
+      '<button type="button" class="pick sm on" id="meetAdd"' + (pendDay && pendTime ? '' : ' disabled') + '>+ Add</button></div>';
   }
   function chooseHTML(t) {
     var cur = S.fields[t.id] || '';
@@ -636,10 +654,18 @@ button { font: inherit; }
     if (e.target.type === 'range') { var o = document.getElementById('o-' + id); if (o) o.textContent = money(+e.target.value); S.done[id] = true; var c = document.getElementById('c-' + id); if (c) c.checked = true; }
     save();
   });
-  pane.addEventListener('change', function (e) { if (e.target.id === 'meetTime') { S.fields['meet-time'] = e.target.value; setMeeting(); } });
+  pane.addEventListener('change', function (e) { if (e.target.id === 'meetTime') { pendTime = e.target.value; route(); } });
   pane.addEventListener('click', function (e) {
     var md = e.target.closest && e.target.closest('[data-meet-day]');
-    if (md) { e.preventDefault(); S.fields['meet-day'] = md.dataset.meetDay; setMeeting(); return; }
+    if (md) { e.preventDefault(); pendDay = md.dataset.meetDay; route(); return; }
+    var mdel = e.target.closest && e.target.closest('[data-meet-del]');
+    if (mdel) { e.preventDefault(); var l0 = meetingsOf(S.fields); l0.splice(+mdel.dataset.meetDel, 1); saveMeetings(l0); return; }
+    if (e.target.id === 'meetAdd') {
+      e.preventDefault(); if (!pendDay || !pendTime) return;
+      var l1 = meetingsOf(S.fields);
+      if (!l1.some(function (m) { return m.day === pendDay && m.time === pendTime; })) l1.push({ day: pendDay, time: pendTime });
+      pendDay = ''; pendTime = ''; saveMeetings(l1); return;
+    }
     var b = e.target.closest && e.target.closest('[data-pick]'); if (!b) return;
     e.preventDefault();
     S.fields[b.dataset.pick] = b.dataset.val; S.done[b.dataset.pick] = true; save(); route();
@@ -678,11 +704,15 @@ button { font: inherit; }
   }
   function renderCalendar(rows) {
     var out = document.getElementById('calOut'); if (!out) return;
-    var reps = rows.map(function (r) { var f = r.fields || {}; return { name: r.name || 'Rep', leader: f['goal-leader'] || '', day: f['meet-day'] || '', time: f['meet-time'] || '', text: f['goal-meeting'] || '' }; })
+    var reps = rows.map(function (r) { var f = r.fields || {}; return { name: r.name || 'Rep', leader: f['goal-leader'] || '', list: meetingsOf(f), text: f['goal-meeting'] || '' }; })
       .filter(function (r) { return calFilter === 'All' || r.leader === calFilter; });
     var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], FULL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     var grid = {}, unset = [], count = 0;
-    reps.forEach(function (r) { var d = DAYS.indexOf(r.day), sl = slotOf(r.time); if (d < 0 || sl < 0 || sl > 24) { unset.push(r); return; } (grid[d + '-' + sl] = grid[d + '-' + sl] || []).push(r); count++; });
+    reps.forEach(function (r) {
+      var placed = 0;
+      r.list.forEach(function (m) { var d = DAYS.indexOf(m.day), sl = slotOf(m.time); if (d < 0 || sl < 0 || sl > 24) return; (grid[d + '-' + sl] = grid[d + '-' + sl] || []).push(r); count++; placed++; });
+      if (!placed) unset.push(r);
+    });
     function chip(r) { return '<span class="mchip ' + leaderClass(r.leader) + '" title="' + esc(r.name + (r.leader ? ' · ' + r.leader + '\u2019s team' : '')) + '">' + esc(r.name) + '</span>'; }
     var today = (new Date().getDay() + 6) % 7; // Mon = 0
     var h = '<div class="cal-legend">' + LEADERS.map(function (n) { return '<span><i class="sw ' + leaderClass(n) + '"></i>' + n + '</span>'; }).join('') + '<span><i class="sw ld-none"></i>No leader picked</span><span class="cal-count">' + count + ' meeting' + (count === 1 ? '' : 's') + ' this week</span></div>';
