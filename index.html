@@ -430,8 +430,8 @@ button { font: inherit; }
           { id: 'ob-rippling', t: 'Download Rippling', d: 'So we can pay you.', link: 'https://apps.apple.com/us/app/rippling-hr-it-finance/id1231325957', linkText: 'Get Rippling on the App Store' },
           { id: 'ob-lightspeed', t: 'Complete the 0 Star course on LightSpeed', d: 'Four videos in the GRNX Training Center.', ls: 1 },
           { id: 'ob-audible', t: 'Sign into my Audible', d: 'For the books that go with your training.', link: 'https://apps.apple.com/us/app/audible-audiobooks-podcasts/id379693831', linkText: 'Get Audible on the App Store' } ] } ] },
-    { id: 'training-1', n: 1, title: 'The 3 Tens and the straight line', short: '3 Tens / Straight line', slides: G + '1JAmo3w-NPG4TmIrlR58ezVRO6FR8ED6j0zC1uqrV19E/edit?usp=drivesdk', star: 1,
-      intro: 'The foundations of every sale: building certainty, and keeping the conversation moving in one direction toward a yes.',
+    { id: 'training-1', n: 1, title: 'Straight line selling', short: 'Straight line selling', slides: G + '1JAmo3w-NPG4TmIrlR58ezVRO6FR8ED6j0zC1uqrV19E/edit?usp=drivesdk', star: 1,
+      intro: 'Understanding the straight line theory and maximizing the 3 certainties.',
       practice: ['pitch-intro', 'Practice the intro'],
       meeting: ['Go through the Training 1 slides together', 'The 3 Tens: getting to a 10 out of 10 on certainty in the product, in you, and in the company', 'The straight line: keeping every conversation moving toward the close'],
       tasks: [ { id: 't1-video', t: 'Send your trainer a video of the intro, memorized', d: 'The full intro, word for word, from memory with no notes.' }, { id: 't1-read', t: 'Read Way of the Wolf, chapters 1 to 3', d: 'By Jordan Belfort. Listen on Audible.' }, { id: 't1-star', t: 'Complete the 1 Star course on LightSpeed', d: 'Work through the 1 Star course in the GRNX Training Center.', star: 1, ls: 1 } ] },
@@ -635,7 +635,6 @@ button { font: inherit; }
   function lessonView(l) {
     var i = L.indexOf(l), next = L[i + 1], prev = i > 0 ? L[i - 1] : null, p = lessonProgress(l);
     var h = '<div class="view"><div class="lhead"><span class="eyebrow">' + (l.n ? 'Training ' + l.n + ' of ' + L.filter(function (x) { return x.n; }).length : l.kicker) + '</span><h1>' + esc(l.title) + (l.aside ? ' <span class="aside">' + esc(l.aside) + '</span>' : '') + '</h1><p>' + esc(l.intro) + '</p>';
-    if (l.star) h += '<span class="badge"><span class="s">' + '★'.repeat(l.star) + '</span> Earns your ' + l.star + ' star</span>';
     h += '</div>';
     if (l.slides) h += '<a class="slides-card" href="' + l.slides + '" target="_blank" rel="noopener"><span class="ic">' + SLIDE_IC + '</span><span><b>Training ' + l.n + ' slides</b><small>Opens in Google Slides</small></span><span class="go">Open slides ↗</span></a>';
     if (l.groups) l.groups.forEach(function (g) { h += tasksBlock(g.name, g.tasks); });
