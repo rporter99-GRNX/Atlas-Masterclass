@@ -636,7 +636,6 @@ button { font: inherit; }
     if (l.slides) h += '<a class="slides-card" href="' + l.slides + '" target="_blank" rel="noopener"><span class="ic">' + SLIDE_IC + '</span><span><b>Training ' + l.n + ' slides</b><small>Opens in Google Slides</small></span><span class="go">Open slides ↗</span></a>';
     if (l.groups) l.groups.forEach(function (g) { h += tasksBlock(g.name, g.tasks); });
     else if (l.meeting) {
-      h += '<section class="meet"><h2><span>In the meeting</span><small>30 to 60 min, in person</small></h2><ul>' + l.meeting.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></section>';
       h += tasksBlock(next ? 'Before Training ' + next.n : 'Before doors start', l.tasks);
     }
     else h += tasksBlock('Your tasks', l.tasks);
