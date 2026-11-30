@@ -688,7 +688,8 @@ button { font: inherit; }
 
   // ---- coach view: live from the database ----
   function coachView() {
-    pane.innerHTML = '<div class="view coach"><div class="lhead"><span class="eyebrow">Coach</span><h1>Team progress</h1><p>Every rep who has signed in, updating live as they tick off tasks.</p></div><div id="coachOut"><p class="hint">Loading the team…</p></div></div>';
+    pane.innerHTML = '<div class="view coach"><div class="lhead"><span class="eyebrow">Coach</span><h1>Team progress</h1><p>Every rep who has signed in, updating live as they tick off tasks.</p></div><div class="cal-filter" id="calFilter"></div><div id="coachOut"><p class="hint">Loading the team…</p></div></div>';
+    renderCalFilter();
     if (window.__atlasCoach) window.__atlasCoach();
   }
   // ---- activity dot: green < 36 hr since last progress, yellow 36 hr to 3 days, red over 3 days ----
@@ -751,7 +752,7 @@ button { font: inherit; }
   }
   pane.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-cal]'); if (!b) return;
-    calFilter = b.dataset.cal; renderCalFilter(); renderCalendar(lastRows);
+    calFilter = b.dataset.cal; renderCalFilter(); window.__atlasRenderCoach(lastRows);
   });
 
   setInterval(function () { if (lastRows.length && (document.getElementById('calOut') || document.getElementById('coachOut'))) window.__atlasRenderCoach(lastRows); }, 10 * 60000); // keep dots fresh
@@ -759,9 +760,9 @@ button { font: inherit; }
     lastRows = rows;
     if (document.getElementById('calOut')) return renderCalendar(rows);
     var out = document.getElementById('coachOut'); if (!out) return;
-    var good = rows.map(function (r) { var st = { done: r.done || {}, fields: r.fields || {} }; return { name: r.name || 'Rep', st: st, sum: summarize(st), updated: r.updatedAt || 0, act: lastProgress(r) }; });
+    var good = rows.filter(function (r) { return calFilter === 'All' || (r.fields || {})['goal-leader'] === calFilter; }).map(function (r) { var st = { done: r.done || {}, fields: r.fields || {} }; return { name: r.name || 'Rep', st: st, sum: summarize(st), updated: r.updatedAt || 0, act: lastProgress(r) }; });
     good.sort(function (a, b) { return (b.sum.stars - a.sum.stars) || (b.sum.pct - a.sum.pct); });
-    if (!good.length) { out.innerHTML = '<p class="hint">No reps have signed in yet. Send them the link.</p>'; return; }
+    if (!good.length) { out.innerHTML = '<p class="hint">' + (calFilter === 'All' ? 'No reps have signed in yet. Send them the link.' : 'No reps have picked ' + esc(calFilter) + ' as their leader yet.') + '</p>'; return; }
     var avg = Math.round(good.reduce(function (a, r) { return a + r.sum.pct; }, 0) / good.length);
     function ago(t) { if (!t) return ''; var m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; var h = Math.round(m / 60); if (h < 24) return h + ' hr ago'; return Math.round(h / 24) + ' days ago'; }
     var h = '<div class="coach-sum"><div><b>' + good.length + '</b><span>Reps</span></div><div><b>' + avg + '%</b><span>Average complete</span></div><div><b>' + good.filter(function (r) { return r.sum.stars >= 3; }).length + '</b><span>At 3 stars or more</span></div><div><b>' + good.filter(function (r) { return r.sum.current === 'Finished'; }).length + '</b><span>Finished</span></div></div>';
