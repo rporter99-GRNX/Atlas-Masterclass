@@ -7,7 +7,7 @@
 
   firebase.initializeApp(cfg);
   var auth = firebase.auth(), db = firebase.firestore();
-  var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null;
+  var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null, unsubMeet = null;
 
   // Email + password sign-in (with create account and reset), plus Google as an option.
   var $ = function (id) { return document.getElementById(id); };
@@ -85,9 +85,20 @@
 
   window.__atlasCoach = function () {
     if (unsubCoach) unsubCoach();
+    var rowsNow = [];
     unsubCoach = db.collection('progress').onSnapshot(function (snap) {
-      window.__atlasRenderCoach(snap.docs.map(function (d) { return d.data(); }));
+      rowsNow = snap.docs.map(function (d) { return Object.assign({ uid: d.id }, d.data()); });
+      window.__atlasRenderCoach(rowsNow);
     }, function () { var o = document.getElementById('coachOut'); if (o) o.innerHTML = '<p class="coach-bad">You don’t have access to the team view.</p>'; });
+    // leaders' meeting tracking (outcomes, confirmation texts, reschedules)
+    if (unsubMeet) unsubMeet();
+    unsubMeet = db.collection('meetings').onSnapshot(function (snap) {
+      var m = {}; snap.forEach(function (d) { m[d.id] = d.data(); });
+      window.__atlasMeet = m; window.__atlasRenderCoach(rowsNow);
+    }, function () {});
+  };
+  window.__atlasMeetSave = function (id, patch) {
+    return db.collection('meetings').doc(id).set(Object.assign({}, patch, { by: (me && me.email) || '', updatedAt: Date.now() }), { merge: true });
   };
 
   auth.onAuthStateChanged(function (u) {
