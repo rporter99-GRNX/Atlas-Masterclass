@@ -366,6 +366,34 @@ button { font: inherit; }
 .switch.on i::after { left: 21px; }
 .switch[disabled] { opacity: .6; }
 .acc-owner { font-size: .85rem; color: var(--mauve); }
+.home-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.home-top.solo { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 980px) { .home-top { grid-template-columns: minmax(0, 1fr); } }
+.car { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.car-head { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px; font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mauve); }
+.car-head a { color: var(--mauve); letter-spacing: 0; text-transform: none; font-weight: 600; font-size: .9rem; }
+.car-track { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-slide { flex: 0 0 100%; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 300px; text-decoration: none; color: var(--ink); background: var(--blush-2, #F7EEF0); }
+.car-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 980px) { .car-slide { min-height: 0; aspect-ratio: 4 / 5; } .car-slide:not(.pic) { aspect-ratio: auto; min-height: 220px; } }
+.car-cap { position: relative; padding: 16px 18px; display: grid; gap: 4px; }
+.car-slide.pic .car-cap { color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.65)); padding-top: 48px; }
+.car-slide.pic .car-cap:not(:has(b)) { background: linear-gradient(transparent, rgba(0,0,0,.45)); }
+.car-cap b { font-family: var(--f-display); font-size: 1.3rem; line-height: 1.2; }
+.car-cap p { margin: 0; font-size: .98rem; }
+.car-cap small { font-size: .82rem; opacity: .85; }
+.car-cap .ann-pin { justify-self: start; margin: 0; }
+.car-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; }
+.car-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.car-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.car-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); }
+.car-dots i.on { background: var(--wine); }
+.ann-img { display: block; width: 100%; max-height: 520px; object-fit: contain; background: #000; border-radius: 8px; margin-bottom: 10px; }
+.ann-file { justify-self: start; display: inline-flex; align-items: center; gap: 4px; }
+.ann-prev:empty { display: none; }
+.ann-prev { display: flex; align-items: flex-end; gap: 12px; }
+.ann-prev img { max-height: 160px; max-width: 60%; border-radius: 8px; }
 .ann { border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; margin-top: 14px; background: var(--bg); }
 .ann.pinned { border-color: var(--wine); box-shadow: inset 4px 0 0 var(--wine); }
 .ann h3 { font-size: 1.2rem; margin: 0 0 6px; }
@@ -732,10 +760,9 @@ button { font: inherit; }
     var pc = Math.round(dn / tot * 100), status;
     if (firstOpen) { var fp = lessonProgress(firstOpen); status = 'Up next: <b>' + esc(firstOpen.n ? 'Training ' + firstOpen.n : firstOpen.title) + '</b> · ' + fp.n + ' of ' + fp.of + ' steps' + ' done'; }
     else status = '<b>Course complete.</b> Keep the pitch sharp.';
-    var h = '<div class="view"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">The Atlas Masterclass</span><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ',<br>' + esc(nm) : '') + '.</h1>' +
-      '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p><span>' + status + '</span><span class="hero-pc">' + pc + '% of the course</span></p></div>' + cta + '</section>';
-    var top = newsSorted().filter(function (x) { return x.pinned || Date.now() - x.at < 14 * 864e5; })[0];
-    if (top) h += '<a class="home-ann" href="#news"><span>' + (top.pinned ? 'Pinned announcement' : 'Latest announcement') + '</span><b>' + esc(top.title || 'Announcement') + '</b><small class="hint">' + (top.by ? esc(top.by) + ' · ' : '') + agoShort(top.at) + ' · Read more →</small></a>';
+    var slides = newsSorted();
+    var h = '<div class="view"><div class="home-top' + (slides.length ? '' : ' solo') + '"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">The Atlas Masterclass</span><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ',<br>' + esc(nm) : '') + '.</h1>' +
+      '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p><span>' + status + '</span><span class="hero-pc">' + pc + '% of the course</span></p></div>' + cta + '</section>' + (slides.length ? carouselHTML(slides) : '') + '</div>';
     h += '<div class="lhead"><span class="eyebrow">Lessons</span></div><div class="overview">';
     L.forEach(function (l) { var p = lessonProgress(l), d = p.n === p.of;
       h += '<a class="ov' + (d ? ' done' : '') + '" href="#' + l.id + '"><span class="k"><span>' + (l.n ? 'Training ' + l.n : l.tag) + '</span><span>' + (d ? 'Done' : p.n + '/' + p.of) + '</span></span><b>' + esc(l.title) + '</b><span class="mini"><i style="width:' + Math.round(p.n / p.of * 100) + '%"></i></span></a>'; });
@@ -1114,9 +1141,61 @@ button { font: inherit; }
     window.__atlasNewsUpdate = function (id, patch) { window.__atlasNews.forEach(function (a) { if (a.id === id) Object.assign(a, patch); }); return fake(); };
     window.__atlasNewsDelete = function (id) { window.__atlasNews = window.__atlasNews.filter(function (a) { return a.id !== id; }); return fake(); };
   }
+  function carouselHTML(list) {
+    list = list.slice(0, 12);
+    var h = '<section class="car" aria-label="Announcements"><div class="car-head"><span>Announcements</span><a href="#news">See all →</a></div><div class="car-track" id="carTrack">';
+    list.forEach(function (a, i) {
+      h += '<a class="car-slide' + (a.img ? ' pic' : '') + '" href="#news" aria-label="' + esc((a.title || 'Announcement') + ' (' + (i + 1) + ' of ' + list.length + ')') + '">' +
+        (a.img ? '<img src="' + esc(a.img) + '" alt="" loading="lazy">' : '') +
+        '<div class="car-cap">' + (a.pinned ? '<span class="ann-pin">Pinned</span>' : '') + (a.title ? '<b>' + esc(a.title) + '</b>' : '') +
+        (!a.img && a.body ? '<p>' + esc(a.body.length > 220 ? a.body.slice(0, 220) + '…' : a.body) + '</p>' : '') +
+        '<small>' + (a.by ? esc(a.by) + ' · ' : '') + agoShort(a.at) + '</small></div></a>';
+    });
+    h += '</div>';
+    if (list.length > 1) h += '<div class="car-nav"><button type="button" class="car-btn" data-car="-1" aria-label="Previous">‹</button><div class="car-dots">' +
+      list.map(function (a, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div><button type="button" class="car-btn" data-car="1" aria-label="Next">›</button></div>';
+    return h + '</section>';
+  }
+  pane.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-car]'); if (!b) return;
+    var tr = document.getElementById('carTrack'); if (!tr) return;
+    var n = tr.children.length, i = Math.round(tr.scrollLeft / tr.clientWidth) + (+b.dataset.car);
+    i = (i + n) % n; tr.scrollTo({ left: i * tr.clientWidth, behavior: 'smooth' });
+  });
+  pane.addEventListener('scroll', function (e) {
+    if (e.target.id !== 'carTrack') return;
+    var tr = e.target, i = Math.round(tr.scrollLeft / tr.clientWidth), d = tr.parentNode.querySelectorAll('.car-dots i');
+    for (var k = 0; k < d.length; k++) d[k].className = k === i ? 'on' : '';
+  }, true);
+  // Shrink a picture on the device so it fits in the database (free) and loads fast.
+  function shrinkImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var max = 1400, w = im.naturalWidth, h = im.naturalHeight, sc = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        var q = 0.82, out = c.toDataURL('image/jpeg', q);
+        while (out.length > 700000 && q > 0.4) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+        if (out.length > 900000) { reject(new Error('too big')); return; }
+        resolve(out);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); reject(new Error('not an image')); };
+      im.src = url;
+    });
+  }
+  var annImg = '';
+  pane.addEventListener('change', function (e) {
+    if (e.target.id !== 'annFile' || !e.target.files || !e.target.files[0]) return;
+    var pv = document.getElementById('annPrev'), m = document.getElementById('annMsg');
+    m.hidden = true; pv.innerHTML = '<span class="hint">Getting the picture ready…</span>';
+    shrinkImage(e.target.files[0]).then(function (d) { annImg = d; pv.innerHTML = '<img src="' + d + '" alt=""><button type="button" class="linkbtn" id="annImgX">Remove picture</button>'; })
+      .catch(function () { annImg = ''; pv.innerHTML = ''; m.hidden = false; m.textContent = 'That picture couldn’t be used. Try a different one.'; });
+  });
+  pane.addEventListener('click', function (e) { if (e.target.id === 'annImgX') { annImg = ''; document.getElementById('annPrev').innerHTML = ''; document.getElementById('annFile').value = ''; } });
   function newsItem(a, lead) {
     return '<article class="ann' + (a.pinned ? ' pinned' : '') + '">' + (a.pinned ? '<span class="ann-pin">Pinned</span>' : '') +
-      '<h3>' + esc(a.title || 'Announcement') + '</h3>' + (a.body ? '<p>' + esc(a.body).replace(/\n/g, '<br>') + '</p>' : '') +
+      (a.img ? '<img class="ann-img" src="' + esc(a.img) + '" alt="" loading="lazy">' : '') + (a.title || !a.img ? '<h3>' + esc(a.title || 'Announcement') + '</h3>' : '') + (a.body ? '<p>' + esc(a.body).replace(/\n/g, '<br>') + '</p>' : '') +
       '<small>' + (a.by ? esc(a.by) + ' · ' : '') + agoShort(a.at) + '</small>' +
       (lead ? '<div class="ann-act"><button type="button" class="linkbtn" data-news-pin="' + esc(a.id) + '">' + (a.pinned ? 'Unpin' : 'Pin to top') + '</button>' +
         '<button type="button" class="linkbtn" data-news-del="' + esc(a.id) + '">' + (newsDel === a.id ? 'Tap again to delete' : 'Delete') + '</button></div>' : '') + '</article>';
@@ -1132,8 +1211,8 @@ button { font: inherit; }
   function newsView() {
     var lead = !!window.__atlasIsCoach;
     pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Team</span><h1>Announcements</h1><p>News and updates from your leaders.</p></div>' +
-      (lead ? '<form class="ann-new" id="annForm"><input type="text" id="annTitle" maxlength="120" placeholder="Title" aria-label="Title" required>' +
-        '<textarea id="annBody" rows="4" maxlength="4000" placeholder="Write your announcement…" aria-label="Announcement"></textarea>' +
+      (lead ? '<form class="ann-new" id="annForm"><label class="pick sm ann-file">＋ Add picture<input type="file" accept="image/*" id="annFile" hidden></label><div id="annPrev" class="ann-prev"></div><input type="text" id="annTitle" maxlength="120" placeholder="Title" aria-label="Title">' +
+        '<textarea id="annBody" rows="4" maxlength="4000" placeholder="Write your announcement (optional with a picture)…" aria-label="Announcement"></textarea>' +
         '<div class="ann-row"><label class="ann-chk"><input type="checkbox" id="annPin"> Pin to top</label><button type="submit" class="pick on">Post</button></div><p class="coach-bad" id="annMsg" hidden></p></form>' : '') +
       '<div id="newsOut"></div></div>';
     renderNews();
@@ -1147,10 +1226,10 @@ button { font: inherit; }
   pane.addEventListener('submit', function (e) {
     if (e.target.id !== 'annForm') return; e.preventDefault();
     var t = document.getElementById('annTitle'), b = document.getElementById('annBody'), pin = document.getElementById('annPin'), m = document.getElementById('annMsg'), btn = e.target.querySelector('button[type=submit]');
-    if (!t.value.trim()) { t.focus(); return; }
+    if (!t.value.trim() && !annImg) { m.hidden = false; m.textContent = 'Add a title or a picture.'; t.focus(); return; }
     btn.disabled = true; m.hidden = true;
-    window.__atlasNewsPost({ title: t.value.trim(), body: b.value.trim(), pinned: pin.checked })
-      .then(function () { t.value = ''; b.value = ''; pin.checked = false; btn.disabled = false; })
+    window.__atlasNewsPost({ title: t.value.trim(), body: b.value.trim(), pinned: pin.checked, img: annImg })
+      .then(function () { t.value = ''; b.value = ''; pin.checked = false; btn.disabled = false; annImg = ''; document.getElementById('annPrev').innerHTML = ''; document.getElementById('annFile').value = ''; })
       .catch(function () { btn.disabled = false; m.hidden = false; m.textContent = 'Couldn’t post. Only leaders can post announcements.'; });
   });
   pane.addEventListener('click', function (e) {

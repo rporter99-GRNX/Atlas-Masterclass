@@ -146,7 +146,7 @@
   };
   // Announcements: everyone signed in reads them; leaders post, pin and delete (the rules enforce it).
   window.__atlasNewsPost = function (a) {
-    return db.collection('announcements').add({ title: a.title, body: a.body || '', pinned: !!a.pinned, by: (me && (me.displayName || me.email)) || '', byUid: me ? me.uid : '', at: Date.now() });
+    return db.collection('announcements').add({ title: a.title || '', body: a.body || '', img: a.img || '', pinned: !!a.pinned, by: (me && (me.displayName || me.email)) || '', byUid: me ? me.uid : '', at: Date.now() });
   };
   window.__atlasNewsUpdate = function (id, patch) { return db.collection('announcements').doc(id).update(patch); };
   window.__atlasNewsDelete = function (id) { return db.collection('announcements').doc(id).delete(); };
@@ -170,7 +170,7 @@
       .then(function () { window.__atlasIsCoach = true; A.route(); }).catch(function () {});
     if (unsubNews) unsubNews();
     window.__atlasNews = null;
-    unsubNews = db.collection('announcements').orderBy('at', 'desc').limit(50).onSnapshot(function (snap) {
+    unsubNews = db.collection('announcements').orderBy('at', 'desc').limit(20).onSnapshot(function (snap) {
       window.__atlasNews = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
       if (window.__atlasNewsChanged) window.__atlasNewsChanged();
     }, function () { window.__atlasNews = []; if (window.__atlasNewsChanged) window.__atlasNewsChanged(); });
