@@ -366,6 +366,68 @@ button { font: inherit; }
 .switch.on i::after { left: 21px; }
 .switch[disabled] { opacity: .6; }
 .acc-owner { font-size: .85rem; color: var(--mauve); }
+/* bottom tab bar (devices) */
+.tabbar { display: none; }
+@media (max-width: 880px) {
+  body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .tabbar { display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: linear-gradient(180deg, var(--wine), var(--wine-deep)); border-top: 1px solid rgba(255,255,255,.12); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -6px 18px rgba(0,0,0,.18); }
+  .tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 64px; color: rgba(255,255,255,.62); text-decoration: none; font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-left: 1px solid rgba(0,0,0,.22); position: relative; }
+  .tab:first-child { border-left: 0; }
+  .tab svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
+  .tab span { display: none; }
+  .tab.on { color: #fff; background: rgba(255,255,255,.12); }
+  .tab.on span { display: block; }
+  .tab.on svg { transform: translateY(-2px) scale(1.12); }
+  .tab-home svg { width: 30px; height: 30px; }
+  .tab.on::before { content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 3px; border-radius: 0 0 3px 3px; background: #fff; }
+}
+.swag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+@media (max-width: 880px) { body.on-tab .picker { display: none; } }
+.swag { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+.swag img, .swag-ph { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--blush-2); display: grid; place-items: center; }
+.swag-ph svg { width: 56px; height: 56px; fill: none; stroke: var(--mauve); stroke-width: 1.4; }
+.swag-b { padding: 12px 14px 14px; display: grid; gap: 6px; }
+.swag-b h3 { font-size: 1.15rem; }
+.swag-b p { margin: 0; font-size: .95rem; color: var(--ink); }
+.swag-b p b { color: var(--wine); }
+.slot-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.slot-row label { display: grid; gap: 4px; font-size: .85rem; font-weight: 600; color: var(--mauve); }
+.slot-row input, .slot-row select { font: inherit; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.week-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.week-nav b { font-size: .95rem; }
+.book-week { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+@media (max-width: 700px) { .book-week { grid-template-columns: minmax(0, 1fr); } }
+.book-day { border: 1px solid var(--rule); border-radius: 10px; padding: 12px; display: grid; gap: 8px; align-content: start; }
+.book-day.today { border-color: var(--wine); }
+.book-day h3 { font-family: var(--f-body); font-size: .95rem; font-weight: 700; }
+.book-day .hint { margin: 0; font-size: .85rem; }
+.slot { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; background: var(--blush); flex-wrap: wrap; }
+.slot > span:first-of-type { flex: 1; min-width: 0; font-size: .95rem; }
+.slot small { display: block; color: var(--mauve); font-size: .8rem; }
+.slot.taken { opacity: .75; }
+.slot.mine { background: #E3F2E9; opacity: 1; }
+.slot-tag { font-size: .75rem; font-weight: 700; color: #2E9E5B; text-transform: uppercase; letter-spacing: .06em; }
+.slot-x { font-size: .8rem; }
+.book-mine { border: 1px solid #2E9E5B; border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; background: var(--bg); }
+.book-mine div { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.board { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.board li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto minmax(90px, 140px); align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); }
+.board .rk { font-family: var(--f-display); font-weight: 800; font-size: 1.4rem; text-align: center; color: var(--mauve); }
+.board .who { display: grid; min-width: 0; }
+.board .who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board .who small { color: var(--mauve); font-size: .82rem; }
+.board .you { display: inline-block; font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; background: var(--wine); color: #fff; padding: 1px 6px; border-radius: 999px; vertical-align: 2px; }
+.board .bst { color: #C9962B; letter-spacing: 1px; white-space: nowrap; }
+.board .bst i { font-style: normal; color: var(--rule); }
+.board .bpc { display: grid; gap: 4px; text-align: right; }
+.board .bpc .pb { display: block; height: 6px; border-radius: 3px; background: var(--blush-2); overflow: hidden; }
+.board .bpc .pb i { display: block; height: 100%; background: var(--wine); }
+.board li.pod1 { border-color: #C9962B; box-shadow: inset 4px 0 0 #C9962B; }
+.board li.pod1 .rk { color: #C9962B; }
+.board li.pod2 { box-shadow: inset 4px 0 0 #9AA3AD; } .board li.pod2 .rk { color: #8A939D; }
+.board li.pod3 { box-shadow: inset 4px 0 0 #B07A4F; } .board li.pod3 .rk { color: #B07A4F; }
+.board li.me { background: var(--blush); }
+@media (max-width: 560px) { .board li { grid-template-columns: 30px minmax(0, 1fr) 76px; } .board .bst { grid-column: 2; grid-row: 2; font-size: .85rem; } .board .bpc { grid-column: 3; grid-row: 1 / span 2; } }
 .home-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
 .home-top.solo { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 980px) { .home-top { grid-template-columns: minmax(0, 1fr); } }
@@ -642,13 +704,13 @@ button { font: inherit; }
   var sideNav = document.getElementById('sideNav'), sel = document.getElementById('lessonSelect'), pane = document.getElementById('pane');
   function renderChrome(cur) {
     var nn = newsUnread();
-    var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + link({ id: 'news' }, 'Announcements', nn ? nn + ' new' : '', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
+    var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + link({ id: 'news' }, 'Announcements', nn ? nn + ' new' : '', cur) + link({ id: 'swag' }, 'Swag', 'What you can win', cur) + link({ id: 'book' }, 'Book a meeting', 'With Reinhardt, Qaiden or Simon', cur) + link({ id: 'board' }, 'Leaderboard', 'Progress and stars', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
     h += '<div class="group">Trainings</div>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { h += link(l, l.short, '', cur); });
     h += '<div class="group">Study</div>' + link({ id: 'pitch' }, 'The pitch', 'Study and practice', cur);
     if (window.__atlasIsCoach) h += '<div class="group">Coach</div>' + link({ id: 'coach' }, 'Team progress', 'Everyone, live', cur) + link({ id: 'meetings' }, 'Meetings calendar', 'Every rep\u2019s weekly meeting', cur) + link({ id: 'videos' }, 'Videos', 'Every video submitted', cur);
     sideNav.innerHTML = h;
-    var o = '<option value="home">Course overview</option><option value="news">Announcements' + (nn ? ' (' + nn + ' new)' : '') + '</option><option value="onboarding">Onboarding 1: Your goals</option><option value="setup">Onboarding 2: Get set up</option>';
+    var o = '<option value="home">Course overview</option><option value="news">Announcements' + (nn ? ' (' + nn + ' new)' : '') + '</option><option value="swag">Swag</option><option value="book">Book a meeting</option><option value="board">Leaderboard</option><option value="onboarding">Onboarding 1: Your goals</option><option value="setup">Onboarding 2: Get set up</option>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { o += '<option value="' + l.id + '">Training ' + l.n + ': ' + esc(l.short) + '</option>'; });
     o += '<option value="pitch">The pitch</option>' + (window.__atlasIsCoach ? '<option value="coach">Coach: team progress</option><option value="meetings">Coach: meetings calendar</option><option value="videos">Coach: videos</option>' : '');
     sel.innerHTML = o; sel.value = cur.indexOf('pitch') === 0 ? 'pitch' : cur;
@@ -665,7 +727,7 @@ button { font: inherit; }
       if (p.n === p.of) { cls += ' done'; dot = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5 10 17l9-10"/></svg>'; }
       else if (p.n > 0) { cls += ' part'; style = ' style="--p:' + Math.round(p.n / p.of * 100) + '%"'; dot = '<span>' + (l.n || '·') + '</span>'; }
       else dot = l.n || '·';
-    } else dot = l.id === 'home' ? '⌂' : (l.id === 'news' ? '✉' : l.id === 'coach' ? '☰' : l.id === 'meetings' ? '▦' : l.id === 'videos' ? '▶' : '¶');
+    } else dot = l.id === 'home' ? '⌂' : (l.id === 'news' ? '✉' : l.id === 'swag' ? '★' : l.id === 'book' ? '▤' : l.id === 'board' ? '#' : l.id === 'coach' ? '☰' : l.id === 'meetings' ? '▦' : l.id === 'videos' ? '▶' : '¶');
     return '<a class="' + cls + '" href="#' + l.id + '"' + (isCur ? ' aria-current="page"' : '') + '><span class="dot"' + style + '>' + dot + '</span><span class="nm">' + esc(name) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></a>';
   }
   sel.addEventListener('change', function () { location.hash = sel.value; });
@@ -1172,11 +1234,11 @@ button { font: inherit; }
     for (var k = 0; k < d.length; k++) d[k].className = k === i ? 'on' : '';
   }, true);
   // Shrink a picture on the device so it fits in the database (free) and loads fast.
-  function shrinkImage(file) {
+  function shrinkImage(file, maxSide) {
     return new Promise(function (resolve, reject) {
       var url = URL.createObjectURL(file), im = new Image();
       im.onload = function () {
-        var max = 1400, w = im.naturalWidth, h = im.naturalHeight, sc = Math.min(1, max / Math.max(w, h));
+        var max = maxSide || 1400, w = im.naturalWidth, h = im.naturalHeight, sc = Math.min(1, max / Math.max(w, h));
         var c = document.createElement('canvas'); c.width = Math.round(w * sc); c.height = Math.round(h * sc);
         c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
         var q = 0.82, out = c.toDataURL('image/jpeg', q);
@@ -1242,17 +1304,200 @@ button { font: inherit; }
     if (d) { var id = d.dataset.newsDel; if (newsDel === id) { newsDel = ''; window.__atlasNewsDelete(id); } else { newsDel = id; renderNews(); } }
   });
 
+  // ---- bottom tabs (devices): Swag, Book a meeting, Home, Leaderboard, Videos (leaders only) ----
+  var TAB_IC = {
+    swag: '<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12"/><path d="M12 9C10 5 6 5 6 7.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z"/>',
+    book: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/>',
+    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    board: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4M8 21h8M9.5 17h5"/>',
+    videos: '<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-3v10l-4-3"/>'
+  };
+  var TAB_NAME = { swag: 'Swag', book: 'Book', home: 'Home', board: 'Leaderboard', videos: 'Videos' };
+  function tabList() { return ['swag', 'book', 'home', 'board'].concat(window.__atlasIsCoach ? ['videos'] : []); }
+  function tabOf(h) { return { swag: 'swag', book: 'book', board: 'board', videos: 'videos' }[h] || (h === 'coach' || h === 'meetings' ? '' : 'home'); }
+  var tabBar = document.createElement('nav'); tabBar.className = 'tabbar'; tabBar.setAttribute('aria-label', 'Main tabs'); document.body.appendChild(tabBar);
+  function renderTabs(cur) {
+    var t = tabOf(cur), list = tabList();
+    document.body.classList.toggle('on-tab', t !== 'home' && t !== '');
+    tabBar.style.gridTemplateColumns = list.map(function (k) { return k === 'home' ? '1.35fr' : '1fr'; }).join(' ');
+    tabBar.innerHTML = list.map(function (k) {
+      return '<a href="#' + k + '" class="tab tab-' + k + (t === k ? ' on' : '') + '"' + (t === k ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + TAB_IC[k] + '</svg><span>' + TAB_NAME[k] + '</span></a>';
+    }).join('');
+  }
+  // swipe left/right between the tabs, on the tab pages themselves
+  var sw = null;
+  pane.addEventListener('touchstart', function (e) {
+    var h = (location.hash || '#home').slice(1) || 'home';
+    if (tabList().indexOf(h) < 0 || e.touches.length !== 1 || (e.target.closest && e.target.closest('.car-track, .tbl-wrap, input, textarea, select, .book-week'))) { sw = null; return; }
+    sw = { x: e.touches[0].clientX, y: e.touches[0].clientY, h: h };
+  }, { passive: true });
+  pane.addEventListener('touchend', function (e) {
+    if (!sw) return; var t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y, list = tabList(), i = list.indexOf(sw.h); sw = null;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+    var j = i + (dx < 0 ? 1 : -1); if (j >= 0 && j < list.length) location.hash = list[j];
+  }, { passive: true });
+
+  function myLeaderName() { var n = window.__atlasName || ''; return LEADERS.indexOf(n) >= 0 ? n : ''; }
+  function preview(name, fn) { if (!window[name]) window[name] = fn; }
+
+  // ---- Swag: leaders add items with a picture and how to win them ----
+  window.__atlasSwag = window.__atlasSwag || null;
+  preview('__atlasSwagAdd', function (it) { window.__atlasSwag = (window.__atlasSwag || []).concat([Object.assign({ id: 's' + Date.now(), at: Date.now() }, it)]); window.__atlasTabsChanged(); return Promise.resolve(); });
+  preview('__atlasSwagDelete', function (id) { window.__atlasSwag = (window.__atlasSwag || []).filter(function (x) { return x.id !== id; }); window.__atlasTabsChanged(); return Promise.resolve(); });
+  var swagImg = '', swagDel = '';
+  function swagView() {
+    var lead = !!window.__atlasIsCoach;
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Swag</span><h1>Win Atlas swag</h1><p>Everything you can earn, and exactly how to earn it.</p></div>' +
+      (lead ? '<form class="ann-new" id="swagForm"><label class="pick sm ann-file">＋ Add picture<input type="file" accept="image/*" id="swagFile" hidden></label><div id="swagPrev" class="ann-prev"></div>' +
+        '<input type="text" id="swagName" maxlength="80" placeholder="Item name, e.g. Atlas hoodie" aria-label="Item name">' +
+        '<textarea id="swagHow" rows="2" maxlength="600" placeholder="How to win it, e.g. Finish onboarding in your first week" aria-label="How to win it"></textarea>' +
+        '<div class="ann-row"><span class="hint">Only leaders see this box.</span><button type="submit" class="pick on">Add item</button></div><p class="coach-bad" id="swagMsg" hidden></p></form>' : '') +
+      '<div id="swagOut" class="swag-grid"></div></div>';
+    renderSwag();
+  }
+  function renderSwag() {
+    var out = document.getElementById('swagOut'); if (!out) return;
+    var list = (window.__atlasSwag || []).slice().sort(function (a, b) { return a.at - b.at; }), lead = !!window.__atlasIsCoach;
+    if (window.__atlasSwag === null) { out.innerHTML = '<p class="hint">Loading…</p>'; return; }
+    if (!list.length) { out.innerHTML = '<p class="hint">Swag is coming soon.' + (lead ? ' Add the first item above.' : '') + '</p>'; return; }
+    out.innerHTML = list.map(function (s) {
+      return '<article class="swag">' + (s.img ? '<img src="' + esc(s.img) + '" alt="" loading="lazy">' : '<div class="swag-ph"><svg viewBox="0 0 24 24" aria-hidden="true">' + TAB_IC.swag + '</svg></div>') +
+        '<div class="swag-b"><h3>' + esc(s.name || 'Swag') + '</h3>' + (s.how ? '<p><b>How to win:</b> ' + esc(s.how).replace(/\n/g, '<br>') + '</p>' : '') +
+        (lead ? '<button type="button" class="linkbtn" data-swag-del="' + esc(s.id) + '">' + (swagDel === s.id ? 'Tap again to delete' : 'Delete') + '</button>' : '') + '</div></article>';
+    }).join('');
+  }
+  pane.addEventListener('change', function (e) {
+    if (e.target.id !== 'swagFile' || !e.target.files || !e.target.files[0]) return;
+    var pv = document.getElementById('swagPrev'); pv.innerHTML = '<span class="hint">Getting the picture ready…</span>';
+    shrinkImage(e.target.files[0], 900).then(function (d) { swagImg = d; pv.innerHTML = '<img src="' + d + '" alt="">'; }).catch(function () { swagImg = ''; pv.innerHTML = '<span class="coach-bad">That picture couldn’t be used.</span>'; });
+  });
+  pane.addEventListener('submit', function (e) {
+    if (e.target.id !== 'swagForm') return; e.preventDefault();
+    var n = document.getElementById('swagName'), hw = document.getElementById('swagHow'), m = document.getElementById('swagMsg'), btn = e.target.querySelector('button[type=submit]');
+    if (!n.value.trim()) { m.hidden = false; m.textContent = 'Give the item a name.'; n.focus(); return; }
+    btn.disabled = true; m.hidden = true;
+    window.__atlasSwagAdd({ name: n.value.trim(), how: hw.value.trim(), img: swagImg }).then(function () { swagImg = ''; swagView(); })
+      .catch(function () { btn.disabled = false; m.hidden = false; m.textContent = 'Couldn’t save. Only leaders can add swag.'; });
+  });
+  pane.addEventListener('click', function (e) {
+    var d = e.target.closest && e.target.closest('[data-swag-del]'); if (!d) return;
+    var id = d.dataset.swagDel; if (swagDel === id) { swagDel = ''; window.__atlasSwagDelete(id); } else { swagDel = id; renderSwag(); }
+  });
+
+  // ---- Book a meeting: leaders open half-hour times, reps book one ----
+  window.__atlasSlots = window.__atlasSlots || null;
+  preview('__atlasSlotsAdd', function (arr) { window.__atlasSlots = (window.__atlasSlots || []).concat(arr.map(function (x) { return Object.assign({ id: x.leader + '_' + x.date + '_' + x.time, bookedBy: '' }, x); })); window.__atlasTabsChanged(); return Promise.resolve(); });
+  preview('__atlasSlotDelete', function (id) { window.__atlasSlots = (window.__atlasSlots || []).filter(function (x) { return x.id !== id; }); window.__atlasTabsChanged(); return Promise.resolve(); });
+  preview('__atlasSlotBook', function (id, on) { (window.__atlasSlots || []).forEach(function (x) { if (x.id === id) { x.bookedBy = on ? 'me' : ''; x.bookedName = on ? (window.__atlasName || 'You') : ''; } }); window.__atlasTabsChanged(); return Promise.resolve(); });
+  var bookWeek = 0, bookFilter = 'All', bookAsk = '', bookFor = '';
+  function myUid() { return window.__atlasUid || 'me'; }
+  function bookView() {
+    var lead = !!window.__atlasIsCoach;
+    if (!bookFor) bookFor = myLeaderName() || LEADERS[0];
+    var times = ''; for (var i = 0; i <= 24; i++) times += '<option value="' + i + '">' + slotLabel(i) + '</option>';
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Book a meeting</span><h1>Meet with a leader</h1><p>Pick an open time with Reinhardt, Qaiden or Simon and it’s yours.</p></div>' +
+      (lead ? '<form class="ann-new" id="slotForm"><b>Open times on a calendar</b><div class="cal-filter" id="slotFor">' + LEADERS.map(function (n) { return '<button type="button" class="pick sm' + (bookFor === n ? ' on' : '') + '" data-slotfor="' + n + '"><i class="sw ' + leaderClass(n) + '"></i>' + n + '</button>'; }).join('') + '</div>' +
+        '<div class="slot-row"><label>Day <input type="date" id="slotDate" value="' + ymd(new Date()) + '" min="' + ymd(new Date()) + '"></label><label>From <select id="slotFrom">' + times + '</select></label><label>To <select id="slotTo">' + times + '</select></label></div>' +
+        '<div class="ann-row"><span class="hint">Adds every half hour in that window.</span><button type="submit" class="pick on">Open these times</button></div><p class="coach-bad" id="slotMsg" hidden></p></form>' : '') +
+      '<div class="cal-filter" id="bookFilter"></div><div id="bookOut"></div></div>';
+    if (lead) { document.getElementById('slotFrom').value = '16'; document.getElementById('slotTo').value = '20'; }
+    renderBook();
+  }
+  function renderBook() {
+    var out = document.getElementById('bookOut'), f = document.getElementById('bookFilter'); if (!out) return;
+    f.innerHTML = ['All'].concat(LEADERS).map(function (n) { return '<button type="button" class="pick sm' + (bookFilter === n ? ' on' : '') + '" data-bookf="' + n + '">' + (n === 'All' ? 'Everyone' : '<i class="sw ' + leaderClass(n) + '"></i>' + n) + '</button>'; }).join('');
+    if (window.__atlasSlots === null) { out.innerHTML = '<p class="hint">Loading…</p>'; return; }
+    var lead = !!window.__atlasIsCoach, me = myUid(), now = new Date(), today = ymd(now);
+    var all = (window.__atlasSlots || []).filter(function (s) { return occStart(s.date, s.time) > now; });
+    var mine = all.filter(function (s) { return s.bookedBy === me; }).sort(function (a, b) { return occStart(a.date, a.time) - occStart(b.date, b.time); });
+    var h = '';
+    if (mine.length) h += '<div class="book-mine"><b>Your meetings</b>' + mine.map(function (s) { return '<div><i class="sw ' + leaderClass(s.leader) + '"></i>' + esc(s.leader) + ' · ' + esc(dayLong(s.date)) + ' at ' + esc(s.time) + ' <button type="button" class="linkbtn" data-book="' + esc(s.id) + '">' + (bookAsk === s.id ? 'Tap again to cancel' : 'Cancel') + '</button></div>'; }).join('') + '</div>';
+    var mon = mondayOf(bookWeek), days = [];
+    for (var d = 0; d < 6; d++) { var x = new Date(mon); x.setDate(mon.getDate() + d); days.push(ymd(x)); }
+    h += '<div class="week-nav"><button type="button" class="pick sm" data-bookweek="-1"' + (bookWeek <= 0 ? ' disabled' : '') + '>‹ Prev</button><b>Week of ' + esc(dayLong(days[0])) + '</b><button type="button" class="pick sm" data-bookweek="1">Next ›</button></div><div class="book-week">';
+    days.forEach(function (k) {
+      var list = all.filter(function (s) { return s.date === k && (bookFilter === 'All' || s.leader === bookFilter) && (lead || !s.bookedBy || s.bookedBy === me); })
+        .sort(function (a, b) { return slotOf(a.time) - slotOf(b.time) || LEADERS.indexOf(a.leader) - LEADERS.indexOf(b.leader); });
+      h += '<section class="book-day' + (k === today ? ' today' : '') + '"><h3>' + esc(dayLong(k)) + '</h3>';
+      if (!list.length) h += '<p class="hint">No open times</p>';
+      list.forEach(function (s) {
+        var taken = !!s.bookedBy, mineS = s.bookedBy === me;
+        h += '<div class="slot' + (taken ? ' taken' : '') + (mineS ? ' mine' : '') + '"><i class="sw ' + leaderClass(s.leader) + '"></i><span><b>' + esc(s.time) + '</b> ' + esc(s.leader) + (taken && lead ? '<small>Booked by ' + esc(s.bookedName || 'a rep') + '</small>' : '') + '</span>' +
+          (mineS ? '<span class="slot-tag">Yours</span>' : !taken ? '<button type="button" class="pick sm' + (bookAsk === s.id ? ' on' : '') + '" data-book="' + esc(s.id) + '">' + (bookAsk === s.id ? 'Confirm' : 'Book') + '</button>' : '') +
+          (lead && !taken ? '<button type="button" class="linkbtn slot-x" data-slotdel="' + esc(s.id) + '" aria-label="Remove this time">Remove</button>' : '') + '</div>';
+      });
+      h += '</section>';
+    });
+    out.innerHTML = h + '</div>';
+  }
+  function dayLong(k) { var d = parseYmd(k); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ', ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getDate(); }
+  pane.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var bf = t.closest('[data-bookf]'), bw = t.closest('[data-bookweek]'), bk = t.closest('[data-book]'), sd = t.closest('[data-slotdel]'), sf = t.closest('[data-slotfor]');
+    if (bf) { bookFilter = bf.dataset.bookf; renderBook(); }
+    if (bw) { bookWeek = Math.max(0, bookWeek + (+bw.dataset.bookweek)); renderBook(); }
+    if (sf) { bookFor = sf.dataset.slotfor; var bs = document.querySelectorAll('[data-slotfor]'); for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i] === sf); }
+    if (sd) window.__atlasSlotDelete(sd.dataset.slotdel);
+    if (bk) {
+      var id = bk.dataset.book; if (bookAsk !== id) { bookAsk = id; renderBook(); return; }
+      bookAsk = ''; var s = (window.__atlasSlots || []).filter(function (x) { return x.id === id; })[0]; if (!s) return;
+      window.__atlasSlotBook(id, s.bookedBy !== myUid()).catch(function () { renderBook(); var o = document.getElementById('bookOut'); if (o) o.insertAdjacentHTML('afterbegin', '<p class="coach-bad">Someone just took that time. Pick another.</p>'); });
+    }
+  });
+  pane.addEventListener('submit', function (e) {
+    if (e.target.id !== 'slotForm') return; e.preventDefault();
+    var date = document.getElementById('slotDate').value, a = +document.getElementById('slotFrom').value, b = +document.getElementById('slotTo').value, m = document.getElementById('slotMsg');
+    if (!date || b < a) { m.hidden = false; m.textContent = 'Pick a day, and a "to" time after the "from" time.'; return; }
+    var have = {}; (window.__atlasSlots || []).forEach(function (s) { have[s.leader + '|' + s.date + '|' + s.time] = 1; });
+    var add = []; for (var i = a; i <= b; i++) { var tm = slotLabel(i); if (!have[bookFor + '|' + date + '|' + tm]) add.push({ leader: bookFor, date: date, time: tm }); }
+    if (!add.length) { m.hidden = false; m.textContent = 'Those times are already open.'; return; }
+    m.hidden = true;
+    var d0 = parseYmd(date), mon = mondayOf(0); bookWeek = Math.max(0, Math.floor((d0 - mon) / (7 * 864e5)));
+    window.__atlasSlotsAdd(add).catch(function () { m.hidden = false; m.textContent = 'Couldn’t save. Only leaders can open times.'; });
+  });
+
+  // ---- Leaderboard: progress, then stars ----
+  window.__atlasBoard = window.__atlasBoard || null;
+  var boardFilter = 'All';
+  function boardView() {
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Leaderboard</span><h1>Who’s leading</h1><p>Ranked by course progress, then stars. Updates live.</p></div><div class="cal-filter" id="boardFilter"></div><div id="boardOut"></div></div>';
+    renderBoard();
+  }
+  function renderBoard() {
+    var out = document.getElementById('boardOut'), f = document.getElementById('boardFilter'); if (!out) return;
+    f.innerHTML = ['All'].concat(LEADERS).map(function (n) { return '<button type="button" class="pick sm' + (boardFilter === n ? ' on' : '') + '" data-boardf="' + n + '">' + (n === 'All' ? 'Everyone' : '<i class="sw ' + leaderClass(n) + '"></i>' + n + '’s team') + '</button>'; }).join('');
+    if (window.__atlasBoard === null) { out.innerHTML = '<p class="hint">Loading…</p>'; return; }
+    var me = myUid(), list = (window.__atlasBoard || []).filter(function (r) { return boardFilter === 'All' || r.leader === boardFilter; })
+      .sort(function (a, b) { return (b.pct || 0) - (a.pct || 0) || (b.stars || 0) - (a.stars || 0) || String(a.name).localeCompare(String(b.name)); });
+    if (!list.length) { out.innerHTML = '<p class="hint">No one on the board yet. Reps show up here as soon as they open the site.</p>'; return; }
+    var rank = 0, prev = null;
+    out.innerHTML = '<ol class="board">' + list.map(function (r, i) {
+      var key = (r.pct || 0) + '|' + (r.stars || 0); if (key !== prev) { rank = i + 1; prev = key; }
+      return '<li class="' + (rank <= 3 ? 'pod pod' + rank : '') + (r.uid === me ? ' me' : '') + '"><span class="rk">' + rank + '</span><span class="who"><b>' + esc(r.name || 'Rep') + (r.uid === me ? ' <small class="you">You</small>' : '') + '</b><small>' + (r.leader ? esc(r.leader) + '’s team' : '') + '</small></span>' +
+        '<span class="bst">' + '★'.repeat(r.stars || 0) + '<i>' + '★'.repeat(5 - (r.stars || 0)) + '</i></span><span class="bpc"><b>' + (r.pct || 0) + '%</b><span class="pb"><i style="width:' + (r.pct || 0) + '%"></i></span></span></li>';
+    }).join('') + '</ol>';
+  }
+  pane.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-boardf]'); if (b) { boardFilter = b.dataset.boardf; renderBoard(); } });
+
+  window.__atlasTabsChanged = function () {
+    var h = (location.hash || '#home').slice(1);
+    if (h === 'swag') renderSwag(); else if (h === 'book') renderBook(); else if (h === 'board') renderBoard();
+  };
+
   function route() {
     var h = (location.hash || '#home').slice(1);
     var l = L.filter(function (x) { return x.id === h; })[0];
     if (h === 'news') newsView();
+    else if (h === 'swag') swagView();
+    else if (h === 'book') bookView();
+    else if (h === 'board') boardView();
     else if (h === 'coach') coachView();
     else if (h === 'meetings') meetingsView();
     else if (h === 'videos') videosView();
     else if (h.indexOf('pitch') === 0) pitchView(h);
     else if (l) pane.innerHTML = lessonView(l);
     else { h = 'home'; pane.innerHTML = homeView(); }
-    renderChrome(h);
+    renderChrome(h); renderTabs(h);
   }
   window.__atlas = {
     get: function () { return S; },
@@ -1266,10 +1511,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796163518"></script>
+<script src="firebase-config.js?v=1796165706"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796163518"></script>
+<script src="sync.js?v=1796165706"></script>
 </body>
 </html>

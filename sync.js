@@ -7,7 +7,7 @@
 
   firebase.initializeApp(cfg);
   var auth = firebase.auth(), db = firebase.firestore();
-  var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null, unsubMeet = null, unsubMgr = null, unsubNews = null;
+  var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null, unsubMeet = null, unsubMgr = null, unsubNews = null, unsubTabs = [];
 
   // Email + password sign-in (with create account and reset), plus Google as an option.
   var $ = function (id) { return document.getElementById(id); };
@@ -65,7 +65,7 @@
     var key = JSON.stringify([body.done, body.fields]);
     if (key === lastSent && !force) return;
     note('Saving…');
-    ref.set(body).then(function () { lastSent = key; note('Progress saved to your account.'); })
+    ref.set(body).then(function () { lastSent = key; note('Progress saved to your account.'); writeBoard(); })
       .catch(function () { note('Couldn’t save. Check your connection; it will retry on your next tap.'); });
   }
   // Video uploads straight from the device into the owner's Google Drive (free).
@@ -150,6 +150,25 @@
   };
   window.__atlasNewsUpdate = function (id, patch) { return db.collection('announcements').doc(id).update(patch); };
   window.__atlasNewsDelete = function (id) { return db.collection('announcements').doc(id).delete(); };
+  // Swag (leaders add, everyone sees)
+  window.__atlasSwagAdd = function (it) { return db.collection('swag').add({ name: it.name, how: it.how || '', img: it.img || '', at: Date.now(), by: (me && me.email) || '' }); };
+  window.__atlasSwagDelete = function (id) { return db.collection('swag').doc(id).delete(); };
+  // Book a meeting: leaders open times; a rep can only book an open time for themselves, or cancel their own
+  window.__atlasSlotsAdd = function (arr) {
+    var b = db.batch();
+    arr.forEach(function (x) { b.set(db.collection('slots').doc((x.leader + '_' + x.date + '_' + x.time).replace(/[^A-Za-z0-9_-]/g, '')), { leader: x.leader, date: x.date, time: x.time, bookedBy: '', bookedName: '', bookedAt: 0, by: (me && me.email) || '' }); });
+    return b.commit();
+  };
+  window.__atlasSlotDelete = function (id) { return db.collection('slots').doc(id).delete(); };
+  window.__atlasSlotBook = function (id, on) {
+    return db.collection('slots').doc(id).update(on ? { bookedBy: me.uid, bookedName: me.displayName || pendingName || me.email || 'Rep', bookedAt: Date.now() } : { bookedBy: '', bookedName: '', bookedAt: 0 });
+  };
+  // Leaderboard: each rep publishes only their name, team, progress % and stars
+  function writeBoard() {
+    if (!me || window.__atlasIsCoach) return;
+    var st = A.get(), sum = A.summary();
+    db.collection('board').doc(me.uid).set({ name: me.displayName || pendingName || me.email || 'Rep', leader: (st.fields || {})['goal-leader'] || '', pct: Math.max(0, Math.min(100, Math.round(sum.pct || 0))), stars: Math.max(0, Math.min(5, sum.stars || 0)), updatedAt: Date.now() }).catch(function () {});
+  }
   window.__atlasMeetSave = function (id, patch) {
     return db.collection('meetings').doc(id).set(Object.assign({}, patch, { by: (me && me.email) || '', updatedAt: Date.now() }), { merge: true });
   };
@@ -157,7 +176,7 @@
   auth.onAuthStateChanged(function (u) {
     me = u;
     document.getElementById('whoChip').hidden = !u;
-    if (!u) { ref = null; gate.hidden = false; if (unsubNews) { unsubNews(); unsubNews = null; } return; }
+    if (!u) { ref = null; gate.hidden = false; if (unsubNews) { unsubNews(); unsubNews = null; } unsubTabs.forEach(function (f) { f(); }); unsubTabs = []; return; }
     gate.hidden = true;
     document.getElementById('whoName').textContent = u.displayName || pendingName || u.email || '';
     window.__atlasName = String(u.displayName || pendingName || '').trim().split(/\s+/)[0] || '';
@@ -167,7 +186,20 @@
     // If they confirmed their email since signing in, refresh so the database sees it (leaders must be verified).
     (u.emailVerified ? Promise.resolve() : u.reload().then(function () { return auth.currentUser && auth.currentUser.emailVerified ? auth.currentUser.getIdToken(true) : null; }).catch(function () {}))
       .then(function () { return db.collection('progress').limit(1).get(); })
-      .then(function () { window.__atlasIsCoach = true; A.route(); }).catch(function () {});
+      .then(function () { window.__atlasIsCoach = true; db.collection('board').doc(u.uid).delete().catch(function () {}); A.route(); }).catch(function () { setTimeout(writeBoard, 1500); });
+    window.__atlasUid = u.uid;
+    unsubTabs.forEach(function (f) { f(); }); unsubTabs = [];
+    window.__atlasSwag = null; window.__atlasSlots = null; window.__atlasBoard = null;
+    var live = function (q, key) {
+      unsubTabs.push(q.onSnapshot(function (snap) {
+        window[key] = snap.docs.map(function (d) { return Object.assign({ id: d.id, uid: d.id }, d.data()); });
+        if (window.__atlasTabsChanged) window.__atlasTabsChanged();
+      }, function () { window[key] = []; if (window.__atlasTabsChanged) window.__atlasTabsChanged(); }));
+    };
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    live(db.collection('swag'), '__atlasSwag');
+    live(db.collection('slots').where('date', '>=', y.getFullYear() + '-' + ('0' + (y.getMonth() + 1)).slice(-2) + '-' + ('0' + y.getDate()).slice(-2)), '__atlasSlots');
+    live(db.collection('board'), '__atlasBoard');
     if (unsubNews) unsubNews();
     window.__atlasNews = null;
     unsubNews = db.collection('announcements').orderBy('at', 'desc').limit(20).onSnapshot(function (snap) {
