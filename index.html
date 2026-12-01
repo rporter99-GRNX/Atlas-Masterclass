@@ -704,13 +704,13 @@ button { font: inherit; }
   var sideNav = document.getElementById('sideNav'), sel = document.getElementById('lessonSelect'), pane = document.getElementById('pane');
   function renderChrome(cur) {
     var nn = newsUnread();
-    var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + link({ id: 'news' }, 'Announcements', nn ? nn + ' new' : '', cur) + link({ id: 'swag' }, 'Swag', 'What you can win', cur) + link({ id: 'book' }, 'Book a meeting', 'With Reinhardt, Qaiden or Simon', cur) + link({ id: 'board' }, 'Leaderboard', 'Progress and stars', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
+    var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + link({ id: 'news' }, 'Announcements', nn ? nn + ' new' : '', cur) + link({ id: 'swag' }, 'Swag', 'What you can win', cur) + link({ id: 'book' }, 'Calendar', 'Book a meeting with a leader', cur) + link({ id: 'board' }, 'Leaderboard', 'Progress and stars', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
     h += '<div class="group">Trainings</div>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { h += link(l, l.short, '', cur); });
     h += '<div class="group">Study</div>' + link({ id: 'pitch' }, 'The pitch', 'Study and practice', cur);
     if (window.__atlasIsCoach) h += '<div class="group">Coach</div>' + link({ id: 'coach' }, 'Team progress', 'Everyone, live', cur) + link({ id: 'meetings' }, 'Meetings calendar', 'Every rep\u2019s weekly meeting', cur) + link({ id: 'videos' }, 'Videos', 'Every video submitted', cur);
     sideNav.innerHTML = h;
-    var o = '<option value="home">Course overview</option><option value="news">Announcements' + (nn ? ' (' + nn + ' new)' : '') + '</option><option value="swag">Swag</option><option value="book">Book a meeting</option><option value="board">Leaderboard</option><option value="onboarding">Onboarding 1: Your goals</option><option value="setup">Onboarding 2: Get set up</option>';
+    var o = '<option value="home">Course overview</option><option value="news">Announcements' + (nn ? ' (' + nn + ' new)' : '') + '</option><option value="swag">Swag</option><option value="book">Calendar</option><option value="board">Leaderboard</option><option value="onboarding">Onboarding 1: Your goals</option><option value="setup">Onboarding 2: Get set up</option>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { o += '<option value="' + l.id + '">Training ' + l.n + ': ' + esc(l.short) + '</option>'; });
     o += '<option value="pitch">The pitch</option>' + (window.__atlasIsCoach ? '<option value="coach">Coach: team progress</option><option value="meetings">Coach: meetings calendar</option><option value="videos">Coach: videos</option>' : '');
     sel.innerHTML = o; sel.value = cur.indexOf('pitch') === 0 ? 'pitch' : cur;
@@ -1312,7 +1312,7 @@ button { font: inherit; }
     board: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4M8 21h8M9.5 17h5"/>',
     videos: '<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-3v10l-4-3"/>'
   };
-  var TAB_NAME = { swag: 'Swag', book: 'Book', home: 'Home', board: 'Leaderboard', videos: 'Videos' };
+  var TAB_NAME = { swag: 'Swag', book: 'Calendar', home: 'Home', board: 'Leaderboard', videos: 'Videos' };
   function tabList() { return ['swag', 'book', 'home', 'board'].concat(window.__atlasIsCoach ? ['videos'] : []); }
   function tabOf(h) { return { swag: 'swag', book: 'book', board: 'board', videos: 'videos' }[h] || (h === 'coach' || h === 'meetings' ? '' : 'home'); }
   var tabBar = document.createElement('nav'); tabBar.className = 'tabbar'; tabBar.setAttribute('aria-label', 'Main tabs'); document.body.appendChild(tabBar);
@@ -1395,7 +1395,7 @@ button { font: inherit; }
     var lead = !!window.__atlasIsCoach;
     if (!bookFor) bookFor = myLeaderName() || LEADERS[0];
     var times = ''; for (var i = 0; i <= 24; i++) times += '<option value="' + i + '">' + slotLabel(i) + '</option>';
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Book a meeting</span><h1>Meet with a leader</h1><p>Pick an open time with Reinhardt, Qaiden or Simon and it’s yours.</p></div>' +
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Calendar</span><h1>Meet with a leader</h1><p>Pick an open time with Reinhardt, Qaiden or Simon and it’s yours.</p></div>' +
       (lead ? '<form class="ann-new" id="slotForm"><b>Open times on a calendar</b><div class="cal-filter" id="slotFor">' + LEADERS.map(function (n) { return '<button type="button" class="pick sm' + (bookFor === n ? ' on' : '') + '" data-slotfor="' + n + '"><i class="sw ' + leaderClass(n) + '"></i>' + n + '</button>'; }).join('') + '</div>' +
         '<div class="slot-row"><label>Day <input type="date" id="slotDate" value="' + ymd(new Date()) + '" min="' + ymd(new Date()) + '"></label><label>From <select id="slotFrom">' + times + '</select></label><label>To <select id="slotTo">' + times + '</select></label></div>' +
         '<div class="ann-row"><span class="hint">Adds every half hour in that window.</span><button type="submit" class="pick on">Open these times</button></div><p class="coach-bad" id="slotMsg" hidden></p></form>' : '') +
