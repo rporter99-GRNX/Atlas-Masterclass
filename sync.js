@@ -185,8 +185,23 @@
     return b.commit();
   };
   window.__atlasSlotDelete = function (id) { return db.collection('slots').doc(id).delete(); };
-  window.__atlasSlotBook = function (id, on) {
-    return db.collection('slots').doc(id).update(on ? { bookedBy: me.uid, bookedName: me.displayName || pendingName || me.email || 'Rep', bookedAt: Date.now() } : { bookedBy: '', bookedName: '', bookedAt: 0 });
+  // Leaders: weekly hours (open every week) and blocking a single time.
+  window.__atlasHoursSave = function (leader, blocks) { return db.collection('hours').doc(leader).set({ leader: leader, blocks: blocks, by: (me && me.email) || '', at: Date.now() }); };
+  window.__atlasSlotBlock = function (sl, on) {
+    var ref = db.collection('slots').doc(sl.id);
+    return on ? ref.set({ leader: sl.leader, date: sl.date, time: sl.time, bookedBy: '', bookedName: '', bookedAt: 0, closed: true, by: (me && me.email) || '' }) : ref.delete();
+  };
+  window.__atlasSlotBook = function (sl, on) {
+    // sl = { id, leader, date, time }. Weekly times have no doc until someone books, so a transaction makes sure nobody double-books.
+    var ref = db.collection('slots').doc(sl.id);
+    if (!on) return ref.update({ bookedBy: '', bookedName: '', bookedAt: 0 });
+    var v = { bookedBy: me.uid, bookedName: me.displayName || pendingName || me.email || 'Rep', bookedAt: Date.now() };
+    return db.runTransaction(function (tx) {
+      return tx.get(ref).then(function (d) {
+        if (d.exists) { var x = d.data(); if (x.bookedBy || x.closed) throw new Error('taken'); tx.update(ref, v); }
+        else tx.set(ref, Object.assign({ leader: sl.leader, date: sl.date, time: sl.time, by: '' }, v));
+      });
+    });
   };
   // Leaderboard: each rep publishes only their name, team, progress % and stars
   function writeBoard() {
@@ -218,7 +233,7 @@
       .then(function () { window.__atlasIsCoach = true; db.collection('board').doc(u.uid).delete().catch(function () {}); A.route(); }).catch(function () { setTimeout(writeBoard, 1500); });
     window.__atlasUid = u.uid;
     unsubTabs.forEach(function (f) { f(); }); unsubTabs = [];
-    window.__atlasSwag = null; window.__atlasSlots = null; window.__atlasBoard = null;
+    window.__atlasSwag = null; window.__atlasSlots = null; window.__atlasBoard = null; window.__atlasHours = null;
     var live = function (q, key) {
       unsubTabs.push(q.onSnapshot(function (snap) {
         window[key] = snap.docs.map(function (d) { return Object.assign({ id: d.id, uid: d.id }, d.data()); });
@@ -227,6 +242,7 @@
     };
     var y = new Date(); y.setDate(y.getDate() - 1);
     live(db.collection('swag'), '__atlasSwag');
+    live(db.collection('hours'), '__atlasHours');
     unsubTabs.push(db.collection('awards').doc(u.uid).onSnapshot(function (d) {
       window.__atlasMyAwards = d.exists ? d.data() : {}; if (window.__atlasAwardsChanged) window.__atlasAwardsChanged();
     }, function () {}));
