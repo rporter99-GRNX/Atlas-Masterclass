@@ -486,7 +486,31 @@ button { font: inherit; }
 .bm-act { display: flex; gap: 14px; }
 .book-msg { background: #E7F4EC; color: #1F5B3A; border-radius: 8px; padding: 10px 12px; font-weight: 600; margin: 0 0 12px; }
 .book-f { margin-top: 16px; }
-.book-h { font-size: 1.3rem; margin: 14px 0 6px; }
+.book-h { font-size: 1.3rem; margin: 22px 0 6px; }
+.book-h small { font-family: var(--f-body); font-size: .8rem; font-weight: 500; color: var(--mauve); margin-left: 6px; }
+.wk { border: 1px solid var(--rule); border-radius: 14px; padding: 14px; background: var(--blush); display: grid; gap: 8px; }
+.wk-k { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mauve); }
+.wk h3 { margin: 0; font-size: 1.1rem; }
+.wk .hint { margin: 0; }
+.wk-row { display: grid; gap: 4px; padding-top: 6px; }
+.wk-row + .wk-row { border-top: 1px solid var(--rule); padding-top: 10px; }
+.wk-when { font-family: var(--f-head, inherit); font-size: 1.25rem; color: var(--wine); }
+.wk-next { font-size: .9rem; }
+.wk-next em { font-style: normal; font-weight: 700; color: #B5651D; }
+.wk-pick { display: grid; gap: 8px; margin-top: 6px; padding: 10px; border-radius: 10px; background: var(--bg); }
+.wk-pick .dpick { padding-bottom: 2px; }
+.wk .tchip, .wk-pick .tchip { padding: 7px 11px; font-size: .85rem; }
+.book-mine { margin-top: 16px; }
+.agenda { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.agenda li { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--blush); border-left: 4px solid var(--wine); }
+.agenda li.rp { background: #EEF5F0; border-left-color: #2E9E5B; }
+.agenda li > b { min-width: 68px; font-size: .92rem; }
+.agenda li span { display: grid; font-weight: 600; }
+.agenda li small { font-weight: 500; color: var(--mauve); font-size: .8rem; }
+#hrsBox { margin-top: 18px; }
+.wk .bm-act { flex-wrap: wrap; gap: 6px 18px; }
+.wk .linkbtn { white-space: nowrap; text-align: left; font-size: .9rem; }
+.wk-pick > .linkbtn { justify-self: start; }
 .mcal { border: 1px solid var(--rule); border-radius: 14px; padding: 10px; margin: 10px 0 6px; background: var(--bg); }
 .mcal-top { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 10px; }
 .mcal-top b { font-family: var(--f-head, inherit); font-size: 1.15rem; }
@@ -798,7 +822,7 @@ button { font: inherit; }
       groups: [
         { name: 'Your goal list', tasks: [
           { id: 'goal-revenue', t: 'Set your revenue goal', d: 'The number you are working toward this season. Slide to set it.', range: [50000, 500000, 50000] },
-          { id: 'goal-meeting', t: 'Get your weekly meeting scheduled', d: 'A standing check-in with your leader to review progress and follow up. Add as many as you like.', meeting: true },
+          { id: 'goal-meeting', t: 'Pick your weekly training time', d: 'A 30 minute training with your manager, the same day and time every week. You can move one week from the Calendar tab if you need to.', meeting: true },
           { id: 'goal-leader', t: 'Who is your direct manager?', d: 'The manager you\u2019ll check in with and who tracks your progress.', choose: ['Reinhardt', 'Qaiden', 'Simon'] } ] } ] },
     { id: 'setup', short: 'Get set up', title: 'Get set up', kicker: 'Onboarding · Step 2 of 2', tag: 'Onboarding 2',
       intro: 'Install your apps and start LightSpeed. Finish onboarding before your first meeting.',
@@ -1454,10 +1478,7 @@ button { font: inherit; }
     var out = [], M = window.__atlasMeet, fk = ymd(from), tk = ymd(to);
     reps.forEach(function (r) {
       if (!r.uid) return;
-      for (var d = new Date(from); d <= to; d = addDays(d, 1)) {
-        var wd = (d.getDay() + 6) % 7; if (wd > 5) continue;
-        r.list.forEach(function (m) { if (m.day !== WD[wd]) return; var k = ymd(d), id = occId(r.uid, k, m.time); out.push({ id: id, rep: r, date: k, time: m.time, doc: M[id] || {} }); });
-      }
+      trainingsOf(r.f || {}, from, to).forEach(function (o) { var id = occId(r.uid, o.date, o.time); out.push({ id: id, rep: r, date: o.date, time: o.time, doc: M[id] || {}, moved: o.moved }); });
     });
     Object.keys(M).forEach(function (id) {
       var x = M[id]; if (!x.makeup || x.date < fk || x.date > tk) return;
@@ -1476,7 +1497,7 @@ button { font: inherit; }
   function renderCalendar(rows) {
     var out = document.getElementById('calOut'); if (!out) return;
     occIndex = {};
-    var reps = rows.map(function (r) { var f = r.fields || {}; return { uid: r.uid || '', name: r.name || 'Rep', leader: f['goal-leader'] || '', list: meetingsOf(f), text: f['goal-meeting'] || '', act: lastProgress(r) }; })
+    var reps = rows.map(function (r) { var f = r.fields || {}; return { uid: r.uid || '', name: r.name || 'Rep', leader: trainLeader(f), list: meetingsOf(f), f: f, text: f['goal-meeting'] || '', act: lastProgress(r) }; })
       .filter(function (r) { return calFilter === 'All' || r.leader === calFilter; });
     if (!reps.length) { out.innerHTML = '<p class="hint">' + (calFilter === 'All' ? 'No reps have signed in yet.' : 'No reps have picked ' + esc(calFilter) + ' as their leader yet.') + '</p>'; return; }
     var now = new Date(), todayK = ymd(now), tomK = ymd(addDays(now, 1));
@@ -1724,6 +1745,7 @@ button { font: inherit; }
   window.__atlasRenderCoach = function (rows) {
     syncStreaks();
     lastRows = rows;
+    if (document.getElementById('bookOut')) return renderBook();
     if (document.getElementById('todayOut')) return renderToday(rows);
     if (document.getElementById('calOut')) return renderCalendar(rows);
     if (document.getElementById('vidOut')) return renderVideos(rows);
@@ -2027,14 +2049,14 @@ button { font: inherit; }
   preview('__atlasSlotDelete', function (id) { window.__atlasSlots = (window.__atlasSlots || []).filter(function (x) { return x.id !== id; }); window.__atlasTabsChanged(); return Promise.resolve(); });
   preview('__atlasSlotBook', function (sl, on) { var l = window.__atlasSlots || (window.__atlasSlots = []), x = l.filter(function (q) { return q.id === sl.id; })[0];
     if (!x) { x = { id: sl.id, leader: sl.leader, date: sl.date, time: sl.time }; l.push(x); } x.bookedBy = on ? myUid() : ''; x.bookedName = on ? (window.__atlasName || 'You') : ''; x.bookedAt = on ? Date.now() : 0; window.__atlasTabsChanged(); return Promise.resolve(); });
-  var bookFilter = 'All', bookAsk = '', bookFor = '';
+  var bookAsk = '', bookFor = '';
   function myUid() { return window.__atlasUid || 'me'; }
   // Calendar: each leader sets weekly hours once; those times open every week. Reps tap a time to book it.
   // Booked or blocked times are real /slots docs (id = leader_date_time); open times are computed from /hours.
   window.__atlasHours = window.__atlasHours || null;
   preview('__atlasHoursSave', function (leader, blocks) { var h = (window.__atlasHours || []).filter(function (x) { return x.leader !== leader; }); h.push({ id: leader, leader: leader, blocks: blocks }); window.__atlasHours = h; window.__atlasTabsChanged(); return Promise.resolve(); });
   preview('__atlasSlotBlock', function (sl, on) { var l = (window.__atlasSlots || []).filter(function (x) { return x.id !== sl.id; }); if (on) l.push({ id: sl.id, leader: sl.leader, date: sl.date, time: sl.time, bookedBy: '', closed: true }); window.__atlasSlots = l; window.__atlasTabsChanged(); return Promise.resolve(); });
-  var BD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], BOOK_DAYS = 62, bookMsg = '', bookDay = '', calMonth = 0;
+  var BD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], BOOK_DAYS = 15, bookMsg = '', bookDay = '';
   function slotId(leader, date, tm) { return (leader + '_' + date + '_' + tm).replace(/[^A-Za-z0-9_-]/g, ''); }
   var OPEN_HOURS = BD.map(function (d) { return { d: d, a: 0, b: 16 }; }); // every day, 9 AM to 5 PM
   function hoursOf(leader) { return OPEN_HOURS; }
@@ -2060,13 +2082,38 @@ button { font: inherit; }
       'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     return '<span class="cal-add">Add to calendar: <a href="' + esc(g) + '" target="_blank" rel="noopener">Google</a> · <a href="data:text/calendar;charset=utf-8,' + esc(encodeURIComponent(ics)) + '" download="atlas-meeting.ics">iPhone / Outlook</a></span>';
   }
+  // ---- Weekly training: each rep's fixed weekly time (fields meet-list). One week can be moved: fields tr-move = 'YYYY-MM-DD@7 PM>YYYY-MM-DD@5 PM;...' ----
+  var TRAIN_WITH = 'manager'; // 'manager' = the rep's own manager, or one leader's name for everyone
+  function trainLeader(f) { return TRAIN_WITH === 'manager' ? (f['goal-leader'] || '') : TRAIN_WITH; }
+  window.__atlasTrainWith = function () { return TRAIN_WITH; };
+  function movesOf(f) { var m = {}; String(f['tr-move'] || '').split(';').forEach(function (x) { var p = x.split('>'); if (p[0] && p[1]) m[p[0]] = p[1]; }); return m; }
+  // every weekly training between two dates, with moved weeks applied: [{date, time, key (original date@time), moved, day, orig}]
+  function trainingsOf(f, from, to) {
+    var out = [], mv = movesOf(f), list = meetingsOf(f), fk = ymd(from), tk = ymd(to);
+    for (var d = addDays(from, -8); d <= addDays(to, 8); d = addDays(d, 1)) { var dn = BD[d.getDay()], k = ymd(d);
+      list.forEach(function (m) { if (m.day !== dn) return; var key = k + '@' + m.time, nw = mv[key], q = nw ? nw.split('@') : [k, m.time];
+        if (q[0] >= fk && q[0] <= tk) out.push({ date: q[0], time: q[1], key: key, moved: !!nw, day: m.day, orig: m.time }); }); }
+    return out.sort(function (a, b) { return occStart(a.date, a.time) - occStart(b.date, b.time); });
+  }
+  window.__atlasTrainingsOf = trainingsOf;
+  var bookLead = '', trEdit = '', trDay = '';
+  function dayStrip(n, sel, attr, skipSun) {
+    var d0 = new Date(); d0.setHours(0, 0, 0, 0); var h = '<div class="dpick">';
+    for (var i = 0; i < n; i++) { var d = addDays(d0, i), k = ymd(d); if (skipSun && d.getDay() === 0) continue;
+      h += '<button type="button" class="dbtn' + (k === sel ? ' on' : '') + '" ' + attr + '="' + k + '"><small>' + (i === 0 ? 'Today' : BD[d.getDay()]) + '</small><b>' + d.getDate() + '</b></button>'; }
+    return h + '</div>';
+  }
+  function trTimes(dateK, attr) { // 9 AM to 8:30 PM, future only
+    var now = new Date(), h = '<div class="tchips">';
+    for (var q = 0; q < 24; q++) { var tm = slotLabel(q); if (dateK && occStart(dateK, tm) <= now) continue; h += '<button type="button" class="tchip" ' + attr + '="' + esc(tm) + '">' + tm + '</button>'; }
+    return h + '</div>';
+  }
   function bookView() {
     var lead = !!window.__atlasIsCoach;
     if (!bookFor) bookFor = myLeaderName() || LEADERS[0];
-    if (!bookFilter || bookFilter === 'All' && !lead && !bookView.done) { var ml = S.fields['goal-leader']; if (LEADERS.indexOf(ml) >= 0) bookFilter = ml; }
-    bookView.done = true;
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Calendar</span><h1>Meet with a leader</h1><p>' + (lead ? 'Reinhardt, Qaiden and Simon are open every day, 9 AM to 5 PM. Reps tap a time to book it. Tap a time twice to block it if you can’t make it.' : 'Pick a day, then tap an open time and it’s yours. Add it to your calendar so you get a reminder.') + '</p></div>' +
-      (lead ? '<section class="ann-new hrs" id="hrsBox"></section>' : '') + '<div id="bookOut"></div></div>';
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Calendar</span><h1>' + (lead ? 'Your calendar' : 'Training and roleplays') + '</h1><p>' +
+      (lead ? 'Your weekly trainings and booked roleplays, day by day. They also show up in your Apple Calendar.' : 'Your weekly training is the same time every week. Book as many roleplays at the office as you want.') + '</p></div>' +
+      '<div id="bookOut"></div>' + (lead ? '<section class="ann-new hrs" id="hrsBox"></section>' : '') + '</div>';
     renderBook();
   }
   function hoursHTML() {
@@ -2077,63 +2124,81 @@ button { font: inherit; }
   function renderBook() {
     var out = document.getElementById('bookOut'); if (!out) return;
     var hb = document.getElementById('hrsBox'), hk = bookFor; if (hb && (hb.dataset.k !== hk || !hb.innerHTML)) { hb.innerHTML = hoursHTML(); hb.dataset.k = hk; }
-    if (window.__atlasSlots === null || window.__atlasHours === null) { out.innerHTML = '<p class="hint">Loading…</p>'; return; }
-    var lead = !!window.__atlasIsCoach, me = myUid(), now = new Date(), myName = myLeaderName();
-    var booked = (window.__atlasSlots || []).filter(function (x) { return x.bookedBy && occStart(x.date, x.time) > now; }).sort(function (a, b) { return occStart(a.date, a.time) - occStart(b.date, b.time); });
+    if (window.__atlasSlots === null) { out.innerHTML = '<p class="hint">Loading…</p>'; return; }
+    var lead = !!window.__atlasIsCoach, me = myUid(), now = new Date(), today = ymd(now);
+    if (!bookLead) bookLead = (lead && myLeaderName()) || (LEADERS.indexOf(S.fields['goal-leader']) >= 0 ? S.fields['goal-leader'] : LEADERS[0]);
+    if (!bookDay || bookDay < today) bookDay = today;
     var h = bookMsg ? '<p class="book-msg">' + bookMsg + '</p>' : '';
-    var mine = booked.filter(function (x) { return x.bookedBy === me; });
-    if (mine.length) h += '<div class="book-mine"><b>Your meetings</b>' + mine.map(function (x) {
-      return '<div class="bm"><span><i class="sw ' + leaderClass(x.leader) + '"></i><b>' + esc(dayLong(x.date)) + ' at ' + esc(x.time) + '</b> with ' + esc(x.leader) + '</span>' + calLinks(x, 'Atlas meeting with ' + x.leader) +
-        '<span class="bm-act"><button type="button" class="linkbtn" data-bmove="' + esc(x.id) + '">Change time</button> <button type="button" class="linkbtn" data-bcancel="' + esc(x.id) + '">' + (bookAsk === 'c' + x.id ? 'Tap again to cancel' : 'Cancel') + '</button></span></div>'; }).join('') + '</div>';
-    h += '<div class="cal-filter book-f">' + ['All'].concat(LEADERS).map(function (n) { return '<button type="button" class="pick sm' + (bookFilter === n ? ' on' : '') + '" data-bookf="' + n + '">' + (n === 'All' ? 'Everyone' : '<i class="sw ' + leaderClass(n) + '"></i>' + n) + '</button>'; }).join('') + '</div>';
-    var open = openTimes().filter(function (x) { return (bookFilter === 'All' || x.leader === bookFilter) && (lead || !x.closed); }), byDay = {}, bookedBy = {};
-    open.forEach(function (x) { (byDay[x.date] = byDay[x.date] || []).push(x); });
-    booked.filter(function (x) { return (lead ? (bookFilter === 'All' || x.leader === bookFilter) : x.bookedBy === me); }).forEach(function (x) { (bookedBy[x.date] = bookedBy[x.date] || []).push(x); });
-    var today = ymd(new Date());
-    if (!bookDay) bookDay = Object.keys(byDay).sort()[0] || today;
-    // month grid
-    var m0 = new Date(); m0.setDate(1); m0.setHours(0, 0, 0, 0); m0.setMonth(m0.getMonth() + calMonth);
-    var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    h += '<section class="mcal"><div class="mcal-top"><button type="button" class="mcal-nav" data-calm="-1" aria-label="Previous month"' + (calMonth <= 0 ? ' disabled' : '') + '>‹</button><b>' + MN[m0.getMonth()] + ' ' + m0.getFullYear() + '</b><button type="button" class="mcal-nav" data-calm="1" aria-label="Next month"' + (calMonth >= 2 ? ' disabled' : '') + '>›</button></div>' +
-      '<div class="mcal-grid">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(function (w) { return '<span class="mcal-w">' + w + '</span>'; }).join('');
-    for (var b0 = 0; b0 < m0.getDay(); b0++) h += '<span></span>';
-    for (var dd = new Date(m0); dd.getMonth() === m0.getMonth(); dd = addDays(dd, 1)) {
-      var k = ymd(dd), nOpen = (byDay[k] || []).filter(function (x) { return !x.closed; }).length, bk = bookedBy[k] || [], past = k < today;
-      var dots = bk.slice(0, 4).map(function (x) { return '<i class="sw ' + leaderClass(x.leader) + '"></i>'; }).join('');
-      h += '<button type="button" class="mcal-d' + (k === bookDay ? ' on' : '') + (k === today ? ' today' : '') + (past ? ' past' : '') + (nOpen ? ' has' : '') + '" data-bday="' + k + '"' + (past ? ' disabled' : '') + '><b>' + dd.getDate() + '</b><span class="mcal-dots">' + dots + (bk.length > 4 ? '<small>+' + (bk.length - 4) + '</small>' : '') + '</span>' + (nOpen ? '<small class="mcal-n">' + nOpen + ' open</small>' : '') + '</button>';
+    var booked = (window.__atlasSlots || []).filter(function (x) { return x.bookedBy && occStart(x.date, x.time) > now; }).sort(function (a, b) { return occStart(a.date, a.time) - occStart(b.date, b.time); });
+    var whoChips = '<div class="cal-filter book-f">' + LEADERS.map(function (n) { return '<button type="button" class="pick sm' + (bookLead === n ? ' on' : '') + '" data-bookf="' + n + '"><i class="sw ' + leaderClass(n) + '"></i>' + n + '</button>'; }).join('') + '</div>';
+    var open = openTimes().filter(function (x) { return x.leader === bookLead && x.date === bookDay && (lead || !x.closed); });
+    if (lead) {
+      // ---- leader: one leader's day, trainings + roleplays ----
+      h += whoChips + dayStrip(14, bookDay, 'data-bday');
+      var items = [];
+      (lastRows || []).forEach(function (r) { var f = r.fields || {}; if (trainLeader(f) !== bookLead) return;
+        trainingsOf(f, parseYmd(bookDay), parseYmd(bookDay)).forEach(function (o) { items.push({ t: o.time, kind: 'Weekly training', who: r.name || 'Rep', moved: o.moved }); }); });
+      booked.forEach(function (x) { if (x.leader === bookLead && x.date === bookDay) items.push({ t: x.time, kind: 'Roleplay', who: x.bookedName || 'A rep' }); });
+      items.sort(function (a, b) { return slotOf(a.t) - slotOf(b.t); });
+      h += '<section class="tday"><h3>' + esc(dayLong(bookDay)) + (bookLead !== myLeaderName() ? ' · ' + esc(bookLead) : '') + '</h3>' +
+        (items.length ? '<ul class="agenda">' + items.map(function (x) { return '<li class="' + (x.kind === 'Roleplay' ? 'rp' : 'tr') + '"><b>' + esc(x.t) + '</b><span>' + esc(x.who) + '<small>' + x.kind + (x.moved ? ' · moved this week' : '') + '</small></span></li>'; }).join('') + '</ul>' : '<p class="hint">Nothing booked this day.</p>') + '</section>';
+      if (open.length) h += '<details class="oneoff"><summary>Block a roleplay time</summary><p class="hint">Tap a time twice to block it. Tap a blocked time to open it again.</p><div class="tchips">' + open.map(function (x) { var ask = bookAsk === x.id;
+        return '<button type="button" class="tchip' + (x.closed ? ' closed' : '') + (ask ? ' ask' : '') + '" data-take="' + esc(x.id) + '" data-l="' + esc(x.leader) + '" data-d="' + x.date + '" data-t="' + esc(x.time) + '">' + (x.closed ? 'Blocked · ' : ask ? 'Block? · ' : '') + esc(x.time) + '</button>'; }).join('') + '</div></details>';
+      out.innerHTML = h; var dt = out.querySelector('details.oneoff'); if (dt && bookAsk) dt.open = true; return;
     }
-    h += '</div></section>';
-    // the chosen day
-    var dBooked = bookedBy[bookDay] || [], dOpen = byDay[bookDay] || [];
-    h += '<section class="tday"><h3>' + esc(dayLong(bookDay)) + '</h3>';
-    if (dBooked.length) h += '<div class="day-booked">' + dBooked.map(function (x) {
-      return '<div class="bm"><span><i class="sw ' + leaderClass(x.leader) + '"></i><b>' + esc(x.time) + '</b> · ' + (lead ? esc(x.bookedName || 'A rep') + ' with ' + esc(x.leader) : 'You with ' + esc(x.leader)) + '</span></div>'; }).join('') + '</div>';
-    if (dOpen.length) h += '<p class="tday-sub">' + (lead ? 'Open times' : 'Tap a time to book it') + '</p><div class="tchips">' + dOpen.map(function (x) {
-      var ask = bookAsk === x.id;
-      return '<button type="button" class="tchip' + (x.closed ? ' closed' : '') + (ask ? ' ask' : '') + '" data-take="' + esc(x.id) + '" data-l="' + esc(x.leader) + '" data-d="' + x.date + '" data-t="' + esc(x.time) + '"><i class="sw ' + leaderClass(x.leader) + '"></i>' +
-        (lead ? (x.closed ? 'Blocked · ' : ask ? 'Block? · ' : '') : '') + esc(x.time) + (bookFilter === 'All' ? ' <small>' + esc(x.leader) + '</small>' : '') + '</button>'; }).join('') + '</div>';
-    else if (!dBooked.length) h += '<p class="hint">' + (bookDay < today ? 'This day has passed.' : 'No open times this day. Pick another day.') + '</p>';
+    // ---- rep: weekly training card ----
+    var f = S.fields, list = meetingsOf(f), L0 = trainLeader(f), upc = trainingsOf(f, addDays(now, -1), addDays(now, 21)).filter(function (o) { return occStart(o.date, o.time) > now; });
+    h += '<section class="wk"><span class="wk-k">Weekly training · 30 min' + (L0 ? ' with ' + esc(L0) : '') + '</span>';
+    if (!list.length || trEdit === 'new') {
+      h += '<h3>Pick your weekly training time</h3><p class="hint">Same day and time every week.</p>' + pickWeekly('new');
+    } else list.forEach(function (m, i) {
+      var nx = upc.filter(function (o) { return o.day === m.day && o.orig === m.time; })[0];
+      h += '<div class="wk-row"><b class="wk-when">' + esc(meetText(m)) + '</b>' + (nx ? '<span class="wk-next">Next: ' + esc(dayLong(nx.date)) + ' at ' + esc(nx.time) + (nx.moved ? ' <em>moved this week</em>' : '') + '</span>' : '') +
+        '<span class="bm-act">' + (nx ? (nx.moved ? '<button type="button" class="linkbtn" data-trundo="' + esc(nx.key) + '">Put this week back</button>' : '<button type="button" class="linkbtn" data-tredit="mv' + i + '">Reschedule this week</button>') : '') +
+        '<button type="button" class="linkbtn" data-tredit="ch' + i + '">Change weekly time</button></span>';
+      if (trEdit === 'mv' + i && nx) { if (!trDay) trDay = nx.date;
+        h += '<div class="wk-pick"><p class="tday-sub">Move ' + esc(dayLong(nx.date)) + ' to:</p>' + dayStrip(8, trDay, 'data-trday', true) + trTimes(trDay, 'data-trmv="' + esc(nx.key) + '" data-trt') + '<button type="button" class="linkbtn" data-tredit="">Never mind</button></div>'; }
+      if (trEdit === 'ch' + i) h += '<div class="wk-pick"><p class="tday-sub">New weekly time:</p>' + pickWeekly(i) + '<button type="button" class="linkbtn" data-tredit="">Never mind</button></div>';
+      h += '</div>';
+    });
     h += '</section>';
+    // ---- rep: roleplays ----
+    var mine = booked.filter(function (x) { return x.bookedBy === me; });
+    h += '<h2 class="book-h">Book a roleplay <small>30 min at the office</small></h2>' + whoChips + dayStrip(14, bookDay, 'data-bday');
+    h += open.length ? '<div class="tchips">' + open.map(function (x) {
+      return '<button type="button" class="tchip" data-take="' + esc(x.id) + '" data-l="' + esc(x.leader) + '" data-d="' + x.date + '" data-t="' + esc(x.time) + '">' + esc(x.time) + '</button>'; }).join('') + '</div>' : '<p class="hint">No open times with ' + esc(bookLead) + ' this day. Pick another day.</p>';
+    if (mine.length) h += '<div class="book-mine"><b>Your roleplays</b>' + mine.map(function (x) {
+      return '<div class="bm"><span><i class="sw ' + leaderClass(x.leader) + '"></i><b>' + esc(dayLong(x.date)) + ' at ' + esc(x.time) + '</b> with ' + esc(x.leader) + '</span>' + calLinks(x, 'Atlas roleplay with ' + x.leader) +
+        '<span class="bm-act"><button type="button" class="linkbtn" data-bcancel="' + esc(x.id) + '">' + (bookAsk === 'c' + x.id ? 'Tap again to cancel' : 'Cancel') + '</button></span></div>'; }).join('') + '</div>';
     out.innerHTML = h;
+  }
+  function pickWeekly(i) {
+    return '<div class="cal-filter">' + DAYS.map(function (d) { return '<button type="button" class="pick sm' + (trDay === d ? ' on' : '') + '" data-trwd="' + d + '">' + d + '</button>'; }).join('') + '</div>' +
+      (trDay && DAYS.indexOf(trDay) >= 0 ? trTimes('', 'data-trset="' + i + '" data-trt') : '<p class="hint">Pick a day, then a time.</p>');
+  }
+  function saveMoves(m) {
+    var cut = ymd(addDays(new Date(), -30));
+    S.fields['tr-move'] = Object.keys(m).filter(function (k) { return k.slice(0, 10) >= cut; }).map(function (k) { return k + '>' + m[k]; }).join(';');
+    save();
   }
   function dayLong(k) { var d = parseYmd(k); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ', ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getDate(); }
   function bookErr(t) { bookMsg = ''; renderBook(); var o = document.getElementById('bookOut'); if (o) o.insertAdjacentHTML('afterbegin', '<p class="coach-bad">' + t + '</p>'); }
   pane.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : null; if (!t || !document.getElementById('bookOut')) return;
-    var bf = t.closest('[data-bookf]'), tk = t.closest('[data-take]'), bc = t.closest('[data-bcancel]'), bm = t.closest('[data-bmove]'), sf = t.closest('[data-slotfor]'), ha = t.closest('[data-hrsadd]'), hd = t.closest('[data-hrsdel]');
+    var bf = t.closest('[data-bookf]'), tk = t.closest('[data-take]'), bc = t.closest('[data-bcancel]'), sf = t.closest('[data-slotfor]');
     var lead = !!window.__atlasIsCoach;
-    if (bf) { bookFilter = bf.dataset.bookf; renderBook(); }
-    var bd = t.closest('[data-bday]'); if (bd) { bookDay = bd.dataset.bday; bookAsk = ''; renderBook(); var td = document.querySelector('.tday'); if (td && td.getBoundingClientRect().top > innerHeight - 120) td.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-    var cm = t.closest('[data-calm]'); if (cm && !cm.disabled) { calMonth = Math.max(0, Math.min(2, calMonth + +cm.dataset.calm)); renderBook(); }
+    if (bf) { bookLead = bf.dataset.bookf; bookAsk = ''; renderBook(); return; }
+    var bd = t.closest('[data-bday]'); if (bd) { bookDay = bd.dataset.bday; bookAsk = ''; renderBook(); return; }
+    var te = t.closest('[data-tredit]'); if (te) { trEdit = te.dataset.tredit; trDay = ''; renderBook(); return; }
+    var tdy = t.closest('[data-trday]'); if (tdy) { trDay = tdy.dataset.trday; renderBook(); return; }
+    var twd = t.closest('[data-trwd]'); if (twd) { trDay = twd.dataset.trwd; renderBook(); return; }
+    var tu = t.closest('[data-trundo]'); if (tu) { var mu = movesOf(S.fields); delete mu[tu.dataset.trundo]; saveMoves(mu); bookMsg = 'This week is back to your usual time.'; renderBook(); return; }
+    var tmv = t.closest('[data-trmv]'); if (tmv) { var mm = movesOf(S.fields), key = tmv.dataset.trmv, nw = trDay + '@' + tmv.dataset.trt;
+      if (nw === key) delete mm[key]; else mm[key] = nw; saveMoves(mm); trEdit = ''; bookMsg = '✓ This week moved to ' + esc(dayLong(trDay)) + ' at ' + esc(tmv.dataset.trt) + '. Every other week stays the same.'; trDay = ''; renderBook(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    var tst = t.closest('[data-trset]'); if (tst) { var l2 = meetingsOf(S.fields), m2 = { day: trDay, time: tst.dataset.trt };
+      if (tst.dataset.trset === 'new') l2.push(m2); else l2[+tst.dataset.trset] = m2;
+      trEdit = ''; trDay = ''; bookMsg = '✓ Your weekly training is now ' + esc(meetText(m2)) + '.'; saveMeetings(l2); return; }
     if (sf) { bookFor = sf.dataset.slotfor; var sb = document.querySelectorAll('[data-slotfor]'); for (var z = 0; z < sb.length; z++) sb[z].classList.toggle('on', sb[z] === sf); }
-    if (ha) {
-      var dd = document.getElementById('hrsDay').value, a = +document.getElementById('hrsFrom').value, b = +document.getElementById('hrsTo').value, m = document.getElementById('hrsMsg');
-      if (b <= a) { m.hidden = false; m.textContent = 'Pick a "to" time after the "from" time.'; return; }
-      var bl = hoursOf(bookFor).slice(); bl.push({ d: dd, a: a, b: b });
-      bl.sort(function (x, y) { return BD.indexOf(x.d) - BD.indexOf(y.d) || x.a - y.a; });
-      window.__atlasHoursSave(bookFor, bl).catch(function () { m.hidden = false; m.textContent = 'Couldn’t save. Only leaders can set hours.'; });
-    }
-    if (hd) { var bl2 = hoursOf(bookFor).slice(); bl2.splice(+hd.dataset.hrsdel, 1); window.__atlasHoursSave(bookFor, bl2); }
     if (tk) {
       var sl = { id: tk.dataset.take, leader: tk.dataset.l, date: tk.dataset.d, time: tk.dataset.t };
       if (lead) { // leaders: tap twice to block one time, tap a blocked time to open it again
@@ -2142,13 +2207,11 @@ button { font: inherit; }
         bookAsk = ''; window.__atlasSlotBlock(sl, true); return;
       }
       tk.disabled = true;
-      window.__atlasSlotBook(sl, true).then(function () { bookMsg = '✓ Booked: ' + esc(dayLong(sl.date)) + ' at ' + esc(sl.time) + ' with ' + esc(sl.leader) + '. Add it to your calendar below.'; renderBook(); window.scrollTo({ top: 0, behavior: 'smooth' }); })
+      window.__atlasSlotBook(sl, true).then(function () { bookMsg = '✓ Roleplay booked: ' + esc(dayLong(sl.date)) + ' at ' + esc(sl.time) + ' with ' + esc(sl.leader) + '.'; renderBook(); window.scrollTo({ top: 0, behavior: 'smooth' }); })
         .catch(function () { bookErr('Someone just took that time. Pick another.'); });
     }
     if (bc) { var id = bc.dataset.bcancel; if (bookAsk !== 'c' + id) { bookAsk = 'c' + id; renderBook(); return; }
       bookAsk = ''; var x = slotDocs()[id]; if (x) window.__atlasSlotBook(x, false).then(function () { bookMsg = 'Canceled. That time is open again.'; renderBook(); }); }
-    if (bm) { var y = slotDocs()[bm.dataset.bmove]; if (!y) return;
-      window.__atlasSlotBook(y, false).then(function () { bookFilter = y.leader; bookMsg = 'Your old time is open again. Pick a new time with ' + esc(y.leader) + ' below.'; renderBook(); var o = document.querySelector('.book-h'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); }
   });
   pane.addEventListener('submit', function (e) {
     if (e.target.id !== 'slotForm') return; e.preventDefault();
@@ -2199,7 +2262,7 @@ button { font: inherit; }
     // videos waiting for a review
     var vids = 0; team.forEach(function (r) { var f = r.fields || {}; VIDEO_TASKS.forEach(function (v) { if (f['vid-' + v.id] && !isReviewed(r.uid, { v: v, at: +f['vidat-' + v.id] || 0 })) vids++; }); });
     // meetings: texts to send, outcomes to mark, missed with no new time
-    var reps = team.map(function (r) { var f = r.fields || {}; return { uid: r.uid || '', name: r.name || 'Rep', leader: f['goal-leader'] || '', list: meetingsOf(f), act: lastProgress(r) }; });
+    var reps = team.map(function (r) { var f = r.fields || {}; return { uid: r.uid || '', name: r.name || 'Rep', leader: trainLeader(f), list: meetingsOf(f), f: f, act: lastProgress(r) }; });
     var recent = occurrences(reps, addDays(mondayOf(0), -21), addDays(now, 1));
     var texts = recent.filter(function (o) { return (o.date === tomK && !o.doc.confDay) || (o.date === todayK && !o.doc.confMorning && occStart(o.date, o.time) > now); }).length;
     var marks = recent.filter(function (o) { return o.date >= TRACK_START && !o.doc.status && occStart(o.date, o.time) < now; }).length;
@@ -2306,10 +2369,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796235310"></script>
+<script src="firebase-config.js?v=1796238951"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796235310"></script>
+<script src="sync.js?v=1796238951"></script>
 </body>
 </html>
