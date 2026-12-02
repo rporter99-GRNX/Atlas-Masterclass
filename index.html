@@ -900,8 +900,29 @@ button { font: inherit; }
     { id: 'rc2', rc: 2, icon: 'shoe', name: 'Dunks', how: 'Recruit 2 reps who join the team. Prize: Dunks. A coach checks it off to unlock it.', shape: 'hex', th: 'wine', t2: '2 RECRUITS' },
     { id: 'rc3', rc: 3, icon: 'watch', name: 'Apple Watch', how: 'Recruit 3 reps who join the team. Prize: AirPods or an Apple Watch. A coach checks it off to unlock it.', shape: 'circle', th: 'black', t2: '3 RECRUITS' },
     { id: 'rc4', rc: 4, icon: 'vr', name: 'Oculus', how: 'Recruit 4 reps who join the team. Prize: a Meta Quest or a JBL speaker. A coach checks it off to unlock it.', shape: 'square', th: 'green', t2: '4 RECRUITS' },
-    { id: 'rc5', rc: 5, icon: 'segway', name: 'Segway', how: 'Recruit 5 reps who join the team. Prize: an iPad or a Segway. A coach checks it off to unlock it.', shape: 'shield', th: 'gold', t2: '5 RECRUITS' }
+    { id: 'rc5', rc: 5, icon: 'segway', name: 'Segway', how: 'Recruit 5 reps who join the team. Prize: an iPad or a Segway. A coach checks it off to unlock it.', shape: 'shield', th: 'gold', t2: '5 RECRUITS' },
+    // Book charms (Reinhardt, Dec 2): a coach checks each one off when the rep finishes the book.
+    { id: 'bk1', sh: 'Wolf', aw: 'b1', icon: 'book', name: 'The Way of the Wolf', by: 'Jordan Belfort', bk: ['#2B2D33', '#E9782B', '#F4EBDD', ['WAY OF', 'THE WOLF']] },
+    { id: 'bk2', sh: 'Atomic', aw: 'b2', icon: 'book', name: 'Atomic Habits', by: 'James Clear', bk: ['#F3EDE0', '#B8893A', '#3A2E22', ['ATOMIC', 'HABITS']] },
+    { id: 'bk3', sh: '10X', aw: 'b3', icon: 'book', name: 'The 10X Rule', by: 'Grant Cardone', bk: ['#F2C230', '#111111', '#111111', ['THE', '10X', 'RULE']] },
+    { id: 'bk4', sh: 'Relentless', aw: 'b4', icon: 'book', name: 'Relentless', by: 'Tim S. Grover', bk: ['#141414', '#D3262E', '#E8E2D8', ['RELENT-', 'LESS']] },
+    { id: 'bk5', sh: 'D2D', aw: 'b5', icon: 'book', name: 'Door-to-Door Millionaire', by: 'Lenny Gray', bk: ['#FBFAF6', '#2E7D4F', '#7A5C12', ['DOOR-TO-', 'DOOR', 'MILLION-', 'AIRE']] },
+    { id: 'bk6', sh: 'Sell', aw: 'b6', icon: 'book', name: 'Sell or Be Sold', by: 'Grant Cardone', bk: ['#D3262E', '#FFFFFF', '#FFFFFF', ['SELL', 'OR BE', 'SOLD']] }
   ];
+  CHARMS.forEach(function (c) { if (c.bk) c.how = 'Finish ' + c.name + ' by ' + c.by + ' on Audible. A coach checks it off to unlock it.'; });
+  function awKey(c) { return c.aw || (c.rc ? 'r' + c.rc : ''); }
+  function bookIcon(b, back) {
+    var cov = b[0], acc = b[1], ink = b[2], ln = b[3], F = 'font-family="Anton, Impact, sans-serif"';
+    var h = '<path d="M24 9 H82 Q84 9 84 11 V89 Q84 91 82 91 H24 Z" fill="#EFE8DA" stroke="#9c927f" stroke-width="1"/>' +
+      '<path d="M81.5 10 V90 M83 10.5 V89.5" stroke="#d6cdb9" stroke-width=".7"/>' +
+      '<rect x="16" y="6" width="64" height="85" rx="2.5" fill="' + cov + '" stroke="rgba(0,0,0,.35)" stroke-width="1"/>' +
+      '<rect x="16" y="6" width="7" height="85" rx="2" fill="rgba(0,0,0,.22)"/><path d="M23 6 V91" stroke="rgba(255,255,255,.18)" stroke-width="1"/>';
+    if (back) return h + '<text x="51" y="52" text-anchor="middle" ' + F + ' font-size="11" letter-spacing="2.5" fill="' + ink + '" opacity=".7">ATLAS</text>';
+    var fs = ln.length >= 4 ? 10.5 : ln.length === 3 ? 13 : 14, gap = fs * 1.08, y0 = 46 - (ln.length - 1) * gap / 2 + fs * .35;
+    h += '<rect x="28" y="14" width="44" height="3" fill="' + acc + '"/>';
+    ln.forEach(function (t, i) { h += '<text x="51" y="' + (y0 + i * gap).toFixed(1) + '" text-anchor="middle" ' + F + ' font-size="' + fs + '" letter-spacing=".6" fill="' + (i === ln.length - 1 || ln.length === 1 ? acc : ink) + '">' + esc(t) + '</text>'; });
+    return h + '<rect x="28" y="76" width="44" height="1.2" fill="' + acc + '" opacity=".7"/>';
+  }
   // Reward charms are the prize itself (original drawings, no brand logos). back: true draws the back side.
   function chIcon(k, back) {
     if (k === 'shirt') return '<path d="M30 14 L41 9 Q50 19 59 9 L70 14 L93 31 L82 46 L74 40 V93 H26 V40 L18 46 L7 31 Z" fill="#151113" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>' +
@@ -943,6 +964,7 @@ button { font: inherit; }
   function starPath(cx, cy, r) { var pts = []; for (var i = 0; i < 10; i++) { var t = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * .45 : r; pts.push((cx + rr * Math.cos(t)).toFixed(1) + ',' + (cy + rr * Math.sin(t)).toFixed(1)); } return '<polygon points="' + pts.join(' ') + '"/>'; }
   function charmSVG(c, mode) { // mode: '' face, 'back', 'edge'
     var T = CH_TH[c.th], h = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+    if (c.bk) return h + bookIcon(c.bk, mode === 'back' || mode === 'edge') + (mode ? '' : '<text x="48" y="85" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="600" font-size="5.2" letter-spacing=".8" fill="' + c.bk[2] + '" opacity=".85">' + esc(c.by.toUpperCase()) + '</text>') + '</svg>';
     if (c.icon) return h + chIcon(c.icon, mode === 'back' || mode === 'edge') + '</svg>';
     if (mode === 'edge') return h + '<g fill="' + T[2] + '">' + charmShape(c.shape, 0) + '</g></svg>';
     h += '<g fill="' + T[0] + '">' + charmShape(c.shape, 0) + '</g><g fill="none" stroke="' + T[3] + '" stroke-width="2.2" opacity=".75">' + charmShape(c.shape, 6) + '</g>';
@@ -963,14 +985,14 @@ button { font: inherit; }
       aw: aw, stars: starsEarned(st), trn: tr.filter(doneL).length, rac: tr.filter(function (l) { return l.n >= 7 && l.n <= 11; }).every(doneL), all: tr.every(doneL), rp: rp };
   }
   function charmEarned(c, x) {
-    if (c.rc) return !!x.aw['r' + c.rc];
+    if (awKey(c)) return !!x.aw[awKey(c)];
     return { onboard: x.onb, video1: x.vid, review1: x.rev, star1: x.stars >= 1, star3: x.stars >= 3, star5: x.stars >= 5, half: x.trn >= 6, rac: x.rac, grad: x.all, rp5: x.rp >= 5, rp25: x.rp >= 25, rp50: x.rp >= 50 }[c.id];
   }
   function charmsHTML() {
     var x = charmStats(), n = CHARMS.filter(function (c) { return charmEarned(c, x); }).length;
     function btn(c) { var on = charmEarned(c, x); return '<button type="button" class="charm-btn' + (on ? '' : ' locked') + '" data-charm="' + c.id + '" aria-label="' + esc(c.name + (on ? ', earned' : ', locked')) + '">' + charmSVG(c) + '<span>' + esc(c.name) + '</span></button>'; }
     return '<section class="charms" id="charmBox"><div class="charms-head"><div><span class="eyebrow">Collection</span><h2>Your charms</h2></div><small>' + n + ' of ' + CHARMS.length + ' earned</small></div><div class="charm-grid">' +
-      CHARMS.filter(function (c) { return !c.rc; }).map(btn).join('') + '</div><h3 class="charm-sub">Recruit rewards <a href="#swag">See all incentives →</a></h3><div class="charm-grid">' + CHARMS.filter(function (c) { return c.rc; }).map(btn).join('') + '</div></section>';
+      CHARMS.filter(function (c) { return !awKey(c); }).map(btn).join('') + '</div><h3 class="charm-sub">Books</h3><div class="charm-grid">' + CHARMS.filter(function (c) { return c.bk; }).map(btn).join('') + '</div><h3 class="charm-sub">Recruit rewards <a href="#swag">See all incentives →</a></h3><div class="charm-grid">' + CHARMS.filter(function (c) { return c.rc; }).map(btn).join('') + '</div></section>';
   }
   // 3D viewer: a stack of thin slices makes the thickness; drag to spin it, it settles face-forward.
   function openCharm(id) {
@@ -1132,8 +1154,8 @@ button { font: inherit; }
   window.__atlasAwardsChanged = function () {
     var aw = window.__atlasMyAwards || {}, seen = {}, fresh = [];
     try { seen = JSON.parse(localStorage.getItem('atlas-aw-seen') || '{}') || {}; } catch (e) {}
-    CHARMS.forEach(function (c) { if (c.rc && aw['r' + c.rc] && !seen[c.id]) fresh.push(c); });
-    var now = {}; CHARMS.forEach(function (c) { if (c.rc && aw['r' + c.rc]) now[c.id] = 1; });
+    CHARMS.forEach(function (c) { if (awKey(c) && aw[awKey(c)] && !seen[c.id]) fresh.push(c); });
+    var now = {}; CHARMS.forEach(function (c) { if (awKey(c) && aw[awKey(c)]) now[c.id] = 1; });
     try { localStorage.setItem('atlas-aw-seen', JSON.stringify(now)); } catch (e) {}
     if (fresh.length) celebrate(null, 0, fresh[fresh.length - 1]);
     var h = (location.hash || '#home').slice(1); if (h === 'home' || h === 'swag') { var y = window.scrollY; route(); window.scrollTo(0, y); }
@@ -1599,11 +1621,13 @@ button { font: inherit; }
     if (!uid) return '';
     var a = window.__atlasAwards[uid] || {}, h = '<div class="aw-row">Rewards earned';
     for (var i = 1; i <= 5; i++) h += '<button type="button" class="' + (a['r' + i] ? 'on' : '') + '" data-aw="' + esc(uid) + '" data-n="' + i + '" aria-pressed="' + !!a['r' + i] + '" title="' + esc(REWARDS[i - 1].name) + '">' + (a['r' + i] ? '✓' : '') + i + '</button>';
+    h += '</div><div class="aw-row">Books read';
+    CHARMS.filter(function (c) { return c.bk; }).forEach(function (c, i) { var k = c.aw; h += '<button type="button" class="' + (a[k] ? 'on' : '') + '" data-aw="' + esc(uid) + '" data-k="' + k + '" aria-pressed="' + !!a[k] + '" title="' + esc(c.name) + '">' + (a[k] ? '✓' : '') + esc(c.sh) + '</button>'; });
     return h + '</div>';
   }
   pane.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-aw]'); if (!b) return;
-    var uid = b.dataset.aw, k = 'r' + b.dataset.n, patch = {}; patch[k] = !(window.__atlasAwards[uid] || {})[k];
+    var uid = b.dataset.aw, k = b.dataset.k || 'r' + b.dataset.n, patch = {}; patch[k] = !(window.__atlasAwards[uid] || {})[k];
     b.disabled = true; window.__atlasAwardSave(uid, patch).catch(function () { b.disabled = false; });
   });
   function accessToggle(r, mg) {
@@ -1864,7 +1888,7 @@ button { font: inherit; }
       }).join('') + '</div></section>';
   }
   function trainingIncHTML(items) {
-    var x = charmStats(), course = CHARMS.filter(function (c) { return !c.rc; }), n = course.filter(function (c) { return charmEarned(c, x); }).length;
+    var x = charmStats(), course = CHARMS.filter(function (c) { return !awKey(c); }), n = course.filter(function (c) { return charmEarned(c, x); }).length;
     return '<section class="inc-sec" id="inc-training"><div class="rw-head"><span class="eyebrow">Training incentives</span><h2>Earn as you learn</h2><p>Every training, star and roleplay unlocks a charm. You have ' + n + ' of ' + course.length + '.</p></div>' +
       '<a class="inc-charms" href="#home" data-charmgo="1"><span class="inc-row">' + course.slice(0, 6).map(function (c) { return '<span class="' + (charmEarned(c, x) ? '' : 'locked') + '">' + charmSVG(c) + '</span>'; }).join('') + '</span><b>See your charms →</b></a>' +
       (items.length ? itemsHTML(items) : '') + '</section>';
