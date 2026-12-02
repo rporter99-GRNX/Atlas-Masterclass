@@ -303,6 +303,19 @@ button { font: inherit; }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--mauve); text-decoration: underline; cursor: pointer; }
 .vid-prog { width: 100%; max-width: 320px; height: 8px; border-radius: 4px; background: var(--blush-2); overflow: hidden; }
 .vid-prog i { display: block; height: 100%; background: var(--wine); transition: width .2s; }
+.vtr-list { display: grid; gap: 10px; margin-top: 14px; }
+.vtr { border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); }
+.vtr summary { display: flex; align-items: center; gap: 14px; padding: 12px 16px; cursor: pointer; list-style: none; }
+.vtr summary::-webkit-details-marker { display: none; }
+.vtr summary::after { content: "+"; margin-left: auto; font-size: 1.3rem; color: var(--mauve); }
+.vtr[open] summary::after { content: "\2212"; }
+.vtr-n { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--rule); display: grid; place-items: center; font-weight: 700; color: var(--wine); }
+.vtr-t { display: grid; }
+.vtr-t small { color: var(--mauve); font-size: .85rem; }
+.vtr-t em { font-style: normal; font-weight: 700; color: #2E9E5B; }
+.vtr .vtr-body { padding: 4px 16px 14px; }
+.vtr-empty { padding: 0 16px 12px; margin: 0; }
+.vmode { margin-top: 14px; }
 .vrep { border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; margin-top: 14px; }
 .vrep h3 { margin: 0 0 8px; font-size: 1.05rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; }
 .vrep h3 small { font-family: var(--f-body, inherit); font-weight: 500; font-size: .82rem; color: var(--mauve); }
@@ -740,7 +753,7 @@ button { font: inherit; }
   // ---- homework videos ----
   function isVideoTask(t) { return /^Record a video/.test(t.t || ''); }
   var VIDEO_TASKS = []; // [{id, label, lesson}]
-  L.forEach(function (l) { (l.tasks || []).forEach(function (t) { if (isVideoTask(t)) VIDEO_TASKS.push({ id: t.id, label: t.t.replace(/^Record a video of /, ''), lesson: l.n ? 'Training ' + l.n : l.short || '' }); }); });
+  L.forEach(function (l) { (l.tasks || []).forEach(function (t) { if (isVideoTask(t)) VIDEO_TASKS.push({ id: t.id, label: t.t.replace(/^Record a video of /, ''), lesson: l.n ? 'Training ' + l.n : l.short || '', lid: l.id, n: l.n || 0, title: l.short || l.title }); }); });
   function agoShort(t) { if (!t) return ''; var m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; var h = Math.round(m / 60); if (h < 24) return h + ' hr ago'; return Math.round(h / 24) + ' days ago'; }
   var vidBusy = {};
   function videoHTML(t) {
@@ -1126,6 +1139,26 @@ button { font: inherit; }
     if (window.__atlasCoach) window.__atlasCoach();
   }
   function isUploaded(u) { return /firebasestorage\.googleapis\.com|\.firebasestorage\.app/.test(u || ''); }
+  var vidMode = 'training', vidOpen = {};
+  function videosByTraining(reps) {
+    var groups = [], byId = {};
+    VIDEO_TASKS.forEach(function (v) { if (!byId[v.lid]) { byId[v.lid] = { lid: v.lid, n: v.n, title: v.title, tasks: [], vids: [] }; groups.push(byId[v.lid]); } byId[v.lid].tasks.push(v); });
+    reps.forEach(function (r) { r.vids.forEach(function (x) { var g = byId[x.v.lid]; if (g) g.vids.push({ r: r, v: x.v, url: x.url, at: x.at }); }); });
+    var h = '<div class="vtr-list">';
+    groups.forEach(function (g) {
+      g.vids.sort(function (a, b) { return b.at - a.at; });
+      var fresh = g.vids.filter(function (x) { return Date.now() - x.at < 7 * 864e5; }).length;
+      h += '<details class="vtr" data-vtr="' + esc(g.lid) + '"' + (vidOpen[g.lid] ? ' open' : '') + '><summary><span class="vtr-n">' + (g.n || '·') + '</span><span class="vtr-t"><b>' + esc(g.title) + '</b><small>' + g.vids.length + ' video' + (g.vids.length === 1 ? '' : 's') + (fresh ? ' · <em>' + fresh + ' new this week</em>' : '') + '</small></span></summary>';
+      if (!g.vids.length) h += '<p class="hint vtr-empty">No videos for this training yet.</p>';
+      else h += '<ul class="vlist vtr-body">' + g.vids.map(function (x) {
+        return '<li>' + (isUploaded(x.url) ? '<video controls preload="metadata" playsinline src="' + esc(x.url) + '"></video>' : '') + '<div><b>' + dotHTML(x.r.act) + esc(x.r.name) + '</b>' + (x.r.leader ? ' <small>· ' + esc(x.r.leader) + '’s team</small>' : '') + '<br>' + esc(x.v.label) + '<br><small>' + agoShort(x.at) + '</small> <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open ↗</a></div></li>';
+      }).join('') + '</ul>';
+      h += '</details>';
+    });
+    return h + '</div>';
+  }
+  pane.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-vmode]'); if (b) { vidMode = b.dataset.vmode; renderVideos(lastRows); } });
+  pane.addEventListener('toggle', function (e) { var d = e.target; if (d.dataset && d.dataset.vtr) vidOpen[d.dataset.vtr] = d.open; }, true);
   function renderVideos(rows) {
     var out = document.getElementById('vidOut'); if (!out) return;
     var reps = rows.filter(function (r) { return calFilter === 'All' || (r.fields || {})['goal-leader'] === calFilter; }).map(function (r) {
@@ -1138,6 +1171,8 @@ button { font: inherit; }
     if (!reps.length) { out.innerHTML = '<p class="hint">' + (calFilter === 'All' ? 'No reps have signed in yet.' : 'No reps have picked ' + esc(calFilter) + ' as their leader yet.') + '</p>'; return; }
     var total = reps.reduce(function (a, r) { return a + r.vids.length; }, 0), week = reps.reduce(function (a, r) { return a + r.vids.filter(function (x) { return Date.now() - x.at < 7 * 864e5; }).length; }, 0);
     var h = '<div class="coach-sum"><div><b>' + total + '</b><span>Videos submitted</span></div><div><b>' + week + '</b><span>In the last 7 days</span></div><div><b>' + reps.filter(function (r) { return !r.vids.length; }).length + '</b><span>Reps with none yet</span></div></div>';
+    h += '<div class="cal-filter vmode"><button type="button" class="pick sm' + (vidMode === 'training' ? ' on' : '') + '" data-vmode="training">By training</button><button type="button" class="pick sm' + (vidMode === 'rep' ? ' on' : '') + '" data-vmode="rep">By rep</button></div>';
+    if (vidMode === 'training') { out.innerHTML = h + videosByTraining(reps); return; }
     reps.forEach(function (r) {
       h += '<section class="vrep"><h3>' + dotHTML(r.act) + esc(r.name) + '<small>' + (r.leader ? esc(r.leader) + '’s team · ' : '') + r.vids.length + ' of ' + VIDEO_TASKS.length + ' videos</small></h3>';
       if (!r.vids.length) h += '<p class="hint">No videos yet.</p>';
@@ -1511,10 +1546,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796166148"></script>
+<script src="firebase-config.js?v=1796171008"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796166148"></script>
+<script src="sync.js?v=1796171008"></script>
 </body>
 </html>
