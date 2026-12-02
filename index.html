@@ -458,6 +458,14 @@ button { font: inherit; }
 .hrs { display: grid; gap: 10px; }
 .hrs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .hrs .slot-row { align-items: end; }
+#bookOut { min-width: 0; }
+.dpick { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+.dpick::-webkit-scrollbar { display: none; }
+.dbtn { flex: none; width: 52px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); border-radius: 12px; padding: 6px 0; display: grid; justify-items: center; font: inherit; cursor: pointer; }
+.dbtn small { font-size: .7rem; color: var(--mauve); font-weight: 600; }
+.dbtn b { font-size: 1.15rem; }
+.dbtn.on { background: var(--wine); border-color: var(--wine); color: #fff; }
+.dbtn.on small { color: #E9CDD3; }
 .oneoff summary { cursor: pointer; color: var(--wine); font-weight: 600; font-size: .9rem; }
 .oneoff form { margin-top: 10px; }
 .board { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -1737,7 +1745,7 @@ button { font: inherit; }
   var sw = null;
   pane.addEventListener('touchstart', function (e) {
     var h = (location.hash || '#home').slice(1) || 'home';
-    if (tabList().indexOf(h) < 0 || e.touches.length !== 1 || (e.target.closest && e.target.closest('.car-track, .tbl-wrap, input, textarea, select, .tchips'))) { sw = null; return; }
+    if (tabList().indexOf(h) < 0 || e.touches.length !== 1 || (e.target.closest && e.target.closest('.car-track, .tbl-wrap, input, textarea, select, .tchips, .dpick'))) { sw = null; return; }
     sw = { x: e.touches[0].clientX, y: e.touches[0].clientY, h: h };
   }, { passive: true });
   pane.addEventListener('touchend', function (e) {
@@ -1820,9 +1828,10 @@ button { font: inherit; }
   window.__atlasHours = window.__atlasHours || null;
   preview('__atlasHoursSave', function (leader, blocks) { var h = (window.__atlasHours || []).filter(function (x) { return x.leader !== leader; }); h.push({ id: leader, leader: leader, blocks: blocks }); window.__atlasHours = h; window.__atlasTabsChanged(); return Promise.resolve(); });
   preview('__atlasSlotBlock', function (sl, on) { var l = (window.__atlasSlots || []).filter(function (x) { return x.id !== sl.id; }); if (on) l.push({ id: sl.id, leader: sl.leader, date: sl.date, time: sl.time, bookedBy: '', closed: true }); window.__atlasSlots = l; window.__atlasTabsChanged(); return Promise.resolve(); });
-  var BD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], BOOK_DAYS = 14, bookMsg = '';
+  var BD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], BOOK_DAYS = 14, bookMsg = '', bookDay = '';
   function slotId(leader, date, tm) { return (leader + '_' + date + '_' + tm).replace(/[^A-Za-z0-9_-]/g, ''); }
-  function hoursOf(leader) { var x = (window.__atlasHours || []).filter(function (h) { return h.leader === leader; })[0]; return (x && x.blocks) || []; }
+  var OPEN_HOURS = BD.map(function (d) { return { d: d, a: 0, b: 16 }; }); // every day, 9 AM to 5 PM
+  function hoursOf(leader) { return OPEN_HOURS; }
   function slotDocs() { var m = {}; (window.__atlasSlots || []).forEach(function (x) { m[x.id] = x; }); return m; }
   // every bookable time in the next two weeks, plus blocked ones (for leaders)
   function openTimes() {
@@ -1850,22 +1859,18 @@ button { font: inherit; }
     if (!bookFor) bookFor = myLeaderName() || LEADERS[0];
     if (!bookFilter || bookFilter === 'All' && !lead && !bookView.done) { var ml = S.fields['goal-leader']; if (LEADERS.indexOf(ml) >= 0) bookFilter = ml; }
     bookView.done = true;
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Calendar</span><h1>Meet with a leader</h1><p>' + (lead ? 'Set your weekly hours once and they open every week. Reps tap a time to book it.' : 'Tap an open time and it’s yours. Then add it to your calendar so you get a reminder.') + '</p></div>' +
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Calendar</span><h1>Meet with a leader</h1><p>' + (lead ? 'Reinhardt, Qaiden and Simon are open every day, 9 AM to 5 PM. Reps tap a time to book it. Tap a time twice to block it if you can’t make it.' : 'Pick a day, then tap an open time and it’s yours. Add it to your calendar so you get a reminder.') + '</p></div>' +
       (lead ? '<section class="ann-new hrs" id="hrsBox"></section>' : '') + '<div id="bookOut"></div></div>';
     renderBook();
   }
   function hoursHTML() {
-    var times = function (from, sel) { var o = ''; for (var q = from; q <= from + 23; q++) o += '<option value="' + q + '"' + (q === sel ? ' selected' : '') + '>' + slotLabel(q) + '</option>'; return o; };
-    var bl = hoursOf(bookFor);
-    return '<b>Weekly hours</b><div class="cal-filter">' + LEADERS.map(function (n) { return '<button type="button" class="pick sm' + (bookFor === n ? ' on' : '') + '" data-slotfor="' + n + '"><i class="sw ' + leaderClass(n) + '"></i>' + n + '</button>'; }).join('') + '</div>' +
-      (bl.length ? '<ul class="hrs-list">' + bl.map(function (b, i) { return '<li><b>' + esc(b.d) + '</b> ' + slotLabel(b.a) + ' to ' + slotLabel(b.b) + ' <button type="button" class="linkbtn" data-hrsdel="' + i + '">Remove</button></li>'; }).join('') + '</ul>' : '<p class="hint">' + esc(bookFor) + ' has no weekly hours yet.</p>') +
-      '<div class="slot-row"><label>Day <select id="hrsDay">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (d) { return '<option>' + d + '</option>'; }).join('') + '</select></label><label>From <select id="hrsFrom">' + times(0, 18) + '</select></label><label>To <select id="hrsTo">' + times(1, 22) + '</select></label><button type="button" class="pick on" data-hrsadd="1">Add hours</button></div>' +
-      '<p class="hint">Every half hour in these windows opens each week, two weeks ahead. Tap an open time below to block just that one.</p><p class="coach-bad" id="hrsMsg" hidden></p>' +
-      '<details class="oneoff"><summary>Add a one-time opening</summary><form id="slotForm"><div class="slot-row"><label>Day <input type="date" id="slotDate" value="' + ymd(new Date()) + '" min="' + ymd(new Date()) + '"></label><label>From <select id="slotFrom">' + times(0, 16) + '</select></label><label>To <select id="slotTo">' + times(0, 20) + '</select></label><button type="submit" class="pick on">Open these times</button></div><p class="coach-bad" id="slotMsg" hidden></p></form></details>';
+    var times = function (sel) { var o = ''; for (var q = 0; q <= 24; q++) o += '<option value="' + q + '"' + (q === sel ? ' selected' : '') + '>' + slotLabel(q) + '</option>'; return o; };
+    return '<details class="oneoff"><summary>Open extra times outside 9 to 5</summary><div class="cal-filter">' + LEADERS.map(function (n) { return '<button type="button" class="pick sm' + (bookFor === n ? ' on' : '') + '" data-slotfor="' + n + '"><i class="sw ' + leaderClass(n) + '"></i>' + n + '</button>'; }).join('') + '</div>' +
+      '<form id="slotForm"><div class="slot-row"><label>Day <input type="date" id="slotDate" value="' + ymd(new Date()) + '" min="' + ymd(new Date()) + '"></label><label>From <select id="slotFrom">' + times(16) + '</select></label><label>To <select id="slotTo">' + times(20) + '</select></label><button type="submit" class="pick on">Open these times</button></div><p class="coach-bad" id="slotMsg" hidden></p></form></details>';
   }
   function renderBook() {
     var out = document.getElementById('bookOut'); if (!out) return;
-    var hb = document.getElementById('hrsBox'), hk = bookFor + JSON.stringify(hoursOf(bookFor)); if (hb && (hb.dataset.k !== hk || !hb.innerHTML)) { hb.innerHTML = hoursHTML(); hb.dataset.k = hk; }
+    var hb = document.getElementById('hrsBox'), hk = bookFor; if (hb && (hb.dataset.k !== hk || !hb.innerHTML)) { hb.innerHTML = hoursHTML(); hb.dataset.k = hk; }
     if (window.__atlasSlots === null || window.__atlasHours === null) { out.innerHTML = '<p class="hint">Loading…</p>'; return; }
     var lead = !!window.__atlasIsCoach, me = myUid(), now = new Date(), myName = myLeaderName();
     var booked = (window.__atlasSlots || []).filter(function (x) { return x.bookedBy && occStart(x.date, x.time) > now; }).sort(function (a, b) { return occStart(a.date, a.time) - occStart(b.date, b.time); });
@@ -1883,8 +1888,10 @@ button { font: inherit; }
     var open = openTimes().filter(function (x) { return (bookFilter === 'All' || x.leader === bookFilter) && (lead || !x.closed); }), days = [], byDay = {};
     open.forEach(function (x) { if (!byDay[x.date]) { byDay[x.date] = []; days.push(x.date); } byDay[x.date].push(x); });
     h += '<h2 class="book-h">Open times</h2>';
-    if (!days.length) h += '<p class="hint">' + (lead ? 'No open times yet. Add weekly hours above.' : 'No open times right now. Check back soon.') + '</p>';
-    days.forEach(function (k) {
+    if (!days.length) h += '<p class="hint">No open times right now. Check back soon.</p>';
+    if (days.indexOf(bookDay) < 0) bookDay = days[0];
+    if (days.length) h += '<div class="dpick">' + days.map(function (k) { var d = parseYmd(k); return '<button type="button" class="dbtn' + (k === bookDay ? ' on' : '') + '" data-bday="' + k + '"><small>' + (k === ymd(new Date()) ? 'Today' : BD[d.getDay()]) + '</small><b>' + d.getDate() + '</b></button>'; }).join('') + '</div>';
+    days.filter(function (k) { return k === bookDay; }).forEach(function (k) {
       h += '<section class="tday"><h3>' + esc(dayLong(k)) + '</h3><div class="tchips">' + byDay[k].map(function (x) {
         var ask = bookAsk === x.id;
         return '<button type="button" class="tchip' + (x.closed ? ' closed' : '') + (ask ? ' ask' : '') + '" data-take="' + esc(x.id) + '" data-l="' + esc(x.leader) + '" data-d="' + x.date + '" data-t="' + esc(x.time) + '"><i class="sw ' + leaderClass(x.leader) + '"></i>' +
@@ -1899,7 +1906,8 @@ button { font: inherit; }
     var bf = t.closest('[data-bookf]'), tk = t.closest('[data-take]'), bc = t.closest('[data-bcancel]'), bm = t.closest('[data-bmove]'), sf = t.closest('[data-slotfor]'), ha = t.closest('[data-hrsadd]'), hd = t.closest('[data-hrsdel]');
     var lead = !!window.__atlasIsCoach;
     if (bf) { bookFilter = bf.dataset.bookf; renderBook(); }
-    if (sf) { bookFor = sf.dataset.slotfor; var hb = document.getElementById('hrsBox'); if (hb) hb.innerHTML = hoursHTML(); }
+    var bd = t.closest('[data-bday]'); if (bd) { bookDay = bd.dataset.bday; bookAsk = ''; renderBook(); }
+    if (sf) { bookFor = sf.dataset.slotfor; var sb = document.querySelectorAll('[data-slotfor]'); for (var z = 0; z < sb.length; z++) sb[z].classList.toggle('on', sb[z] === sf); }
     if (ha) {
       var dd = document.getElementById('hrsDay').value, a = +document.getElementById('hrsFrom').value, b = +document.getElementById('hrsTo').value, m = document.getElementById('hrsMsg');
       if (b <= a) { m.hidden = false; m.textContent = 'Pick a "to" time after the "from" time.'; return; }
@@ -2074,10 +2082,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796193293"></script>
+<script src="firebase-config.js?v=1796194095"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796193293"></script>
+<script src="sync.js?v=1796194095"></script>
 </body>
 </html>
