@@ -830,25 +830,43 @@ button { font: inherit; }
     { id: 'rp5', name: '5 roleplays', how: 'Log 5 roleplays.', shape: 'square', th: 'cream', t1: '5', t2: 'ROLEPLAYS' },
     { id: 'rp25', name: '25 roleplays', how: 'Log 25 roleplays.', shape: 'circle', th: 'black', t1: '25', t2: 'ROLEPLAYS' },
     { id: 'rp50', name: '50 roleplays', how: 'Log 50 roleplays.', shape: 'hex', th: 'green', t1: '50', t2: 'ROLEPLAYS' },
-    { id: 'rc1', rc: 1, icon: 'shirt', name: 'Atlas shirt', how: 'Recruit 1 rep who joins the team (shirt or gift card). A coach checks it off to unlock it.', shape: 'circle', th: 'cream', t2: '1 RECRUIT' },
-    { id: 'rc2', rc: 2, icon: 'shoe', name: 'Dunks', how: 'Recruit 2 reps who join the team. A coach checks it off to unlock it.', shape: 'hex', th: 'wine', t2: '2 RECRUITS' },
-    { id: 'rc3', rc: 3, icon: 'watch', name: 'AirPods or Apple Watch', how: 'Recruit 3 reps who join the team. A coach checks it off to unlock it.', shape: 'circle', th: 'black', t2: '3 RECRUITS' },
-    { id: 'rc4', rc: 4, icon: 'vr', name: 'Meta Quest or JBL', how: 'Recruit 4 reps who join the team. A coach checks it off to unlock it.', shape: 'square', th: 'green', t2: '4 RECRUITS' },
-    { id: 'rc5', rc: 5, icon: 'tablet', name: 'iPad or Segway', how: 'Recruit 5 reps who join the team. A coach checks it off to unlock it.', shape: 'shield', th: 'gold', t2: '5 RECRUITS' }
+    { id: 'rc1', rc: 1, icon: 'shirt', name: 'GRNX shirt', how: 'Recruit 1 rep who joins the team. Prize: an Atlas shirt or a gift card. A coach checks it off to unlock it.', shape: 'circle', th: 'cream', t2: '1 RECRUIT' },
+    { id: 'rc2', rc: 2, icon: 'shoe', name: 'Dunks', how: 'Recruit 2 reps who join the team. Prize: Dunks. A coach checks it off to unlock it.', shape: 'hex', th: 'wine', t2: '2 RECRUITS' },
+    { id: 'rc3', rc: 3, icon: 'watch', name: 'Apple Watch', how: 'Recruit 3 reps who join the team. Prize: AirPods or an Apple Watch. A coach checks it off to unlock it.', shape: 'circle', th: 'black', t2: '3 RECRUITS' },
+    { id: 'rc4', rc: 4, icon: 'vr', name: 'Oculus', how: 'Recruit 4 reps who join the team. Prize: a Meta Quest or a JBL speaker. A coach checks it off to unlock it.', shape: 'square', th: 'green', t2: '4 RECRUITS' },
+    { id: 'rc5', rc: 5, icon: 'segway', name: 'Segway', how: 'Recruit 5 reps who join the team. Prize: an iPad or a Segway. A coach checks it off to unlock it.', shape: 'shield', th: 'gold', t2: '5 RECRUITS' }
   ];
-  var CH_ICON = {
-    shirt: '<path d="M33 24 L42 19 Q50 27 58 19 L67 24 L78 35 L70 43 L65 39 V70 H35 V39 L30 43 L22 35 Z" fill="#141012" stroke="#000" stroke-width="1"/><path d="M42 19 Q50 27 58 19" fill="none" stroke="#3a3034" stroke-width="2"/>' +
-      '<text x="50" y="45" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="7.5" letter-spacing="1.6" fill="#F4EBDD">ATLAS</text><text x="50" y="53" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="4.6" letter-spacing=".8" fill="#F4EBDD">GRNX</text>',
-    shoe: '<path d="M14 60 L17 44 Q18 39 24 39 L33 39 Q37 47 48 48 L70 51 Q84 53 86 60 Z" fill="#F7F4EE" stroke="#111" stroke-width="1.4"/>' +
-      '<path d="M17 44 Q18 39 24 39 L33 39 Q35 44 40 46 L30 53 L16 52 Z" fill="#141012"/><path d="M62 50 L70 51 Q84 53 86 60 L66 60 Q64 54 62 50 Z" fill="#141012"/><path d="M40 47 L52 49 L46 56 L34 55 Z" fill="#141012"/>' +
-      '<path d="M36 44 L46 42 M39 47 L49 45 M42 49 L52 47" stroke="#C9C2B6" stroke-width="1.6" stroke-linecap="round"/><path d="M12 60 H88 Q89 67 83 68 H17 Q11 67 12 60 Z" fill="#fff" stroke="#111" stroke-width="1.4"/><path d="M14 64 H86" stroke="#d8d2c8" stroke-width="1"/>',
-    watch: '<rect x="38" y="12" width="24" height="16" rx="5" fill="#2a2a2e"/><rect x="38" y="62" width="24" height="16" rx="5" fill="#2a2a2e"/><rect x="31" y="24" width="38" height="42" rx="10" fill="#3b3b40" stroke="#111" stroke-width="1.2"/><rect x="35" y="28" width="30" height="34" rx="7" fill="#000"/>' +
-      '<circle cx="50" cy="45" r="11" fill="none" stroke="#FF3B5C" stroke-width="3"/><circle cx="50" cy="45" r="7.2" fill="none" stroke="#9BFF3B" stroke-width="3"/><circle cx="50" cy="45" r="3.6" fill="none" stroke="#3BE3FF" stroke-width="2.6"/><rect x="69" y="36" width="3" height="8" rx="1.5" fill="#55555b"/>',
-    vr: '<path d="M18 40 Q14 40 14 46 V50 Q14 56 18 56" fill="none" stroke="#e9e9ee" stroke-width="4"/><path d="M82 40 Q86 40 86 46 V50 Q86 56 82 56" fill="none" stroke="#e9e9ee" stroke-width="4"/>' +
-      '<rect x="20" y="31" width="60" height="32" rx="14" fill="#F5F5F7" stroke="#bfbfc6" stroke-width="1.2"/><rect x="25" y="36" width="50" height="20" rx="9" fill="#e6e6ea"/><circle cx="40" cy="46" r="2.6" fill="#9a9aa3"/><circle cx="60" cy="46" r="2.6" fill="#9a9aa3"/><path d="M45 60 Q50 55 55 60" fill="none" stroke="#bfbfc6" stroke-width="2"/>',
-    tablet: '<rect x="26" y="16" width="48" height="60" rx="6" fill="#26262b" stroke="#111" stroke-width="1.2"/><rect x="29.5" y="19.5" width="41" height="53" rx="3" fill="#1b2a7a"/>' +
-      '<path d="M29.5 50 Q45 34 70.5 40 V58 Q50 48 29.5 64 Z" fill="#4f7bff"/><path d="M29.5 34 Q48 24 70.5 28 V36 Q50 30 29.5 44 Z" fill="#8ab4ff" opacity=".85"/><path d="M40 72.5 Q55 58 70.5 60 V72.5 Z" fill="#b38cff" opacity=".9"/><circle cx="31.5" cy="21.5" r="1" fill="#555"/>'
-  };
+  // Reward charms are the prize itself (original drawings, no brand logos). back: true draws the back side.
+  function chIcon(k, back) {
+    if (k === 'shirt') return '<path d="M30 14 L41 9 Q50 19 59 9 L70 14 L93 31 L82 46 L74 40 V93 H26 V40 L18 46 L7 31 Z" fill="#151113" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '<path d="M41 9 Q50 19 59 9" fill="none" stroke="#2d2529" stroke-width="3"/><path d="M26 40 L18 46 M74 40 L82 46" stroke="#2d2529" stroke-width="1.5"/><path d="M34 86 Q40 80 38 72 M66 84 Q60 78 63 70" fill="none" stroke="#231c1f" stroke-width="1.4"/>' +
+      (back ? '' : '<text x="50" y="58" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="18" letter-spacing="1.5" fill="#F4EBDD">GRNX</text><text x="50" y="35" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="5.5" letter-spacing="2" fill="#F4EBDD" opacity=".85">ATLAS</text>');
+    if (k === 'shoe') {
+      var one = function (dark) { var w = dark ? '#E4DED4' : '#FAF7F1', b = dark ? '#0c0a0b' : '#141012';
+        return '<path d="M8 66 L11 44 Q12 36 20 36 L32 36 Q37 48 51 49 L72 53 Q89 56 91 66 Z" fill="' + w + '" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/>' +
+          '<path d="M11 44 Q12 36 20 36 L32 36 Q34 42 39 45 L27 56 L9 55 Z" fill="' + b + '"/><path d="M67 52 L72 53 Q89 56 91 66 L70 66 Q68 58 64 52 Z" fill="' + b + '"/><path d="M39 46 L55 50 L47 60 L31 58 Z" fill="' + b + '"/>' +
+          '<path d="M35 42 L46 40 M38 45 L49 43 M41 48 L52 46" stroke="#cfc8bc" stroke-width="1.8" stroke-linecap="round"/><path d="M20 36 Q24 31 30 33" fill="none" stroke="#111" stroke-width="1.4"/>' +
+          '<path d="M6 66 H93 Q95 75 87 77 H13 Q4 75 6 66 Z" fill="#fff" stroke="#111" stroke-width="1.4"/><path d="M8 71 H92" stroke="#ddd6cb" stroke-width="1.2"/>'; };
+      return '<g transform="translate(12 -8) scale(.86)">' + one(true) + '</g><g transform="translate(-3 16) scale(.9)">' + one(false) + '</g>';
+    }
+    if (k === 'watch') return '<path d="M34 2 H66 L63 22 H37 Z" fill="#232327"/><path d="M37 78 H63 L66 98 H34 Z" fill="#232327"/><path d="M38 6 H62 M38 12 H62 M38 88 H62 M38 94 H62" stroke="#2e2e33" stroke-width="1"/>' +
+      '<rect x="22" y="18" width="56" height="64" rx="15" fill="#3a3a40" stroke="#111" stroke-width="1.4"/><rect x="77" y="36" width="5" height="13" rx="2.5" fill="#55555c"/><rect x="77.5" y="54" width="3" height="10" rx="1.5" fill="#4a4a50"/>' +
+      (back ? '<circle cx="50" cy="50" r="17" fill="#2b2b30" stroke="#444" stroke-width="1.5"/><circle cx="50" cy="50" r="9" fill="#1c1c20"/>' :
+        '<rect x="27" y="23" width="46" height="54" rx="11" fill="#000"/><text x="50" y="35" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="600" font-size="7" fill="#fff">10:09</text>' +
+        '<circle cx="50" cy="56" r="13" fill="none" stroke="#FF2D55" stroke-width="4"/><circle cx="50" cy="56" r="8.3" fill="none" stroke="#A6FF00" stroke-width="4"/><circle cx="50" cy="56" r="3.8" fill="none" stroke="#00E5FF" stroke-width="3.2"/>');
+    if (k === 'vr') return '<path d="M12 44 Q12 16 50 14 Q88 16 88 44" fill="none" stroke="#d6d6dc" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M9 50 H3 M91 50 H97" stroke="#d6d6dc" stroke-width="7" stroke-linecap="round"/>' +
+      '<rect x="8" y="30" width="84" height="44" rx="20" fill="#F6F6F8" stroke="#b5b5bd" stroke-width="1.5"/><rect x="13" y="35" width="74" height="34" rx="16" fill="' + (back ? '#3a3a40' : '#ececf0') + '"/>' +
+      (back ? '<ellipse cx="34" cy="52" rx="10" ry="9" fill="#1d1d22"/><ellipse cx="66" cy="52" rx="10" ry="9" fill="#1d1d22"/>' : '<circle cx="21" cy="42" r="2.4" fill="#8a8a94"/><circle cx="79" cy="42" r="2.4" fill="#8a8a94"/><circle cx="21" cy="62" r="2.4" fill="#8a8a94"/><circle cx="79" cy="62" r="2.4" fill="#8a8a94"/><path d="M30 37 Q50 33 70 37" fill="none" stroke="#fff" stroke-width="2" opacity=".9"/>') +
+      '<path d="M41 74 Q50 63 59 74 Z" fill="#cfcfd6"/>';
+    if (k === 'segway') return '<rect x="34" y="7" width="32" height="10" rx="5" fill="#1b1b1d"/><rect x="30" y="8" width="6" height="8" rx="3" fill="#2f2f33"/><rect x="64" y="8" width="6" height="8" rx="3" fill="#2f2f33"/>' +
+      '<rect x="46" y="15" width="8" height="54" rx="3" fill="#2a2a2d"/><rect x="47.5" y="20" width="2" height="44" fill="#3d3d42"/>' +
+      '<rect x="5" y="50" width="24" height="46" rx="11" fill="#141414"/><rect x="71" y="50" width="24" height="46" rx="11" fill="#141414"/>' +
+      '<rect x="10" y="58" width="14" height="30" rx="7" fill="none" stroke="#D3262E" stroke-width="2.6"/><rect x="76" y="58" width="14" height="30" rx="7" fill="none" stroke="#D3262E" stroke-width="2.6"/>' +
+      '<rect x="27" y="66" width="46" height="16" rx="5" fill="#222225"/><rect x="30" y="63" width="17" height="5" rx="2.5" fill="#3a3a3f"/><rect x="53" y="63" width="17" height="5" rx="2.5" fill="#3a3a3f"/>' +
+      '<rect x="31" y="77" width="38" height="2.4" rx="1.2" fill="#D3262E"/>';
+    return '';
+  }
   function charmShape(shape, k) { // k = inset (0 = full size)
     var a = 3 + k, b = 97 - k;
     if (shape === 'circle') return '<circle cx="50" cy="50" r="' + (47 - k) + '"/>';
@@ -859,10 +877,11 @@ button { font: inherit; }
   function starPath(cx, cy, r) { var pts = []; for (var i = 0; i < 10; i++) { var t = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * .45 : r; pts.push((cx + rr * Math.cos(t)).toFixed(1) + ',' + (cy + rr * Math.sin(t)).toFixed(1)); } return '<polygon points="' + pts.join(' ') + '"/>'; }
   function charmSVG(c, mode) { // mode: '' face, 'back', 'edge'
     var T = CH_TH[c.th], h = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+    if (c.icon) return h + chIcon(c.icon, mode === 'back' || mode === 'edge') + '</svg>';
     if (mode === 'edge') return h + '<g fill="' + T[2] + '">' + charmShape(c.shape, 0) + '</g></svg>';
     h += '<g fill="' + T[0] + '">' + charmShape(c.shape, 0) + '</g><g fill="none" stroke="' + T[3] + '" stroke-width="2.2" opacity=".75">' + charmShape(c.shape, 6) + '</g>';
     var F = "font-family=\"Anton, 'Arial Narrow', Impact, sans-serif\"";
-    if (c.icon && mode !== 'back') return h + '<g transform="translate(50 41) scale(.66) translate(-50 -44)">' + CH_ICON[c.icon] + '</g><text x="50" y="' + (c.shape === 'shield' ? 75 : 77) + '" text-anchor="middle" ' + F + ' font-size="8" letter-spacing="1" fill="' + T[1] + '">' + esc(c.t2) + '</text></svg>';
+    if (false) return h + '<text x="50" y="' + (c.shape === 'shield' ? 75 : 77) + '" text-anchor="middle" ' + F + ' font-size="8" letter-spacing="1" fill="' + T[1] + '">' + esc(c.t2) + '</text></svg>';
     if (mode === 'back') return h + '<text x="50" y="58" text-anchor="middle" ' + F + ' font-size="19" letter-spacing="3" fill="' + T[1] + '">ATLAS</text></svg>';
     var big = c.stars ? 34 : c.t1.length <= 1 ? 46 : c.t1.length === 2 ? 40 : c.t1.length === 3 ? 33 : 25, y = c.stars ? 64 : 60;
     h += '<text x="50" y="' + y + '" text-anchor="middle" ' + F + ' font-size="' + big + '" fill="' + T[1] + '">' + esc(c.t1) + '</text>';
@@ -892,7 +911,8 @@ button { font: inherit; }
     var c = CHARMS.filter(function (q) { return q.id === id; })[0]; if (!c) return;
     var on = charmEarned(c, charmStats()), old = document.getElementById('c3'); if (old) old.remove();
     var TH = 20, N = 16, layers = '';
-    for (var i = 1; i < N; i++) layers += '<div class="c3-edge" style="transform:translateZ(' + (-TH / 2 + TH * i / N).toFixed(2) + 'px)">' + charmSVG(c, 'edge') + '</div>';
+    if (c.icon) { TH = 26; N = 20; }
+    for (var i = 1; i < N; i++) layers += '<div class="c3-edge" style="transform:translateZ(' + (-TH / 2 + TH * i / N).toFixed(2) + 'px)' + (c.icon ? ';filter:brightness(' + (c.icon === 'vr' || c.icon === 'shoe' ? .62 : .5) + ')' : '') + '">' + charmSVG(c, c.icon ? 'back' : 'edge') + '</div>';
     var d = document.createElement('div'); d.className = 'c3-back'; d.id = 'c3';
     d.innerHTML = '<button type="button" class="c3-x" aria-label="Close" data-c3x="1">×</button><div class="c3-stage" id="c3stage"><div class="c3" id="c3obj" style="' + (on ? '' : 'filter:grayscale(1) brightness(.75)') + '">' +
       '<div style="transform:rotateY(180deg) translateZ(' + TH / 2 + 'px)">' + charmSVG(c, 'back') + '</div>' + layers +
@@ -900,7 +920,7 @@ button { font: inherit; }
       '<p class="c3-hint">Drag to spin</p><div class="c3-info"><b>' + esc(c.name) + '</b><p>' + (on ? 'Unlocked: ' : 'How to earn: ') + esc(c.how) + '</p><span class="c3-tag">' + (on ? '✓ In your collection' : 'Locked') + '</span></div>';
     document.body.appendChild(d);
     var obj = document.getElementById('c3obj'), shine = document.getElementById('c3shine'), stage = document.getElementById('c3stage');
-    shine.innerHTML = '<svg viewBox="0 0 100 100"><defs><linearGradient id="c3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop id="c3s" offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g fill="url(#c3g)">' + charmShape(c.shape, 0) + '</g></svg>';
+    shine.innerHTML = '<svg viewBox="0 0 100 100"><defs><linearGradient id="c3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop id="c3s" offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g fill="url(#c3g)">' + (c.icon ? '' : charmShape(c.shape, 0)) + '</g></svg>';
     var stop = document.getElementById('c3s'), rx = 75, ry = -540, vx = 0, vy = 0, drag = null, t0 = performance.now(), intro = true, alive = true;
     function frame(t) {
       if (!alive || !document.getElementById('c3')) return;
@@ -1977,10 +1997,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796185422"></script>
+<script src="firebase-config.js?v=1796186042"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796185422"></script>
+<script src="sync.js?v=1796186042"></script>
 </body>
 </html>
