@@ -410,6 +410,18 @@ button { font: inherit; }
 .rw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
 .swag.rw-card img { aspect-ratio: auto; height: auto; object-fit: contain; background: #0b0b0b; }
 .rw-n { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--btn); }
+.inc-f { margin-bottom: 6px; }
+.inc-sec { margin: 18px 0 26px; }
+.inc-sec .swag-grid { margin-top: 14px; }
+.perk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.perk { display: flex; align-items: center; gap: 12px; border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; background: var(--bg); }
+.perk svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 10px; background: var(--blush); fill: none; stroke: var(--wine); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; box-sizing: content-box; }
+.perk b { display: block; font-size: .98rem; }
+.perk small { color: var(--mauve); font-size: .85rem; }
+.inc-charms { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; color: var(--wine); text-decoration: none; background: var(--bg); }
+.inc-row { display: flex; gap: 6px; }
+.inc-row svg { width: 40px; height: 40px; }
+.inc-row .locked svg { filter: grayscale(1); opacity: .3; }
 .swag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 @media (max-width: 880px) { .picker { display: none !important; } }
 .swag { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
@@ -933,7 +945,7 @@ button { font: inherit; }
     var x = charmStats(), n = CHARMS.filter(function (c) { return charmEarned(c, x); }).length;
     function btn(c) { var on = charmEarned(c, x); return '<button type="button" class="charm-btn' + (on ? '' : ' locked') + '" data-charm="' + c.id + '" aria-label="' + esc(c.name + (on ? ', earned' : ', locked')) + '">' + charmSVG(c) + '<span>' + esc(c.name) + '</span></button>'; }
     return '<section class="charms" id="charmBox"><div class="charms-head"><div><span class="eyebrow">Collection</span><h2>Your charms</h2></div><small>' + n + ' of ' + CHARMS.length + ' earned</small></div><div class="charm-grid">' +
-      CHARMS.filter(function (c) { return !c.rc; }).map(btn).join('') + '</div><h3 class="charm-sub">Recruit rewards <a href="#swag">See the prizes →</a></h3><div class="charm-grid">' + CHARMS.filter(function (c) { return c.rc; }).map(btn).join('') + '</div></section>';
+      CHARMS.filter(function (c) { return !c.rc; }).map(btn).join('') + '</div><h3 class="charm-sub">Recruit rewards <a href="#swag">See all incentives →</a></h3><div class="charm-grid">' + CHARMS.filter(function (c) { return c.rc; }).map(btn).join('') + '</div></section>';
   }
   // 3D viewer: a stack of thin slices makes the thickness; drag to spin it, it settles face-forward.
   function openCharm(id) {
@@ -1037,13 +1049,13 @@ button { font: inherit; }
   var sideNav = document.getElementById('sideNav'), sel = document.getElementById('lessonSelect'), pane = document.getElementById('pane');
   function renderChrome(cur) {
     var nn = newsUnread();
-    var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + link({ id: 'news' }, 'Announcements', nn ? nn + ' new' : '', cur) + link({ id: 'swag' }, 'Swag', 'What you can win', cur) + link({ id: 'book' }, 'Calendar', 'Book a meeting with a leader', cur) + link({ id: 'board' }, 'Leaderboard', 'Progress and stars', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
+    var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + link({ id: 'news' }, 'Announcements', nn ? nn + ' new' : '', cur) + link({ id: 'swag' }, 'Incentives', 'Rewards and perks', cur) + link({ id: 'book' }, 'Calendar', 'Book a meeting with a leader', cur) + link({ id: 'board' }, 'Leaderboard', 'Progress and stars', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
     h += '<div class="group">Trainings</div>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { h += link(l, l.short, '', cur); });
     h += '<div class="group">Study</div>' + link({ id: 'pitch' }, 'The pitch', 'Study and practice', cur);
     if (window.__atlasIsCoach) h += '<div class="group">Coach</div>' + link({ id: 'coach' }, 'Team progress', 'Everyone, live', cur) + link({ id: 'meetings' }, 'Meetings calendar', 'Every rep\u2019s weekly meeting', cur) + link({ id: 'videos' }, 'Videos', 'Every video submitted', cur);
     sideNav.innerHTML = h;
-    var o = '<option value="home">Course overview</option><option value="news">Announcements' + (nn ? ' (' + nn + ' new)' : '') + '</option><option value="swag">Swag</option><option value="book">Calendar</option><option value="board">Leaderboard</option><option value="onboarding">Onboarding 1: Your goals</option><option value="setup">Onboarding 2: Get set up</option>';
+    var o = '<option value="home">Course overview</option><option value="news">Announcements' + (nn ? ' (' + nn + ' new)' : '') + '</option><option value="swag">Incentives</option><option value="book">Calendar</option><option value="board">Leaderboard</option><option value="onboarding">Onboarding 1: Your goals</option><option value="setup">Onboarding 2: Get set up</option>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { o += '<option value="' + l.id + '">Training ' + l.n + ': ' + esc(l.short) + '</option>'; });
     o += '<option value="pitch">The pitch</option>' + (window.__atlasIsCoach ? '<option value="coach">Coach: team progress</option><option value="meetings">Coach: meetings calendar</option><option value="videos">Coach: videos</option>' : '');
     sel.innerHTML = o; sel.value = cur.indexOf('pitch') === 0 ? 'pitch' : cur;
@@ -1729,7 +1741,7 @@ button { font: inherit; }
     board: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4M8 21h8M9.5 17h5"/>',
     videos: '<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-3v10l-4-3"/>'
   };
-  var TAB_NAME = { swag: 'Swag', book: 'Calendar', home: 'Home', board: 'Leaderboard', videos: 'Videos' };
+  var TAB_NAME = { swag: 'Incentives', book: 'Calendar', home: 'Home', board: 'Leaderboard', videos: 'Videos' };
   function tabList() { return ['swag', 'book', 'home', 'board'].concat(window.__atlasIsCoach ? ['videos'] : []); }
   function tabOf(h) { return { swag: 'swag', book: 'book', board: 'board', videos: 'videos' }[h] || (h === 'coach' || h === 'meetings' ? '' : 'home'); }
   var tabBar = document.createElement('nav'); tabBar.className = 'tabbar'; tabBar.setAttribute('aria-label', 'Main tabs'); document.body.appendChild(tabBar);
@@ -1761,14 +1773,19 @@ button { font: inherit; }
   window.__atlasSwag = window.__atlasSwag || null;
   preview('__atlasSwagAdd', function (it) { window.__atlasSwag = (window.__atlasSwag || []).concat([Object.assign({ id: 's' + Date.now(), at: Date.now() }, it)]); window.__atlasTabsChanged(); return Promise.resolve(); });
   preview('__atlasSwagDelete', function (id) { window.__atlasSwag = (window.__atlasSwag || []).filter(function (x) { return x.id !== id; }); window.__atlasTabsChanged(); return Promise.resolve(); });
-  var swagImg = '', swagDel = '';
+  var swagImg = '', swagDel = '', swagCat = 'other';
+  pane.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('[data-swagcat]'); if (c) { swagCat = c.dataset.swagcat; var b = document.querySelectorAll('[data-swagcat]'); for (var i = 0; i < b.length; i++) b[i].classList.toggle('on', b[i] === c); }
+    var f = e.target.closest && e.target.closest('[data-incf]'); if (f) { incFilter = f.dataset.incf; renderSwag(); }
+  });
   function swagView() {
     var lead = !!window.__atlasIsCoach;
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Swag</span><h1>Win Atlas swag</h1><p>Everything you can earn, and exactly how to earn it.</p></div>' +
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Incentives</span><h1>What you can earn</h1><p>Recruiting rewards, training incentives, and the perks you get just for signing on.</p></div>' +
       (lead ? '<form class="ann-new" id="swagForm"><label class="pick sm ann-file">＋ Add picture<input type="file" accept="image/*" id="swagFile" hidden></label><div id="swagPrev" class="ann-prev"></div>' +
-        '<input type="text" id="swagName" maxlength="80" placeholder="Item name, e.g. Atlas hoodie" aria-label="Item name">' +
+        '<b>Add an incentive</b><div class="cal-filter" id="swagCat">' + [['recruiting', 'Recruiting'], ['training', 'Training'], ['other', 'Other']].map(function (c) { return '<button type="button" class="pick sm' + (swagCat === c[0] ? ' on' : '') + '" data-swagcat="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>' +
+        '<input type="text" id="swagName" maxlength="80" placeholder="Name, e.g. Atlas hoodie" aria-label="Incentive name">' +
         '<textarea id="swagHow" rows="2" maxlength="600" placeholder="How to win it, e.g. Finish onboarding in your first week" aria-label="How to win it"></textarea>' +
-        '<div class="ann-row"><span class="hint">Only leaders see this box.</span><button type="submit" class="pick on">Add item</button></div><p class="coach-bad" id="swagMsg" hidden></p></form>' : '') +
+        '<div class="ann-row"><span class="hint">Only leaders see this box.</span><button type="submit" class="pick on">Add incentive</button></div><p class="coach-bad" id="swagMsg" hidden></p></form>' : '') +
       '<div id="swagOut"></div></div>';
     renderSwag();
   }
@@ -1780,8 +1797,52 @@ button { font: inherit; }
     { n: 4, name: 'Meta Quest or JBL speaker', how: 'Recruit 4 reps who join the team. Pick a Meta Quest or a JBL speaker.' },
     { n: 5, name: 'iPad or Segway', how: 'Recruit 5 reps who join the team. Pick an iPad or a Segway.' }
   ];
+  // Perks reps get just for signing on with Greenix (Reinhardt, Dec 2)
+  var PI = { // simple line icons, 24x24
+    ski: '<path d="M3 20 10 8l3 5 2-3 6 10z"/><path d="M8.5 10.5 10 12l1.5-1.5"/>',
+    sauna: '<path d="M4 20h16M6 20v-6h12v6"/><path d="M9 10c-1-1.5 1-2.5 0-4M12 10c-1-1.5 1-2.5 0-4M15 10c-1-1.5 1-2.5 0-4"/>',
+    tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+    paddle: '<ellipse cx="10" cy="9" rx="6" ry="6.5"/><path d="M14 14l6 6"/><circle cx="19" cy="5" r="1.6"/>',
+    pool: '<path d="M2 17c2 0 2-1.5 4-1.5S8 17 10 17s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 21c2 0 2-1.5 4-1.5S8 21 10 21s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 8h8M8 11h8"/>',
+    pong: '<circle cx="9" cy="10" r="6"/><path d="M13.5 14.5 18 19"/><circle cx="19" cy="6" r="1.8"/>',
+    golf: '<path d="M8 21V3l9 4-9 4"/><path d="M4 21h12"/>',
+    snack: '<path d="M7 3h10l-1 18H8z"/><path d="M7 7h10M9.5 11h.01M14 13h.01M11 16h.01"/>',
+    drink: '<path d="M6 4h12l-1.5 17h-9z"/><path d="M6.5 9h11M12 4l2-2"/>',
+    ball: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.5 5.5c3 3 3 10 0 13M18.5 5.5c-3 3-3 10 0 13"/>'
+  };
+  var PERKS = [
+    ['ski', 'Sundance ski passes', 'Reserve a pass and hit the slopes.'],
+    ['sauna', 'Löyly sauna and cold plunge', 'Full access.'],
+    ['tag', 'Bucked Up discount', 'Save on Bucked Up.'],
+    ['paddle', 'Pickleball courts', ''],
+    ['pool', 'Pool', ''],
+    ['pong', 'Ping-pong', ''],
+    ['golf', 'Golf simulator', ''],
+    ['snack', 'Snacks', ''],
+    ['drink', 'Drink fountain', ''],
+    ['ball', 'Indoor and outdoor basketball', '']
+  ];
+  function perksHTML() {
+    return '<section class="inc-sec" id="inc-perks"><div class="rw-head"><span class="eyebrow">Just for signing on</span><h2>Greenix perks</h2><p>Yours the day you sign on with Greenix.</p></div><div class="perk-grid">' +
+      PERKS.map(function (k) { return '<div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true">' + PI[k[0]] + '</svg><div><b>' + esc(k[1]) + '</b>' + (k[2] ? '<small>' + esc(k[2]) + '</small>' : '') + '</div></div>'; }).join('') + '</div></section>';
+  }
+  function trainingIncHTML(items) {
+    var x = charmStats(), course = CHARMS.filter(function (c) { return !c.rc; }), n = course.filter(function (c) { return charmEarned(c, x); }).length;
+    return '<section class="inc-sec" id="inc-training"><div class="rw-head"><span class="eyebrow">Training incentives</span><h2>Earn as you learn</h2><p>Every training, star and roleplay unlocks a charm. You have ' + n + ' of ' + course.length + '.</p></div>' +
+      '<a class="inc-charms" href="#home" data-charmgo="1"><span class="inc-row">' + course.slice(0, 6).map(function (c) { return '<span class="' + (charmEarned(c, x) ? '' : 'locked') + '">' + charmSVG(c) + '</span>'; }).join('') + '</span><b>See your charms →</b></a>' +
+      (items.length ? itemsHTML(items) : '') + '</section>';
+  }
+  function itemsHTML(list) {
+    var lead = !!window.__atlasIsCoach;
+    return '<div class="swag-grid">' + list.map(function (s) {
+      return '<article class="swag">' + (s.img ? '<img src="' + esc(s.img) + '" alt="" loading="lazy">' : '<div class="swag-ph"><svg viewBox="0 0 24 24" aria-hidden="true">' + TAB_IC.swag + '</svg></div>') +
+        '<div class="swag-b"><h3>' + esc(s.name || 'Incentive') + '</h3>' + (s.how ? '<p><b>How to win:</b> ' + esc(s.how).replace(/\n/g, '<br>') + '</p>' : '') +
+        (lead ? '<button type="button" class="linkbtn" data-swag-del="' + esc(s.id) + '">' + (swagDel === s.id ? 'Tap again to delete' : 'Delete') + '</button>' : '') + '</div></article>';
+    }).join('') + '</div>';
+  }
+  var incFilter = 'all';
   function rewardsHTML() {
-    return '<section class="rw"><div class="rw-head"><span class="eyebrow">Build the team</span><h2>Pick your reward</h2><p>Recruit top talent. Earn your pick. You earn each reward as you go, up to 5 recruits and 5 rewards.</p></div><div class="rw-grid">' +
+    return '<section class="rw inc-sec" id="inc-recruiting"><div class="rw-head"><span class="eyebrow">Recruiting incentives</span><h2>Build the team, pick your reward</h2><p>Recruit top talent. Earn your pick. You earn each reward as you go, up to 5 recruits and 5 rewards.</p></div><div class="rw-grid">' +
       REWARDS.map(function (r) {
         return '<article class="swag rw-card"><img src="img/swag-' + r.n + '.jpg?v=1" alt="' + esc(r.name) + '" loading="lazy"><div class="swag-b"><span class="rw-n">' + r.n + ' recruit' + (r.n === 1 ? '' : 's') + ((window.__atlasMyAwards || {})['r' + r.n] ? '<span class="rw-earned">✓ Earned</span>' : '') + '</span><h3>' + esc(r.name) + '</h3><p><b>How to win:</b> ' + esc(r.how) + '</p><button type="button" class="linkbtn" data-charm="rc' + r.n + '">See the charm</button></div></article>';
       }).join('') + '</div></section>';
@@ -1790,12 +1851,15 @@ button { font: inherit; }
     var out = document.getElementById('swagOut'); if (!out) return;
     var list = (window.__atlasSwag || []).slice().sort(function (a, b) { return a.at - b.at; }), lead = !!window.__atlasIsCoach;
     if (window.__atlasSwag === null) { out.innerHTML = '<p class="hint">Loading…</p>'; return; }
-    if (!list.length) { out.innerHTML = rewardsHTML(); return; }
-    out.innerHTML = rewardsHTML() + '<div class="rw-head"><span class="eyebrow">More swag</span></div><div class="swag-grid">' + list.map(function (s) {
-      return '<article class="swag">' + (s.img ? '<img src="' + esc(s.img) + '" alt="" loading="lazy">' : '<div class="swag-ph"><svg viewBox="0 0 24 24" aria-hidden="true">' + TAB_IC.swag + '</svg></div>') +
-        '<div class="swag-b"><h3>' + esc(s.name || 'Swag') + '</h3>' + (s.how ? '<p><b>How to win:</b> ' + esc(s.how).replace(/\n/g, '<br>') + '</p>' : '') +
-        (lead ? '<button type="button" class="linkbtn" data-swag-del="' + esc(s.id) + '">' + (swagDel === s.id ? 'Tap again to delete' : 'Delete') + '</button>' : '') + '</div></article>';
-    }).join('') + '</div>';
+    var of = function (c) { return list.filter(function (x) { return (x.cat || 'other') === c; }); }, rec = of('recruiting'), trn = of('training'), oth = of('other');
+    var F = [['all', 'All'], ['recruiting', 'Recruiting'], ['training', 'Training'], ['perks', 'Greenix perks']].concat(oth.length ? [['other', 'Other']] : []);
+    var h = '<div class="cal-filter inc-f">' + F.map(function (f) { return '<button type="button" class="pick sm' + (incFilter === f[0] ? ' on' : '') + '" data-incf="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>';
+    var show = function (k) { return incFilter === 'all' || incFilter === k; };
+    if (show('recruiting')) h += rewardsHTML() + (rec.length ? itemsHTML(rec) : '');
+    if (show('training')) h += trainingIncHTML(trn);
+    if (show('perks')) h += perksHTML();
+    if (oth.length && show('other')) h += '<section class="inc-sec" id="inc-other"><div class="rw-head"><span class="eyebrow">Other incentives</span><h2>More to earn</h2></div>' + itemsHTML(oth) + '</section>';
+    out.innerHTML = h;
   }
   pane.addEventListener('change', function (e) {
     if (e.target.id !== 'swagFile' || !e.target.files || !e.target.files[0]) return;
@@ -1807,8 +1871,8 @@ button { font: inherit; }
     var n = document.getElementById('swagName'), hw = document.getElementById('swagHow'), m = document.getElementById('swagMsg'), btn = e.target.querySelector('button[type=submit]');
     if (!n.value.trim()) { m.hidden = false; m.textContent = 'Give the item a name.'; n.focus(); return; }
     btn.disabled = true; m.hidden = true;
-    window.__atlasSwagAdd({ name: n.value.trim(), how: hw.value.trim(), img: swagImg }).then(function () { swagImg = ''; swagView(); })
-      .catch(function () { btn.disabled = false; m.hidden = false; m.textContent = 'Couldn’t save. Only leaders can add swag.'; });
+    window.__atlasSwagAdd({ name: n.value.trim(), how: hw.value.trim(), img: swagImg, cat: swagCat }).then(function () { swagImg = ''; swagView(); })
+      .catch(function () { btn.disabled = false; m.hidden = false; m.textContent = 'Couldn’t save. Only leaders can add incentives.'; });
   });
   pane.addEventListener('click', function (e) {
     var d = e.target.closest && e.target.closest('[data-swag-del]'); if (!d) return;
@@ -2082,10 +2146,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796194095"></script>
+<script src="firebase-config.js?v=1796195022"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796194095"></script>
+<script src="sync.js?v=1796195022"></script>
 </body>
 </html>

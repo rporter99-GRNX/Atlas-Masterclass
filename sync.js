@@ -176,7 +176,7 @@
   window.__atlasNewsUpdate = function (id, patch) { return db.collection('announcements').doc(id).update(patch); };
   window.__atlasNewsDelete = function (id) { return db.collection('announcements').doc(id).delete(); };
   // Swag (leaders add, everyone sees)
-  window.__atlasSwagAdd = function (it) { return db.collection('swag').add({ name: it.name, how: it.how || '', img: it.img || '', at: Date.now(), by: (me && me.email) || '' }); };
+  window.__atlasSwagAdd = function (it) { return db.collection('swag').add({ name: it.name, how: it.how || '', img: it.img || '', cat: it.cat || 'other', at: Date.now(), by: (me && me.email) || '' }); };
   window.__atlasSwagDelete = function (id) { return db.collection('swag').doc(id).delete(); };
   // Book a meeting: leaders open times; a rep can only book an open time for themselves, or cancel their own
   window.__atlasSlotsAdd = function (arr) {
