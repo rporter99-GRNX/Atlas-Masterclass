@@ -1793,7 +1793,7 @@ button { font: inherit; }
   window.__atlasSwag = window.__atlasSwag || null;
   preview('__atlasSwagAdd', function (it) { window.__atlasSwag = (window.__atlasSwag || []).concat([Object.assign({ id: 's' + Date.now(), at: Date.now() }, it)]); window.__atlasTabsChanged(); return Promise.resolve(); });
   preview('__atlasSwagDelete', function (id) { window.__atlasSwag = (window.__atlasSwag || []).filter(function (x) { return x.id !== id; }); window.__atlasTabsChanged(); return Promise.resolve(); });
-  var swagImg = '', swagDel = '', swagCat = 'other';
+  var swagImg = '', swagDel = '', swagCat = 'swag';
   pane.addEventListener('click', function (e) {
     var c = e.target.closest && e.target.closest('[data-swagcat]'); if (c) { swagCat = c.dataset.swagcat; var b = document.querySelectorAll('[data-swagcat]'); for (var i = 0; i < b.length; i++) b[i].classList.toggle('on', b[i] === c); }
     var f = e.target.closest && e.target.closest('[data-incf]'); if (f) { incFilter = f.dataset.incf; renderSwag(); }
@@ -1802,7 +1802,7 @@ button { font: inherit; }
     var lead = !!window.__atlasIsCoach;
     pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Incentives</span><h1>What you can earn</h1><p>Recruiting rewards, training incentives, and the perks you get just for signing on.</p></div>' +
       (lead ? '<form class="ann-new" id="swagForm"><label class="pick sm ann-file">＋ Add picture<input type="file" accept="image/*" id="swagFile" hidden></label><div id="swagPrev" class="ann-prev"></div>' +
-        '<b>Add an incentive</b><div class="cal-filter" id="swagCat">' + [['recruiting', 'Recruiting'], ['training', 'Training'], ['other', 'Other']].map(function (c) { return '<button type="button" class="pick sm' + (swagCat === c[0] ? ' on' : '') + '" data-swagcat="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>' +
+        '<b>Add an incentive</b><div class="cal-filter" id="swagCat">' + [['recruiting', 'Recruiting'], ['training', 'Training'], ['swag', 'Swag'], ['other', 'Other']].map(function (c) { return '<button type="button" class="pick sm' + (swagCat === c[0] ? ' on' : '') + '" data-swagcat="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>' +
         '<input type="text" id="swagName" maxlength="80" placeholder="Name, e.g. Atlas hoodie" aria-label="Incentive name">' +
         '<textarea id="swagHow" rows="2" maxlength="600" placeholder="How to win it, e.g. Finish onboarding in your first week" aria-label="How to win it"></textarea>' +
         '<div class="ann-row"><span class="hint">Only leaders see this box.</span><button type="submit" class="pick on">Add incentive</button></div><p class="coach-bad" id="swagMsg" hidden></p></form>' : '') +
@@ -1887,14 +1887,15 @@ button { font: inherit; }
     var out = document.getElementById('swagOut'); if (!out) return;
     var list = (window.__atlasSwag || []).slice().sort(function (a, b) { return a.at - b.at; }), lead = !!window.__atlasIsCoach;
     if (window.__atlasSwag === null) { out.innerHTML = '<p class="hint">Loading…</p>'; return; }
-    var of = function (c) { return list.filter(function (x) { return (x.cat || 'other') === c; }); }, rec = of('recruiting'), trn = of('training'), oth = of('other');
-    var F = [['all', 'All'], ['trips', 'Trips'], ['recruiting', 'Recruiting'], ['training', 'Training'], ['perks', 'Greenix perks']].concat(oth.length ? [['other', 'Other']] : []);
+    var of = function (c) { return list.filter(function (x) { return (x.cat || 'other') === c; }); }, rec = of('recruiting'), trn = of('training'), oth = of('other'), swg = of('swag');
+    var F = [['all', 'All'], ['trips', 'Trips'], ['recruiting', 'Recruiting'], ['training', 'Training'], ['perks', 'Greenix perks'], ['swag', 'Swag']].concat(oth.length ? [['other', 'Other']] : []);
     var h = '<div class="cal-filter inc-f">' + F.map(function (f) { return '<button type="button" class="pick sm' + (incFilter === f[0] ? ' on' : '') + '" data-incf="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>';
     var show = function (k) { return incFilter === 'all' || incFilter === k; };
     if (show('trips')) h += tripsHTML();
     if (show('recruiting')) h += rewardsHTML() + (rec.length ? itemsHTML(rec) : '');
     if (show('training')) h += trainingIncHTML(trn);
     if (show('perks')) h += perksHTML();
+    if (show('swag')) h += '<section class="inc-sec" id="inc-swag"><div class="rw-head"><h2>Swag</h2><p>Atlas gear you can win. How to win each item is listed under it.</p></div>' + (swg.length ? itemsHTML(swg) : '<p class="hint">Swag is coming soon.</p>') + '</section>';
     if (oth.length && show('other')) h += '<section class="inc-sec" id="inc-other"><div class="rw-head"><span class="eyebrow">Other incentives</span><h2>More to earn</h2></div>' + itemsHTML(oth) + '</section>';
     out.innerHTML = h;
   }
