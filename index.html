@@ -893,25 +893,14 @@ button { font: inherit; }
   function starsEarned(st) { st = st || S; var s = 0; ['t1-star', 't2-star', 't4-star', 't4-star4', 't5-star'].forEach(function (k, i) { if (st.done[k]) s = i + 1; }); var m = parseInt(st.fields.lsLevel || '0', 10) || 0; return Math.max(s, m); }
   // ---- celebrations: confetti + a cheer when a rep finishes a training or earns a star ----
   // ---- Charms: collectible 3D badges reps earn ----
-  var CH_TH = { wine: ['#4E141E', '#F4EBDD', '#2A0A10', '#E6AE3E'], cream: ['#EFE6D6', '#4E141E', '#BFB29C', '#4E141E'], gold: ['#D69A1E', '#2A0A10', '#8E6208', '#2A0A10'], black: ['#17110F', '#E6AE3E', '#000000', '#E6AE3E'], green: ['#1F5B3A', '#F4EBDD', '#0E3320', '#E6AE3E'] }; // face, ink, edge, ring
+  var CH_TH = { wine: ['#4E141E', '#F4EBDD', '#2A0A10', '#E6AE3E'], cream: ['#EFE6D6', '#4E141E', '#BFB29C', '#4E141E'], gold: ['#D69A1E', '#2A0A10', '#8E6208', '#2A0A10'], black: ['#17110F', '#E6AE3E', '#000000', '#E6AE3E'], fire: ['#E2571C', '#FFF4E0', '#8E300A', '#FFC34D'], green: ['#1F5B3A', '#F4EBDD', '#0E3320', '#E6AE3E'] }; // face, ink, edge, ring
   var CHARMS = [
     { id: 'roy', rare: 1, ext: 1, name: 'Rookie of the Year', how: 'Be the furthest along in the course of anyone on the leaderboard. It moves to whoever takes the lead.', shape: 'shield', th: 'gold', t1: 'ROY', t2: 'ROOKIE OF THE YEAR' },
-    { id: 'onboard', name: 'Onboarded', how: 'Finish both onboarding steps.', shape: 'circle', th: 'wine', t1: 'ATLAS', t2: 'ONBOARDED' },
-    { id: 'review1', ext: 1, name: 'Coach approved', how: 'Get your first practice video approved by a manager. Videos only count once a manager approves them.', shape: 'circle', th: 'green', t1: 'A+', t2: 'APPROVED' },
-    { id: 'star1', name: '1 Star', how: 'Reach 1 Star.', shape: 'hex', th: 'cream', t1: '1', t2: 'STAR', stars: 1 },
-    { id: 'star3', name: '3 Stars', how: 'Reach 3 Stars.', shape: 'hex', th: 'wine', t1: '3', t2: 'STARS', stars: 3 },
-    { id: 'star5', rare: 1, name: '5 Stars', how: 'Reach all 5 Stars.', shape: 'hex', th: 'gold', t1: '5', t2: 'STARS', stars: 5 },
-    { id: 'half', name: 'Halfway there', how: 'Finish 6 trainings.', shape: 'shield', th: 'black', t1: '6', t2: 'TRAININGS' },
-    { id: 'grad', rare: 1, name: 'Masterclass grad', how: 'Finish every training.', shape: 'shield', th: 'gold', t1: 'GRAD', t2: 'MASTERCLASS' },
+    { id: 'stars', name: 'Stars', how: 'Reach 1 Star to unlock it. The badge gains a star for every star you reach, up to 5.', shape: 'hex', th: 'cream', t1: '1', t2: 'STAR', stars: 1 },
     { id: 'pitch', ext: 1, name: 'Pitch master', how: 'Get your full door pitch video approved by a manager (Training 6: intro through the close, word for word).', shape: 'square', th: 'wine', t1: 'PITCH', t2: 'MASTER' },
     { id: 'racm', rare: 1, ext: 1, name: 'RAC master', how: 'Get all five RAC videos approved by a manager (Trainings 7 to 11).', shape: 'square', th: 'gold', t1: 'RAC', t2: 'MASTER' },
-    { id: 'streak4', ext: 1, awDep: 1, name: '4 in a row', how: 'Make 4 weekly meetings in a row with no misses or reschedules. Your leader marks each meeting.', shape: 'circle', th: 'black', t1: '4', t2: 'IN A ROW' },
-    { id: 'streak8', rare: 1, ext: 1, awDep: 1, name: '8 in a row', how: 'Make 8 weekly meetings in a row with no misses or reschedules. Your leader marks each meeting.', shape: 'circle', th: 'gold', t1: '8', t2: 'IN A ROW' },
-    { id: 'bookworm', ext: 1, awDep: 1, name: 'Bookworm', how: 'Finish 3 of the 6 books. A coach checks each book off.', shape: 'hex', th: 'green', t1: 'READ', t2: 'BOOKWORM' },
-    { id: 'recruiter', ext: 1, awDep: 1, name: 'Recruiter', how: 'Bring in a rep who joins the team and finishes onboarding. A coach checks it off.', shape: 'circle', th: 'cream', t1: '+1', t2: 'RECRUITER' },
-    { id: 'rp5', name: '5 roleplays', how: 'Log 5 roleplays.', shape: 'square', th: 'cream', t1: '5', t2: 'ROLEPLAYS' },
-    { id: 'rp25', name: '25 roleplays', how: 'Log 25 roleplays.', shape: 'circle', th: 'black', t1: '25', t2: 'ROLEPLAYS' },
-    { id: 'rp50', rare: 1, name: '50 roleplays', how: 'Log 50 roleplays.', shape: 'hex', th: 'gold', t1: '50', t2: 'ROLEPLAYS' },
+    { id: 'streak', ext: 1, awDep: 1, name: 'Meeting streak', how: 'Make your weekly meetings in a row with no misses or reschedules. The number is your current streak. Your leader marks each meeting.', shape: 'flame', th: 'fire', t1: '0', t2: 'IN A ROW' },
+    { id: 'bookworm', ext: 1, awDep: 1, name: 'Bookworm', how: 'Finish all 6 books. A coach checks each book off.', shape: 'hex', th: 'green', t1: 'READ', t2: 'BOOKWORM' },
     { id: 'rc1', rc: 1, icon: 'shirt', name: 'GRNX shirt', how: 'Recruit 1 rep who joins the team. Prize: an Atlas shirt or a gift card. A coach checks it off to unlock it.', shape: 'circle', th: 'cream', t2: '1 RECRUIT' },
     { id: 'rc2', rc: 2, icon: 'shoe', name: 'Dunks', how: 'Recruit 2 reps who join the team. Prize: Dunks. A coach checks it off to unlock it.', shape: 'hex', th: 'wine', t2: '2 RECRUITS' },
     { id: 'rc3', rc: 3, icon: 'watch', name: 'Apple Watch', how: 'Recruit 3 reps who join the team. Prize: AirPods or an Apple Watch. A coach checks it off to unlock it.', shape: 'circle', th: 'black', t2: '3 RECRUITS' },
@@ -975,19 +964,29 @@ button { font: inherit; }
     if (shape === 'circle') return '<circle cx="50" cy="50" r="' + (47 - k) + '"/>';
     if (shape === 'square') return '<rect x="' + a + '" y="' + a + '" width="' + (b - a) + '" height="' + (b - a) + '" rx="' + Math.max(4, 14 - k * .6) + '"/>';
     if (shape === 'hex') { var r = 48 - k; return '<polygon points="' + [0, 1, 2, 3, 4, 5].map(function (i) { var t = Math.PI / 3 * i - Math.PI / 2; return (50 + r * Math.cos(t)).toFixed(1) + ',' + (50 + r * Math.sin(t)).toFixed(1); }).join(' ') + '"/>'; }
+    if (shape === 'flame') { var f2 = 1 - k / 50; return '<path transform="translate(50 52) scale(' + f2 + ') translate(-50 -52)" d="M50 3 C56 20 82 32 82 62 C82 83 67 97 50 97 C33 97 18 83 18 62 C18 46 26 37 33 29 C34 40 39 46 45 47 C40 31 43 15 50 3 Z"/>'; }
     var s2 = 1 - k / 50; return '<path transform="translate(50 50) scale(' + s2 + ') translate(-50 -50)" d="M50 3 L91 15 V47 C91 73 73 90 50 97 C27 90 9 73 9 47 V15 Z"/>';
   }
   function starPath(cx, cy, r) { var pts = []; for (var i = 0; i < 10; i++) { var t = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * .45 : r; pts.push((cx + rr * Math.cos(t)).toFixed(1) + ',' + (cy + rr * Math.sin(t)).toFixed(1)); } return '<polygon points="' + pts.join(' ') + '"/>'; }
-  function charmSVG(c, mode) { // mode: '' face, 'back', 'edge'
+  function myVals() { return { stars: starsEarned(), streak: +((window.__atlasMyAwards || {}).st) || 0 }; }
+  function charmDyn(c, v) {
+    if (c.id !== 'stars' && c.id !== 'streak') return c;
+    v = v || myVals(); var o = Object.assign({}, c);
+    if (c.id === 'stars') { var n = Math.max(1, Math.min(5, +v.stars || 0)); o.stars = n; o.t1 = String(n); o.t2 = n === 1 ? 'STAR' : 'STARS'; o.th = n >= 5 ? 'gold' : n >= 3 ? 'wine' : 'cream'; o.rare = n >= 5; }
+    else { var k = Math.max(0, +v.streak || 0); o.t1 = String(k); o.rare = k >= 8; }
+    return o;
+  }
+  function charmSVG(c, mode, vals) { // mode: '' face, 'back', 'edge'
+    c = charmDyn(c, vals);
     var T = CH_TH[c.th], h = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
     if (c.bk) return h + bookIcon(c.bk, mode === 'back' || mode === 'edge') + (mode ? '' : '<text x="48" y="85" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="600" font-size="5.2" letter-spacing=".8" fill="' + c.bk[2] + '" opacity=".85">' + esc(c.by.toUpperCase()) + '</text>') + '</svg>';
     if (c.icon) return h + chIcon(c.icon, mode === 'back' || mode === 'edge') + '</svg>';
     if (mode === 'edge') return h + '<g fill="' + T[2] + '">' + charmShape(c.shape, 0) + '</g></svg>';
-    h += '<g fill="' + T[0] + '">' + charmShape(c.shape, 0) + '</g><g fill="none" stroke="' + T[3] + '" stroke-width="2.2" opacity=".75">' + charmShape(c.shape, 6) + '</g>';
+    h += '<g fill="' + T[0] + '">' + charmShape(c.shape, 0) + '</g>' + (c.shape === 'flame' ? '<path d="M50 58 C60 66 64 74 62 84 C59 92 41 92 38 84 C36 74 42 68 50 58 Z" fill="' + T[3] + '" opacity=".35"/>' : '<g fill="none" stroke="' + T[3] + '" stroke-width="2.2" opacity=".75">' + charmShape(c.shape, 6) + '</g>');
     var F = "font-family=\"Anton, 'Arial Narrow', Impact, sans-serif\"";
     if (false) return h + '<text x="50" y="' + (c.shape === 'shield' ? 75 : 77) + '" text-anchor="middle" ' + F + ' font-size="8" letter-spacing="1" fill="' + T[1] + '">' + esc(c.t2) + '</text></svg>';
     if (mode === 'back') return h + '<text x="50" y="58" text-anchor="middle" ' + F + ' font-size="19" letter-spacing="3" fill="' + T[1] + '">ATLAS</text></svg>';
-    var big = c.stars ? 34 : c.t1.length <= 1 ? 46 : c.t1.length === 2 ? 40 : c.t1.length === 3 ? 33 : 25, y = c.stars ? 64 : 60;
+    var big = c.shape === 'flame' ? (c.t1.length > 1 ? 34 : 40) : c.stars ? 34 : c.t1.length <= 1 ? 46 : c.t1.length === 2 ? 40 : c.t1.length === 3 ? 33 : 25, y = c.shape === 'flame' ? 70 : c.stars ? 64 : 60;
     h += '<text x="50" y="' + y + '" text-anchor="middle" ' + F + ' font-size="' + big + '" fill="' + T[1] + '">' + esc(c.t1) + '</text>';
     if (c.t2) h += '<text x="50" y="' + (y + 13) + '" text-anchor="middle" ' + F + ' font-size="' + (c.t2.length > 14 ? 6 : c.t2.length > 9 ? 8 : 9.5) + '" letter-spacing="1.2" fill="' + T[1] + '">' + esc(c.t2) + '</text>';
     if (c.stars) { var g = '<g fill="' + T[3] + '">', w = 9, x0 = 50 - (c.stars - 1) * w / 2; for (var i = 0; i < c.stars; i++) g += starPath(x0 + i * w, 21, 4.4); h += g + '</g>'; }
@@ -1011,12 +1010,11 @@ button { font: inherit; }
   }
   function charmEarned(c, x) {
     if (awKey(c)) return !!x.aw[awKey(c)];
-    return { roy: x.roy, onboard: x.onb, review1: x.rev, star1: x.stars >= 1, star3: x.stars >= 3, star5: x.stars >= 5, half: x.trn >= 6, grad: x.all, pitch: x.pitch, racm: x.racm,
-      streak4: !!(x.aw.s4 || x.aw.s8), streak8: !!x.aw.s8, bookworm: x.books >= 3, recruiter: !!x.aw.r1, rp5: x.rp >= 5, rp25: x.rp >= 25, rp50: x.rp >= 50 }[c.id];
+    return { roy: x.roy, stars: x.stars >= 1, pitch: x.pitch, racm: x.racm, streak: (+x.aw.st || 0) >= 1, bookworm: x.books >= 6 }[c.id];
   }
   function charmsHTML() {
     var x = charmStats(), n = CHARMS.filter(function (c) { return charmEarned(c, x); }).length;
-    function btn(c) { var on = charmEarned(c, x); return '<button type="button" class="charm-btn' + (on ? '' : ' locked') + (c.rare ? ' rare' : '') + '" data-charm="' + c.id + '" aria-label="' + esc(c.name + (on ? ', earned' : ', locked')) + '">' + charmSVG(c) + '<span>' + esc(c.name) + '</span></button>'; }
+    function btn(c) { var on = charmEarned(c, x); return '<button type="button" class="charm-btn' + (on ? '' : ' locked') + (charmDyn(c).rare ? ' rare' : '') + '" data-charm="' + c.id + '" aria-label="' + esc(c.name + (on ? ', earned' : ', locked')) + '">' + charmSVG(c) + '<span>' + esc(c.name) + '</span></button>'; }
     return '<section class="charms" id="charmBox"><div class="charms-head"><div><span class="eyebrow">Collection</span><h2>Your charms</h2></div><small>' + n + ' of ' + CHARMS.length + ' earned</small></div><div class="charm-grid">' +
       CHARMS.filter(function (c) { return !awKey(c); }).map(btn).join('') + '</div><h3 class="charm-sub">Books</h3><div class="charm-grid">' + CHARMS.filter(function (c) { return c.bk; }).map(btn).join('') + '</div><h3 class="charm-sub">Recruit rewards <a href="#swag">See all incentives →</a></h3><div class="charm-grid">' + CHARMS.filter(function (c) { return c.rc; }).map(btn).join('') + '</div></section>';
   }
@@ -1681,9 +1679,9 @@ button { font: inherit; }
     var by = {}; Object.keys(M).forEach(function (id) { var x = M[id]; if (x && x.repUid && (x.status === 'held' || x.status === 'missed')) (by[x.repUid] = by[x.repUid] || []).push(x); });
     Object.keys(by).forEach(function (uid) {
       var list = by[uid].sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : tmin(a.time) - tmin(b.time); }), run = 0, best = 0;
-      list.forEach(function (x) { if (x.status === 'missed' || x.newId) run = 0; else if (!x.makeup) { run++; if (run > best) best = run; } });
-      var cur = A[uid] || {}, want = { s4: best >= 4, s8: best >= 8 };
-      if (!!cur.s4 !== want.s4 || !!cur.s8 !== want.s8) { A[uid] = Object.assign({}, cur, want); window.__atlasAwardSave(uid, want).catch(function () {}); }
+      list.forEach(function (x) { if (x.status === 'missed' || x.newId) run = 0; else if (!x.makeup) run++; });
+      var cur = A[uid] || {}, want = { st: run };
+      if ((+cur.st || 0) !== run) { A[uid] = Object.assign({}, cur, want); window.__atlasAwardSave(uid, want).catch(function () {}); }
     });
   }
   window.__atlasRenderCoach = function (rows) {
@@ -2122,9 +2120,9 @@ button { font: inherit; }
     renderBoard();
   }
   var CH_BY_ID = {}; CHARMS.forEach(function (c) { CH_BY_ID[c.id] = c; });
-  function boardCharms(ids) {
+  function boardCharms(ids, v) {
     var got = CHARMS.filter(function (c) { return (ids || []).indexOf(c.id) >= 0; }); if (!got.length) return '';
-    return '<span class="bch">' + got.map(function (c) { return '<i class="' + (c.rare ? 'rare' : '') + '" title="' + esc(c.name) + '">' + charmSVG(c) + '</i>'; }).join('') + '</span>';
+    return '<span class="bch">' + got.map(function (c) { var dc = charmDyn(c, v); return '<i class="' + (dc.rare ? 'rare' : '') + '" title="' + esc(c.name) + '">' + charmSVG(c, '', v) + '</i>'; }).join('') + '</span>';
   }
   function renderBoard() {
     var out = document.getElementById('boardOut'), f = document.getElementById('boardFilter'); if (!out) return;
@@ -2136,7 +2134,7 @@ button { font: inherit; }
     var rank = 0, prev = null, roy = royUids();
     out.innerHTML = '<ol class="board">' + list.map(function (r, i) {
       var key = (r.pct || 0) + '|' + (r.stars || 0); if (key !== prev) { rank = i + 1; prev = key; }
-      return '<li class="' + (rank <= 3 ? 'pod pod' + rank : '') + (r.uid === me ? ' me' : '') + '"><span class="rk">' + rank + '</span><span class="who"><b>' + esc(r.name || 'Rep') + (r.uid === me ? ' <small class="you">You</small>' : '') + '</b><small>' + (r.leader ? esc(r.leader) + '’s team' : '') + '</small>' + boardCharms((r.charms || []).filter(function (k) { return k !== 'roy'; }).concat(roy.indexOf(r.uid) >= 0 ? ['roy'] : [])) + '</span>' +
+      return '<li class="' + (rank <= 3 ? 'pod pod' + rank : '') + (r.uid === me ? ' me' : '') + '"><span class="rk">' + rank + '</span><span class="who"><b>' + esc(r.name || 'Rep') + (r.uid === me ? ' <small class="you">You</small>' : '') + '</b><small>' + (r.leader ? esc(r.leader) + '’s team' : '') + '</small>' + boardCharms((r.charms || []).filter(function (k) { return k !== 'roy'; }).concat(roy.indexOf(r.uid) >= 0 ? ['roy'] : []), { stars: r.stars || 0, streak: r.streak || 0 }) + '</span>' +
         '<span class="bst">' + '★'.repeat(r.stars || 0) + '<i>' + '★'.repeat(5 - (r.stars || 0)) + '</i></span><span class="bpc"><b>' + (r.pct || 0) + '%</b><span class="pb"><i style="width:' + (r.pct || 0) + '%"></i></span></span></li>';
     }).join('') + '</ol>';
   }
@@ -2259,10 +2257,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796198301"></script>
+<script src="firebase-config.js?v=1796234246"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796198301"></script>
+<script src="sync.js?v=1796234246"></script>
 </body>
 </html>

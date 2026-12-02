@@ -207,7 +207,7 @@
   function writeBoard() {
     if (!me || window.__atlasIsCoach) return;
     var st = A.get(), sum = A.summary();
-    db.collection('board').doc(me.uid).set({ name: me.displayName || pendingName || me.email || 'Rep', leader: (st.fields || {})['goal-leader'] || '', pct: Math.max(0, Math.min(100, Math.round(sum.pct || 0))), stars: Math.max(0, Math.min(5, sum.stars || 0)), charms: (A.charms ? A.charms() : []).slice(0, 40), updatedAt: Date.now() }).catch(function () {});
+    db.collection('board').doc(me.uid).set({ name: me.displayName || pendingName || me.email || 'Rep', leader: (st.fields || {})['goal-leader'] || '', pct: Math.max(0, Math.min(100, Math.round(sum.pct || 0))), stars: Math.max(0, Math.min(5, sum.stars || 0)), charms: (A.charms ? A.charms() : []).slice(0, 40), streak: +((window.__atlasMyAwards || {}).st) || 0, updatedAt: Date.now() }).catch(function () {});
   }
   var boardT; function boardSoon() { clearTimeout(boardT); boardT = setTimeout(writeBoard, 1200); }
   // Video reviews: any leader (owner or manager) checks a video off and leaves feedback; the rep reads their own.
