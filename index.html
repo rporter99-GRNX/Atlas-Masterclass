@@ -635,6 +635,10 @@ button { font: inherit; }
 .charm-sub { margin: 20px 0 0; font-family: var(--f-body); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mauve); display: flex; justify-content: space-between; gap: 10px; }
 .charm-sub a { color: var(--wine); letter-spacing: 0; text-transform: none; font-size: .85rem; }
 .rw-earned { display: inline-block; font-size: .75rem; font-weight: 700; color: #2E7D4F; white-space: nowrap; }
+.charm-btn.rare svg, .bch i.rare svg { filter: drop-shadow(0 0 3px rgba(230,174,62,.85)); animation: rareGlow 2.4s ease-in-out infinite; }
+.charm-btn.locked.rare svg { filter: none; animation: none; }
+@keyframes rareGlow { 50% { filter: drop-shadow(0 0 7px rgba(255,210,90,1)) brightness(1.12); } }
+@media (prefers-reduced-motion: reduce) { .charm-btn.rare svg, .bch i.rare svg { animation: none; } }
 .bch { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
 .bch i { display: block; width: 22px; height: 22px; }
 .bch svg { width: 100%; height: 100%; display: block; }
@@ -891,18 +895,23 @@ button { font: inherit; }
   // ---- Charms: collectible 3D badges reps earn ----
   var CH_TH = { wine: ['#4E141E', '#F4EBDD', '#2A0A10', '#E6AE3E'], cream: ['#EFE6D6', '#4E141E', '#BFB29C', '#4E141E'], gold: ['#D69A1E', '#2A0A10', '#8E6208', '#2A0A10'], black: ['#17110F', '#E6AE3E', '#000000', '#E6AE3E'], green: ['#1F5B3A', '#F4EBDD', '#0E3320', '#E6AE3E'] }; // face, ink, edge, ring
   var CHARMS = [
+    { id: 'roy', rare: 1, ext: 1, name: 'Rookie of the Year', how: 'Be the furthest along in the course of anyone on the leaderboard. It moves to whoever takes the lead.', shape: 'shield', th: 'gold', t1: 'ROY', t2: 'ROOKIE OF THE YEAR' },
     { id: 'onboard', name: 'Onboarded', how: 'Finish both onboarding steps.', shape: 'circle', th: 'wine', t1: 'ATLAS', t2: 'ONBOARDED' },
-    { id: 'video1', name: 'On camera', how: 'Submit your first practice video.', shape: 'square', th: 'black', t1: 'REC', t2: 'FIRST VIDEO' },
-    { id: 'review1', name: 'Coach approved', how: 'Get a practice video marked reviewed by a manager.', shape: 'circle', th: 'green', t1: 'A+', t2: 'APPROVED' },
+    { id: 'review1', ext: 1, name: 'Coach approved', how: 'Get your first practice video approved by a manager. Videos only count once a manager approves them.', shape: 'circle', th: 'green', t1: 'A+', t2: 'APPROVED' },
     { id: 'star1', name: '1 Star', how: 'Reach 1 Star.', shape: 'hex', th: 'cream', t1: '1', t2: 'STAR', stars: 1 },
     { id: 'star3', name: '3 Stars', how: 'Reach 3 Stars.', shape: 'hex', th: 'wine', t1: '3', t2: 'STARS', stars: 3 },
-    { id: 'star5', name: '5 Stars', how: 'Reach all 5 Stars.', shape: 'hex', th: 'gold', t1: '5', t2: 'STARS', stars: 5 },
+    { id: 'star5', rare: 1, name: '5 Stars', how: 'Reach all 5 Stars.', shape: 'hex', th: 'gold', t1: '5', t2: 'STARS', stars: 5 },
     { id: 'half', name: 'Halfway there', how: 'Finish 6 trainings.', shape: 'shield', th: 'black', t1: '6', t2: 'TRAININGS' },
-    { id: 'rac', name: 'Negotiator', how: 'Finish all 5 negotiating trainings (the RACs).', shape: 'square', th: 'wine', t1: 'RAC', t2: 'NEGOTIATOR' },
-    { id: 'grad', name: 'Masterclass grad', how: 'Finish every training.', shape: 'shield', th: 'gold', t1: 'GRAD', t2: 'MASTERCLASS' },
+    { id: 'grad', rare: 1, name: 'Masterclass grad', how: 'Finish every training.', shape: 'shield', th: 'gold', t1: 'GRAD', t2: 'MASTERCLASS' },
+    { id: 'pitch', ext: 1, name: 'Pitch master', how: 'Get your full door pitch video approved by a manager (Training 6: intro through the close, word for word).', shape: 'square', th: 'wine', t1: 'PITCH', t2: 'MASTER' },
+    { id: 'racm', rare: 1, ext: 1, name: 'RAC master', how: 'Get all five RAC videos approved by a manager (Trainings 7 to 11).', shape: 'square', th: 'gold', t1: 'RAC', t2: 'MASTER' },
+    { id: 'streak4', ext: 1, awDep: 1, name: '4 in a row', how: 'Make 4 weekly meetings in a row with no misses or reschedules. Your leader marks each meeting.', shape: 'circle', th: 'black', t1: '4', t2: 'IN A ROW' },
+    { id: 'streak8', rare: 1, ext: 1, awDep: 1, name: '8 in a row', how: 'Make 8 weekly meetings in a row with no misses or reschedules. Your leader marks each meeting.', shape: 'circle', th: 'gold', t1: '8', t2: 'IN A ROW' },
+    { id: 'bookworm', ext: 1, awDep: 1, name: 'Bookworm', how: 'Finish 3 of the 6 books. A coach checks each book off.', shape: 'hex', th: 'green', t1: 'READ', t2: 'BOOKWORM' },
+    { id: 'recruiter', ext: 1, awDep: 1, name: 'Recruiter', how: 'Bring in a rep who joins the team and finishes onboarding. A coach checks it off.', shape: 'circle', th: 'cream', t1: '+1', t2: 'RECRUITER' },
     { id: 'rp5', name: '5 roleplays', how: 'Log 5 roleplays.', shape: 'square', th: 'cream', t1: '5', t2: 'ROLEPLAYS' },
     { id: 'rp25', name: '25 roleplays', how: 'Log 25 roleplays.', shape: 'circle', th: 'black', t1: '25', t2: 'ROLEPLAYS' },
-    { id: 'rp50', name: '50 roleplays', how: 'Log 50 roleplays.', shape: 'hex', th: 'green', t1: '50', t2: 'ROLEPLAYS' },
+    { id: 'rp50', rare: 1, name: '50 roleplays', how: 'Log 50 roleplays.', shape: 'hex', th: 'gold', t1: '50', t2: 'ROLEPLAYS' },
     { id: 'rc1', rc: 1, icon: 'shirt', name: 'GRNX shirt', how: 'Recruit 1 rep who joins the team. Prize: an Atlas shirt or a gift card. A coach checks it off to unlock it.', shape: 'circle', th: 'cream', t2: '1 RECRUIT' },
     { id: 'rc2', rc: 2, icon: 'shoe', name: 'Dunks', how: 'Recruit 2 reps who join the team. Prize: Dunks. A coach checks it off to unlock it.', shape: 'hex', th: 'wine', t2: '2 RECRUITS' },
     { id: 'rc3', rc: 3, icon: 'watch', name: 'Apple Watch', how: 'Recruit 3 reps who join the team. Prize: AirPods or an Apple Watch. A coach checks it off to unlock it.', shape: 'circle', th: 'black', t2: '3 RECRUITS' },
@@ -980,24 +989,34 @@ button { font: inherit; }
     if (mode === 'back') return h + '<text x="50" y="58" text-anchor="middle" ' + F + ' font-size="19" letter-spacing="3" fill="' + T[1] + '">ATLAS</text></svg>';
     var big = c.stars ? 34 : c.t1.length <= 1 ? 46 : c.t1.length === 2 ? 40 : c.t1.length === 3 ? 33 : 25, y = c.stars ? 64 : 60;
     h += '<text x="50" y="' + y + '" text-anchor="middle" ' + F + ' font-size="' + big + '" fill="' + T[1] + '">' + esc(c.t1) + '</text>';
-    if (c.t2) h += '<text x="50" y="' + (y + 13) + '" text-anchor="middle" ' + F + ' font-size="' + (c.t2.length > 9 ? 8 : 9.5) + '" letter-spacing="1.2" fill="' + T[1] + '">' + esc(c.t2) + '</text>';
+    if (c.t2) h += '<text x="50" y="' + (y + 13) + '" text-anchor="middle" ' + F + ' font-size="' + (c.t2.length > 14 ? 6 : c.t2.length > 9 ? 8 : 9.5) + '" letter-spacing="1.2" fill="' + T[1] + '">' + esc(c.t2) + '</text>';
     if (c.stars) { var g = '<g fill="' + T[3] + '">', w = 9, x0 = 50 - (c.stars - 1) * w / 2; for (var i = 0; i < c.stars; i++) g += starPath(x0 + i * w, 21, 4.4); h += g + '</g>'; }
     return h + '</svg>';
   }
+  var RAC_VIDS = ['t7-garage', 't7-deck', 't9-video', 't10-video', 't11-video'];
+  function okVid(mr, k) { return !!(mr[k] && mr[k].checked); }
+  function royUids() { // whoever is furthest on course progress (then stars) on the leaderboard
+    var b = (window.__atlasBoard || []).filter(function (r) { return (r.pct || 0) > 0; }); if (!b.length) return [];
+    var top = b.reduce(function (m, r) { return (r.pct || 0) > (m.pct || 0) || ((r.pct || 0) === (m.pct || 0) && (r.stars || 0) > (m.stars || 0)) ? r : m; });
+    return b.filter(function (r) { return r.pct === top.pct && (r.stars || 0) === (top.stars || 0); }).map(function (r) { return r.uid; });
+  }
+  function isRoy(uid) { return !!uid && royUids().indexOf(uid) >= 0; }
   function charmStats(st) {
     st = st || S; var f = st.fields || {}, tr = L.filter(function (l) { return l.n; }), doneL = function (l) { var p = lessonProgress(l, st); return p.of && p.n === p.of; };
     var rp = 0; try { rp = (JSON.parse(f['rp-list'] || '[]') || []).length; } catch (e) {}
     var mr = window.__atlasMyReviews || {}, aw = window.__atlasMyAwards || {};
     return { onb: doneL(L[0]) && doneL(L[1]), vid: Object.keys(f).some(function (k) { return /^vid-/.test(k) && f[k]; }), rev: Object.keys(mr).some(function (k) { return mr[k] && mr[k].checked; }),
-      aw: aw, stars: starsEarned(st), trn: tr.filter(doneL).length, rac: tr.filter(function (l) { return l.n >= 7 && l.n <= 11; }).every(doneL), all: tr.every(doneL), rp: rp };
+      aw: aw, stars: starsEarned(st), trn: tr.filter(doneL).length, all: tr.every(doneL), rp: rp,
+      pitch: okVid(mr, 't6-video'), racm: RAC_VIDS.every(function (k) { return okVid(mr, k); }), books: ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].filter(function (k) { return aw[k]; }).length, roy: isRoy(window.__atlasUid) };
   }
   function charmEarned(c, x) {
     if (awKey(c)) return !!x.aw[awKey(c)];
-    return { onboard: x.onb, video1: x.vid, review1: x.rev, star1: x.stars >= 1, star3: x.stars >= 3, star5: x.stars >= 5, half: x.trn >= 6, rac: x.rac, grad: x.all, rp5: x.rp >= 5, rp25: x.rp >= 25, rp50: x.rp >= 50 }[c.id];
+    return { roy: x.roy, onboard: x.onb, review1: x.rev, star1: x.stars >= 1, star3: x.stars >= 3, star5: x.stars >= 5, half: x.trn >= 6, grad: x.all, pitch: x.pitch, racm: x.racm,
+      streak4: !!(x.aw.s4 || x.aw.s8), streak8: !!x.aw.s8, bookworm: x.books >= 3, recruiter: !!x.aw.r1, rp5: x.rp >= 5, rp25: x.rp >= 25, rp50: x.rp >= 50 }[c.id];
   }
   function charmsHTML() {
     var x = charmStats(), n = CHARMS.filter(function (c) { return charmEarned(c, x); }).length;
-    function btn(c) { var on = charmEarned(c, x); return '<button type="button" class="charm-btn' + (on ? '' : ' locked') + '" data-charm="' + c.id + '" aria-label="' + esc(c.name + (on ? ', earned' : ', locked')) + '">' + charmSVG(c) + '<span>' + esc(c.name) + '</span></button>'; }
+    function btn(c) { var on = charmEarned(c, x); return '<button type="button" class="charm-btn' + (on ? '' : ' locked') + (c.rare ? ' rare' : '') + '" data-charm="' + c.id + '" aria-label="' + esc(c.name + (on ? ', earned' : ', locked')) + '">' + charmSVG(c) + '<span>' + esc(c.name) + '</span></button>'; }
     return '<section class="charms" id="charmBox"><div class="charms-head"><div><span class="eyebrow">Collection</span><h2>Your charms</h2></div><small>' + n + ' of ' + CHARMS.length + ' earned</small></div><div class="charm-grid">' +
       CHARMS.filter(function (c) { return !awKey(c); }).map(btn).join('') + '</div><h3 class="charm-sub">Books</h3><div class="charm-grid">' + CHARMS.filter(function (c) { return c.bk; }).map(btn).join('') + '</div><h3 class="charm-sub">Recruit rewards <a href="#swag">See all incentives →</a></h3><div class="charm-grid">' + CHARMS.filter(function (c) { return c.rc; }).map(btn).join('') + '</div></section>';
   }
@@ -1038,7 +1057,7 @@ button { font: inherit; }
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var d = document.getElementById('c3'); if (d) d.remove(); } });
   document.addEventListener('click', function (e) { if (!e.target.closest) return; var b = e.target.closest('[data-charm]'); if (b) openCharm(b.dataset.charm); if (e.target.closest('[data-charmgo]')) setTimeout(function () { var c = document.getElementById('charmBox'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); });
-  function snapWins(st) { var d = {}, x = charmStats(st), c = {}; L.forEach(function (l) { var p = lessonProgress(l, st); if (p.of && p.n === p.of) d[l.id] = 1; }); CHARMS.forEach(function (q) { if (q.id !== 'review1' && !q.rc && charmEarned(q, x)) c[q.id] = 1; }); return { d: d, s: starsEarned(st), c: c }; }
+  function snapWins(st) { var d = {}, x = charmStats(st), c = {}; L.forEach(function (l) { var p = lessonProgress(l, st); if (p.of && p.n === p.of) d[l.id] = 1; }); CHARMS.forEach(function (q) { if (!q.ext && !awKey(q) && charmEarned(q, x)) c[q.id] = 1; }); return { d: d, s: starsEarned(st), c: c }; }
   var celebBase = snapWins(S);
   var CHEERS = [
     ['Great progress!', 'This is what it takes to be great.'],
@@ -1159,10 +1178,10 @@ button { font: inherit; }
       (r.feedback ? '<p><b>Feedback' + (!current && r.byName ? ' from ' + esc(r.byName) : '') + ':</b> ' + esc(r.feedback).replace(/\n/g, '<br>') + '</p>' : '') + '</div>';
   }
   window.__atlasAwardsChanged = function () {
-    var aw = window.__atlasMyAwards || {}, seen = {}, fresh = [];
+    var aw = window.__atlasMyAwards || {}, seen = {}, fresh = [], xs = charmStats(), awc = CHARMS.filter(function (c) { return awKey(c) || c.awDep; });
     try { seen = JSON.parse(localStorage.getItem('atlas-aw-seen') || '{}') || {}; } catch (e) {}
-    CHARMS.forEach(function (c) { if (awKey(c) && aw[awKey(c)] && !seen[c.id]) fresh.push(c); });
-    var now = {}; CHARMS.forEach(function (c) { if (awKey(c) && aw[awKey(c)]) now[c.id] = 1; });
+    awc.forEach(function (c) { if (charmEarned(c, xs) && !seen[c.id]) fresh.push(c); });
+    var now = {}; awc.forEach(function (c) { if (charmEarned(c, xs)) now[c.id] = 1; });
     try { localStorage.setItem('atlas-aw-seen', JSON.stringify(now)); } catch (e) {}
     if (fresh.length) celebrate(null, 0, fresh[fresh.length - 1]);
     var h = (location.hash || '#home').slice(1); if (h === 'home' || h === 'swag') { var y = window.scrollY; route(); window.scrollTo(0, y); }
@@ -1656,7 +1675,19 @@ button { font: inherit; }
     Object.keys(M).forEach(function (id) { var x = M[id]; if (x.repUid === uid && x.status === 'missed') { n++; if (!x.newId) open++; } });
     return n ? ' · <span class="missed-note">' + n + ' missed' + (open ? ', ' + open + ' not rescheduled' : '') + '</span>' : '';
   }
+  function tmin(t) { var m = /^(\d+):?(\d*)\s*(AM|PM)/i.exec(t || ''); if (!m) return 0; var h = +m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0); return h * 60 + (+m[2] || 0); }
+  function syncStreaks() {
+    var M = window.__atlasMeet, A = window.__atlasAwards; if (!M || !A || !window.__atlasAwardSave) return;
+    var by = {}; Object.keys(M).forEach(function (id) { var x = M[id]; if (x && x.repUid && (x.status === 'held' || x.status === 'missed')) (by[x.repUid] = by[x.repUid] || []).push(x); });
+    Object.keys(by).forEach(function (uid) {
+      var list = by[uid].sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : tmin(a.time) - tmin(b.time); }), run = 0, best = 0;
+      list.forEach(function (x) { if (x.status === 'missed' || x.newId) run = 0; else if (!x.makeup) { run++; if (run > best) best = run; } });
+      var cur = A[uid] || {}, want = { s4: best >= 4, s8: best >= 8 };
+      if (!!cur.s4 !== want.s4 || !!cur.s8 !== want.s8) { A[uid] = Object.assign({}, cur, want); window.__atlasAwardSave(uid, want).catch(function () {}); }
+    });
+  }
   window.__atlasRenderCoach = function (rows) {
+    syncStreaks();
     lastRows = rows;
     if (document.getElementById('todayOut')) return renderToday(rows);
     if (document.getElementById('calOut')) return renderCalendar(rows);
@@ -2093,7 +2124,7 @@ button { font: inherit; }
   var CH_BY_ID = {}; CHARMS.forEach(function (c) { CH_BY_ID[c.id] = c; });
   function boardCharms(ids) {
     var got = CHARMS.filter(function (c) { return (ids || []).indexOf(c.id) >= 0; }); if (!got.length) return '';
-    return '<span class="bch">' + got.map(function (c) { return '<i title="' + esc(c.name) + '">' + charmSVG(c) + '</i>'; }).join('') + '</span>';
+    return '<span class="bch">' + got.map(function (c) { return '<i class="' + (c.rare ? 'rare' : '') + '" title="' + esc(c.name) + '">' + charmSVG(c) + '</i>'; }).join('') + '</span>';
   }
   function renderBoard() {
     var out = document.getElementById('boardOut'), f = document.getElementById('boardFilter'); if (!out) return;
@@ -2102,10 +2133,10 @@ button { font: inherit; }
     var me = myUid(), list = (window.__atlasBoard || []).filter(function (r) { return boardFilter === 'All' || r.leader === boardFilter; })
       .sort(function (a, b) { return (b.pct || 0) - (a.pct || 0) || (b.stars || 0) - (a.stars || 0) || String(a.name).localeCompare(String(b.name)); });
     if (!list.length) { out.innerHTML = '<p class="hint">No one on the board yet. Reps show up here as soon as they open the site.</p>'; return; }
-    var rank = 0, prev = null;
+    var rank = 0, prev = null, roy = royUids();
     out.innerHTML = '<ol class="board">' + list.map(function (r, i) {
       var key = (r.pct || 0) + '|' + (r.stars || 0); if (key !== prev) { rank = i + 1; prev = key; }
-      return '<li class="' + (rank <= 3 ? 'pod pod' + rank : '') + (r.uid === me ? ' me' : '') + '"><span class="rk">' + rank + '</span><span class="who"><b>' + esc(r.name || 'Rep') + (r.uid === me ? ' <small class="you">You</small>' : '') + '</b><small>' + (r.leader ? esc(r.leader) + '’s team' : '') + '</small>' + boardCharms(r.charms) + '</span>' +
+      return '<li class="' + (rank <= 3 ? 'pod pod' + rank : '') + (r.uid === me ? ' me' : '') + '"><span class="rk">' + rank + '</span><span class="who"><b>' + esc(r.name || 'Rep') + (r.uid === me ? ' <small class="you">You</small>' : '') + '</b><small>' + (r.leader ? esc(r.leader) + '’s team' : '') + '</small>' + boardCharms((r.charms || []).filter(function (k) { return k !== 'roy'; }).concat(roy.indexOf(r.uid) >= 0 ? ['roy'] : [])) + '</span>' +
         '<span class="bst">' + '★'.repeat(r.stars || 0) + '<i>' + '★'.repeat(5 - (r.stars || 0)) + '</i></span><span class="bpc"><b>' + (r.pct || 0) + '%</b><span class="pb"><i style="width:' + (r.pct || 0) + '%"></i></span></span></li>';
     }).join('') + '</ol>';
   }
