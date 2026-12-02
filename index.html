@@ -404,7 +404,7 @@ button { font: inherit; }
   .tab.on::before { content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 3px; border-radius: 0 0 3px 3px; background: #fff; }
 }
 .swag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-@media (max-width: 880px) { body.on-tab .picker { display: none; } }
+@media (max-width: 880px) { .picker { display: none !important; } }
 .swag { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
 .swag img, .swag-ph { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--blush-2); display: grid; place-items: center; }
 .swag-ph svg { width: 56px; height: 56px; fill: none; stroke: var(--mauve); stroke-width: 1.4; }
@@ -509,6 +509,63 @@ button { font: inherit; }
 .coach-tbl .st { color: var(--gold); letter-spacing: 1px; white-space: nowrap; }
 .coach-tbl .st i { color: var(--rule); font-style: normal; }
 .coach-tbl small { color: var(--mauve); font-size: 0.8rem; }
+.coach-tbl small .rp-n { color: #2E7D4F; }
+@media (max-width: 700px) {
+  .tbl-wrap { border: 0; overflow: visible; }
+  .coach-tbl { min-width: 0; display: block; }
+  .coach-tbl thead { display: none; }
+  .coach-tbl tbody { display: grid; gap: 10px; }
+  .coach-tbl tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; background: var(--bg); }
+  .coach-tbl td { display: block; padding: 0; border: 0; }
+  .coach-tbl td.nm { grid-column: 1 / -1; }
+  .coach-tbl td[data-l]::before { content: attr(data-l); display: block; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mauve); font-weight: 600; margin-bottom: 3px; }
+  .coach-tbl td.nm::before { display: none; }
+}
+/* Needs you today (leaders, on Home) */
+.today { margin-top: 20px; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; background: var(--bg); }
+.today-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.today-head h2 { margin: 0; font-size: 1.3rem; }
+.today-head .cal-filter { margin: 0; }
+.today-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+.td-card { display: grid; gap: 3px; align-content: start; padding: 12px 14px; border-radius: 10px; background: var(--blush); color: var(--ink); text-decoration: none; border: 1px solid transparent; }
+.td-card b { font-size: 1.7rem; line-height: 1; color: var(--wine); }
+.td-card span { font-weight: 700; font-size: .95rem; }
+.td-card small { color: var(--mauve); font-size: .8rem; }
+.td-card.hot b { color: #C0612B; }
+.td-card.zero { background: transparent; border-color: var(--rule); }
+.td-card.zero b { color: var(--mauve); }
+.today-clear { margin: 10px 0 0; font-weight: 600; color: #2E7D4F; }
+.today-links { margin-top: 12px; display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: .9rem; }
+.today-links a { color: var(--wine); font-weight: 600; }
+/* Roleplay log (reps, on Home) */
+.rp { margin-top: 20px; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; background: var(--bg); }
+.rp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.rp-head p { margin: 2px 0 0; color: var(--mauve); }
+.rp-head p b { font-size: 1.5rem; color: var(--wine); }
+.rp-form { display: grid; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.rp-form p { margin: 0; font-weight: 600; }
+.rp-form .cal-filter { margin: 0; }
+.rp-form input { font: inherit; border: 1px solid var(--rule); border-radius: 8px; padding: 9px 11px; background: var(--bg); color: var(--ink); }
+.rp-recent { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: .9rem; color: var(--mauve); }
+.rp-recent b { color: var(--ink); }
+.rp-ok { margin: 10px 0 0; font-weight: 700; color: #2E7D4F; }
+/* Celebration */
+.cel-back { position: fixed; inset: 0; z-index: 9000; background: rgba(30, 8, 12, .55); display: grid; place-items: center; padding: 16px; animation: celFade .2s ease-out; }
+.cel { position: relative; width: min(380px, 100%); background: var(--bg); color: var(--ink); border-radius: 16px; padding: 30px 24px 24px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.35); animation: celPop .35s cubic-bezier(.2,1.4,.4,1); }
+.cel-x { position: absolute; top: 8px; right: 10px; width: 36px; height: 36px; border: 0; background: none; font-size: 1.6rem; line-height: 1; color: var(--mauve); cursor: pointer; border-radius: 50%; }
+.cel-x:hover { background: var(--blush); }
+.cel-ic { width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 2rem; }
+.cel-ic.star { background: var(--gold); }
+.cel .eyebrow { display: block; }
+.cel h2 { margin: 6px 0 6px; font-size: 1.7rem; }
+.cel p { margin: 0 0 8px; color: var(--mauve); }
+.cel .cel-stars { color: var(--gold); font-size: 1.3rem; letter-spacing: 3px; margin-bottom: 8px; }
+.cel .cel-stars i { color: var(--rule); font-style: normal; }
+.cel .btn { margin-top: 12px; justify-content: center; width: 100%; box-sizing: border-box; }
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9500; }
+@keyframes celFade { from { opacity: 0; } }
+@keyframes celPop { from { transform: scale(.7); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cel-back, .cel { animation: none; } }
 .pbw { display: flex; align-items: center; gap: 8px; min-width: 140px; }
 .pbw .pb { flex: 1; height: 8px; background: var(--blush-2); border-radius: 99px; overflow: hidden; }
 .pbw .pb i { display: block; height: 100%; background: var(--btn); }
@@ -710,11 +767,65 @@ button { font: inherit; }
   function readCode(c) {
     var st = decodeCode(c); if (!st) return false;
     S.done = st.done; Object.keys(st.fields).forEach(function (k) { S.fields[k] = st.fields[k]; });
+    celebBase = snapWins(S);
     return true;
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (window.__atlasChanged) window.__atlasChanged(); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (window.__atlasChanged) window.__atlasChanged(); checkCelebrate(); }
   function lessonProgress(l, st) { st = st || S; var n = l.all.filter(function (t) { return st.done[t.id]; }).length; return { n: n, of: l.all.length }; }
   function starsEarned(st) { st = st || S; var s = 0; ['t1-star', 't2-star', 't4-star', 't4-star4', 't5-star'].forEach(function (k, i) { if (st.done[k]) s = i + 1; }); var m = parseInt(st.fields.lsLevel || '0', 10) || 0; return Math.max(s, m); }
+  // ---- celebrations: confetti + a cheer when a rep finishes a training or earns a star ----
+  function snapWins(st) { var d = {}; L.forEach(function (l) { var p = lessonProgress(l, st); if (p.of && p.n === p.of) d[l.id] = 1; }); return { d: d, s: starsEarned(st) }; }
+  var celebBase = snapWins(S);
+  var CHEERS = [
+    ['Great progress!', 'This is what it takes to be great.'],
+    ['You’re making great progress.', 'Keep stacking wins like this.'],
+    ['That’s how it’s done!', 'Every step you finish now pays off at the door.'],
+    ['Locked in.', 'Showing up every day is how this is won.'],
+    ['On fire!', 'Your future self will thank you.'],
+    ['Big win!', 'The best reps are built in the off-season.'],
+    ['Crushing it.', 'This is what separates the top of the board.'],
+    ['Way to go!', 'Small steps, every day. That’s the whole secret.']
+  ];
+  function celebSeen() { try { return JSON.parse(localStorage.getItem('atlas-celebrated') || '{}') || {}; } catch (e) { return {}; } }
+  function checkCelebrate() {
+    var now = snapWins(S), b = celebBase; celebBase = now;
+    var seen = celebSeen(), done = L.filter(function (l) { return now.d[l.id] && !b.d[l.id] && !seen['l:' + l.id]; }), star = now.s > b.s && !seen['s:' + now.s] ? now.s : 0;
+    if (!done.length && !star) return;
+    done.forEach(function (l) { seen['l:' + l.id] = 1; }); if (star) seen['s:' + star] = 1;
+    try { localStorage.setItem('atlas-celebrated', JSON.stringify(seen)); } catch (e) {}
+    setTimeout(function () { celebrate(done[done.length - 1] || null, star); }, 80);
+  }
+  function celebrate(l, star) {
+    var i = 0; try { i = +localStorage.getItem('atlas-cheer-i') || 0; localStorage.setItem('atlas-cheer-i', String(i + 1)); } catch (e) { i = Math.floor(Math.random() * CHEERS.length); }
+    var c = CHEERS[i % CHEERS.length], old = document.getElementById('celeb'); if (old) old.remove();
+    var head = l ? (l.n ? 'Training ' + l.n + ' complete' : l.title + ' complete') : '', next = l ? L[L.indexOf(l) + 1] : null;
+    if (star) head = (head ? head + ' · ' : '') + 'Star ' + star + ' earned';
+    var stars = ''; if (star) { for (var k = 1; k <= 5; k++) stars += k <= star ? '★' : '<i>★</i>'; }
+    var btn = l ? (next ? '<a class="btn" href="#' + next.id + '" data-celgo="1">Next: ' + esc(next.n ? 'Training ' + next.n : next.title) + ' →</a>' : '<a class="btn" href="#pitch" data-celgo="1">Study the pitch →</a>') : '<button type="button" class="btn" data-celgo="1">Next →</button>';
+    var d = document.createElement('div'); d.className = 'cel-back'; d.id = 'celeb';
+    d.innerHTML = '<div class="cel" role="dialog" aria-modal="true" aria-labelledby="celT"><button type="button" class="cel-x" aria-label="Close" data-celx="1">×</button>' +
+      '<div class="cel-ic' + (star ? ' star' : '') + '" aria-hidden="true">' + (star ? '★' : '✓') + '</div><span class="eyebrow">' + esc(head) + '</span>' + (stars ? '<div class="cel-stars">' + stars + '</div>' : '') +
+      '<h2 id="celT">' + esc(c[0]) + '</h2><p>' + esc(c[1]) + '</p>' + btn + '</div>';
+    document.body.appendChild(d);
+    var go = d.querySelector('[data-celgo]'); if (go) go.focus();
+    confetti();
+  }
+  function closeCeleb() { var d = document.getElementById('celeb'); if (d) d.remove(); }
+  document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) return; if (t.id === 'celeb' || t.closest('[data-celx]') || t.closest('[data-celgo]')) closeCeleb(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCeleb(); });
+  function confetti(n) {
+    try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+    var cv = document.createElement('canvas'); cv.className = 'confetti'; document.body.appendChild(cv);
+    var W = cv.width = innerWidth, H = cv.height = innerHeight, x = cv.getContext('2d'), cols = ['#4E141E', '#C98A12', '#E6AE3E', '#F3D9DE', '#9C3346', '#2E9E5B', '#FFFFFF'], P = [];
+    for (var i = 0; i < (n || 160); i++) { var a = -Math.PI / 2 + (Math.random() - .5) * 1.6, v = 8 + Math.random() * 10, side = i % 2 ? 1 : -1;
+      P.push({ x: n ? W / 2 : (side < 0 ? 0 : W), y: n ? H * .55 : H * .75, vx: n ? Math.cos(a) * v * .8 : -side * (4 + Math.random() * 9), vy: n ? Math.sin(a) * v : -(10 + Math.random() * 12), r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, w: 6 + Math.random() * 6, h: 4 + Math.random() * 6, c: cols[i % cols.length] }); }
+    var t0 = performance.now();
+    (function tick(t) {
+      var el = t - t0; x.clearRect(0, 0, W, H); x.globalAlpha = el > 2200 ? Math.max(0, 1 - (el - 2200) / 800) : 1;
+      P.forEach(function (p) { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); });
+      if (el < 3000) requestAnimationFrame(tick); else cv.remove();
+    })(t0);
+  }
   function summarize(st) {
     var total = 0, done = 0, lessons = 0, current = null;
     L.forEach(function (l) { var p = lessonProgress(l, st); total += p.of; done += p.n; if (p.n === p.of) lessons++; else if (!current) current = l.n ? 'Training ' + l.n + ': ' + l.short : 'Onboarding: ' + l.title; });
@@ -861,6 +972,7 @@ button { font: inherit; }
     var slides = newsSorted();
     var h = '<div class="view"><div class="home-top' + (slides.length ? '' : ' solo') + '"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">The Atlas Masterclass</span><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ',<br>' + esc(nm) : '') + '.</h1>' +
       '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p><span>' + status + '</span><span class="hero-pc">' + pc + '% of the course</span></p></div>' + cta + '</section>' + (slides.length ? carouselHTML(slides) : '') + '</div>';
+    h += window.__atlasIsCoach ? '<section class="today" id="todayOut"><p class="hint">Loading your team…</p></section>' : rpHTML();
     h += '<div class="lhead"><span class="eyebrow">Lessons</span></div><div class="overview">';
     L.forEach(function (l) { var p = lessonProgress(l), d = p.n === p.of;
       h += '<a class="ov' + (d ? ' done' : '') + '" href="#' + l.id + '"><span class="k"><span>' + (l.n ? 'Training ' + l.n : l.tag) + '</span><span>' + (d ? 'Done' : p.n + '/' + p.of) + '</span></span><b>' + esc(l.title) + '</b><span class="mini"><i style="width:' + Math.round(p.n / p.of * 100) + '%"></i></span></a>'; });
@@ -1255,6 +1367,7 @@ button { font: inherit; }
   }
   window.__atlasRenderCoach = function (rows) {
     lastRows = rows;
+    if (document.getElementById('todayOut')) return renderToday(rows);
     if (document.getElementById('calOut')) return renderCalendar(rows);
     if (document.getElementById('vidOut')) return renderVideos(rows);
     var out = document.getElementById('coachOut'); if (!out) return;
@@ -1268,9 +1381,11 @@ button { font: inherit; }
     good.forEach(function (r) {
       var f = r.st.fields, stars = ''; for (var i = 1; i <= 5; i++) stars += i <= r.sum.stars ? '★' : '<i>★</i>';
       var mg = (window.__atlasManagers || {})[r.uid] || null, role = mg ? (mg.owner ? 'Owner' : 'Manager') : 'Rep';
-      h += '<tr><td class="nm">' + dotHTML(r.act) + esc(r.name) + ' <span class="role role-' + role.toLowerCase() + '">' + role + '</span><br><small>' + (f['goal-leader'] ? esc(f['goal-leader']) + '\u2019s team · ' : '') + esc(r.sum.current) + ' · ' + esc(activity(r.act).w.replace('Last progress ', 'progress ')) + missedNote(r.uid) + '</small></td><td class="st">' + stars + '</td><td><div class="pbw"><span class="pb"><i style="width:' + r.sum.pct + '%"></i></span><span class="pc">' + r.sum.pct + '%</span></div><small>' + r.sum.lessons + ' of ' + r.sum.of + ' lessons</small></td><td>' + esc(f['goal-meeting'] || meetingsOf(f).map(meetText).join(', ') || '–') + '</td>' + (window.__atlasIsOwner ? '<td>' + accessToggle(r, mg) + '</td>' : '') + '</tr>';
+      h += '<tr><td class="nm">' + dotHTML(r.act) + esc(r.name) + ' <span class="role role-' + role.toLowerCase() + '">' + role + '</span><br><small>' + (f['goal-leader'] ? esc(f['goal-leader']) + '\u2019s team · ' : '') + esc(r.sum.current) + ' · ' + esc(activity(r.act).w.replace('Last progress ', 'progress ')) + missedNote(r.uid) + rpNote(f) + '</small></td><td class="st">' + stars + '</td><td><div class="pbw"><span class="pb"><i style="width:' + r.sum.pct + '%"></i></span><span class="pc">' + r.sum.pct + '%</span></div><small>' + r.sum.lessons + ' of ' + r.sum.of + ' lessons</small></td><td>' + esc(f['goal-meeting'] || meetingsOf(f).map(meetText).join(', ') || '–') + '</td>' + (window.__atlasIsOwner ? '<td>' + accessToggle(r, mg) + '</td>' : '') + '</tr>';
     });
     out.innerHTML = h + '</tbody></table></div>';
+    var ths = [].map.call(out.querySelectorAll('th'), function (t) { return t.textContent; });
+    [].forEach.call(out.querySelectorAll('tbody tr'), function (tr) { [].forEach.call(tr.children, function (td, i) { if (ths[i]) td.setAttribute('data-l', ths[i]); }); });
   };
 
   // ---- announcements (leaders post, everyone reads; saved in Firestore /announcements) ----
@@ -1558,9 +1673,83 @@ button { font: inherit; }
   }
   pane.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-boardf]'); if (b) { boardFilter = b.dataset.boardf; renderBoard(); } });
 
+  // ---- Needs you today (leaders, on Home) ----
+  var todayMine = true;
+  function renderToday(rows) {
+    var out = document.getElementById('todayOut'); if (!out) return;
+    var me = window.__atlasName || '', isLd = LEADERS.indexOf(me) >= 0, mine = isLd && todayMine, M = window.__atlasManagers || {}, uid = window.__atlasUid;
+    var team = rows.filter(function (r) { return !mine || (r.fields || {})['goal-leader'] === me; });
+    var now = new Date(), todayK = ymd(now), tomK = ymd(addDays(now, 1));
+    // videos waiting for a review
+    var vids = 0; team.forEach(function (r) { var f = r.fields || {}; VIDEO_TASKS.forEach(function (v) { if (f['vid-' + v.id] && !isReviewed(r.uid, { v: v, at: +f['vidat-' + v.id] || 0 })) vids++; }); });
+    // meetings: texts to send, outcomes to mark, missed with no new time
+    var reps = team.map(function (r) { var f = r.fields || {}; return { uid: r.uid || '', name: r.name || 'Rep', leader: f['goal-leader'] || '', list: meetingsOf(f), act: lastProgress(r) }; });
+    var recent = occurrences(reps, addDays(mondayOf(0), -21), addDays(now, 1));
+    var texts = recent.filter(function (o) { return (o.date === tomK && !o.doc.confDay) || (o.date === todayK && !o.doc.confMorning && occStart(o.date, o.time) > now); }).length;
+    var marks = recent.filter(function (o) { return o.date >= TRACK_START && !o.doc.status && occStart(o.date, o.time) < now; }).length;
+    var Mt = window.__atlasMeet || {}, resched = Object.keys(Mt).filter(function (id) { var x = Mt[id]; return x.status === 'missed' && !x.newId && reps.some(function (q) { return q.uid === x.repUid; }); }).length;
+    // reps on red (no progress in 3+ days); leaders themselves left out
+    var red = team.filter(function (r) { return !M[r.uid] && r.uid !== uid && activity(lastProgress(r)).c === 'red'; }).sort(function (a, b) { return lastProgress(a) - lastProgress(b); });
+    // Calendar bookings still to come
+    var books = (window.__atlasSlots || []).filter(function (x) { return x.bookedBy && occStart(x.date, x.time) > now && (!mine || x.leader === me); }).sort(function (a, b) { return occStart(a.date, a.time) - occStart(b.date, b.time); });
+    var fresh = books.filter(function (x) { return (+x.bookedAt || 0) > Date.now() - 48 * 36e5; }).length;
+    function card(n, label, sub, href, hot) { return '<a class="td-card' + (n ? (hot ? ' hot' : '') : ' zero') + '" href="#' + href + '" data-today="1"><b>' + n + '</b><span>' + label + '</span><small>' + (n ? sub : 'All clear') + '</small></a>'; }
+    var nb = books[0], names = red.slice(0, 3).map(function (r) { return esc((r.name || 'Rep').split(' ')[0]); }).join(', ') + (red.length > 3 ? ' +' + (red.length - 3) : '');
+    var h = '<div class="today-head"><h2>Needs you today</h2>' + (isLd ? '<div class="cal-filter"><button type="button" class="pick sm' + (mine ? ' on' : '') + '" data-todayf="mine">My team</button><button type="button" class="pick sm' + (mine ? '' : ' on') + '" data-todayf="all">Everyone</button></div>' : '') + '</div>';
+    h += '<div class="today-grid">' +
+      card(vids, 'Video' + (vids === 1 ? '' : 's') + ' to review', 'Check off and leave feedback', 'videos') +
+      card(texts + marks, 'Meeting' + (texts + marks === 1 ? '' : 's') + ' to confirm or mark', [texts ? texts + ' text' + (texts === 1 ? '' : 's') + ' to send' : '', marks ? marks + ' to mark held or missed' : ''].filter(Boolean).join(' · '), 'meetings') +
+      card(resched, 'Missed, needs a new time', 'Pick a makeup time', 'meetings', true) +
+      card(red.length, 'Rep' + (red.length === 1 ? '' : 's') + ' on red', names, 'coach', true) +
+      card(books.length, 'Calendar booking' + (books.length === 1 ? '' : 's'), (fresh ? fresh + ' new · ' : '') + (nb ? 'Next: ' + esc((nb.bookedName || 'Rep').split(' ')[0]) + ', ' + esc(fmtDay(nb.date)) + ' ' + esc(nb.time) : ''), 'book') + '</div>';
+    if (!vids && !texts && !marks && !resched && !red.length) h += '<p class="today-clear">✓ You’re all caught up.</p>';
+    h += '<div class="today-links"><a href="#coach" data-today="1">Team progress →</a><a href="#meetings" data-today="1">Meetings calendar →</a><a href="#videos" data-today="1">Videos →</a></div>';
+    out.innerHTML = h;
+  }
+  pane.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-todayf], [data-today]'); if (!t) return;
+    var me = window.__atlasName || '';
+    if (t.dataset.todayf) { todayMine = t.dataset.todayf === 'mine'; renderToday(lastRows); return; }
+    calFilter = LEADERS.indexOf(me) >= 0 && todayMine ? me : 'All';
+  });
+
+  // ---- Roleplay log (reps, on Home) ----
+  var rpOpen = false, rpWith = '', rpDone = false;
+  function rpList(f) { try { var a = JSON.parse((f || S.fields)['rp-list'] || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function weekStartMs() { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); }
+  function rpNote(f) { var w = weekStartMs(), n = rpList(f).filter(function (x) { return x.at >= w; }).length; return n ? ' · <b class="rp-n">' + n + ' roleplay' + (n === 1 ? '' : 's') + ' this week</b>' : ''; }
+  function rpHTML() {
+    var list = rpList(), w = weekStartMs(), wk = list.filter(function (x) { return x.at >= w; }).length;
+    var h = '<section class="rp" id="rpBox"><div class="rp-head"><div><span class="eyebrow">Roleplays</span><p><b>' + wk + '</b> this week · ' + list.length + ' total</p></div>' +
+      (rpOpen ? '' : '<button type="button" class="btn" data-rp="open">Log a roleplay</button>') + '</div>';
+    if (rpOpen) {
+      h += '<div class="rp-form"><p>Who did you roleplay with?</p><div class="cal-filter">' + LEADERS.concat(['Another rep']).map(function (n) { return '<button type="button" class="pick sm' + (rpWith === n ? ' on' : '') + '" data-rpwith="' + n + '">' + n + '</button>'; }).join('') + '</div>' +
+        (rpWith === 'Another rep' ? '<input id="rpName" maxlength="60" placeholder="Their name" autocomplete="off">' : '') +
+        '<div><button type="button" class="pick on" data-rp="save"' + (rpWith ? '' : ' disabled') + '>Save roleplay</button> <button type="button" class="linkbtn" data-rp="cancel">Cancel</button></div></div>';
+    }
+    if (rpDone) h += '<p class="rp-ok">Logged. Nice work!</p>';
+    if (list.length) h += '<ul class="rp-recent">' + list.slice(0, 3).map(function (x) { return '<li><b>' + esc(x.w || 'Someone') + '</b> · ' + esc(agoShort(x.at)) + '</li>'; }).join('') + '</ul>';
+    return h + '</section>';
+  }
+  function renderRp() { var b = document.getElementById('rpBox'); if (b) b.outerHTML = rpHTML(); }
+  pane.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-rp], [data-rpwith]'); if (!t) return;
+    if (t.dataset.rpwith) { rpWith = t.dataset.rpwith; renderRp(); var i = document.getElementById('rpName'); if (i) i.focus(); return; }
+    var a = t.dataset.rp;
+    if (a === 'open') { rpOpen = true; rpDone = false; rpWith = ''; renderRp(); }
+    else if (a === 'cancel') { rpOpen = false; rpWith = ''; renderRp(); }
+    else if (a === 'save') {
+      var who = rpWith === 'Another rep' ? ((document.getElementById('rpName') || {}).value || '').trim() : rpWith;
+      if (!who) { var i2 = document.getElementById('rpName'); if (i2) i2.focus(); return; }
+      var list = rpList(); list.unshift({ at: Date.now(), w: who.slice(0, 60) });
+      S.fields['rp-list'] = JSON.stringify(list.slice(0, 50)); S.fields['progress-at'] = Date.now(); save();
+      rpOpen = false; rpWith = ''; rpDone = true; renderRp(); confetti(70);
+    }
+  });
+
   window.__atlasTabsChanged = function () {
     var h = (location.hash || '#home').slice(1);
-    if (h === 'swag') renderSwag(); else if (h === 'book') renderBook(); else if (h === 'board') renderBoard();
+    if (h === 'swag') renderSwag(); else if (h === 'book') renderBook(); else if (h === 'board') renderBoard(); else if (h === 'home' && lastRows.length) renderToday(lastRows);
   };
 
   function route() {
@@ -1575,12 +1764,12 @@ button { font: inherit; }
     else if (h === 'videos') videosView();
     else if (h.indexOf('pitch') === 0) pitchView(h);
     else if (l) pane.innerHTML = lessonView(l);
-    else { h = 'home'; pane.innerHTML = homeView(); }
+    else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { if (lastRows.length) renderToday(lastRows); if (window.__atlasCoach) window.__atlasCoach(); } }
     renderChrome(h); renderTabs(h);
   }
   window.__atlas = {
     get: function () { return S; },
-    set: function (st) { S = { done: st.done || {}, fields: st.fields || {} }; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} route(); },
+    set: function (st) { S = { done: st.done || {}, fields: st.fields || {} }; celebBase = snapWins(S); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} route(); },
     summary: function () { return summarize(S); },
     route: route
   };
@@ -1590,10 +1779,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796173817"></script>
+<script src="firebase-config.js?v=1796176254"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796173817"></script>
+<script src="sync.js?v=1796176254"></script>
 </body>
 </html>
