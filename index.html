@@ -563,6 +563,12 @@ button { font: inherit; }
 .charms-head h2 { margin: 2px 0 0; font-size: 1.3rem; }
 .charms-head small { color: var(--mauve); font-weight: 600; }
 .charm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 14px 8px; margin-top: 14px; }
+.charm-sub { margin: 20px 0 0; font-family: var(--f-body); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mauve); display: flex; justify-content: space-between; gap: 10px; }
+.charm-sub a { color: var(--wine); letter-spacing: 0; text-transform: none; font-size: .85rem; }
+.rw-earned { display: inline-block; font-size: .75rem; font-weight: 700; color: #2E7D4F; margin-left: 6px; }
+.aw-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 6px; font-size: .8rem; font-weight: 600; color: var(--mauve); }
+.aw-row button { min-width: 30px; height: 30px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.aw-row button.on { background: #2E7D4F; border-color: #2E7D4F; color: #fff; }
 .charm-btn { border: 0; background: none; padding: 0; cursor: pointer; display: grid; justify-items: center; gap: 6px; color: var(--ink); font: inherit; }
 .charm-btn svg { width: 74px; height: 74px; filter: drop-shadow(0 3px 4px rgba(40, 10, 16, .25)); transition: transform .15s; }
 .charm-btn:active svg { transform: scale(.94); }
@@ -823,8 +829,26 @@ button { font: inherit; }
     { id: 'grad', name: 'Masterclass grad', how: 'Finish every training.', shape: 'shield', th: 'gold', t1: 'GRAD', t2: 'MASTERCLASS' },
     { id: 'rp5', name: '5 roleplays', how: 'Log 5 roleplays.', shape: 'square', th: 'cream', t1: '5', t2: 'ROLEPLAYS' },
     { id: 'rp25', name: '25 roleplays', how: 'Log 25 roleplays.', shape: 'circle', th: 'black', t1: '25', t2: 'ROLEPLAYS' },
-    { id: 'rp50', name: '50 roleplays', how: 'Log 50 roleplays.', shape: 'hex', th: 'green', t1: '50', t2: 'ROLEPLAYS' }
+    { id: 'rp50', name: '50 roleplays', how: 'Log 50 roleplays.', shape: 'hex', th: 'green', t1: '50', t2: 'ROLEPLAYS' },
+    { id: 'rc1', rc: 1, icon: 'shirt', name: 'Atlas shirt', how: 'Recruit 1 rep who joins the team (shirt or gift card). A coach checks it off to unlock it.', shape: 'circle', th: 'cream', t2: '1 RECRUIT' },
+    { id: 'rc2', rc: 2, icon: 'shoe', name: 'Dunks', how: 'Recruit 2 reps who join the team. A coach checks it off to unlock it.', shape: 'hex', th: 'wine', t2: '2 RECRUITS' },
+    { id: 'rc3', rc: 3, icon: 'watch', name: 'AirPods or Apple Watch', how: 'Recruit 3 reps who join the team. A coach checks it off to unlock it.', shape: 'circle', th: 'black', t2: '3 RECRUITS' },
+    { id: 'rc4', rc: 4, icon: 'vr', name: 'Meta Quest or JBL', how: 'Recruit 4 reps who join the team. A coach checks it off to unlock it.', shape: 'square', th: 'green', t2: '4 RECRUITS' },
+    { id: 'rc5', rc: 5, icon: 'tablet', name: 'iPad or Segway', how: 'Recruit 5 reps who join the team. A coach checks it off to unlock it.', shape: 'shield', th: 'gold', t2: '5 RECRUITS' }
   ];
+  var CH_ICON = {
+    shirt: '<path d="M33 24 L42 19 Q50 27 58 19 L67 24 L78 35 L70 43 L65 39 V70 H35 V39 L30 43 L22 35 Z" fill="#141012" stroke="#000" stroke-width="1"/><path d="M42 19 Q50 27 58 19" fill="none" stroke="#3a3034" stroke-width="2"/>' +
+      '<text x="50" y="45" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="7.5" letter-spacing="1.6" fill="#F4EBDD">ATLAS</text><text x="50" y="53" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="4.6" letter-spacing=".8" fill="#F4EBDD">GRNX</text>',
+    shoe: '<path d="M14 60 L17 44 Q18 39 24 39 L33 39 Q37 47 48 48 L70 51 Q84 53 86 60 Z" fill="#F7F4EE" stroke="#111" stroke-width="1.4"/>' +
+      '<path d="M17 44 Q18 39 24 39 L33 39 Q35 44 40 46 L30 53 L16 52 Z" fill="#141012"/><path d="M62 50 L70 51 Q84 53 86 60 L66 60 Q64 54 62 50 Z" fill="#141012"/><path d="M40 47 L52 49 L46 56 L34 55 Z" fill="#141012"/>' +
+      '<path d="M36 44 L46 42 M39 47 L49 45 M42 49 L52 47" stroke="#C9C2B6" stroke-width="1.6" stroke-linecap="round"/><path d="M12 60 H88 Q89 67 83 68 H17 Q11 67 12 60 Z" fill="#fff" stroke="#111" stroke-width="1.4"/><path d="M14 64 H86" stroke="#d8d2c8" stroke-width="1"/>',
+    watch: '<rect x="38" y="12" width="24" height="16" rx="5" fill="#2a2a2e"/><rect x="38" y="62" width="24" height="16" rx="5" fill="#2a2a2e"/><rect x="31" y="24" width="38" height="42" rx="10" fill="#3b3b40" stroke="#111" stroke-width="1.2"/><rect x="35" y="28" width="30" height="34" rx="7" fill="#000"/>' +
+      '<circle cx="50" cy="45" r="11" fill="none" stroke="#FF3B5C" stroke-width="3"/><circle cx="50" cy="45" r="7.2" fill="none" stroke="#9BFF3B" stroke-width="3"/><circle cx="50" cy="45" r="3.6" fill="none" stroke="#3BE3FF" stroke-width="2.6"/><rect x="69" y="36" width="3" height="8" rx="1.5" fill="#55555b"/>',
+    vr: '<path d="M18 40 Q14 40 14 46 V50 Q14 56 18 56" fill="none" stroke="#e9e9ee" stroke-width="4"/><path d="M82 40 Q86 40 86 46 V50 Q86 56 82 56" fill="none" stroke="#e9e9ee" stroke-width="4"/>' +
+      '<rect x="20" y="31" width="60" height="32" rx="14" fill="#F5F5F7" stroke="#bfbfc6" stroke-width="1.2"/><rect x="25" y="36" width="50" height="20" rx="9" fill="#e6e6ea"/><circle cx="40" cy="46" r="2.6" fill="#9a9aa3"/><circle cx="60" cy="46" r="2.6" fill="#9a9aa3"/><path d="M45 60 Q50 55 55 60" fill="none" stroke="#bfbfc6" stroke-width="2"/>',
+    tablet: '<rect x="26" y="16" width="48" height="60" rx="6" fill="#26262b" stroke="#111" stroke-width="1.2"/><rect x="29.5" y="19.5" width="41" height="53" rx="3" fill="#1b2a7a"/>' +
+      '<path d="M29.5 50 Q45 34 70.5 40 V58 Q50 48 29.5 64 Z" fill="#4f7bff"/><path d="M29.5 34 Q48 24 70.5 28 V36 Q50 30 29.5 44 Z" fill="#8ab4ff" opacity=".85"/><path d="M40 72.5 Q55 58 70.5 60 V72.5 Z" fill="#b38cff" opacity=".9"/><circle cx="31.5" cy="21.5" r="1" fill="#555"/>'
+  };
   function charmShape(shape, k) { // k = inset (0 = full size)
     var a = 3 + k, b = 97 - k;
     if (shape === 'circle') return '<circle cx="50" cy="50" r="' + (47 - k) + '"/>';
@@ -838,6 +862,7 @@ button { font: inherit; }
     if (mode === 'edge') return h + '<g fill="' + T[2] + '">' + charmShape(c.shape, 0) + '</g></svg>';
     h += '<g fill="' + T[0] + '">' + charmShape(c.shape, 0) + '</g><g fill="none" stroke="' + T[3] + '" stroke-width="2.2" opacity=".75">' + charmShape(c.shape, 6) + '</g>';
     var F = "font-family=\"Anton, 'Arial Narrow', Impact, sans-serif\"";
+    if (c.icon && mode !== 'back') return h + '<g transform="translate(50 41) scale(.66) translate(-50 -44)">' + CH_ICON[c.icon] + '</g><text x="50" y="' + (c.shape === 'shield' ? 75 : 77) + '" text-anchor="middle" ' + F + ' font-size="8" letter-spacing="1" fill="' + T[1] + '">' + esc(c.t2) + '</text></svg>';
     if (mode === 'back') return h + '<text x="50" y="58" text-anchor="middle" ' + F + ' font-size="19" letter-spacing="3" fill="' + T[1] + '">ATLAS</text></svg>';
     var big = c.stars ? 34 : c.t1.length <= 1 ? 46 : c.t1.length === 2 ? 40 : c.t1.length === 3 ? 33 : 25, y = c.stars ? 64 : 60;
     h += '<text x="50" y="' + y + '" text-anchor="middle" ' + F + ' font-size="' + big + '" fill="' + T[1] + '">' + esc(c.t1) + '</text>';
@@ -848,17 +873,19 @@ button { font: inherit; }
   function charmStats(st) {
     st = st || S; var f = st.fields || {}, tr = L.filter(function (l) { return l.n; }), doneL = function (l) { var p = lessonProgress(l, st); return p.of && p.n === p.of; };
     var rp = 0; try { rp = (JSON.parse(f['rp-list'] || '[]') || []).length; } catch (e) {}
-    var mr = window.__atlasMyReviews || {};
+    var mr = window.__atlasMyReviews || {}, aw = window.__atlasMyAwards || {};
     return { onb: doneL(L[0]) && doneL(L[1]), vid: Object.keys(f).some(function (k) { return /^vid-/.test(k) && f[k]; }), rev: Object.keys(mr).some(function (k) { return mr[k] && mr[k].checked; }),
-      stars: starsEarned(st), trn: tr.filter(doneL).length, rac: tr.filter(function (l) { return l.n >= 7 && l.n <= 11; }).every(doneL), all: tr.every(doneL), rp: rp };
+      aw: aw, stars: starsEarned(st), trn: tr.filter(doneL).length, rac: tr.filter(function (l) { return l.n >= 7 && l.n <= 11; }).every(doneL), all: tr.every(doneL), rp: rp };
   }
   function charmEarned(c, x) {
+    if (c.rc) return !!x.aw['r' + c.rc];
     return { onboard: x.onb, video1: x.vid, review1: x.rev, star1: x.stars >= 1, star3: x.stars >= 3, star5: x.stars >= 5, half: x.trn >= 6, rac: x.rac, grad: x.all, rp5: x.rp >= 5, rp25: x.rp >= 25, rp50: x.rp >= 50 }[c.id];
   }
   function charmsHTML() {
     var x = charmStats(), n = CHARMS.filter(function (c) { return charmEarned(c, x); }).length;
+    function btn(c) { var on = charmEarned(c, x); return '<button type="button" class="charm-btn' + (on ? '' : ' locked') + '" data-charm="' + c.id + '" aria-label="' + esc(c.name + (on ? ', earned' : ', locked')) + '">' + charmSVG(c) + '<span>' + esc(c.name) + '</span></button>'; }
     return '<section class="charms" id="charmBox"><div class="charms-head"><div><span class="eyebrow">Collection</span><h2>Your charms</h2></div><small>' + n + ' of ' + CHARMS.length + ' earned</small></div><div class="charm-grid">' +
-      CHARMS.map(function (c) { var on = charmEarned(c, x); return '<button type="button" class="charm-btn' + (on ? '' : ' locked') + '" data-charm="' + c.id + '" aria-label="' + esc(c.name + (on ? ', earned' : ', locked')) + '">' + charmSVG(c) + '<span>' + esc(c.name) + '</span></button>'; }).join('') + '</div></section>';
+      CHARMS.filter(function (c) { return !c.rc; }).map(btn).join('') + '</div><h3 class="charm-sub">Recruit rewards <a href="#swag">See the prizes →</a></h3><div class="charm-grid">' + CHARMS.filter(function (c) { return c.rc; }).map(btn).join('') + '</div></section>';
   }
   // 3D viewer: a stack of thin slices makes the thickness; drag to spin it, it settles face-forward.
   function openCharm(id) {
@@ -896,7 +923,7 @@ button { font: inherit; }
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var d = document.getElementById('c3'); if (d) d.remove(); } });
   document.addEventListener('click', function (e) { if (!e.target.closest) return; var b = e.target.closest('[data-charm]'); if (b) openCharm(b.dataset.charm); if (e.target.closest('[data-charmgo]')) setTimeout(function () { var c = document.getElementById('charmBox'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); });
-  function snapWins(st) { var d = {}, x = charmStats(st), c = {}; L.forEach(function (l) { var p = lessonProgress(l, st); if (p.of && p.n === p.of) d[l.id] = 1; }); CHARMS.forEach(function (q) { if (q.id !== 'review1' && charmEarned(q, x)) c[q.id] = 1; }); return { d: d, s: starsEarned(st), c: c }; }
+  function snapWins(st) { var d = {}, x = charmStats(st), c = {}; L.forEach(function (l) { var p = lessonProgress(l, st); if (p.of && p.n === p.of) d[l.id] = 1; }); CHARMS.forEach(function (q) { if (q.id !== 'review1' && !q.rc && charmEarned(q, x)) c[q.id] = 1; }); return { d: d, s: starsEarned(st), c: c }; }
   var celebBase = snapWins(S);
   var CHEERS = [
     ['Great progress!', 'This is what it takes to be great.'],
@@ -1016,6 +1043,15 @@ button { font: inherit; }
     return '<div class="fb-rep">' + (current ? '<span class="fb-ok">✓ Reviewed' + (r.byName ? ' by ' + esc(r.byName) : '') + '</span>' : '') +
       (r.feedback ? '<p><b>Feedback' + (!current && r.byName ? ' from ' + esc(r.byName) : '') + ':</b> ' + esc(r.feedback).replace(/\n/g, '<br>') + '</p>' : '') + '</div>';
   }
+  window.__atlasAwardsChanged = function () {
+    var aw = window.__atlasMyAwards || {}, seen = {}, fresh = [];
+    try { seen = JSON.parse(localStorage.getItem('atlas-aw-seen') || '{}') || {}; } catch (e) {}
+    CHARMS.forEach(function (c) { if (c.rc && aw['r' + c.rc] && !seen[c.id]) fresh.push(c); });
+    var now = {}; CHARMS.forEach(function (c) { if (c.rc && aw['r' + c.rc]) now[c.id] = 1; });
+    try { localStorage.setItem('atlas-aw-seen', JSON.stringify(now)); } catch (e) {}
+    if (fresh.length) celebrate(null, 0, fresh[fresh.length - 1]);
+    var h = (location.hash || '#home').slice(1); if (h === 'home' || h === 'swag') { var y = window.scrollY; route(); window.scrollTo(0, y); }
+  };
   window.__atlasReviewsChanged = function () { var h = (location.hash || '').slice(1); if (/^training-|^onboarding|^setup/.test(h)) { var y = window.scrollY; route(); window.scrollTo(0, y); } };
   function setVideo(id, url) {
     S.fields['vid-' + id] = url; S.fields['vidat-' + id] = Date.now();
@@ -1471,6 +1507,19 @@ button { font: inherit; }
     if (on) window.__atlasManagers[uid] = Object.assign({ at: Date.now() }, info); else delete window.__atlasManagers[uid];
     window.__atlasRenderCoach(lastRows); return Promise.resolve();
   };
+  window.__atlasAwards = window.__atlasAwards || {};
+  if (!window.__atlasAwardSave) window.__atlasAwardSave = function (uid, patch) { window.__atlasAwards[uid] = Object.assign({}, window.__atlasAwards[uid], patch); window.__atlasRenderCoach(lastRows); return Promise.resolve(); }; // preview fallback
+  function awRow(uid) {
+    if (!uid) return '';
+    var a = window.__atlasAwards[uid] || {}, h = '<div class="aw-row">Rewards earned';
+    for (var i = 1; i <= 5; i++) h += '<button type="button" class="' + (a['r' + i] ? 'on' : '') + '" data-aw="' + esc(uid) + '" data-n="' + i + '" aria-pressed="' + !!a['r' + i] + '" title="' + esc(REWARDS[i - 1].name) + '">' + (a['r' + i] ? '✓' : '') + i + '</button>';
+    return h + '</div>';
+  }
+  pane.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-aw]'); if (!b) return;
+    var uid = b.dataset.aw, k = 'r' + b.dataset.n, patch = {}; patch[k] = !(window.__atlasAwards[uid] || {})[k];
+    b.disabled = true; window.__atlasAwardSave(uid, patch).catch(function () { b.disabled = false; });
+  });
   function accessToggle(r, mg) {
     if (!r.uid) return '';
     if (mg && mg.owner) return '<span class="acc-owner">Always on</span>';
@@ -1506,7 +1555,7 @@ button { font: inherit; }
     good.forEach(function (r) {
       var f = r.st.fields, stars = ''; for (var i = 1; i <= 5; i++) stars += i <= r.sum.stars ? '★' : '<i>★</i>';
       var mg = (window.__atlasManagers || {})[r.uid] || null, role = mg ? (mg.owner ? 'Owner' : 'Manager') : 'Rep';
-      h += '<tr><td class="nm">' + dotHTML(r.act) + esc(r.name) + ' <span class="role role-' + role.toLowerCase() + '">' + role + '</span><br><small>' + (f['goal-leader'] ? esc(f['goal-leader']) + '\u2019s team · ' : '') + esc(r.sum.current) + ' · ' + esc(activity(r.act).w.replace('Last progress ', 'progress ')) + missedNote(r.uid) + rpNote(f) + '</small></td><td class="st">' + stars + '</td><td><div class="pbw"><span class="pb"><i style="width:' + r.sum.pct + '%"></i></span><span class="pc">' + r.sum.pct + '%</span></div><small>' + r.sum.lessons + ' of ' + r.sum.of + ' lessons</small></td><td>' + esc(f['goal-meeting'] || meetingsOf(f).map(meetText).join(', ') || '–') + '</td>' + (window.__atlasIsOwner ? '<td>' + accessToggle(r, mg) + '</td>' : '') + '</tr>';
+      h += '<tr><td class="nm">' + dotHTML(r.act) + esc(r.name) + ' <span class="role role-' + role.toLowerCase() + '">' + role + '</span><br><small>' + (f['goal-leader'] ? esc(f['goal-leader']) + '\u2019s team · ' : '') + esc(r.sum.current) + ' · ' + esc(activity(r.act).w.replace('Last progress ', 'progress ')) + missedNote(r.uid) + rpNote(f) + '</small>' + awRow(r.uid) + '</td><td class="st">' + stars + '</td><td><div class="pbw"><span class="pb"><i style="width:' + r.sum.pct + '%"></i></span><span class="pc">' + r.sum.pct + '%</span></div><small>' + r.sum.lessons + ' of ' + r.sum.of + ' lessons</small></td><td>' + esc(f['goal-meeting'] || meetingsOf(f).map(meetText).join(', ') || '–') + '</td>' + (window.__atlasIsOwner ? '<td>' + accessToggle(r, mg) + '</td>' : '') + '</tr>';
     });
     out.innerHTML = h + '</tbody></table></div>';
     var ths = [].map.call(out.querySelectorAll('th'), function (t) { return t.textContent; });
@@ -1685,7 +1734,7 @@ button { font: inherit; }
   function rewardsHTML() {
     return '<section class="rw"><div class="rw-head"><span class="eyebrow">Build the team</span><h2>Pick your reward</h2><p>Recruit top talent. Earn your pick. You earn each reward as you go, up to 5 recruits and 5 rewards.</p></div><div class="rw-grid">' +
       REWARDS.map(function (r) {
-        return '<article class="swag rw-card"><img src="img/swag-' + r.n + '.jpg?v=1" alt="' + esc(r.name) + '" loading="lazy"><div class="swag-b"><span class="rw-n">' + r.n + ' recruit' + (r.n === 1 ? '' : 's') + '</span><h3>' + esc(r.name) + '</h3><p><b>How to win:</b> ' + esc(r.how) + '</p></div></article>';
+        return '<article class="swag rw-card"><img src="img/swag-' + r.n + '.jpg?v=1" alt="' + esc(r.name) + '" loading="lazy"><div class="swag-b"><span class="rw-n">' + r.n + ' recruit' + (r.n === 1 ? '' : 's') + ((window.__atlasMyAwards || {})['r' + r.n] ? '<span class="rw-earned">✓ Earned</span>' : '') + '</span><h3>' + esc(r.name) + '</h3><p><b>How to win:</b> ' + esc(r.how) + '</p><button type="button" class="linkbtn" data-charm="rc' + r.n + '">See the charm</button></div></article>';
       }).join('') + '</div></section>';
   }
   function renderSwag() {
@@ -1928,10 +1977,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796183678"></script>
+<script src="firebase-config.js?v=1796185422"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796183678"></script>
+<script src="sync.js?v=1796185422"></script>
 </body>
 </html>

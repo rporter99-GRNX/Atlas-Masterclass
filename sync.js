@@ -7,7 +7,7 @@
 
   firebase.initializeApp(cfg);
   var auth = firebase.auth(), db = firebase.firestore();
-  var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null, unsubMeet = null, unsubMgr = null, unsubNews = null, unsubTabs = [], unsubRev = null;
+  var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null, unsubMeet = null, unsubMgr = null, unsubNews = null, unsubTabs = [], unsubRev = null, unsubAw = null;
 
   // Email + password sign-in (with create account and reset), plus Google as an option.
   var $ = function (id) { return document.getElementById(id); };
@@ -135,6 +135,11 @@
     // leaders' meeting tracking (outcomes, confirmation texts, reschedules)
     if (unsubMeet) unsubMeet();
     if (unsubRev) unsubRev();
+    if (unsubAw) unsubAw();
+    unsubAw = db.collection('awards').onSnapshot(function (snap) {
+      var m = {}; snap.forEach(function (d) { m[d.id] = d.data(); });
+      window.__atlasAwards = m; window.__atlasRenderCoach(rowsNow);
+    }, function () {});
     unsubRev = db.collection('reviews').onSnapshot(function (snap) {
       var m = {}; snap.forEach(function (d) { m[d.id] = d.data(); });
       window.__atlasReviews = m; window.__atlasRenderCoach(rowsNow);
@@ -156,6 +161,10 @@
     });
     c.forEach(function (x) { if (!m[x.uid]) db.collection('coaches').doc(x.uid).delete().catch(function () {}); });
   }
+  // Recruit rewards: a coach checks off each reward a rep really earned; the rep reads their own and unlocks the charm.
+  window.__atlasAwardSave = function (uid, patch) {
+    return db.collection('awards').doc(uid).set(Object.assign({}, patch, { by: (me && me.email) || '', at: Date.now() }), { merge: true });
+  };
   window.__atlasSetManager = function (uid, on, info) {
     var ref = db.collection('managers').doc(uid);
     return on ? ref.set({ name: (info && info.name) || '', by: (me && me.email) || '', at: Date.now() }) : ref.delete();
@@ -218,6 +227,9 @@
     };
     var y = new Date(); y.setDate(y.getDate() - 1);
     live(db.collection('swag'), '__atlasSwag');
+    unsubTabs.push(db.collection('awards').doc(u.uid).onSnapshot(function (d) {
+      window.__atlasMyAwards = d.exists ? d.data() : {}; if (window.__atlasAwardsChanged) window.__atlasAwardsChanged();
+    }, function () {}));
     unsubTabs.push(db.collection('coaches').onSnapshot(function (snap) {
       window.__atlasCoaches = snap.docs.map(function (d) { return Object.assign({ uid: d.id }, d.data()); });
       syncCoaches(); if (window.__atlasTabsChanged) window.__atlasTabsChanged();
