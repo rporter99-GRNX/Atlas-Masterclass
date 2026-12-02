@@ -431,6 +431,10 @@ button { font: inherit; }
 .perk svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 10px; background: var(--blush); fill: none; stroke: var(--wine); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; box-sizing: content-box; }
 .perk b { display: block; font-size: .98rem; }
 .perk small { color: var(--mauve); font-size: .85rem; }
+.perk-code { display: block; margin-top: 4px; font-size: .8rem; color: var(--mauve); }
+.perk-code code { font: 700 .82rem/1 'IBM Plex Sans', sans-serif; letter-spacing: .04em; color: var(--wine); background: var(--blush); border-radius: 6px; padding: 3px 7px; user-select: all; }
+.rw-head .perk-book { margin: 6px 0 0; font-weight: 600; color: var(--ink); }
+.perk-book a { color: var(--wine); }
 .trip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .trip { border: 1px solid var(--rule); border-radius: 14px; padding: 16px; background: var(--bg); }
 .trip-top { display: flex; gap: 12px; align-items: center; }
@@ -1863,10 +1867,12 @@ button { font: inherit; }
     ball: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.5 5.5c3 3 3 10 0 13M18.5 5.5c-3 3-3 10 0 13"/>'
   };
   var PERKS = [
-    ['ski', 'Sundance ski passes', 'Reserve a pass and hit the slopes.'],
+    ['ski', 'Sundance ski passes', 'Sundance Mountain Resort. Reserve a pass and hit the slopes.'],
+    ['golf', 'Back Nine golf', 'American Fork and Saratoga Springs.'],
     ['sauna', 'Löyly sauna and cold plunge', 'Full access.'],
-    ['tag', 'Bucked Up discount', 'Save on Bucked Up.'],
-    ['paddle', 'Pickleball courts', ''],
+    ['tag', 'Bucked Up', '20% off.', 'Greenix2024'],
+    ['tag', 'BLK FLAG', '20% off.', 'GREENIX'],
+    ['paddle', 'USA Pickleball', 'Pickleball courts.'],
     ['pool', 'Pool', ''],
     ['pong', 'Ping-pong', ''],
     ['golf', 'Golf simulator', ''],
@@ -1875,8 +1881,8 @@ button { font: inherit; }
     ['ball', 'Indoor and outdoor basketball', '']
   ];
   function perksHTML() {
-    return '<section class="inc-sec" id="inc-perks"><div class="rw-head"><span class="eyebrow">Just for signing on</span><h2>Greenix perks</h2><p>Yours the day you sign on with Greenix.</p></div><div class="perk-grid">' +
-      PERKS.map(function (k) { return '<div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true">' + PI[k[0]] + '</svg><div><b>' + esc(k[1]) + '</b>' + (k[2] ? '<small>' + esc(k[2]) + '</small>' : '') + '</div></div>'; }).join('') + '</div></section>';
+    return '<section class="inc-sec" id="inc-perks"><div class="rw-head"><span class="eyebrow">Just for signing on</span><h2>Greenix perks</h2><p>Yours the day you sign on with Greenix.</p><p class="perk-book">To book or reserve, text <a href="sms:+13854527535">385-452-7535</a>.</p></div><div class="perk-grid">' +
+      PERKS.map(function (k) { return '<div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true">' + PI[k[0]] + '</svg><div><b>' + esc(k[1]) + '</b>' + (k[2] ? '<small>' + esc(k[2]) + '</small>' : '') + (k[3] ? '<span class="perk-code">Code: <code>' + esc(k[3]) + '</code></span>' : '') + '</div></div>'; }).join('') + '</div></section>';
   }
   // Sales trips (Reinhardt, Dec 2). Destinations not picked yet for this year.
   var TRIPS = [
