@@ -27,7 +27,7 @@
 <title>Atlas Masterclass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Spectral:wght@600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
 /* Layout: the Atlas app as a course. Burgundy top bar with progress, lesson list on the left, one lesson at a time on the right. */
 :root {
@@ -557,6 +557,34 @@ button { font: inherit; }
 .rp-recent b { color: var(--ink); }
 .rp-ok { margin: 10px 0 0; font-weight: 700; color: #2E7D4F; }
 /* Celebration */
+/* Charms */
+.charms { margin-top: 20px; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; background: var(--bg); }
+.charms-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.charms-head h2 { margin: 2px 0 0; font-size: 1.3rem; }
+.charms-head small { color: var(--mauve); font-weight: 600; }
+.charm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 14px 8px; margin-top: 14px; }
+.charm-btn { border: 0; background: none; padding: 0; cursor: pointer; display: grid; justify-items: center; gap: 6px; color: var(--ink); font: inherit; }
+.charm-btn svg { width: 74px; height: 74px; filter: drop-shadow(0 3px 4px rgba(40, 10, 16, .25)); transition: transform .15s; }
+.charm-btn:active svg { transform: scale(.94); }
+.charm-btn span { font-size: .75rem; font-weight: 600; line-height: 1.2; text-align: center; }
+.charm-btn.locked svg { filter: grayscale(1); opacity: .28; }
+.charm-btn.locked span { color: var(--mauve); font-weight: 500; }
+.c3-back { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; position: fixed; inset: 0; z-index: 9200; display: grid; place-items: center; align-content: center; gap: 22px; padding: 24px; background: rgba(20, 8, 10, .55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: celFade .2s ease-out; touch-action: none; }
+.c3-stage { perspective: 900px; width: 240px; height: 240px; cursor: grab; }
+.c3 { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; }
+.c3 > * { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; }
+.c3 > .c3-edge { backface-visibility: visible; }
+.c3-shine { pointer-events: none; mix-blend-mode: screen; }
+.c3-info { text-align: center; color: #fff; max-width: 320px; }
+.c3-info b { display: block; font-family: var(--f-display); font-size: 1.6rem; }
+.c3-info p { margin: 4px 0 0; color: #F1DDE2; }
+.c3-info .c3-tag { display: inline-block; margin-top: 8px; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #E6AE3E; }
+.c3-x { position: fixed; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: #2A0A10; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.c3-hint { color: #E9CDD3; font-size: .8rem; margin: -10px 0 0; }
+.cel-ic.charm { background: none; width: 96px; height: 96px; perspective: 400px; }
+.cel-ic.charm svg { width: 96px; height: 96px; animation: charmSpin 2.4s ease-in-out infinite; filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)); }
+@keyframes charmSpin { 0%, 100% { transform: rotateY(-32deg) rotateX(6deg); } 50% { transform: rotateY(32deg) rotateX(-6deg); } }
+@media (prefers-reduced-motion: reduce) { .cel-ic.charm svg { animation: none; } }
 .cel-back { position: fixed; inset: 0; z-index: 9000; background: rgba(30, 8, 12, .55); display: grid; place-items: center; padding: 16px; animation: celFade .2s ease-out; }
 .cel { position: relative; width: min(380px, 100%); background: var(--bg); color: var(--ink); border-radius: 16px; padding: 30px 24px 24px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.35); animation: celPop .35s cubic-bezier(.2,1.4,.4,1); }
 .cel-x { position: absolute; top: 8px; right: 10px; width: 36px; height: 36px; border: 0; background: none; font-size: 1.6rem; line-height: 1; color: var(--mauve); cursor: pointer; border-radius: 50%; }
@@ -781,7 +809,94 @@ button { font: inherit; }
   function lessonProgress(l, st) { st = st || S; var n = l.all.filter(function (t) { return st.done[t.id]; }).length; return { n: n, of: l.all.length }; }
   function starsEarned(st) { st = st || S; var s = 0; ['t1-star', 't2-star', 't4-star', 't4-star4', 't5-star'].forEach(function (k, i) { if (st.done[k]) s = i + 1; }); var m = parseInt(st.fields.lsLevel || '0', 10) || 0; return Math.max(s, m); }
   // ---- celebrations: confetti + a cheer when a rep finishes a training or earns a star ----
-  function snapWins(st) { var d = {}; L.forEach(function (l) { var p = lessonProgress(l, st); if (p.of && p.n === p.of) d[l.id] = 1; }); return { d: d, s: starsEarned(st) }; }
+  // ---- Charms: collectible 3D badges reps earn ----
+  var CH_TH = { wine: ['#4E141E', '#F4EBDD', '#2A0A10', '#E6AE3E'], cream: ['#EFE6D6', '#4E141E', '#BFB29C', '#4E141E'], gold: ['#D69A1E', '#2A0A10', '#8E6208', '#2A0A10'], black: ['#17110F', '#E6AE3E', '#000000', '#E6AE3E'], green: ['#1F5B3A', '#F4EBDD', '#0E3320', '#E6AE3E'] }; // face, ink, edge, ring
+  var CHARMS = [
+    { id: 'onboard', name: 'Onboarded', how: 'Finish both onboarding steps.', shape: 'circle', th: 'wine', t1: 'ATLAS', t2: 'ONBOARDED' },
+    { id: 'video1', name: 'On camera', how: 'Submit your first practice video.', shape: 'square', th: 'black', t1: 'REC', t2: 'FIRST VIDEO' },
+    { id: 'review1', name: 'Coach approved', how: 'Get a practice video marked reviewed by a manager.', shape: 'circle', th: 'green', t1: 'A+', t2: 'APPROVED' },
+    { id: 'star1', name: '1 Star', how: 'Reach 1 Star.', shape: 'hex', th: 'cream', t1: '1', t2: 'STAR', stars: 1 },
+    { id: 'star3', name: '3 Stars', how: 'Reach 3 Stars.', shape: 'hex', th: 'wine', t1: '3', t2: 'STARS', stars: 3 },
+    { id: 'star5', name: '5 Stars', how: 'Reach all 5 Stars.', shape: 'hex', th: 'gold', t1: '5', t2: 'STARS', stars: 5 },
+    { id: 'half', name: 'Halfway there', how: 'Finish 6 trainings.', shape: 'shield', th: 'black', t1: '6', t2: 'TRAININGS' },
+    { id: 'rac', name: 'Negotiator', how: 'Finish all 5 negotiating trainings (the RACs).', shape: 'square', th: 'wine', t1: 'RAC', t2: 'NEGOTIATOR' },
+    { id: 'grad', name: 'Masterclass grad', how: 'Finish every training.', shape: 'shield', th: 'gold', t1: 'GRAD', t2: 'MASTERCLASS' },
+    { id: 'rp5', name: '5 roleplays', how: 'Log 5 roleplays.', shape: 'square', th: 'cream', t1: '5', t2: 'ROLEPLAYS' },
+    { id: 'rp25', name: '25 roleplays', how: 'Log 25 roleplays.', shape: 'circle', th: 'black', t1: '25', t2: 'ROLEPLAYS' },
+    { id: 'rp50', name: '50 roleplays', how: 'Log 50 roleplays.', shape: 'hex', th: 'green', t1: '50', t2: 'ROLEPLAYS' }
+  ];
+  function charmShape(shape, k) { // k = inset (0 = full size)
+    var a = 3 + k, b = 97 - k;
+    if (shape === 'circle') return '<circle cx="50" cy="50" r="' + (47 - k) + '"/>';
+    if (shape === 'square') return '<rect x="' + a + '" y="' + a + '" width="' + (b - a) + '" height="' + (b - a) + '" rx="' + Math.max(4, 14 - k * .6) + '"/>';
+    if (shape === 'hex') { var r = 48 - k; return '<polygon points="' + [0, 1, 2, 3, 4, 5].map(function (i) { var t = Math.PI / 3 * i - Math.PI / 2; return (50 + r * Math.cos(t)).toFixed(1) + ',' + (50 + r * Math.sin(t)).toFixed(1); }).join(' ') + '"/>'; }
+    var s2 = 1 - k / 50; return '<path transform="translate(50 50) scale(' + s2 + ') translate(-50 -50)" d="M50 3 L91 15 V47 C91 73 73 90 50 97 C27 90 9 73 9 47 V15 Z"/>';
+  }
+  function starPath(cx, cy, r) { var pts = []; for (var i = 0; i < 10; i++) { var t = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * .45 : r; pts.push((cx + rr * Math.cos(t)).toFixed(1) + ',' + (cy + rr * Math.sin(t)).toFixed(1)); } return '<polygon points="' + pts.join(' ') + '"/>'; }
+  function charmSVG(c, mode) { // mode: '' face, 'back', 'edge'
+    var T = CH_TH[c.th], h = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+    if (mode === 'edge') return h + '<g fill="' + T[2] + '">' + charmShape(c.shape, 0) + '</g></svg>';
+    h += '<g fill="' + T[0] + '">' + charmShape(c.shape, 0) + '</g><g fill="none" stroke="' + T[3] + '" stroke-width="2.2" opacity=".75">' + charmShape(c.shape, 6) + '</g>';
+    var F = "font-family=\"Anton, 'Arial Narrow', Impact, sans-serif\"";
+    if (mode === 'back') return h + '<text x="50" y="58" text-anchor="middle" ' + F + ' font-size="19" letter-spacing="3" fill="' + T[1] + '">ATLAS</text></svg>';
+    var big = c.stars ? 34 : c.t1.length <= 1 ? 46 : c.t1.length === 2 ? 40 : c.t1.length === 3 ? 33 : 25, y = c.stars ? 64 : 60;
+    h += '<text x="50" y="' + y + '" text-anchor="middle" ' + F + ' font-size="' + big + '" fill="' + T[1] + '">' + esc(c.t1) + '</text>';
+    if (c.t2) h += '<text x="50" y="' + (y + 13) + '" text-anchor="middle" ' + F + ' font-size="' + (c.t2.length > 9 ? 8 : 9.5) + '" letter-spacing="1.2" fill="' + T[1] + '">' + esc(c.t2) + '</text>';
+    if (c.stars) { var g = '<g fill="' + T[3] + '">', w = 9, x0 = 50 - (c.stars - 1) * w / 2; for (var i = 0; i < c.stars; i++) g += starPath(x0 + i * w, 21, 4.4); h += g + '</g>'; }
+    return h + '</svg>';
+  }
+  function charmStats(st) {
+    st = st || S; var f = st.fields || {}, tr = L.filter(function (l) { return l.n; }), doneL = function (l) { var p = lessonProgress(l, st); return p.of && p.n === p.of; };
+    var rp = 0; try { rp = (JSON.parse(f['rp-list'] || '[]') || []).length; } catch (e) {}
+    var mr = window.__atlasMyReviews || {};
+    return { onb: doneL(L[0]) && doneL(L[1]), vid: Object.keys(f).some(function (k) { return /^vid-/.test(k) && f[k]; }), rev: Object.keys(mr).some(function (k) { return mr[k] && mr[k].checked; }),
+      stars: starsEarned(st), trn: tr.filter(doneL).length, rac: tr.filter(function (l) { return l.n >= 7 && l.n <= 11; }).every(doneL), all: tr.every(doneL), rp: rp };
+  }
+  function charmEarned(c, x) {
+    return { onboard: x.onb, video1: x.vid, review1: x.rev, star1: x.stars >= 1, star3: x.stars >= 3, star5: x.stars >= 5, half: x.trn >= 6, rac: x.rac, grad: x.all, rp5: x.rp >= 5, rp25: x.rp >= 25, rp50: x.rp >= 50 }[c.id];
+  }
+  function charmsHTML() {
+    var x = charmStats(), n = CHARMS.filter(function (c) { return charmEarned(c, x); }).length;
+    return '<section class="charms" id="charmBox"><div class="charms-head"><div><span class="eyebrow">Collection</span><h2>Your charms</h2></div><small>' + n + ' of ' + CHARMS.length + ' earned</small></div><div class="charm-grid">' +
+      CHARMS.map(function (c) { var on = charmEarned(c, x); return '<button type="button" class="charm-btn' + (on ? '' : ' locked') + '" data-charm="' + c.id + '" aria-label="' + esc(c.name + (on ? ', earned' : ', locked')) + '">' + charmSVG(c) + '<span>' + esc(c.name) + '</span></button>'; }).join('') + '</div></section>';
+  }
+  // 3D viewer: a stack of thin slices makes the thickness; drag to spin it, it settles face-forward.
+  function openCharm(id) {
+    var c = CHARMS.filter(function (q) { return q.id === id; })[0]; if (!c) return;
+    var on = charmEarned(c, charmStats()), old = document.getElementById('c3'); if (old) old.remove();
+    var TH = 20, N = 16, layers = '';
+    for (var i = 1; i < N; i++) layers += '<div class="c3-edge" style="transform:translateZ(' + (-TH / 2 + TH * i / N).toFixed(2) + 'px)">' + charmSVG(c, 'edge') + '</div>';
+    var d = document.createElement('div'); d.className = 'c3-back'; d.id = 'c3';
+    d.innerHTML = '<button type="button" class="c3-x" aria-label="Close" data-c3x="1">×</button><div class="c3-stage" id="c3stage"><div class="c3" id="c3obj" style="' + (on ? '' : 'filter:grayscale(1) brightness(.75)') + '">' +
+      '<div style="transform:rotateY(180deg) translateZ(' + TH / 2 + 'px)">' + charmSVG(c, 'back') + '</div>' + layers +
+      '<div style="transform:translateZ(' + TH / 2 + 'px)">' + charmSVG(c) + '</div><div class="c3-shine" id="c3shine" style="transform:translateZ(' + (TH / 2 + .5) + 'px)"></div></div></div>' +
+      '<p class="c3-hint">Drag to spin</p><div class="c3-info"><b>' + esc(c.name) + '</b><p>' + (on ? 'Unlocked: ' : 'How to earn: ') + esc(c.how) + '</p><span class="c3-tag">' + (on ? '✓ In your collection' : 'Locked') + '</span></div>';
+    document.body.appendChild(d);
+    var obj = document.getElementById('c3obj'), shine = document.getElementById('c3shine'), stage = document.getElementById('c3stage');
+    shine.innerHTML = '<svg viewBox="0 0 100 100"><defs><linearGradient id="c3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop id="c3s" offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g fill="url(#c3g)">' + charmShape(c.shape, 0) + '</g></svg>';
+    var stop = document.getElementById('c3s'), rx = 75, ry = -540, vx = 0, vy = 0, drag = null, t0 = performance.now(), intro = true, alive = true;
+    function frame(t) {
+      if (!alive || !document.getElementById('c3')) return;
+      if (intro) { var k = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - k, 3); rx = 75 * (1 - e); ry = -540 * (1 - e); if (k >= 1) intro = false; }
+      else if (!drag) {
+        ry += vy; rx += vx; vy *= .94; vx *= .9;
+        if (Math.abs(vy) < .6) { var target = Math.round(ry / 360) * 360; ry += (target - ry) * .08; rx += (0 - rx) * .08; }
+      }
+      var wob = intro || drag ? 0 : Math.sin(t / 900) * 6;
+      obj.style.transform = 'rotateX(' + (rx + wob * .4).toFixed(2) + 'deg) rotateY(' + (ry + wob).toFixed(2) + 'deg)';
+      var a = ((ry % 360) + 360) % 360; stop.setAttribute('offset', (.15 + .7 * ((a > 180 ? 360 - a : a) / 90 % 1)).toFixed(3));
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    stage.addEventListener('pointerdown', function (e) { intro = false; drag = { x: e.clientX, y: e.clientY }; vx = vy = 0; try { stage.setPointerCapture(e.pointerId); } catch (x) {} });
+    stage.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY }; ry += dx * .6; rx = Math.max(-80, Math.min(80, rx - dy * .5)); vy = dx * .6; vx = -dy * .2; });
+    function up() { drag = null; }
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    d.addEventListener('click', function (e) { if (e.target === d || (e.target.closest && e.target.closest('[data-c3x]'))) { alive = false; d.remove(); } });
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var d = document.getElementById('c3'); if (d) d.remove(); } });
+  document.addEventListener('click', function (e) { if (!e.target.closest) return; var b = e.target.closest('[data-charm]'); if (b) openCharm(b.dataset.charm); if (e.target.closest('[data-charmgo]')) setTimeout(function () { var c = document.getElementById('charmBox'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); });
+  function snapWins(st) { var d = {}, x = charmStats(st), c = {}; L.forEach(function (l) { var p = lessonProgress(l, st); if (p.of && p.n === p.of) d[l.id] = 1; }); CHARMS.forEach(function (q) { if (q.id !== 'review1' && charmEarned(q, x)) c[q.id] = 1; }); return { d: d, s: starsEarned(st), c: c }; }
   var celebBase = snapWins(S);
   var CHEERS = [
     ['Great progress!', 'This is what it takes to be great.'],
@@ -797,21 +912,23 @@ button { font: inherit; }
   function checkCelebrate() {
     var now = snapWins(S), b = celebBase; celebBase = now;
     var seen = celebSeen(), done = L.filter(function (l) { return now.d[l.id] && !b.d[l.id] && !seen['l:' + l.id]; }), star = now.s > b.s && !seen['s:' + now.s] ? now.s : 0;
-    if (!done.length && !star) return;
-    done.forEach(function (l) { seen['l:' + l.id] = 1; }); if (star) seen['s:' + star] = 1;
+    var ch = CHARMS.filter(function (q) { return now.c[q.id] && !(b.c || {})[q.id] && !seen['c:' + q.id]; });
+    if (!done.length && !star && !ch.length) return;
+    done.forEach(function (l) { seen['l:' + l.id] = 1; }); if (star) seen['s:' + star] = 1; ch.forEach(function (q) { seen['c:' + q.id] = 1; });
     try { localStorage.setItem('atlas-celebrated', JSON.stringify(seen)); } catch (e) {}
-    setTimeout(function () { celebrate(done[done.length - 1] || null, star); }, 80);
+    setTimeout(function () { celebrate(done[done.length - 1] || null, star, ch[ch.length - 1] || null); }, 80);
   }
-  function celebrate(l, star) {
+  function celebrate(l, star, charm) {
     var i = 0; try { i = +localStorage.getItem('atlas-cheer-i') || 0; localStorage.setItem('atlas-cheer-i', String(i + 1)); } catch (e) { i = Math.floor(Math.random() * CHEERS.length); }
     var c = CHEERS[i % CHEERS.length], old = document.getElementById('celeb'); if (old) old.remove();
     var head = l ? (l.n ? 'Training ' + l.n + ' complete' : l.title + ' complete') : '', next = l ? L[L.indexOf(l) + 1] : null;
     if (star) head = (head ? head + ' · ' : '') + 'Star ' + star + ' earned';
+    if (charm) head = (head ? head + ' · ' : '') + 'New charm: ' + charm.name;
     var stars = ''; if (star) { for (var k = 1; k <= 5; k++) stars += k <= star ? '★' : '<i>★</i>'; }
-    var btn = l ? (next ? '<a class="btn" href="#' + next.id + '" data-celgo="1">Next: ' + esc(next.n ? 'Training ' + next.n : next.title) + ' →</a>' : '<a class="btn" href="#pitch" data-celgo="1">Study the pitch →</a>') : '<button type="button" class="btn" data-celgo="1">Next →</button>';
+    var btn = l ? (next ? '<a class="btn" href="#' + next.id + '" data-celgo="1">Next: ' + esc(next.n ? 'Training ' + next.n : next.title) + ' →</a>' : '<a class="btn" href="#pitch" data-celgo="1">Study the pitch →</a>') : charm ? '<a class="btn" href="#home" data-celgo="1" data-charmgo="1">See your charms →</a>' : '<button type="button" class="btn" data-celgo="1">Next →</button>';
     var d = document.createElement('div'); d.className = 'cel-back'; d.id = 'celeb';
     d.innerHTML = '<div class="cel" role="dialog" aria-modal="true" aria-labelledby="celT"><button type="button" class="cel-x" aria-label="Close" data-celx="1">×</button>' +
-      '<div class="cel-ic' + (star ? ' star' : '') + '" aria-hidden="true">' + (star ? '★' : '✓') + '</div><span class="eyebrow">' + esc(head) + '</span>' + (stars ? '<div class="cel-stars">' + stars + '</div>' : '') +
+      (charm ? '<div class="cel-ic charm" aria-hidden="true">' + charmSVG(charm) + '</div>' : '<div class="cel-ic' + (star ? ' star' : '') + '" aria-hidden="true">' + (star ? '★' : '✓') + '</div>') + '<span class="eyebrow">' + esc(head) + '</span>' + (stars ? '<div class="cel-stars">' + stars + '</div>' : '') +
       '<h2 id="celT">' + esc(c[0]) + '</h2><p>' + esc(c[1]) + '</p>' + btn + '</div>';
     document.body.appendChild(d);
     var go = d.querySelector('[data-celgo]'); if (go) go.focus();
@@ -980,6 +1097,7 @@ button { font: inherit; }
     var h = '<div class="view"><div class="home-top' + (slides.length ? '' : ' solo') + '"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">The Atlas Masterclass</span><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ',<br>' + esc(nm) : '') + '.</h1>' +
       '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p><span>' + status + '</span><span class="hero-pc">' + pc + '% of the course</span></p></div>' + cta + '</section>' + (slides.length ? carouselHTML(slides) : '') + '</div>';
     h += window.__atlasIsCoach ? '<section class="today" id="todayOut"><p class="hint">Loading your team…</p></section>' : rpHTML();
+    h += charmsHTML();
     h += '<div class="lhead"><span class="eyebrow">Lessons</span></div><div class="overview">';
     L.forEach(function (l) { var p = lessonProgress(l), d = p.n === p.of;
       h += '<a class="ov' + (d ? ' done' : '') + '" href="#' + l.id + '"><span class="k"><span>' + (l.n ? 'Training ' + l.n : l.tag) + '</span><span>' + (d ? 'Done' : p.n + '/' + p.of) + '</span></span><b>' + esc(l.title) + '</b><span class="mini"><i style="width:' + Math.round(p.n / p.of * 100) + '%"></i></span></a>'; });
@@ -1774,7 +1892,7 @@ button { font: inherit; }
       if (!who) { var i2 = document.getElementById('rpName'); if (i2) i2.focus(); return; }
       var list = rpList(); list.unshift({ at: Date.now(), w: who.slice(0, 60) });
       S.fields['rp-list'] = JSON.stringify(list.slice(0, 50)); S.fields['progress-at'] = Date.now(); save();
-      rpOpen = false; rpWith = ''; rpDone = true; renderRp(); confetti(70);
+      rpOpen = false; rpWith = ''; rpDone = true; renderRp(); var cb = document.getElementById('charmBox'); if (cb) cb.outerHTML = charmsHTML(); confetti(70);
     }
   });
 
@@ -1810,10 +1928,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796178427"></script>
+<script src="firebase-config.js?v=1796183678"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796178427"></script>
+<script src="sync.js?v=1796183678"></script>
 </body>
 </html>
