@@ -153,7 +153,7 @@ button { font: inherit; }
 .task input:checked { background: var(--done); border-color: var(--done); }
 .task input:checked::after { opacity: 1; }
 .task b { font-weight: 600; display: block; }
-.task input:checked + div b { text-decoration: line-through; text-decoration-color: var(--mauve); color: var(--mauve); }
+.task input:checked + div > b { text-decoration: line-through; text-decoration-color: var(--mauve); color: var(--mauve); }
 .task small { color: var(--mauve); font-size: 0.92rem; display: block; }
 .task .s { color: var(--gold); }
 .task .field { margin-top: 10px; display: flex; gap: 8px; align-items: center; }
@@ -303,6 +303,15 @@ button { font: inherit; }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--mauve); text-decoration: underline; cursor: pointer; }
 .vid-prog { width: 100%; max-width: 320px; height: 8px; border-radius: 4px; background: var(--blush-2); overflow: hidden; }
 .vid-prog i { display: block; height: 100%; background: var(--wine); transition: width .2s; }
+.fb { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
+.fb small { color: var(--mauve); }
+.fb-text { margin: 6px 0 0; font-size: .92rem; background: var(--blush); border-radius: 8px; padding: 8px 10px; }
+.fb-form { display: grid; gap: 6px; margin-top: 8px; }
+.fb-form textarea { font: inherit; width: 100%; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; background: var(--bg); color: var(--ink); }
+.vtr-t em.todo { color: #C0612B; }
+.fb-rep { flex-basis: 100%; display: grid; gap: 4px; background: var(--blush); border-radius: 8px; padding: 8px 10px; }
+.fb-rep p { margin: 0; font-size: .92rem; }
+.fb-ok { font-weight: 700; color: #2E7D4F; font-size: .9rem; }
 .vtr-list { display: grid; gap: 10px; margin-top: 14px; }
 .vtr { border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); }
 .vtr summary { display: flex; align-items: center; gap: 14px; padding: 12px 16px; cursor: pointer; list-style: none; }
@@ -759,10 +768,20 @@ button { font: inherit; }
   function videoHTML(t) {
     var url = S.fields['vid-' + t.id], at = +S.fields['vidat-' + t.id] || 0, busy = vidBusy[t.id];
     if (busy) return '<div class="vid"><div class="vid-prog"><i style="width:' + busy + '%"></i></div><small>Uploading… ' + busy + '%. Keep this page open.</small></div>';
-    if (url) return '<div class="vid done"><span class="vid-ok">✓ Video submitted' + (at ? ' · ' + agoShort(at) : '') + '</span><a href="' + esc(url) + '" target="_blank" rel="noopener">Watch ↗</a><button type="button" class="linkbtn" data-vid-replace="' + t.id + '">Replace</button></div>';
+    if (url) return '<div class="vid done"><span class="vid-ok">✓ Video submitted' + (at ? ' · ' + agoShort(at) : '') + '</span><a href="' + esc(url) + '" target="_blank" rel="noopener">Watch ↗</a><button type="button" class="linkbtn" data-vid-replace="' + t.id + '">Replace</button>' + myReviewHTML(t.id, at) + '</div>';
     var up = window.__atlasUpload ? '<button type="button" class="pick sm on" data-vid-up="' + t.id + '">⬆ Upload video</button><input type="file" accept="video/*" hidden id="vf-' + t.id + '" data-vid-file="' + t.id + '"><span class="vid-or">or paste a link</span>' : '<span class="vid-or">Upload it to Google Drive or YouTube (Unlisted), set it so anyone with the link can view, then paste the link here.</span>';
     return '<div class="vid">' + up + '<div class="field vid-link"><input type="text" inputmode="url" id="vl-' + t.id + '" placeholder="https://…" aria-label="Video link"><button type="button" class="pick sm" data-vid-link="' + t.id + '">Submit</button></div><small class="vid-msg" id="vm-' + t.id + '"></small></div>';
   }
+  // feedback a manager left on my video (Firestore /reviews, read live by sync.js)
+  window.__atlasMyReviews = window.__atlasMyReviews || {};
+  function myReviewHTML(id, at) {
+    var r = window.__atlasMyReviews[id]; if (!r) return '';
+    var current = r.checked && (r.vidAt || 0) >= (at || 0);
+    if (!current && !r.feedback) return '';
+    return '<div class="fb-rep">' + (current ? '<span class="fb-ok">✓ Reviewed' + (r.byName ? ' by ' + esc(r.byName) : '') + '</span>' : '') +
+      (r.feedback ? '<p><b>Feedback' + (!current && r.byName ? ' from ' + esc(r.byName) : '') + ':</b> ' + esc(r.feedback).replace(/\n/g, '<br>') + '</p>' : '') + '</div>';
+  }
+  window.__atlasReviewsChanged = function () { var h = (location.hash || '').slice(1); if (/^training-|^onboarding|^setup/.test(h)) { var y = window.scrollY; route(); window.scrollTo(0, y); } };
   function setVideo(id, url) {
     S.fields['vid-' + id] = url; S.fields['vidat-' + id] = Date.now();
     S.done[id] = true; S.fields['progress-at'] = Date.now();
@@ -1139,7 +1158,32 @@ button { font: inherit; }
     if (window.__atlasCoach) window.__atlasCoach();
   }
   function isUploaded(u) { return /firebasestorage\.googleapis\.com|\.firebasestorage\.app/.test(u || ''); }
-  var vidMode = 'training', vidOpen = {};
+  var vidMode = 'training', vidOpen = {}, fbOpen = '';
+  window.__atlasReviews = window.__atlasReviews || {};
+  if (!window.__atlasReviewSave) window.__atlasReviewSave = function (uid, task, patch) { // preview fallback; sync.js saves to Firestore
+    var k = uid + '_' + task; window.__atlasReviews[k] = Object.assign({}, window.__atlasReviews[k], patch, { byName: window.__atlasName || 'You', at: Date.now() }); renderVideos(lastRows); return Promise.resolve();
+  };
+  function reviewOf(uid, x) { var r = window.__atlasReviews[uid + '_' + x.v.id]; return r || null; }
+  function isReviewed(uid, x) { var r = reviewOf(uid, x); return !!(r && r.checked && (r.vidAt || 0) >= (x.at || 0)); }
+  function reviewHTML(rep, x) {
+    var r = reviewOf(rep.uid, x) || {}, ok = isReviewed(rep.uid, x), k = rep.uid + '_' + x.v.id;
+    var h = '<div class="fb"><button type="button" class="pick sm yes' + (ok ? ' on' : '') + '" data-rev="' + esc(k) + '" data-at="' + (x.at || 0) + '">' + (ok ? '✓ Reviewed' : 'Mark reviewed') + '</button>' +
+      '<button type="button" class="linkbtn" data-fb="' + esc(k) + '">' + (r.feedback ? 'Edit feedback' : 'Add feedback') + '</button>' + (ok && r.byName ? '<small>by ' + esc(r.byName) + '</small>' : '') + '</div>';
+    if (r.feedback && fbOpen !== k) h += '<p class="fb-text"><b>Feedback:</b> ' + esc(r.feedback).replace(/\n/g, '<br>') + (r.fbName ? ' <small>· ' + esc(r.fbName) + '</small>' : '') + '</p>';
+    if (fbOpen === k) h += '<div class="fb-form"><textarea id="fbText" rows="3" maxlength="1500" placeholder="What did they do well? What should they fix?">' + esc(r.feedback || '') + '</textarea><div><button type="button" class="pick sm on" data-fbsave="' + esc(k) + '" data-at="' + (x.at || 0) + '">Save feedback</button> <button type="button" class="linkbtn" data-fbcancel="1">Cancel</button></div></div>';
+    return h;
+  }
+  pane.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var rv = t.closest('[data-rev]'), fb = t.closest('[data-fb]'), fs = t.closest('[data-fbsave]'), fc = t.closest('[data-fbcancel]');
+    function split(k) { var i = k.indexOf('_'); return [k.slice(0, i), k.slice(i + 1)]; }
+    if (rv) { var a = split(rv.dataset.rev), cur = window.__atlasReviews[rv.dataset.rev] || {}, on = !(cur.checked && (cur.vidAt || 0) >= +rv.dataset.at);
+      rv.disabled = true; window.__atlasReviewSave(a[0], a[1], { checked: on, vidAt: +rv.dataset.at }).catch(function () { rv.disabled = false; }); }
+    if (fb) { fbOpen = fb.dataset.fb; renderVideos(lastRows); var ta = document.getElementById('fbText'); if (ta) ta.focus(); }
+    if (fc) { fbOpen = ''; renderVideos(lastRows); }
+    if (fs) { var b = split(fs.dataset.fbsave), txt = (document.getElementById('fbText') || {}).value || ''; fs.disabled = true;
+      window.__atlasReviewSave(b[0], b[1], { feedback: txt.trim(), fbName: window.__atlasName || '' }).then(function () { fbOpen = ''; renderVideos(lastRows); }).catch(function () { fs.disabled = false; }); }
+  });
   function videosByTraining(reps) {
     var groups = [], byId = {};
     VIDEO_TASKS.forEach(function (v) { if (!byId[v.lid]) { byId[v.lid] = { lid: v.lid, n: v.n, title: v.title, tasks: [], vids: [] }; groups.push(byId[v.lid]); } byId[v.lid].tasks.push(v); });
@@ -1147,11 +1191,11 @@ button { font: inherit; }
     var h = '<div class="vtr-list">';
     groups.forEach(function (g) {
       g.vids.sort(function (a, b) { return b.at - a.at; });
-      var fresh = g.vids.filter(function (x) { return Date.now() - x.at < 7 * 864e5; }).length;
-      h += '<details class="vtr" data-vtr="' + esc(g.lid) + '"' + (vidOpen[g.lid] ? ' open' : '') + '><summary><span class="vtr-n">' + (g.n || '·') + '</span><span class="vtr-t"><b>' + esc(g.title) + '</b><small>' + g.vids.length + ' video' + (g.vids.length === 1 ? '' : 's') + (fresh ? ' · <em>' + fresh + ' new this week</em>' : '') + '</small></span></summary>';
+      var todo = g.vids.filter(function (x) { return !isReviewed(x.r.uid, x); }).length;
+      h += '<details class="vtr" data-vtr="' + esc(g.lid) + '"' + (vidOpen[g.lid] ? ' open' : '') + '><summary><span class="vtr-n">' + (g.n || '·') + '</span><span class="vtr-t"><b>' + esc(g.title) + '</b><small>' + g.vids.length + ' video' + (g.vids.length === 1 ? '' : 's') + (todo ? ' · <em class="todo">' + todo + ' to review</em>' : g.vids.length ? ' · <em>all reviewed</em>' : '') + '</small></span></summary>';
       if (!g.vids.length) h += '<p class="hint vtr-empty">No videos for this training yet.</p>';
       else h += '<ul class="vlist vtr-body">' + g.vids.map(function (x) {
-        return '<li>' + (isUploaded(x.url) ? '<video controls preload="metadata" playsinline src="' + esc(x.url) + '"></video>' : '') + '<div><b>' + dotHTML(x.r.act) + esc(x.r.name) + '</b>' + (x.r.leader ? ' <small>· ' + esc(x.r.leader) + '’s team</small>' : '') + '<br>' + esc(x.v.label) + '<br><small>' + agoShort(x.at) + '</small> <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open ↗</a></div></li>';
+        return '<li>' + (isUploaded(x.url) ? '<video controls preload="metadata" playsinline src="' + esc(x.url) + '"></video>' : '') + '<div><b>' + dotHTML(x.r.act) + esc(x.r.name) + '</b>' + (x.r.leader ? ' <small>· ' + esc(x.r.leader) + '’s team</small>' : '') + '<br>' + esc(x.v.label) + '<br><small>' + agoShort(x.at) + '</small> <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open ↗</a>' + reviewHTML(x.r, x) + '</div></li>';
       }).join('') + '</ul>';
       h += '</details>';
     });
@@ -1165,19 +1209,19 @@ button { font: inherit; }
       var f = r.fields || {}, vids = [];
       VIDEO_TASKS.forEach(function (v) { if (f['vid-' + v.id]) vids.push({ v: v, url: f['vid-' + v.id], at: +f['vidat-' + v.id] || 0 }); });
       vids.sort(function (a, b) { return b.at - a.at; });
-      return { name: r.name || 'Rep', leader: f['goal-leader'] || '', act: lastProgress(r), vids: vids, latest: vids.length ? vids[0].at : 0 };
+      return { uid: r.uid, name: r.name || 'Rep', leader: f['goal-leader'] || '', act: lastProgress(r), vids: vids, latest: vids.length ? vids[0].at : 0 };
     });
     reps.sort(function (a, b) { return b.latest - a.latest; });
     if (!reps.length) { out.innerHTML = '<p class="hint">' + (calFilter === 'All' ? 'No reps have signed in yet.' : 'No reps have picked ' + esc(calFilter) + ' as their leader yet.') + '</p>'; return; }
     var total = reps.reduce(function (a, r) { return a + r.vids.length; }, 0), week = reps.reduce(function (a, r) { return a + r.vids.filter(function (x) { return Date.now() - x.at < 7 * 864e5; }).length; }, 0);
-    var h = '<div class="coach-sum"><div><b>' + total + '</b><span>Videos submitted</span></div><div><b>' + week + '</b><span>In the last 7 days</span></div><div><b>' + reps.filter(function (r) { return !r.vids.length; }).length + '</b><span>Reps with none yet</span></div></div>';
+    var h = '<div class="coach-sum"><div><b>' + total + '</b><span>Videos submitted</span></div><div><b>' + week + '</b><span>In the last 7 days</span></div><div><b>' + reps.reduce(function (a, r) { return a + r.vids.filter(function (x) { return !isReviewed(r.uid, x); }).length; }, 0) + '</b><span>To review</span></div><div><b>' + reps.filter(function (r) { return !r.vids.length; }).length + '</b><span>Reps with none yet</span></div></div>';
     h += '<div class="cal-filter vmode"><button type="button" class="pick sm' + (vidMode === 'training' ? ' on' : '') + '" data-vmode="training">By training</button><button type="button" class="pick sm' + (vidMode === 'rep' ? ' on' : '') + '" data-vmode="rep">By rep</button></div>';
     if (vidMode === 'training') { out.innerHTML = h + videosByTraining(reps); return; }
     reps.forEach(function (r) {
       h += '<section class="vrep"><h3>' + dotHTML(r.act) + esc(r.name) + '<small>' + (r.leader ? esc(r.leader) + '’s team · ' : '') + r.vids.length + ' of ' + VIDEO_TASKS.length + ' videos</small></h3>';
       if (!r.vids.length) h += '<p class="hint">No videos yet.</p>';
       else h += '<ul class="vlist">' + r.vids.map(function (x) {
-        return '<li>' + (isUploaded(x.url) ? '<video controls preload="metadata" playsinline src="' + esc(x.url) + '"></video>' : '') + '<div><b>' + esc(x.v.lesson) + '</b> · ' + esc(x.v.label) + '<br><small>' + agoShort(x.at) + '</small> <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open ↗</a></div></li>';
+        return '<li>' + (isUploaded(x.url) ? '<video controls preload="metadata" playsinline src="' + esc(x.url) + '"></video>' : '') + '<div><b>' + esc(x.v.lesson) + '</b> · ' + esc(x.v.label) + '<br><small>' + agoShort(x.at) + '</small> <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open ↗</a>' + reviewHTML(r, x) + '</div></li>';
       }).join('') + '</ul>';
       h += '</section>';
     });
@@ -1546,10 +1590,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796171008"></script>
+<script src="firebase-config.js?v=1796173817"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796171008"></script>
+<script src="sync.js?v=1796173817"></script>
 </body>
 </html>

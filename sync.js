@@ -7,7 +7,7 @@
 
   firebase.initializeApp(cfg);
   var auth = firebase.auth(), db = firebase.firestore();
-  var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null, unsubMeet = null, unsubMgr = null, unsubNews = null, unsubTabs = [];
+  var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null, unsubMeet = null, unsubMgr = null, unsubNews = null, unsubTabs = [], unsubRev = null;
 
   // Email + password sign-in (with create account and reset), plus Google as an option.
   var $ = function (id) { return document.getElementById(id); };
@@ -134,6 +134,11 @@
     }).catch(function () { window.__atlasIsOwner = false; });
     // leaders' meeting tracking (outcomes, confirmation texts, reschedules)
     if (unsubMeet) unsubMeet();
+    if (unsubRev) unsubRev();
+    unsubRev = db.collection('reviews').onSnapshot(function (snap) {
+      var m = {}; snap.forEach(function (d) { m[d.id] = d.data(); });
+      window.__atlasReviews = m; window.__atlasRenderCoach(rowsNow);
+    }, function () {});
     unsubMeet = db.collection('meetings').onSnapshot(function (snap) {
       var m = {}; snap.forEach(function (d) { m[d.id] = d.data(); });
       window.__atlasMeet = m; window.__atlasRenderCoach(rowsNow);
@@ -169,6 +174,10 @@
     var st = A.get(), sum = A.summary();
     db.collection('board').doc(me.uid).set({ name: me.displayName || pendingName || me.email || 'Rep', leader: (st.fields || {})['goal-leader'] || '', pct: Math.max(0, Math.min(100, Math.round(sum.pct || 0))), stars: Math.max(0, Math.min(5, sum.stars || 0)), updatedAt: Date.now() }).catch(function () {});
   }
+  // Video reviews: any leader (owner or manager) checks a video off and leaves feedback; the rep reads their own.
+  window.__atlasReviewSave = function (repUid, taskId, patch) {
+    return db.collection('reviews').doc(repUid + '_' + taskId).set(Object.assign({ repUid: repUid, taskId: taskId }, patch, { by: (me && me.email) || '', byName: (me && (me.displayName || '').split(' ')[0]) || '', at: Date.now() }), { merge: true });
+  };
   window.__atlasMeetSave = function (id, patch) {
     return db.collection('meetings').doc(id).set(Object.assign({}, patch, { by: (me && me.email) || '', updatedAt: Date.now() }), { merge: true });
   };
@@ -198,6 +207,10 @@
     };
     var y = new Date(); y.setDate(y.getDate() - 1);
     live(db.collection('swag'), '__atlasSwag');
+    unsubTabs.push(db.collection('reviews').where('repUid', '==', u.uid).onSnapshot(function (snap) {
+      var m = {}; snap.forEach(function (d) { var x = d.data(); m[x.taskId] = x; });
+      window.__atlasMyReviews = m; if (window.__atlasReviewsChanged) window.__atlasReviewsChanged();
+    }, function () {}));
     live(db.collection('slots').where('date', '>=', y.getFullYear() + '-' + ('0' + (y.getMonth() + 1)).slice(-2) + '-' + ('0' + y.getDate()).slice(-2)), '__atlasSlots');
     live(db.collection('board'), '__atlasBoard');
     if (unsubNews) unsubNews();
