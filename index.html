@@ -631,6 +631,9 @@ button { font: inherit; }
 .charm-sub { margin: 20px 0 0; font-family: var(--f-body); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mauve); display: flex; justify-content: space-between; gap: 10px; }
 .charm-sub a { color: var(--wine); letter-spacing: 0; text-transform: none; font-size: .85rem; }
 .rw-earned { display: inline-block; font-size: .75rem; font-weight: 700; color: #2E7D4F; white-space: nowrap; }
+.bch { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
+.bch i { display: block; width: 22px; height: 22px; }
+.bch svg { width: 100%; height: 100%; display: block; }
 .aw-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 6px; font-size: .8rem; font-weight: 600; color: var(--mauve); }
 .aw-row button { min-width: 30px; height: 30px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
 .aw-row button.on { background: #2E7D4F; border-color: #2E7D4F; color: #fff; }
@@ -2081,6 +2084,11 @@ button { font: inherit; }
     pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Leaderboard</span><h1>Who’s leading</h1><p>Ranked by course progress, then stars. Updates live.</p></div><div class="cal-filter" id="boardFilter"></div><div id="boardOut"></div></div>';
     renderBoard();
   }
+  var CH_BY_ID = {}; CHARMS.forEach(function (c) { CH_BY_ID[c.id] = c; });
+  function boardCharms(ids) {
+    var got = CHARMS.filter(function (c) { return (ids || []).indexOf(c.id) >= 0; }); if (!got.length) return '';
+    return '<span class="bch">' + got.map(function (c) { return '<i title="' + esc(c.name) + '">' + charmSVG(c) + '</i>'; }).join('') + '</span>';
+  }
   function renderBoard() {
     var out = document.getElementById('boardOut'), f = document.getElementById('boardFilter'); if (!out) return;
     f.innerHTML = ['All'].concat(LEADERS).map(function (n) { return '<button type="button" class="pick sm' + (boardFilter === n ? ' on' : '') + '" data-boardf="' + n + '">' + (n === 'All' ? 'Everyone' : '<i class="sw ' + leaderClass(n) + '"></i>' + n + '’s team') + '</button>'; }).join('');
@@ -2091,7 +2099,7 @@ button { font: inherit; }
     var rank = 0, prev = null;
     out.innerHTML = '<ol class="board">' + list.map(function (r, i) {
       var key = (r.pct || 0) + '|' + (r.stars || 0); if (key !== prev) { rank = i + 1; prev = key; }
-      return '<li class="' + (rank <= 3 ? 'pod pod' + rank : '') + (r.uid === me ? ' me' : '') + '"><span class="rk">' + rank + '</span><span class="who"><b>' + esc(r.name || 'Rep') + (r.uid === me ? ' <small class="you">You</small>' : '') + '</b><small>' + (r.leader ? esc(r.leader) + '’s team' : '') + '</small></span>' +
+      return '<li class="' + (rank <= 3 ? 'pod pod' + rank : '') + (r.uid === me ? ' me' : '') + '"><span class="rk">' + rank + '</span><span class="who"><b>' + esc(r.name || 'Rep') + (r.uid === me ? ' <small class="you">You</small>' : '') + '</b><small>' + (r.leader ? esc(r.leader) + '’s team' : '') + '</small>' + boardCharms(r.charms) + '</span>' +
         '<span class="bst">' + '★'.repeat(r.stars || 0) + '<i>' + '★'.repeat(5 - (r.stars || 0)) + '</i></span><span class="bpc"><b>' + (r.pct || 0) + '%</b><span class="pb"><i style="width:' + (r.pct || 0) + '%"></i></span></span></li>';
     }).join('') + '</ol>';
   }
@@ -2205,6 +2213,7 @@ button { font: inherit; }
     get: function () { return S; },
     set: function (st) { S = { done: st.done || {}, fields: st.fields || {} }; celebBase = snapWins(S); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} route(); },
     summary: function () { return summarize(S); },
+    charms: function () { var x = charmStats(); return CHARMS.filter(function (c) { return charmEarned(c, x); }).map(function (c) { return c.id; }); },
     route: route
   };
   var last = '';
