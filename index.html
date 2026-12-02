@@ -508,6 +508,24 @@ button { font: inherit; }
 .agenda li span { display: grid; font-weight: 600; }
 .agenda li small { font-weight: 500; color: var(--mauve); font-size: .8rem; }
 #hrsBox { margin-top: 18px; }
+.pc { margin: 14px 0; padding: 16px; border-radius: 14px; border: 1.5px solid #2F6B3A; background: linear-gradient(135deg, #F1F8EE, #FFFFFF); display: grid; gap: 10px; }
+.pc.won { border-color: #D69A1E; background: linear-gradient(135deg, #FFF6DC, #FFFFFF); }
+.pc.over { border-color: var(--rule); background: var(--bg); }
+.pc p { margin: 0; }
+.pc .btn { justify-self: start; }
+.pc-top { display: flex; align-items: center; gap: 14px; }
+.pc-top h3 { margin: 2px 0 0; font-size: 1.3rem; }
+.pc-k { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #2F6B3A; }
+.pc.won .pc-k { color: #8E6208; } .pc.over .pc-k { color: var(--mauve); }
+.pc-clock { font-variant-numeric: tabular-nums; color: #1E4A27; }
+.bill { width: 76px; height: 38px; flex: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); transform: rotate(-6deg); }
+.pc.won .bill { filter: drop-shadow(0 0 8px rgba(230,174,62,.8)); }
+.pc-home { display: flex; align-items: center; gap: 14px; margin: 14px 0; padding: 12px 16px; border-radius: 14px; border: 1.5px solid #2F6B3A; background: #F1F8EE; color: var(--ink); text-decoration: none; }
+.pc-home span:nth-child(2) { flex: 1; display: grid; }
+.pc-home small { font-size: .9rem; font-weight: 700; color: #1E4A27; }
+.pc-home .go { font-size: 1.3rem; color: #2F6B3A; }
+.pc-tag { font-style: normal; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #EEE; color: #666; }
+.pc-tag.ok { background: #E3F2E9; color: #1F5B3A; }
 .wk .bm-act { flex-wrap: wrap; gap: 6px 18px; }
 .wk .linkbtn { white-space: nowrap; text-align: left; font-size: .9rem; }
 .wk-pick > .linkbtn { justify-self: start; }
@@ -945,6 +963,7 @@ button { font: inherit; }
     { id: 'pitch', ext: 1, name: 'Pitch master', how: 'Get your full door pitch video approved by a manager (Training 6: intro through the close, word for word).', shape: 'square', th: 'wine', t1: 'PITCH', t2: 'MASTER' },
     { id: 'racm', rare: 1, ext: 1, name: 'RAC master', how: 'Get all five RAC videos approved by a manager (Trainings 7 to 11).', shape: 'square', th: 'gold', t1: 'RAC', t2: 'MASTER' },
     { id: 'streak', ext: 1, awDep: 1, name: 'Meeting streak', how: 'Make your weekly meetings in a row with no misses or reschedules. The number is your current streak. Your leader marks each meeting.', shape: 'flame', th: 'fire', t1: '0', t2: 'IN A ROW' },
+    { id: 'pc100', icon: 'medal', rare: 1, ext: 1, name: '$100 Pitch Challenge', how: 'After Training 1, start the 7-day countdown and send a video of the entire pitch, word for word, before time runs out. A coach passes it off and you win $100.' },
     { id: 'bookworm', icon: 'worm', ext: 1, awDep: 1, name: 'Bookworm', how: 'Finish all 6 books. A coach checks each book off.', shape: 'hex', th: 'green', t1: 'READ', t2: 'BOOKWORM' },
     { id: 'rc1', rc: 1, icon: 'shirt', name: 'GRNX shirt', how: 'Recruit 1 rep who joins the team. Prize: an Atlas shirt or a gift card. A coach checks it off to unlock it.', shape: 'circle', th: 'cream', t2: '1 RECRUIT' },
     { id: 'rc2', rc: 2, icon: 'shoe', name: 'Dunks', how: 'Recruit 2 reps who join the team. Prize: Dunks. A coach checks it off to unlock it.', shape: 'hex', th: 'wine', t2: '2 RECRUITS' },
@@ -975,6 +994,14 @@ button { font: inherit; }
   }
   // Reward charms are the prize itself (original drawings, no brand logos). back: true draws the back side.
   function chIcon(k, back) {
+    if (k === 'medal') {
+      var rib = '<path d="M28 2 H46 L58 40 H40 Z" fill="#4E141E"/><path d="M54 2 H72 L60 40 H42 Z" fill="#7A2433"/><path d="M33 2 H39 L50 36 H45 Z M61 2 H67 L56 36 H51 Z" fill="#E6AE3E" opacity=".85"/>';
+      var coin = '<circle cx="50" cy="63" r="33" fill="#8E6208"/><circle cx="50" cy="61" r="33" fill="#E2A92B"/><circle cx="50" cy="61" r="27" fill="none" stroke="#FBE39A" stroke-width="1.6" stroke-dasharray="2 2.4"/><circle cx="50" cy="61" r="23" fill="#D69A1E"/>' +
+        '<path d="M30 46 Q36 40 44 39" fill="none" stroke="#FFF1B8" stroke-width="2" opacity=".6" stroke-linecap="round"/>';
+      if (back) return rib + coin + '<text x="50" y="66" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="11" letter-spacing="2" fill="#6E4A06">ATLAS</text>';
+      return rib + coin + '<text x="50" y="68" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="21" fill="#2A0A10">$100</text>' +
+        '<text x="50" y="50" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="6" letter-spacing="1.4" fill="#2A0A10">PITCH</text><text x="50" y="78" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="5.5" letter-spacing="1.4" fill="#2A0A10">IN 7 DAYS</text>';
+    }
     if (k === 'door') return '<rect x="14" y="92" width="72" height="6" rx="2" fill="#6E4A06"/><rect x="20" y="4" width="60" height="90" rx="3" fill="#8E6208"/><rect x="25" y="9" width="50" height="84" rx="1.5" fill="#E2A92B"/>' +
       '<rect x="25" y="9" width="7" height="84" fill="#F6CF62" opacity=".55"/><rect x="31" y="15" width="38" height="30" rx="2" fill="none" stroke="#A87508" stroke-width="2"/><rect x="31" y="52" width="38" height="35" rx="2" fill="none" stroke="#A87508" stroke-width="2"/>' +
       '<path d="M34 18 H66 M34 55 H66" stroke="#FBE39A" stroke-width="1.2" opacity=".8"/>' +
@@ -1055,6 +1082,44 @@ button { font: inherit; }
   }
   var RAC_VIDS = ['t7-garage', 't7-deck', 't9-video', 't10-video', 't11-video'];
   function okVid(mr, k) { return !!(mr[k] && mr[k].checked); }
+  // ---- $100 Pitch Challenge: optional. Rep starts a 7-day countdown (fields pc-start) and sends a video of the entire pitch (task pc-video). A coach passes it off. ----
+  var PC_MS = 7 * 864e5;
+  function pcState(f, mr) {
+    var st = +f['pc-start'] || 0, at = +f['vidat-pc-video'] || 0, end = st + PC_MS, inTime = !!(st && at && at <= end);
+    var rv = mr ? mr['pc-video'] : null, ok = !!(rv && rv.checked && (rv.vidAt || 0) >= at);
+    return { st: st, end: end, at: at, url: f['vid-pc-video'] || '', inTime: inTime, ok: ok, won: inTime && ok, over: !!st && Date.now() > end };
+  }
+  function pcLeft(ms) { ms = Math.max(0, ms); var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4); return d ? d + 'd ' + h + 'h ' + m + 'm' : h ? h + 'h ' + m + 'm' : m + 'm'; }
+  function billSVG(mode) { // mode: '' green, 'gold', 'gray'
+    var c = mode === 'gold' ? ['#E2A92B', '#8E6208', '#FFF1B8', '#2A0A10'] : mode === 'gray' ? ['#C9C4C0', '#8f8984', '#ECE9E6', '#6f6a66'] : ['#8DBF8B', '#2F6B3A', '#DDEFD8', '#1E4A27'];
+    return '<svg class="bill" viewBox="0 0 100 50" aria-hidden="true"><rect x="2" y="2" width="96" height="46" rx="4" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="2"/><rect x="7" y="7" width="86" height="36" rx="2" fill="none" stroke="' + c[1] + '" stroke-width="1" opacity=".6"/>' +
+      '<ellipse cx="50" cy="25" rx="13" ry="15" fill="' + c[2] + '" stroke="' + c[1] + '" stroke-width="1"/><circle cx="50" cy="21" r="5" fill="' + c[1] + '" opacity=".55"/><path d="M41 35 Q50 26 59 35" fill="' + c[1] + '" opacity=".55"/>' +
+      '<text x="20" y="20" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="11" fill="' + c[3] + '">100</text><text x="80" y="40" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="11" fill="' + c[3] + '">100</text></svg>';
+  }
+  function pcCardHTML() {
+    var x = pcState(S.fields, window.__atlasMyReviews || {}), h = '<section class="pc' + (x.won ? ' won' : x.over && !x.inTime ? ' over' : '') + '" id="pcCard">';
+    if (!x.st) return h + '<div class="pc-top">' + billSVG('') + '<div><span class="pc-k">Optional bonus</span><h3>The $100 Pitch Challenge</h3></div></div>' +
+      '<p>Memorize the <b>entire pitch</b> in 7 days. Send a video of it, word for word, before the countdown ends. A coach passes it off and you win <b>$100</b>.</p>' +
+      '<p class="hint">Not up for it? No problem. Before Training 2 you only need the intro and the steps below.</p><button type="button" class="btn" data-pcstart="1">Start my 7-day countdown</button></section>';
+    var mode = x.won ? 'gold' : x.over && !x.inTime ? 'gray' : '';
+    h += '<div class="pc-top">' + billSVG(mode) + '<div><span class="pc-k">$100 Pitch Challenge</span>' +
+      (x.won ? '<h3>You won $100! 🎉</h3>' : x.inTime ? '<h3>Sent in time</h3>' : x.over ? '<h3>Time’s up</h3>' : '<h3 class="pc-clock" data-pcend="' + x.end + '">' + pcLeft(x.end - Date.now()) + ' left</h3>') + '</div></div>';
+    if (x.won) h += '<p>' + esc((window.__atlasMyReviews['pc-video'] || {}).byName || 'A coach') + ' passed off your full pitch. See Reinhardt to collect your $100. The medallion is in your charms.</p>';
+    else if (x.inTime) h += '<p>Your full pitch video is in. A coach will watch it and pass it off.</p>' + videoHTML({ id: 'pc-video' });
+    else if (x.over) h += '<p>The countdown ended. You can still send the full pitch for practice, but the $100 is gone.</p>' + videoHTML({ id: 'pc-video' });
+    else h += '<p>Ends ' + esc(new Date(x.end).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '. Record the entire pitch, word for word, from memory.</p>' + videoHTML({ id: 'pc-video' });
+    return h + '</section>';
+  }
+  function pcHomeHTML() {
+    if (window.__atlasIsCoach) return '';
+    var x = pcState(S.fields, window.__atlasMyReviews || {}); if (!x.st || x.won || x.inTime || x.over) return '';
+    return '<a class="pc-home" href="#training-1">' + billSVG('') + '<span><b>$100 Pitch Challenge</b><small class="pc-clock" data-pcend="' + x.end + '">' + pcLeft(x.end - Date.now()) + ' left</small></span><span class="go">→</span></a>';
+  }
+  setInterval(function () { var cl = document.querySelectorAll('[data-pcend]'); for (var i = 0; i < cl.length; i++) { var e = +cl[i].dataset.pcend; cl[i].textContent = pcLeft(e - Date.now()) + ' left'; } }, 30000);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-pcstart]'); if (!b || S.fields['pc-start']) return;
+    S.fields['pc-start'] = String(Date.now()); save(); var y = window.scrollY; route(); window.scrollTo(0, y);
+  });
   function royUids() { // whoever is furthest on course progress (then stars) on the leaderboard
     var b = (window.__atlasBoard || []).filter(function (r) { return (r.pct || 0) > 0; }); if (!b.length) return [];
     var top = b.reduce(function (m, r) { return (r.pct || 0) > (m.pct || 0) || ((r.pct || 0) === (m.pct || 0) && (r.stars || 0) > (m.stars || 0)) ? r : m; });
@@ -1067,11 +1132,11 @@ button { font: inherit; }
     var mr = window.__atlasMyReviews || {}, aw = window.__atlasMyAwards || {};
     return { onb: doneL(L[0]) && doneL(L[1]), vid: Object.keys(f).some(function (k) { return /^vid-/.test(k) && f[k]; }), rev: Object.keys(mr).some(function (k) { return mr[k] && mr[k].checked; }),
       aw: aw, stars: starsEarned(st), trn: tr.filter(doneL).length, all: tr.every(doneL), rp: rp,
-      pitch: okVid(mr, 't6-video'), racm: RAC_VIDS.every(function (k) { return okVid(mr, k); }), books: ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].filter(function (k) { return aw[k]; }).length, roy: isRoy(window.__atlasUid) };
+      pitch: okVid(mr, 't6-video'), racm: RAC_VIDS.every(function (k) { return okVid(mr, k); }), books: ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].filter(function (k) { return aw[k]; }).length, roy: isRoy(window.__atlasUid), pc: pcState(f, mr).won };
   }
   function charmEarned(c, x) {
     if (awKey(c)) return !!x.aw[awKey(c)];
-    return { roy: x.roy, stars: x.stars >= 1, pitch: x.pitch, racm: x.racm, streak: (+x.aw.st || 0) >= 1, bookworm: x.books >= 6 }[c.id];
+    return { roy: x.roy, stars: x.stars >= 1, pitch: x.pitch, racm: x.racm, streak: (+x.aw.st || 0) >= 1, bookworm: x.books >= 6, pc100: x.pc }[c.id];
   }
   function charmsHTML() {
     var x = charmStats(), n = CHARMS.filter(function (c) { return charmEarned(c, x); }).length;
@@ -1251,6 +1316,7 @@ button { font: inherit; }
     S.done[id] = true; S.fields['progress-at'] = Date.now();
     save(); var y = window.scrollY; route(); window.scrollTo(0, y);
   }
+  VIDEO_TASKS.push({ id: 'pc-video', label: 'the entire pitch ($100 challenge)', lesson: 'Training 1', lid: 'training-1', n: 1, title: 'Straight line selling', pc: 1 });
   window.__atlasVideoTasks = VIDEO_TASKS;
   function money(v) { return '$' + Math.round(v / 1000) + 'K'; }
   function rangeHTML(t) {
@@ -1303,6 +1369,7 @@ button { font: inherit; }
     var h = '<div class="view"><div class="lhead"><span class="eyebrow">' + (l.n ? 'Training ' + l.n + ' of ' + L.filter(function (x) { return x.n; }).length : l.kicker) + '</span><h1>' + esc(l.title) + (l.aside ? ' <span class="aside">' + esc(l.aside) + '</span>' : '') + '</h1><p>' + esc(l.intro) + '</p>';
     h += '</div>';
     if (l.slides) h += '<a class="slides-card" href="' + l.slides + '" target="_blank" rel="noopener"><span class="ic">' + SLIDE_IC + '</span><span><b>Training ' + l.n + ' slides</b><small>Opens in Google Slides</small></span><span class="go">Open slides ↗</span></a>';
+    if (l.n === 1 && !window.__atlasIsCoach) h += pcCardHTML();
     if (l.groups) l.groups.forEach(function (g) { h += tasksBlock(g.name, g.tasks); });
     else if (l.meeting) {
       h += tasksBlock(next ? 'Before Training ' + next.n : 'Before doors start', l.tasks);
@@ -1326,7 +1393,7 @@ button { font: inherit; }
     var h = '<div class="view"><div class="home-top' + (slides.length ? '' : ' solo') + '"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">The Atlas Masterclass</span><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ',<br>' + esc(nm) : '') + '.</h1>' +
       '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p><span>' + status + '</span><span class="hero-pc">' + pc + '% of the course</span></p></div>' + cta + '</section>' + (slides.length ? carouselHTML(slides) : '') + '</div>';
     h += window.__atlasIsCoach ? '<section class="today" id="todayOut"><p class="hint">Loading your team…</p></section>' : rpHTML();
-    h += charmsHTML();
+    h += pcHomeHTML() + charmsHTML();
     h += '<div class="lhead"><span class="eyebrow">Lessons</span></div><div class="overview">';
     L.forEach(function (l) { var p = lessonProgress(l), d = p.n === p.of;
       h += '<a class="ov' + (d ? ' done' : '') + '" href="#' + l.id + '"><span class="k"><span>' + (l.n ? 'Training ' + l.n : l.tag) + '</span><span>' + (d ? 'Done' : p.n + '/' + p.of) + '</span></span><b>' + esc(l.title) + '</b><span class="mini"><i style="width:' + Math.round(p.n / p.of * 100) + '%"></i></span></a>'; });
@@ -1628,6 +1695,10 @@ button { font: inherit; }
   };
   function reviewOf(uid, x) { var r = window.__atlasReviews[uid + '_' + x.v.id]; return r || null; }
   function isReviewed(uid, x) { var r = reviewOf(uid, x); return !!(r && r.checked && (r.vidAt || 0) >= (x.at || 0)); }
+  function pcTag(rep, x) {
+    if (!x.v.pc) return ''; var st = +(rep.f || {})['pc-start'] || 0;
+    return st && x.at <= st + PC_MS ? ' <em class="pc-tag ok">On time for $100</em>' : ' <em class="pc-tag">Late, no $100</em>';
+  }
   function reviewHTML(rep, x) {
     var r = reviewOf(rep.uid, x) || {}, ok = isReviewed(rep.uid, x), k = rep.uid + '_' + x.v.id;
     var h = '<div class="fb"><button type="button" class="pick sm yes' + (ok ? ' on' : '') + '" data-rev="' + esc(k) + '" data-at="' + (x.at || 0) + '">' + (ok ? '✓ Reviewed' : 'Mark reviewed') + '</button>' +
@@ -1658,7 +1729,7 @@ button { font: inherit; }
       h += '<details class="vtr" data-vtr="' + esc(g.lid) + '"' + (vidOpen[g.lid] ? ' open' : '') + '><summary><span class="vtr-n">' + (g.n || '·') + '</span><span class="vtr-t"><b>' + esc(g.title) + '</b><small>' + g.vids.length + ' video' + (g.vids.length === 1 ? '' : 's') + (todo ? ' · <em class="todo">' + todo + ' to review</em>' : g.vids.length ? ' · <em>all reviewed</em>' : '') + '</small></span></summary>';
       if (!g.vids.length) h += '<p class="hint vtr-empty">No videos for this training yet.</p>';
       else h += '<ul class="vlist vtr-body">' + g.vids.map(function (x) {
-        return '<li>' + (isUploaded(x.url) ? '<video controls preload="metadata" playsinline src="' + esc(x.url) + '"></video>' : '') + '<div><b>' + dotHTML(x.r.act) + esc(x.r.name) + '</b>' + (x.r.leader ? ' <small>· ' + esc(x.r.leader) + '’s team</small>' : '') + '<br>' + esc(x.v.label) + '<br><small>' + agoShort(x.at) + '</small> <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open ↗</a>' + reviewHTML(x.r, x) + '</div></li>';
+        return '<li>' + (isUploaded(x.url) ? '<video controls preload="metadata" playsinline src="' + esc(x.url) + '"></video>' : '') + '<div><b>' + dotHTML(x.r.act) + esc(x.r.name) + '</b>' + (x.r.leader ? ' <small>· ' + esc(x.r.leader) + '’s team</small>' : '') + '<br>' + esc(x.v.label) + pcTag(x.r, x) + '<br><small>' + agoShort(x.at) + '</small> <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open ↗</a>' + reviewHTML(x.r, x) + '</div></li>';
       }).join('') + '</ul>';
       h += '</details>';
     });
@@ -1672,7 +1743,7 @@ button { font: inherit; }
       var f = r.fields || {}, vids = [];
       VIDEO_TASKS.forEach(function (v) { if (f['vid-' + v.id]) vids.push({ v: v, url: f['vid-' + v.id], at: +f['vidat-' + v.id] || 0 }); });
       vids.sort(function (a, b) { return b.at - a.at; });
-      return { uid: r.uid, name: r.name || 'Rep', leader: f['goal-leader'] || '', act: lastProgress(r), vids: vids, latest: vids.length ? vids[0].at : 0 };
+      return { uid: r.uid, name: r.name || 'Rep', leader: f['goal-leader'] || '', act: lastProgress(r), vids: vids, latest: vids.length ? vids[0].at : 0, f: f };
     });
     reps.sort(function (a, b) { return b.latest - a.latest; });
     if (!reps.length) { out.innerHTML = '<p class="hint">' + (calFilter === 'All' ? 'No reps have signed in yet.' : 'No reps have picked ' + esc(calFilter) + ' as their leader yet.') + '</p>'; return; }
@@ -1684,7 +1755,7 @@ button { font: inherit; }
       h += '<section class="vrep"><h3>' + dotHTML(r.act) + esc(r.name) + '<small>' + (r.leader ? esc(r.leader) + '’s team · ' : '') + r.vids.length + ' of ' + VIDEO_TASKS.length + ' videos</small></h3>';
       if (!r.vids.length) h += '<p class="hint">No videos yet.</p>';
       else h += '<ul class="vlist">' + r.vids.map(function (x) {
-        return '<li>' + (isUploaded(x.url) ? '<video controls preload="metadata" playsinline src="' + esc(x.url) + '"></video>' : '') + '<div><b>' + esc(x.v.lesson) + '</b> · ' + esc(x.v.label) + '<br><small>' + agoShort(x.at) + '</small> <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open ↗</a>' + reviewHTML(r, x) + '</div></li>';
+        return '<li>' + (isUploaded(x.url) ? '<video controls preload="metadata" playsinline src="' + esc(x.url) + '"></video>' : '') + '<div><b>' + esc(x.v.lesson) + '</b> · ' + esc(x.v.label) + pcTag(r, x) + '<br><small>' + agoShort(x.at) + '</small> <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open ↗</a>' + reviewHTML(r, x) + '</div></li>';
       }).join('') + '</ul>';
       h += '</section>';
     });
@@ -2369,10 +2440,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796238951"></script>
+<script src="firebase-config.js?v=1796240051"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796238951"></script>
+<script src="sync.js?v=1796240051"></script>
 </body>
 </html>
