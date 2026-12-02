@@ -487,6 +487,27 @@ button { font: inherit; }
 .book-msg { background: #E7F4EC; color: #1F5B3A; border-radius: 8px; padding: 10px 12px; font-weight: 600; margin: 0 0 12px; }
 .book-f { margin-top: 16px; }
 .book-h { font-size: 1.3rem; margin: 14px 0 6px; }
+.mcal { border: 1px solid var(--rule); border-radius: 14px; padding: 10px; margin: 10px 0 6px; background: var(--bg); }
+.mcal-top { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 10px; }
+.mcal-top b { font-family: var(--f-head, inherit); font-size: 1.15rem; }
+.mcal-nav { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.mcal-nav:disabled { opacity: .3; cursor: default; }
+.mcal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.mcal-w { text-align: center; font-size: .72rem; font-weight: 700; color: var(--mauve); padding-bottom: 2px; }
+.mcal-d { min-height: 58px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+.mcal-d b { font-size: .95rem; }
+.mcal-d.has { background: var(--blush); }
+.mcal-d.today b { color: var(--wine); text-decoration: underline; text-underline-offset: 3px; }
+.mcal-d.on { background: var(--wine); color: #fff; }
+.mcal-d.on .mcal-n { color: #E9CDD3; }
+.mcal-d.past { opacity: .35; cursor: default; }
+.mcal-dots { display: flex; gap: 2px; min-height: 7px; align-items: center; }
+.mcal-dots .sw { width: 7px; height: 7px; border-radius: 50%; margin: 0; }
+.mcal-dots small { font-size: .6rem; }
+.mcal-n { font-size: .6rem; color: var(--mauve); white-space: nowrap; }
+.tday-sub { margin: 10px 0 6px; font-size: .85rem; font-weight: 600; color: var(--mauve); }
+.day-booked .bm { padding: 6px 0; }
+@media (max-width: 380px) { .mcal-n { display: none; } .mcal-d { min-height: 46px; } }
 .tday { padding: 10px 0; border-top: 1px solid var(--rule); }
 .tday h3 { font-family: var(--f-body); font-size: .95rem; font-weight: 700; margin: 0 0 8px; }
 .tchips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -2013,7 +2034,7 @@ button { font: inherit; }
   window.__atlasHours = window.__atlasHours || null;
   preview('__atlasHoursSave', function (leader, blocks) { var h = (window.__atlasHours || []).filter(function (x) { return x.leader !== leader; }); h.push({ id: leader, leader: leader, blocks: blocks }); window.__atlasHours = h; window.__atlasTabsChanged(); return Promise.resolve(); });
   preview('__atlasSlotBlock', function (sl, on) { var l = (window.__atlasSlots || []).filter(function (x) { return x.id !== sl.id; }); if (on) l.push({ id: sl.id, leader: sl.leader, date: sl.date, time: sl.time, bookedBy: '', closed: true }); window.__atlasSlots = l; window.__atlasTabsChanged(); return Promise.resolve(); });
-  var BD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], BOOK_DAYS = 14, bookMsg = '', bookDay = '';
+  var BD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], BOOK_DAYS = 62, bookMsg = '', bookDay = '', calMonth = 0;
   function slotId(leader, date, tm) { return (leader + '_' + date + '_' + tm).replace(/[^A-Za-z0-9_-]/g, ''); }
   var OPEN_HOURS = BD.map(function (d) { return { d: d, a: 0, b: 16 }; }); // every day, 9 AM to 5 PM
   function hoursOf(leader) { return OPEN_HOURS; }
@@ -2064,24 +2085,35 @@ button { font: inherit; }
     if (mine.length) h += '<div class="book-mine"><b>Your meetings</b>' + mine.map(function (x) {
       return '<div class="bm"><span><i class="sw ' + leaderClass(x.leader) + '"></i><b>' + esc(dayLong(x.date)) + ' at ' + esc(x.time) + '</b> with ' + esc(x.leader) + '</span>' + calLinks(x, 'Atlas meeting with ' + x.leader) +
         '<span class="bm-act"><button type="button" class="linkbtn" data-bmove="' + esc(x.id) + '">Change time</button> <button type="button" class="linkbtn" data-bcancel="' + esc(x.id) + '">' + (bookAsk === 'c' + x.id ? 'Tap again to cancel' : 'Cancel') + '</button></span></div>'; }).join('') + '</div>';
-    if (lead) {
-      var bl = booked.filter(function (x) { return x.bookedBy !== me && (bookFilter === 'All' || x.leader === bookFilter); });
-      h += '<div class="book-mine lead"><b>Booked meetings</b>' + (bl.length ? bl.map(function (x) {
-        return '<div class="bm"><span><i class="sw ' + leaderClass(x.leader) + '"></i><b>' + esc(dayLong(x.date)) + ' at ' + esc(x.time) + '</b> · ' + esc(x.bookedName || 'A rep') + ' with ' + esc(x.leader) + '</span>' + calLinks(x, 'Atlas meeting with ' + (x.bookedName || 'a rep')) + '</div>'; }).join('') : '<p class="hint">No one has booked yet.</p>') + '</div>';
-    }
     h += '<div class="cal-filter book-f">' + ['All'].concat(LEADERS).map(function (n) { return '<button type="button" class="pick sm' + (bookFilter === n ? ' on' : '') + '" data-bookf="' + n + '">' + (n === 'All' ? 'Everyone' : '<i class="sw ' + leaderClass(n) + '"></i>' + n) + '</button>'; }).join('') + '</div>';
-    var open = openTimes().filter(function (x) { return (bookFilter === 'All' || x.leader === bookFilter) && (lead || !x.closed); }), days = [], byDay = {};
-    open.forEach(function (x) { if (!byDay[x.date]) { byDay[x.date] = []; days.push(x.date); } byDay[x.date].push(x); });
-    h += '<h2 class="book-h">Open times</h2>';
-    if (!days.length) h += '<p class="hint">No open times right now. Check back soon.</p>';
-    if (days.indexOf(bookDay) < 0) bookDay = days[0];
-    if (days.length) h += '<div class="dpick">' + days.map(function (k) { var d = parseYmd(k); return '<button type="button" class="dbtn' + (k === bookDay ? ' on' : '') + '" data-bday="' + k + '"><small>' + (k === ymd(new Date()) ? 'Today' : BD[d.getDay()]) + '</small><b>' + d.getDate() + '</b></button>'; }).join('') + '</div>';
-    days.filter(function (k) { return k === bookDay; }).forEach(function (k) {
-      h += '<section class="tday"><h3>' + esc(dayLong(k)) + '</h3><div class="tchips">' + byDay[k].map(function (x) {
-        var ask = bookAsk === x.id;
-        return '<button type="button" class="tchip' + (x.closed ? ' closed' : '') + (ask ? ' ask' : '') + '" data-take="' + esc(x.id) + '" data-l="' + esc(x.leader) + '" data-d="' + x.date + '" data-t="' + esc(x.time) + '"><i class="sw ' + leaderClass(x.leader) + '"></i>' +
-          (lead ? (x.closed ? 'Blocked · ' : ask ? 'Block? · ' : '') : '') + esc(x.time) + (bookFilter === 'All' ? ' <small>' + esc(x.leader) + '</small>' : '') + '</button>'; }).join('') + '</div></section>';
-    });
+    var open = openTimes().filter(function (x) { return (bookFilter === 'All' || x.leader === bookFilter) && (lead || !x.closed); }), byDay = {}, bookedBy = {};
+    open.forEach(function (x) { (byDay[x.date] = byDay[x.date] || []).push(x); });
+    booked.filter(function (x) { return (lead ? (bookFilter === 'All' || x.leader === bookFilter) : x.bookedBy === me); }).forEach(function (x) { (bookedBy[x.date] = bookedBy[x.date] || []).push(x); });
+    var today = ymd(new Date());
+    if (!bookDay) bookDay = Object.keys(byDay).sort()[0] || today;
+    // month grid
+    var m0 = new Date(); m0.setDate(1); m0.setHours(0, 0, 0, 0); m0.setMonth(m0.getMonth() + calMonth);
+    var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    h += '<section class="mcal"><div class="mcal-top"><button type="button" class="mcal-nav" data-calm="-1" aria-label="Previous month"' + (calMonth <= 0 ? ' disabled' : '') + '>‹</button><b>' + MN[m0.getMonth()] + ' ' + m0.getFullYear() + '</b><button type="button" class="mcal-nav" data-calm="1" aria-label="Next month"' + (calMonth >= 2 ? ' disabled' : '') + '>›</button></div>' +
+      '<div class="mcal-grid">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(function (w) { return '<span class="mcal-w">' + w + '</span>'; }).join('');
+    for (var b0 = 0; b0 < m0.getDay(); b0++) h += '<span></span>';
+    for (var dd = new Date(m0); dd.getMonth() === m0.getMonth(); dd = addDays(dd, 1)) {
+      var k = ymd(dd), nOpen = (byDay[k] || []).filter(function (x) { return !x.closed; }).length, bk = bookedBy[k] || [], past = k < today;
+      var dots = bk.slice(0, 4).map(function (x) { return '<i class="sw ' + leaderClass(x.leader) + '"></i>'; }).join('');
+      h += '<button type="button" class="mcal-d' + (k === bookDay ? ' on' : '') + (k === today ? ' today' : '') + (past ? ' past' : '') + (nOpen ? ' has' : '') + '" data-bday="' + k + '"' + (past ? ' disabled' : '') + '><b>' + dd.getDate() + '</b><span class="mcal-dots">' + dots + (bk.length > 4 ? '<small>+' + (bk.length - 4) + '</small>' : '') + '</span>' + (nOpen ? '<small class="mcal-n">' + nOpen + ' open</small>' : '') + '</button>';
+    }
+    h += '</div></section>';
+    // the chosen day
+    var dBooked = bookedBy[bookDay] || [], dOpen = byDay[bookDay] || [];
+    h += '<section class="tday"><h3>' + esc(dayLong(bookDay)) + '</h3>';
+    if (dBooked.length) h += '<div class="day-booked">' + dBooked.map(function (x) {
+      return '<div class="bm"><span><i class="sw ' + leaderClass(x.leader) + '"></i><b>' + esc(x.time) + '</b> · ' + (lead ? esc(x.bookedName || 'A rep') + ' with ' + esc(x.leader) : 'You with ' + esc(x.leader)) + '</span></div>'; }).join('') + '</div>';
+    if (dOpen.length) h += '<p class="tday-sub">' + (lead ? 'Open times' : 'Tap a time to book it') + '</p><div class="tchips">' + dOpen.map(function (x) {
+      var ask = bookAsk === x.id;
+      return '<button type="button" class="tchip' + (x.closed ? ' closed' : '') + (ask ? ' ask' : '') + '" data-take="' + esc(x.id) + '" data-l="' + esc(x.leader) + '" data-d="' + x.date + '" data-t="' + esc(x.time) + '"><i class="sw ' + leaderClass(x.leader) + '"></i>' +
+        (lead ? (x.closed ? 'Blocked · ' : ask ? 'Block? · ' : '') : '') + esc(x.time) + (bookFilter === 'All' ? ' <small>' + esc(x.leader) + '</small>' : '') + '</button>'; }).join('') + '</div>';
+    else if (!dBooked.length) h += '<p class="hint">' + (bookDay < today ? 'This day has passed.' : 'No open times this day. Pick another day.') + '</p>';
+    h += '</section>';
     out.innerHTML = h;
   }
   function dayLong(k) { var d = parseYmd(k); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ', ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getDate(); }
@@ -2091,7 +2123,8 @@ button { font: inherit; }
     var bf = t.closest('[data-bookf]'), tk = t.closest('[data-take]'), bc = t.closest('[data-bcancel]'), bm = t.closest('[data-bmove]'), sf = t.closest('[data-slotfor]'), ha = t.closest('[data-hrsadd]'), hd = t.closest('[data-hrsdel]');
     var lead = !!window.__atlasIsCoach;
     if (bf) { bookFilter = bf.dataset.bookf; renderBook(); }
-    var bd = t.closest('[data-bday]'); if (bd) { bookDay = bd.dataset.bday; bookAsk = ''; renderBook(); }
+    var bd = t.closest('[data-bday]'); if (bd) { bookDay = bd.dataset.bday; bookAsk = ''; renderBook(); var td = document.querySelector('.tday'); if (td && td.getBoundingClientRect().top > innerHeight - 120) td.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    var cm = t.closest('[data-calm]'); if (cm && !cm.disabled) { calMonth = Math.max(0, Math.min(2, calMonth + +cm.dataset.calm)); renderBook(); }
     if (sf) { bookFor = sf.dataset.slotfor; var sb = document.querySelectorAll('[data-slotfor]'); for (var z = 0; z < sb.length; z++) sb[z].classList.toggle('on', sb[z] === sf); }
     if (ha) {
       var dd = document.getElementById('hrsDay').value, a = +document.getElementById('hrsFrom').value, b = +document.getElementById('hrsTo').value, m = document.getElementById('hrsMsg');
@@ -2273,10 +2306,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796234246"></script>
+<script src="firebase-config.js?v=1796235310"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796234246"></script>
+<script src="sync.js?v=1796235310"></script>
 </body>
 </html>
