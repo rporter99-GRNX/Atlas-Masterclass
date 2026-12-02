@@ -408,7 +408,16 @@ button { font: inherit; }
 .rw-head h2 { margin: 2px 0 4px; font-size: 1.6rem; }
 .rw-head p { margin: 0; color: var(--mauve); }
 .rw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
-.swag.rw-card img { aspect-ratio: auto; height: auto; object-fit: contain; background: #0b0b0b; }
+.rw-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.rw-item { display: flex; align-items: center; gap: 14px; padding: 12px 14px; }
+.rw-item + .rw-item { border-top: 1px solid var(--rule); }
+.rw-item img { flex: none; width: 84px; height: 64px; object-fit: cover; border-radius: 8px; background: #111; }
+.rw-txt { flex: 1; min-width: 0; }
+.rw-txt h3 { margin: 1px 0 2px; font-size: 1.05rem; }
+.rw-txt p { margin: 0; font-size: .88rem; color: var(--mauve); }
+.rw-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: .85rem; }
+.rw-item.got { background: #F3FAF5; }
+@media (max-width: 420px) { .rw-item { gap: 11px; padding: 11px 12px; } .rw-item img { width: 64px; height: 56px; } }
 .rw-n { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--btn); }
 .inc-f { margin-bottom: 6px; }
 .inc-sec { margin: 18px 0 26px; }
@@ -617,7 +626,7 @@ button { font: inherit; }
 .charm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 14px 8px; margin-top: 14px; }
 .charm-sub { margin: 20px 0 0; font-family: var(--f-body); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mauve); display: flex; justify-content: space-between; gap: 10px; }
 .charm-sub a { color: var(--wine); letter-spacing: 0; text-transform: none; font-size: .85rem; }
-.rw-earned { display: inline-block; font-size: .75rem; font-weight: 700; color: #2E7D4F; margin-left: 6px; }
+.rw-earned { display: inline-block; font-size: .75rem; font-weight: 700; color: #2E7D4F; white-space: nowrap; }
 .aw-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 6px; font-size: .8rem; font-weight: 600; color: var(--mauve); }
 .aw-row button { min-width: 30px; height: 30px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
 .aw-row button.on { background: #2E7D4F; border-color: #2E7D4F; color: #fff; }
@@ -1864,11 +1873,15 @@ button { font: inherit; }
     }).join('') + '</div>';
   }
   var incFilter = 'all';
+  var RW_PICK = ['Amazon, Visa or Starbucks gift card', '', '', '', ''];
   function rewardsHTML() {
-    return '<section class="rw inc-sec" id="inc-recruiting"><div class="rw-head"><span class="eyebrow">Recruiting incentives</span><h2>Build the team, pick your reward</h2><p>Recruit top talent. Earn your pick. You earn each reward as you go, up to 5 recruits and 5 rewards.</p></div><div class="rw-grid">' +
-      REWARDS.map(function (r) {
-        return '<article class="swag rw-card"><img src="img/swag-' + r.n + '.jpg?v=1" alt="' + esc(r.name) + '" loading="lazy"><div class="swag-b"><span class="rw-n">' + r.n + ' recruit' + (r.n === 1 ? '' : 's') + ((window.__atlasMyAwards || {})['r' + r.n] ? '<span class="rw-earned">✓ Earned</span>' : '') + '</span><h3>' + esc(r.name) + '</h3><p><b>How to win:</b> ' + esc(r.how) + '</p><button type="button" class="linkbtn" data-charm="rc' + r.n + '">See the charm</button></div></article>';
-      }).join('') + '</div></section>';
+    var aw = window.__atlasMyAwards || {}, got = REWARDS.filter(function (r) { return aw['r' + r.n]; }).length;
+    return '<section class="rw inc-sec" id="inc-recruiting"><div class="rw-head"><h2>Recruiting incentives</h2><p>For every rep you recruit who joins the team, you get the next reward. A coach checks it off when it’s earned.' + (got ? ' You’ve earned ' + got + ' of 5.' : '') + '</p></div><ol class="rw-list">' +
+      REWARDS.map(function (r, i) {
+        var on = !!aw['r' + r.n];
+        return '<li class="rw-item' + (on ? ' got' : '') + '"><img src="img/rw-' + r.n + '.jpg?v=1" alt="" loading="lazy"><div class="rw-txt"><span class="rw-n">' + r.n + ' recruit' + (r.n === 1 ? '' : 's') + '</span><h3>' + esc(r.name) + '</h3>' + (RW_PICK[i] ? '<p>' + esc(RW_PICK[i]) + '</p>' : '') + '</div>' +
+          '<div class="rw-side">' + (on ? '<span class="rw-earned">✓ Earned</span>' : '') + '<button type="button" class="linkbtn" data-charm="rc' + r.n + '">Charm</button></div></li>';
+      }).join('') + '</ol></section>';
   }
   function renderSwag() {
     var out = document.getElementById('swagOut'); if (!out) return;
