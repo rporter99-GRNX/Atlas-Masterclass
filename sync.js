@@ -124,13 +124,13 @@
     if (unsubMgr) unsubMgr();
     unsubMgr = db.collection('managers').onSnapshot(function (snap) {
       var m = {}; snap.forEach(function (d) { m[d.id] = d.data(); });
-      window.__atlasManagers = m; window.__atlasRenderCoach(rowsNow);
+      window.__atlasManagers = m; window.__atlasRenderCoach(rowsNow); syncCoaches();
     }, function () {});
     db.collection('ownercheck').doc('me').get().then(function () {
       window.__atlasIsOwner = true;
       // mark myself as an owner so my row shows it
       db.collection('managers').doc(me.uid).set({ owner: true, name: me.displayName || me.email || '', at: Date.now() }, { merge: true }).catch(function () {});
-      window.__atlasRenderCoach(rowsNow);
+      window.__atlasRenderCoach(rowsNow); syncCoaches();
     }).catch(function () { window.__atlasIsOwner = false; });
     // leaders' meeting tracking (outcomes, confirmation texts, reschedules)
     if (unsubMeet) unsubMeet();
@@ -145,6 +145,17 @@
     }, function () {});
   };
   // Coach access: owners (the 3 emails in the rules) can turn it on or off for anyone.
+  // Public list of who has coach access (names only, no emails) so reps can pick a roleplay partner.
+  // Only owners can write it (rules), so an owner's browser keeps it in step with /managers.
+  function syncCoaches() {
+    var m = window.__atlasManagers, c = window.__atlasCoaches;
+    if (!window.__atlasIsOwner || !m || !c) return;
+    Object.keys(m).forEach(function (id) {
+      var nm = m[id].name || '', cur = c.filter(function (x) { return x.uid === id; })[0];
+      if (!cur || cur.name !== nm || !!cur.owner !== !!m[id].owner) db.collection('coaches').doc(id).set({ name: nm, owner: !!m[id].owner }).catch(function () {});
+    });
+    c.forEach(function (x) { if (!m[x.uid]) db.collection('coaches').doc(x.uid).delete().catch(function () {}); });
+  }
   window.__atlasSetManager = function (uid, on, info) {
     var ref = db.collection('managers').doc(uid);
     return on ? ref.set({ name: (info && info.name) || '', by: (me && me.email) || '', at: Date.now() }) : ref.delete();
@@ -207,6 +218,10 @@
     };
     var y = new Date(); y.setDate(y.getDate() - 1);
     live(db.collection('swag'), '__atlasSwag');
+    unsubTabs.push(db.collection('coaches').onSnapshot(function (snap) {
+      window.__atlasCoaches = snap.docs.map(function (d) { return Object.assign({ uid: d.id }, d.data()); });
+      syncCoaches(); if (window.__atlasTabsChanged) window.__atlasTabsChanged();
+    }, function () { window.__atlasCoaches = null; }));
     unsubTabs.push(db.collection('reviews').where('repUid', '==', u.uid).onSnapshot(function (snap) {
       var m = {}; snap.forEach(function (d) { var x = d.data(); m[x.taskId] = x; });
       window.__atlasMyReviews = m; if (window.__atlasReviewsChanged) window.__atlasReviewsChanged();

@@ -1718,12 +1718,22 @@ button { font: inherit; }
   function rpList(f) { try { var a = JSON.parse((f || S.fields)['rp-list'] || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function weekStartMs() { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); }
   function rpNote(f) { var w = weekStartMs(), n = rpList(f).filter(function (x) { return x.at >= w; }).length; return n ? ' · <b class="rp-n">' + n + ' roleplay' + (n === 1 ? '' : 's') + ' this week</b>' : ''; }
+  // Roleplay partners: everyone with coach access right now (owners + managers toggled on). Public names only, from /coaches.
+  function rpPartners() {
+    var c = window.__atlasCoaches, me = window.__atlasUid, out = [];
+    if (!c || !c.length) return LEADERS.slice();
+    c.filter(function (x) { return x.uid !== me && x.name; }).sort(function (a, b) {
+      var ia = LEADERS.indexOf(a.name.split(' ')[0]), ib = LEADERS.indexOf(b.name.split(' ')[0]);
+      return ((ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib)) || a.name.localeCompare(b.name);
+    }).forEach(function (x) { var f = x.name.split(' ')[0]; out.push(c.filter(function (y) { return y.name && y.name.split(' ')[0] === f; }).length > 1 ? x.name : f); });
+    return out.filter(function (n, i) { return out.indexOf(n) === i; });
+  }
   function rpHTML() {
     var list = rpList(), w = weekStartMs(), wk = list.filter(function (x) { return x.at >= w; }).length;
     var h = '<section class="rp" id="rpBox"><div class="rp-head"><div><span class="eyebrow">Roleplays</span><p><b>' + wk + '</b> this week · ' + list.length + ' total</p></div>' +
       (rpOpen ? '' : '<button type="button" class="btn" data-rp="open">Log a roleplay</button>') + '</div>';
     if (rpOpen) {
-      h += '<div class="rp-form"><p>Who did you roleplay with?</p><div class="cal-filter">' + LEADERS.concat(['Another rep']).map(function (n) { return '<button type="button" class="pick sm' + (rpWith === n ? ' on' : '') + '" data-rpwith="' + n + '">' + n + '</button>'; }).join('') + '</div>' +
+      h += '<div class="rp-form"><p>Who did you roleplay with?</p><div class="cal-filter">' + rpPartners().concat(['Another rep']).map(function (n) { return '<button type="button" class="pick sm' + (rpWith === n ? ' on' : '') + '" data-rpwith="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>' +
         (rpWith === 'Another rep' ? '<input id="rpName" maxlength="60" placeholder="Their name" autocomplete="off">' : '') +
         '<div><button type="button" class="pick on" data-rp="save"' + (rpWith ? '' : ' disabled') + '>Save roleplay</button> <button type="button" class="linkbtn" data-rp="cancel">Cancel</button></div></div>';
     }
@@ -1731,7 +1741,7 @@ button { font: inherit; }
     if (list.length) h += '<ul class="rp-recent">' + list.slice(0, 3).map(function (x) { return '<li><b>' + esc(x.w || 'Someone') + '</b> · ' + esc(agoShort(x.at)) + '</li>'; }).join('') + '</ul>';
     return h + '</section>';
   }
-  function renderRp() { var b = document.getElementById('rpBox'); if (b) b.outerHTML = rpHTML(); }
+  function renderRp() { var b = document.getElementById('rpBox'), i = document.getElementById('rpName'), v = i ? i.value : ''; if (b) b.outerHTML = rpHTML(); i = document.getElementById('rpName'); if (i && v) i.value = v; }
   pane.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-rp], [data-rpwith]'); if (!t) return;
     if (t.dataset.rpwith) { rpWith = t.dataset.rpwith; renderRp(); var i = document.getElementById('rpName'); if (i) i.focus(); return; }
@@ -1749,7 +1759,7 @@ button { font: inherit; }
 
   window.__atlasTabsChanged = function () {
     var h = (location.hash || '#home').slice(1);
-    if (h === 'swag') renderSwag(); else if (h === 'book') renderBook(); else if (h === 'board') renderBoard(); else if (h === 'home' && lastRows.length) renderToday(lastRows);
+    if (h === 'swag') renderSwag(); else if (h === 'book') renderBook(); else if (h === 'board') renderBoard(); else if (h === 'home') { if (lastRows.length) renderToday(lastRows); if (rpOpen) renderRp(); }
   };
 
   function route() {
@@ -1779,10 +1789,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796176254"></script>
+<script src="firebase-config.js?v=1796176433"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796176254"></script>
+<script src="sync.js?v=1796176433"></script>
 </body>
 </html>
