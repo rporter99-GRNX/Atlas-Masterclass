@@ -403,6 +403,13 @@ button { font: inherit; }
   .tab-home svg { width: 30px; height: 30px; }
   .tab.on::before { content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 3px; border-radius: 0 0 3px 3px; background: #fff; }
 }
+.rw { margin-bottom: 24px; }
+.rw-head { margin: 8px 0 12px; }
+.rw-head h2 { margin: 2px 0 4px; font-size: 1.6rem; }
+.rw-head p { margin: 0; color: var(--mauve); }
+.rw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.swag.rw-card img { aspect-ratio: auto; height: auto; object-fit: contain; background: #0b0b0b; }
+.rw-n { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--btn); }
 .swag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 @media (max-width: 880px) { .picker { display: none !important; } }
 .swag { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
@@ -1546,19 +1553,33 @@ button { font: inherit; }
         '<input type="text" id="swagName" maxlength="80" placeholder="Item name, e.g. Atlas hoodie" aria-label="Item name">' +
         '<textarea id="swagHow" rows="2" maxlength="600" placeholder="How to win it, e.g. Finish onboarding in your first week" aria-label="How to win it"></textarea>' +
         '<div class="ann-row"><span class="hint">Only leaders see this box.</span><button type="submit" class="pick on">Add item</button></div><p class="coach-bad" id="swagMsg" hidden></p></form>' : '') +
-      '<div id="swagOut" class="swag-grid"></div></div>';
+      '<div id="swagOut"></div></div>';
     renderSwag();
+  }
+  // Build the team, pick your reward (Reinhardt's graphic, Dec 1). One box per recruit level.
+  var REWARDS = [
+    { n: 1, name: 'Gift card or Atlas shirt', how: 'Recruit 1 rep who joins the team. Pick a gift card (Amazon, Visa or Starbucks) or an Atlas shirt.' },
+    { n: 2, name: 'Dunks', how: 'Recruit 2 reps who join the team. You get a fresh pair of Dunks.' },
+    { n: 3, name: 'AirPods or Apple Watch', how: 'Recruit 3 reps who join the team. Pick AirPods or an Apple Watch.' },
+    { n: 4, name: 'Meta Quest or JBL speaker', how: 'Recruit 4 reps who join the team. Pick a Meta Quest or a JBL speaker.' },
+    { n: 5, name: 'iPad or Segway', how: 'Recruit 5 reps who join the team. Pick an iPad or a Segway.' }
+  ];
+  function rewardsHTML() {
+    return '<section class="rw"><div class="rw-head"><span class="eyebrow">Build the team</span><h2>Pick your reward</h2><p>Recruit top talent. Earn your pick. Max 5 recruits, 5 rewards, your choice.</p></div><div class="rw-grid">' +
+      REWARDS.map(function (r) {
+        return '<article class="swag rw-card"><img src="img/swag-' + r.n + '.jpg?v=1" alt="' + esc(r.name) + '" loading="lazy"><div class="swag-b"><span class="rw-n">' + r.n + ' recruit' + (r.n === 1 ? '' : 's') + '</span><h3>' + esc(r.name) + '</h3><p><b>How to win:</b> ' + esc(r.how) + '</p></div></article>';
+      }).join('') + '</div></section>';
   }
   function renderSwag() {
     var out = document.getElementById('swagOut'); if (!out) return;
     var list = (window.__atlasSwag || []).slice().sort(function (a, b) { return a.at - b.at; }), lead = !!window.__atlasIsCoach;
     if (window.__atlasSwag === null) { out.innerHTML = '<p class="hint">Loading…</p>'; return; }
-    if (!list.length) { out.innerHTML = '<p class="hint">Swag is coming soon.' + (lead ? ' Add the first item above.' : '') + '</p>'; return; }
-    out.innerHTML = list.map(function (s) {
+    if (!list.length) { out.innerHTML = rewardsHTML(); return; }
+    out.innerHTML = rewardsHTML() + '<div class="rw-head"><span class="eyebrow">More swag</span></div><div class="swag-grid">' + list.map(function (s) {
       return '<article class="swag">' + (s.img ? '<img src="' + esc(s.img) + '" alt="" loading="lazy">' : '<div class="swag-ph"><svg viewBox="0 0 24 24" aria-hidden="true">' + TAB_IC.swag + '</svg></div>') +
         '<div class="swag-b"><h3>' + esc(s.name || 'Swag') + '</h3>' + (s.how ? '<p><b>How to win:</b> ' + esc(s.how).replace(/\n/g, '<br>') + '</p>' : '') +
         (lead ? '<button type="button" class="linkbtn" data-swag-del="' + esc(s.id) + '">' + (swagDel === s.id ? 'Tap again to delete' : 'Delete') + '</button>' : '') + '</div></article>';
-    }).join('');
+    }).join('') + '</div>';
   }
   pane.addEventListener('change', function (e) {
     if (e.target.id !== 'swagFile' || !e.target.files || !e.target.files[0]) return;
@@ -1789,10 +1810,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796176433"></script>
+<script src="firebase-config.js?v=1796178427"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796176433"></script>
+<script src="sync.js?v=1796178427"></script>
 </body>
 </html>
