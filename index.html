@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-03-2235">
+<meta name="atlas-build" content="2026-12-03-2245">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1326,6 +1326,7 @@ body.has-play .view { padding-bottom: 110px; }
 .cph-own textarea { width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--rule); padding: 10px 12px; font: inherit; font-size: 16px; margin: 0 0 8px; background: #fff; color: var(--ink); }
 .cph-list li span:not(.brp-none) { color: var(--muted, #6b5a5e); font-variant-numeric: tabular-nums; }
 .cph-wait { font-size: .88rem; margin-top: 10px; }
+.cph-tag { font-weight: 500; color: var(--mauve); font-size: .75rem; }
 .cph input { width: 100%; max-width: 280px; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--rule); background: #fff; color: var(--ink); padding: 11px 12px; font: inherit; font-size: 16px; }
 .me-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); text-decoration: none; }
 .me-link span { display: grid; }
@@ -3410,14 +3411,14 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     if (!window.__atlasIsOwner) { o.innerHTML = ''; return; }
     var ta = document.getElementById('cphTxt'), keep = ta ? ta.value : '', foc = ta && document.activeElement === ta;
     var b = phoneBook(), C = (window.__atlasCoaches || []).filter(function (x) { return x.name; }), used = {};
-    var rows = C.map(function (x) { var k = bookKey(x.name), ph = x.phone || b[k] || ''; used[k] = 1; return '<li><b>' + esc(x.name) + '</b>' + (ph ? '<span>' + esc(fmtPhone(ph)) + '</span>' : '<span class="brp-none">No number yet</span>') + '</li>'; }).join('');
+    var rows = C.map(function (x) { var k = bookKey(x.name), ph = x.phone || b[k] || ''; used[k] = 1; return '<li><b>' + esc(x.name) + (x.listed ? ' <small class="cph-tag">no Coach access</small>' : '') + '</b>' + (ph ? '<span>' + esc(fmtPhone(ph)) + '</span>' : '<span class="brp-none">No number yet</span>') + '</li>'; }).join('');
     var waiting = Object.keys(b).filter(function (k) { return !used[k]; });
     o.innerHTML = '<details class="brp cph-own"' + (cphOpen ? ' open' : '') + '><summary><span class="eyebrow">Coach numbers</span> <small>for Book a roleplay</small></summary>' +
-      '<p>Paste one per line, like “Simon - 385 555 0101”. Only coaches and signed-in team members can see these, never the public site.</p>' +
+      '<p>Paste one per line, like “Simon - 385 555 0101”. Everyone here shows in reps’ Book roleplay dropdown. Only signed-in team members can see the numbers, never the public site.</p>' +
       '<textarea id="cphTxt" rows="6" placeholder="Ryan - 801 555 0100&#10;Simon - 385 555 0101"></textarea><div><button type="button" class="btn sm" data-cph="save">Save numbers</button></div>' +
       (cphMsg ? '<p class="rp-ok">' + esc(cphMsg) + '</p>' : '') +
       '<ul class="brp-list cph-list">' + rows + '</ul>' +
-      (waiting.length ? '<p class="cph-wait"><b>Saved, not coaches yet:</b> ' + waiting.map(function (k) { return esc(k.charAt(0).toUpperCase() + k.slice(1)); }).join(', ') + '. Their number shows once you turn on their Coach access.</p>' : '') + '</details>';
+      (waiting.length ? '<p class="cph-wait"><b>Adding to the dropdown:</b> ' + waiting.map(function (k) { return esc(k.charAt(0).toUpperCase() + k.slice(1)); }).join(', ') + '…</p>' : '') + '</details>';
     ta = document.getElementById('cphTxt'); if (ta && keep) { ta.value = keep; if (foc) ta.focus(); }
   }
   document.addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('cph-own')) cphOpen = e.target.open; }, true);
@@ -4151,11 +4152,11 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 })();
 </script>
 
-<script src="firebase-config.js?v=1796400000"></script>
+<script src="firebase-config.js?v=1796410000"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796400000"></script>
+<script src="sync.js?v=1796410000"></script>
 <script>
 // Auto-update: the home screen app can keep an old copy for a while. When the app opens or comes back,
 // check the live page's build stamp (skipping every cache) and reload once if a newer one is out.
