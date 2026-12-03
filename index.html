@@ -608,7 +608,7 @@ button { font: inherit; }
 .board .who-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .board .who-top b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .av { flex: none; display: inline-grid; place-items: center; border-radius: 50%; overflow: hidden; background: var(--blush-2); color: var(--wine); font-weight: 700; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--rule); }
-.av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.av img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .av i { font-style: normal; letter-spacing: .02em; }
 .av-sm { width: 34px; height: 34px; font-size: .8rem; }
 .av-lg { width: 112px; height: 112px; font-size: 2.2rem; box-shadow: 0 0 0 4px #fff, 0 0 0 6px #C9962B, 0 10px 24px rgba(78,20,30,.25); }
@@ -644,7 +644,7 @@ button { font: inherit; }
 .av-zoom::after { content: '⤢'; position: absolute; right: 2px; bottom: 2px; width: 30px; height: 30px; border-radius: 50%; background: var(--wine); color: #fff; font-size: 1rem; display: grid; place-items: center; box-shadow: 0 0 0 3px #fff; }
 .pview { position: fixed; inset: 0; z-index: 100; background: rgba(12,3,5,.94); display: grid; grid-template-rows: 1fr auto; animation: profIn .18s ease-out; }
 .pview-stage { display: grid; place-items: center; overflow: hidden; touch-action: none; padding: 60px 12px 0; }
-.pview-stage img { width: min(92vw, 560px); height: auto; max-height: 72vh; object-fit: contain; border-radius: 14px; transform-origin: center; user-select: none; -webkit-user-select: none; cursor: grab; }
+.pview-stage img { -webkit-touch-callout: none; width: min(92vw, 560px); height: auto; max-height: 72vh; object-fit: contain; border-radius: 14px; transform-origin: center; user-select: none; -webkit-user-select: none; cursor: grab; }
 .pview-none { width: 220px; height: 220px; border-radius: 50%; background: var(--blush-2); color: var(--wine); font-size: 4rem; font-weight: 700; display: grid; place-content: center; text-align: center; }
 .pview-none small { font-size: .85rem; font-weight: 600; color: var(--mauve); }
 .pview-name { margin: 0; padding: 14px 16px calc(22px + env(safe-area-inset-bottom)); text-align: center; color: #fff; font-family: var(--f-display); font-size: 1.4rem; display: grid; gap: 4px; }
@@ -2754,14 +2754,17 @@ body.noscroll { overflow: hidden; }
   }
   function photoOf(r) { var ph = r.uid === myUid() ? myPhoto() || r.photo : r.photo; if (!/^(data:image\/(jpeg|png|webp);base64,|https:\/\/)/.test(ph || '')) return ''; return /googleusercontent\.com/.test(ph) ? ph.replace(/=s\d+(-c)?$/, '=s800-c') : ph; }
   // Full-screen picture: pinch or double-tap to zoom, drag to look around, tap outside or × to close.
+  var bigPhotos = {};
   function openPhoto(uid) {
-    var r = boardRowFor(uid); if (!r) return; var src = photoOf(r);
+    var r = boardRowFor(uid); if (!r) return; var src = bigPhotos[uid] || photoOf(r);
     var d = document.createElement('div'); d.id = 'pview'; d.className = 'pview';
     d.innerHTML = '<button type="button" class="pview-x" data-pvx="1" aria-label="Close">×</button><div class="pview-stage" id="pvStage">' +
       (src ? '<img id="pvImg" src="' + esc(src) + '" alt="' + esc(r.name || 'Rep') + '" referrerpolicy="no-referrer" draggable="false">' : '<div class="pview-none">' + esc(initials(r.name)) + '<small>No picture yet</small></div>') +
       '</div><p class="pview-name">' + esc(r.name || 'Rep') + (src ? '<small>Pinch or double-tap to zoom</small>' : '') + '</p>';
     document.body.appendChild(d);
     var img = document.getElementById('pvImg'), stage = document.getElementById('pvStage'); if (!img) return;
+    // swap in the sharp full-size copy when it arrives
+    if (!bigPhotos[uid] && window.__atlasPhotoGet) window.__atlasPhotoGet(uid).then(function (b) { if (!b) return; bigPhotos[uid] = b; var pi = document.getElementById('pvImg'); if (pi) pi.src = b; }).catch(function () {});
     var z = 1, x = 0, y = 0, pts = {}, start = null, lastTap = 0;
     function apply(anim) { img.style.transition = anim ? 'transform .2s ease' : 'none'; img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')'; }
     function clamp() { z = Math.max(1, Math.min(5, z)); var w = img.clientWidth * (z - 1) / 2, h = img.clientHeight * (z - 1) / 2; x = Math.max(-w, Math.min(w, x)); y = Math.max(-h, Math.min(h, y)); if (z === 1) { x = 0; y = 0; } }
@@ -2787,13 +2790,17 @@ body.noscroll { overflow: hidden; }
     var m = document.getElementById('profMsg'); if (m) m.textContent = 'Saving…';
     var url = URL.createObjectURL(file), img = new Image();
     img.onload = function () {
-      var c = document.createElement('canvas'), n = 400, side = Math.min(img.naturalWidth, img.naturalHeight); c.width = c.height = n;
-      c.getContext('2d').drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, n, n);
+      var side = Math.min(img.naturalWidth, img.naturalHeight);
+      function sq(n, q) { var c = document.createElement('canvas'); c.width = c.height = n; var g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, n, n); return c.toDataURL('image/jpeg', q); }
+      // Two copies: a small one for lists and the profile (~20 KB, on the leaderboard), and a sharp full one (up to 1080px) in its own doc, loaded only when someone zooms in.
+      var big = sq(Math.min(1080, side), .86); if (big.length > 900000) big = sq(Math.min(900, side), .78);
       URL.revokeObjectURL(url);
-      S.fields.photo = c.toDataURL('image/jpeg', .78); save();
+      S.fields.photo = sq(Math.min(320, side), .82); save(); bigPhotos[uid] = big;
       if (window.__atlasBoardSoon) window.__atlasBoardSoon();
       renderBoard(); openProfile(uid);
-      var m2 = document.getElementById('profMsg'); if (m2) m2.textContent = '✓ Saved';
+      var m2 = document.getElementById('profMsg'); if (m2) m2.textContent = 'Saving…';
+      (window.__atlasPhotoSave ? window.__atlasPhotoSave(big) : Promise.resolve()).then(function () { var m4 = document.getElementById('profMsg'); if (m4) m4.textContent = '✓ Saved'; })
+        .catch(function () { var m5 = document.getElementById('profMsg'); if (m5) m5.textContent = '✓ Saved. (The extra-sharp version needs the database rules update.)'; });
     };
     img.onerror = function () { URL.revokeObjectURL(url); var m3 = document.getElementById('profMsg'); if (m3) m3.textContent = 'That picture didn’t open. Try a different one.'; };
     img.src = url;
@@ -3294,10 +3301,10 @@ body.noscroll { overflow: hidden; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796360000"></script>
+<script src="firebase-config.js?v=1796370000"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796360000"></script>
+<script src="sync.js?v=1796370000"></script>
 </body>
 </html>
