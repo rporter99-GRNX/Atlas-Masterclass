@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-03-2300">
+<meta name="atlas-build" content="2026-12-03-2310">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1310,6 +1310,10 @@ body.has-play .view { padding-bottom: 110px; }
 .brp-drop p { margin: 8px 0 4px; color: var(--mauve); font-size: .85rem; }
 .brp-pick { display: flex; align-items: center; gap: 10px; width: 100%; color: var(--ink); text-decoration: none; }
 .brp-go { color: var(--wine); font-weight: 700; font-size: .9rem; white-space: nowrap; }
+.mq { display: inline-flex; align-items: baseline; gap: 0; }
+.mq s { position: relative; text-decoration: none; opacity: .55; margin-left: 1px; }
+.mq s::after { content: ""; position: absolute; left: -2px; right: -2px; top: 52%; height: 2px; background: #F5C542; border-radius: 2px; transform: rotate(-8deg); box-shadow: 0 0 6px rgba(245,197,66,.8); }
+.mq em { font-style: italic; font-weight: 800; color: #FFD45C; margin-left: 5px; transform: rotate(-4deg) translateY(-2px); display: inline-block; text-shadow: 0 0 8px rgba(255,212,92,.55); letter-spacing: .12em; }
 .pr-games { display: grid; gap: 10px; margin: 0 0 14px; }
 .climb-promo .q-promo-art svg { width: 100%; height: auto; display: block; border-radius: 8px; }
 .prac .eyebrow { display: block; margin-bottom: 8px; }
@@ -3972,11 +3976,11 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   });
   function climbPromoHTML() {
     var L = window.__atlasLessons || [], d = daysToDoors();
-    return '<a class="q-promo climb-promo" href="#climb"><span class="q-promo-art">' + MTN_SVG + '</span><span class="q-promo-txt"><span class="eyebrow">Side quest</span><b>Climb to doors</b><small>' + d + ' days until doors open</small></span><span class="q-promo-go">Climb →</span></a>';
+    return '<a class="q-promo climb-promo" href="#climb"><span class="q-promo-art">' + MTN_SVG + '</span><span class="q-promo-txt"><span class="eyebrow mq">Master<s>class</s><em>quest</em></span><b>Climb to doors</b><small>' + d + ' days until doors open</small></span><span class="q-promo-go">Climb →</span></a>';
   }
   function questHomeHTML() {
     var n = questStars(), max = QUEST_HOUSES.length * 3, q = questSave(), cur = QUEST_HOUSES.filter(function (h, i) { return questOpen(i) && !q[h.id]; })[0];
-    return '<a class="q-promo" href="#quest"><span class="q-promo-art">' + houseSVG(QUEST_HOUSES[0], 'open') + '</span><span class="q-promo-txt"><span class="eyebrow">World map</span><b>Pitch Quest</b><small>' + (cur ? (n ? 'Next: ' + esc(cur.name) : 'Knock your first door on Maple Street') : 'Maple Street cleared!') + ' · ' + n + '/' + max + ' ★</small></span><span class="q-promo-go">Play →</span></a>';
+    return '<a class="q-promo" href="#quest"><span class="q-promo-art">' + houseSVG(QUEST_HOUSES[0], 'open') + '</span><span class="q-promo-txt"><span class="eyebrow">Campaign</span><b>Pitch Quest</b><small>' + (cur ? (n ? 'Next: ' + esc(cur.name) : 'Knock your first door on Maple Street') : 'Maple Street cleared!') + ' · ' + n + '/' + max + ' ★</small></span><span class="q-promo-go">Play →</span></a>';
   }
 
   // ---- Coins + your character (Dec 3, person's design) ----
