@@ -7,7 +7,7 @@
 
   firebase.initializeApp(cfg);
   var auth = firebase.auth(), db = firebase.firestore();
-  var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null, unsubMeet = null, unsubMgr = null, unsubNews = null, unsubTabs = [], unsubRev = null, unsubAw = null;
+  var me = null, ref = null, timer = null, lastSent = '', unsubCoach = null, unsubMeet = null, unsubMgr = null, unsubNews = null, unsubTabs = [], unsubRev = null, unsubAw = null, removedMe = false;
 
   // Email + password sign-in (with create account and reset), plus Google as an option.
   var $ = function (id) { return document.getElementById(id); };
@@ -60,6 +60,7 @@
   document.getElementById('signOut').addEventListener('click', function () { auth.signOut(); });
 
   function push(force) {
+    if (removedMe) return;
     if (!ref) return;
     var st = A.get(), body = { name: me.displayName || pendingName || me.email || 'Rep', email: me.email || '', done: st.done, fields: st.fields, summary: A.summary(), updatedAt: Date.now() };
     var key = JSON.stringify([body.done, body.fields]);
@@ -116,21 +117,23 @@
   window.__atlasCoach = function () {
     if (unsubCoach) unsubCoach();
     var rowsNow = [];
+    function rc() { var R = window.__atlasRemoved || {}; window.__atlasRenderCoach(rowsNow.filter(function (r) { return !R[r.uid]; })); }
+    window.__atlasRemovedChanged = rc;
     unsubCoach = db.collection('progress').onSnapshot(function (snap) {
       rowsNow = snap.docs.map(function (d) { return Object.assign({ uid: d.id }, d.data()); });
-      window.__atlasRenderCoach(rowsNow);
+      rc();
     }, function () { var o = document.getElementById('coachOut'); if (o) o.innerHTML = '<p class="coach-bad">You don’t have access to the team view.</p>'; });
     // who has coach access (managers) and whether I'm an owner who can change it
     if (unsubMgr) unsubMgr();
     unsubMgr = db.collection('managers').onSnapshot(function (snap) {
       var m = {}; snap.forEach(function (d) { m[d.id] = d.data(); });
-      window.__atlasManagers = m; window.__atlasRenderCoach(rowsNow); syncCoaches();
+      window.__atlasManagers = m; rc(); syncCoaches();
     }, function () {});
     db.collection('ownercheck').doc('me').get().then(function () {
       window.__atlasIsOwner = true;
       // mark myself as an owner so my row shows it
       db.collection('managers').doc(me.uid).set({ owner: true, name: me.displayName || me.email || '', at: Date.now() }, { merge: true }).catch(function () {});
-      window.__atlasRenderCoach(rowsNow); syncCoaches();
+      rc(); syncCoaches();
     }).catch(function () { window.__atlasIsOwner = false; });
     // leaders' meeting tracking (outcomes, confirmation texts, reschedules)
     if (unsubMeet) unsubMeet();
@@ -138,15 +141,15 @@
     if (unsubAw) unsubAw();
     unsubAw = db.collection('awards').onSnapshot(function (snap) {
       var m = {}; snap.forEach(function (d) { m[d.id] = d.data(); });
-      window.__atlasAwards = m; window.__atlasRenderCoach(rowsNow);
+      window.__atlasAwards = m; rc();
     }, function () {});
     unsubRev = db.collection('reviews').onSnapshot(function (snap) {
       var m = {}; snap.forEach(function (d) { m[d.id] = d.data(); });
-      window.__atlasReviews = m; window.__atlasRenderCoach(rowsNow);
+      window.__atlasReviews = m; rc();
     }, function () {});
     unsubMeet = db.collection('meetings').onSnapshot(function (snap) {
       var m = {}; snap.forEach(function (d) { m[d.id] = d.data(); });
-      window.__atlasMeet = m; window.__atlasRenderCoach(rowsNow);
+      window.__atlasMeet = m; rc();
     }, function () {});
   };
   // Coach access: owners (the 3 emails in the rules) can turn it on or off for anyone.
@@ -213,7 +216,7 @@
   };
   // Leaderboard: each rep publishes only their name, team, progress % and stars
   function writeBoard() {
-    if (!me || window.__atlasIsCoach) return;
+    if (!me || window.__atlasIsCoach || removedMe) return;
     var st = A.get(), sum = A.summary();
     db.collection('board').doc(me.uid).set({ name: me.displayName || pendingName || me.email || 'Rep', leader: (st.fields || {})['goal-leader'] || '', pct: Math.max(0, Math.min(100, Math.round(sum.pct || 0))), stars: Math.max(0, Math.min(5, sum.stars || 0)), charms: (A.charms ? A.charms() : []).slice(0, 40), ok: window.__atlasOkCount ? Math.max(0, Math.min(99, window.__atlasOkCount())) : 0, streak: +((window.__atlasMyAwards || {}).st) || 0, updatedAt: Date.now() }).catch(function () {});
   }
@@ -222,12 +225,30 @@
   window.__atlasReviewSave = function (repUid, taskId, patch) {
     return db.collection('reviews').doc(repUid + '_' + taskId).set(Object.assign({ repUid: repUid, taskId: taskId }, patch, { by: (me && me.email) || '', byName: (me && (me.displayName || '').split(' ')[0]) || '', at: Date.now() }), { merge: true });
   };
+  // Remove a rep (owners only; rules enforce it). The sign-in itself can't be deleted from the site on the free plan,
+  // so /removed/{uid} keeps that account off every list and stops it writing again.
+  window.__atlasRemoveRep = function (uid, name) {
+    var b = db.batch();
+    b.set(db.collection('removed').doc(uid), { name: name || '', by: (me && me.email) || '', at: Date.now() });
+    b.delete(db.collection('progress').doc(uid));
+    b.delete(db.collection('board').doc(uid));
+    b.delete(db.collection('awards').doc(uid));
+    return b.commit().then(function () {
+      var more = [db.collection('reviews').where('repUid', '==', uid).get(), db.collection('meetings').where('repUid', '==', uid).get(), db.collection('slots').where('bookedBy', '==', uid).get()];
+      return Promise.all(more.map(function (q) { return q.catch(function () { return { docs: [] }; }); })).then(function (res) {
+        var b2 = db.batch(), n = 0;
+        res[0].docs.concat(res[1].docs).forEach(function (d) { b2.delete(d.ref); n++; });
+        res[2].docs.forEach(function (d) { b2.update(d.ref, { bookedBy: '', bookedName: '', bookedAt: 0 }); n++; });
+        return n ? b2.commit().catch(function () {}) : null;
+      });
+    });
+  };
   window.__atlasMeetSave = function (id, patch) {
     return db.collection('meetings').doc(id).set(Object.assign({}, patch, { by: (me && me.email) || '', updatedAt: Date.now() }), { merge: true });
   };
 
   auth.onAuthStateChanged(function (u) {
-    me = u;
+    me = u; removedMe = false; var rn = document.getElementById('removedNote'); if (rn) rn.remove();
     document.getElementById('whoChip').hidden = !u;
     if (!u) { ref = null; gate.hidden = false; if (unsubNews) { unsubNews(); unsubNews = null; } unsubTabs.forEach(function (f) { f(); }); unsubTabs = []; return; }
     gate.hidden = true;
@@ -246,6 +267,7 @@
     var live = function (q, key) {
       unsubTabs.push(q.onSnapshot(function (snap) {
         window[key] = snap.docs.map(function (d) { return Object.assign({ id: d.id, uid: d.id }, d.data()); });
+        if (key === '__atlasBoard') { var R = window.__atlasRemoved || {}; window[key] = window[key].filter(function (x) { return !R[x.uid]; }); }
         if (window.__atlasTabsChanged) window.__atlasTabsChanged();
       }, function () { window[key] = []; if (window.__atlasTabsChanged) window.__atlasTabsChanged(); }));
     };
@@ -265,6 +287,12 @@
     }, function () {}));
     live(db.collection('slots').where('date', '>=', y.getFullYear() + '-' + ('0' + (y.getMonth() + 1)).slice(-2) + '-' + ('0' + y.getDate()).slice(-2)), '__atlasSlots');
     live(db.collection('board'), '__atlasBoard');
+    unsubTabs.push(db.collection('removed').onSnapshot(function (snap) {
+      var R = {}; snap.forEach(function (d) { R[d.id] = 1; }); window.__atlasRemoved = R;
+      if (R[u.uid]) { removedMe = true; note('This account was removed by a leader. Sign out and sign in with your other account.'); var g = document.getElementById('removedNote'); if (!g) { g = document.createElement('div'); g.id = 'removedNote'; g.className = 'removed-note'; g.textContent = 'This account was removed by a leader. Tap the profile icon, sign out, and sign in with the account you use for Atlas.'; document.body.prepend(g); } }
+      if (window.__atlasRemovedChanged) window.__atlasRemovedChanged();
+      if (window.__atlasTabsChanged) window.__atlasTabsChanged();
+    }, function () { window.__atlasRemoved = {}; }));
     if (unsubNews) unsubNews();
     window.__atlasNews = null;
     unsubNews = db.collection('announcements').orderBy('at', 'desc').limit(20).onSnapshot(function (snap) {
