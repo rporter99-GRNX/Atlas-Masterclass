@@ -1322,7 +1322,6 @@ body.has-play .view { padding-bottom: 110px; }
 .todo-sub small { display: block; color: var(--mauve); font-size: .8rem; }
 /* ===== Home on one screen (Dec 3) ===== */
 body.on-home .pane { padding-top: 10px; padding-bottom: 0; }
-body.on-home { overflow-x: hidden; }
 .home-hero { display: flex; flex-direction: column; gap: 10px; padding: 16px 12px 14px; min-height: 440px; overflow: hidden; }
 .home-hero .hh-main { gap: 8px; grid-template-columns: minmax(0, 1fr); }
 .home-hero .hero-status { grid-template-columns: minmax(0, 1fr); }
@@ -2730,6 +2729,17 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     return h === 'news' ? '' : 'home';
   }
   var tabBar = document.createElement('nav'); tabBar.className = 'tabbar'; tabBar.setAttribute('aria-label', 'Main tabs'); document.body.appendChild(tabBar);
+  // iPhone Safari sometimes pins fixed bars to a shorter "layout" screen than the one you see, so the tab bar floats up mid-page.
+  // Keep it glued to the bottom of what's actually on screen.
+  (function () {
+    var vv = window.visualViewport; if (!vv) return;
+    function pin() {
+      var gap = document.documentElement.clientHeight - (vv.offsetTop + vv.height);
+      tabBar.style.transform = vv.scale > 1.01 || Math.abs(gap) < 1 ? '' : 'translateY(' + (-gap) + 'px)';
+    }
+    vv.addEventListener('resize', pin); vv.addEventListener('scroll', pin); window.addEventListener('scroll', pin, { passive: true }); window.addEventListener('orientationchange', function () { setTimeout(pin, 300); });
+    setInterval(pin, 1000); pin();
+  })();
   function renderTabs(cur) {
     var t = tabOf(cur), list = tabList();
     document.body.classList.toggle('on-tab', t !== 'home' && t !== '');
