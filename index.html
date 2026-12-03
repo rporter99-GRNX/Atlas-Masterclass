@@ -1965,6 +1965,7 @@ body.has-play .view { padding-bottom: 110px; }
     function bub(href, art, lab, cls, name) { return '<a class="sq' + (cls || '') + '" href="' + href + '" aria-label="' + esc(name) + '"><span class="sq-art">' + art + '</span><span class="sq-lab">' + lab + '</span></a>'; }
     return '<div class="sq-col" aria-label="Side quests">' +
       bub('#training-1', billSVG(x.won ? 'gold' : x.over && !x.inTime ? 'gray' : ''), pcLab, pcCls, '$100 Pitch Challenge') +
+      bub('#climb', '<svg viewBox="0 0 24 24" class="sq-ic" aria-hidden="true"><path d="M2.5 20 9 9l3.5 5.5L15 11l6.5 9z"/><path d="M15 11V4.5h4l-1.2 1.7L19 8h-4"/></svg>', 'Climb', '', 'Climb to doors') +
       bub('#drill', '<svg viewBox="0 0 24 24" class="sq-ic" aria-hidden="true">' + PR_IC.drill + '</svg>', 'Roulette', '', 'Objection roulette') +
       bub('#pitch-quiz', '<svg viewBox="0 0 24 24" class="sq-ic" aria-hidden="true">' + PR_IC.quiz + '</svg>', 'Quiz', '', 'Next-line quiz') + '</div>';
   }
@@ -3897,6 +3898,7 @@ body.has-play .view { padding-bottom: 110px; }
     else if (h === 'quest') questView();
     else if (h === 'gear') gearView();
     else if (h === 'practice') practiceView();
+    else if (h === 'climb') pane.innerHTML = '<div class="view">' + mapHTML() + '</div>';
     else if (h === 'me') meView();
     else if (h.indexOf('pitch') === 0) pitchView(h);
     else if (l) pane.innerHTML = lessonView(l);
