@@ -508,6 +508,12 @@ button { font: inherit; }
 .agenda li span { display: grid; font-weight: 600; }
 .agenda li small { font-weight: 500; color: var(--mauve); font-size: .8rem; }
 #hrsBox { margin-top: 18px; }
+.cly { display: flex; align-items: center; gap: 14px; margin-top: 10px; padding: 16px; border-radius: 14px; background: var(--wine); color: #fff; text-decoration: none; }
+.cly .sw { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px #fff; }
+.cly span:nth-of-type(1) { flex: 1; display: grid; gap: 2px; }
+.cly b { font-size: 1.1rem; }
+.cly small { color: #E9CDD3; font-size: .85rem; }
+.cly .go { font-size: 1.4rem; }
 .pc { margin: 14px 0; padding: 16px; border-radius: 14px; border: 1.5px solid #2F6B3A; background: linear-gradient(135deg, #F1F8EE, #FFFFFF); display: grid; gap: 10px; }
 .pc.won { border-color: #D69A1E; background: linear-gradient(135deg, #FFF6DC, #FFFFFF); }
 .pc.over { border-color: var(--rule); background: var(--bg); }
@@ -2168,6 +2174,9 @@ button { font: inherit; }
   }
   window.__atlasTrainingsOf = trainingsOf;
   var bookLead = '', trEdit = '', trDay = '';
+  // Roleplays book through each leader's free Calendly. A leader without a link here uses the built-in times.
+  var CALENDLY = { Simon: 'https://calendly.com/spwarren789' };
+  function calendlyUrl(n) { var u = CALENDLY[n]; if (!u) return ''; var nm = window.__atlasName || ''; return u + (nm ? (u.indexOf('?') < 0 ? '?' : '&') + 'name=' + encodeURIComponent(nm) : ''); }
   function dayStrip(n, sel, attr, skipSun) {
     var d0 = new Date(); d0.setHours(0, 0, 0, 0); var h = '<div class="dpick">';
     for (var i = 0; i < n; i++) { var d = addDays(d0, i), k = ymd(d); if (skipSun && d.getDay() === 0) continue;
@@ -2235,9 +2244,10 @@ button { font: inherit; }
     h += '</section>';
     // ---- rep: roleplays ----
     var mine = booked.filter(function (x) { return x.bookedBy === me; });
-    h += '<h2 class="book-h">Book a roleplay <small>30 min at the office</small></h2>' + whoChips + dayStrip(14, bookDay, 'data-bday');
-    h += open.length ? '<div class="tchips">' + open.map(function (x) {
-      return '<button type="button" class="tchip" data-take="' + esc(x.id) + '" data-l="' + esc(x.leader) + '" data-d="' + x.date + '" data-t="' + esc(x.time) + '">' + esc(x.time) + '</button>'; }).join('') + '</div>' : '<p class="hint">No open times with ' + esc(bookLead) + ' this day. Pick another day.</p>';
+    h += '<h2 class="book-h">Book a roleplay <small>30 min at the office</small></h2>' + whoChips;
+    if (CALENDLY[bookLead]) h += '<a class="cly" href="' + esc(calendlyUrl(bookLead)) + '" target="_blank" rel="noopener"><i class="sw ' + leaderClass(bookLead) + '"></i><span><b>Book with ' + esc(bookLead) + '</b><small>Pick any open time on ' + esc(bookLead) + '’s calendar. It lands on both your calendars.</small></span><span class="go">↗</span></a>';
+    else h += dayStrip(14, bookDay, 'data-bday') + (open.length ? '<div class="tchips">' + open.map(function (x) {
+      return '<button type="button" class="tchip" data-take="' + esc(x.id) + '" data-l="' + esc(x.leader) + '" data-d="' + x.date + '" data-t="' + esc(x.time) + '">' + esc(x.time) + '</button>'; }).join('') + '</div>' : '<p class="hint">No open times with ' + esc(bookLead) + ' this day. Pick another day.</p>');
     if (mine.length) h += '<div class="book-mine"><b>Your roleplays</b>' + mine.map(function (x) {
       return '<div class="bm"><span><i class="sw ' + leaderClass(x.leader) + '"></i><b>' + esc(dayLong(x.date)) + ' at ' + esc(x.time) + '</b> with ' + esc(x.leader) + '</span>' + calLinks(x, 'Atlas roleplay with ' + x.leader) +
         '<span class="bm-act"><button type="button" class="linkbtn" data-bcancel="' + esc(x.id) + '">' + (bookAsk === 'c' + x.id ? 'Tap again to cancel' : 'Cancel') + '</button></span></div>'; }).join('') + '</div>';
@@ -2440,10 +2450,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796240051"></script>
+<script src="firebase-config.js?v=1796257840"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796240051"></script>
+<script src="sync.js?v=1796257840"></script>
 </body>
 </html>
