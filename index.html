@@ -613,6 +613,14 @@ button { font: inherit; }
 .car-track::-webkit-scrollbar { display: none; }
 .car-slide { flex: 0 0 100%; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 300px; text-decoration: none; color: var(--ink); background: var(--blush-2, #F7EEF0); }
 .car-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.car-slide.pic { justify-content: flex-start; min-height: 0; aspect-ratio: auto; background: var(--bg); }
+.car-slide.pic img { position: static; display: block; width: 100%; height: 300px; object-fit: contain; background: var(--blush-2); }
+.car-slide.pic .car-cap, .car-slide.pic .car-cap:not(:has(b)) { color: var(--ink); background: none; padding: 10px 16px 12px; }
+.car-slide.pic .car-cap b { font-size: 1.1rem; }
+.zoom-back { position: fixed; inset: 0; z-index: 95; background: rgba(10,4,6,.92); display: grid; place-items: center; padding: 16px; }
+.zoom-back img { max-width: 100%; max-height: calc(100dvh - 120px); object-fit: contain; border-radius: 8px; }
+.zoom-back .cel-x { color: #fff; top: calc(12px + env(safe-area-inset-top)); right: 12px; }
+.zoom-back a { color: #fff; font-weight: 600; margin-top: 12px; text-align: center; display: block; }
 @media (max-width: 980px) { .car-slide { min-height: 0; aspect-ratio: 4 / 5; } .car-slide:not(.pic) { aspect-ratio: auto; min-height: 220px; } }
 .car-cap { position: relative; padding: 16px 18px; display: grid; gap: 4px; }
 .car-slide.pic .car-cap { color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.65)); padding-top: 48px; }
@@ -785,9 +793,14 @@ button { font: inherit; }
 .gate-or { width: 100%; display: flex; align-items: center; gap: 10px; color: var(--on-wine-soft); font-size: .85rem; }
 .gate-or::before, .gate-or::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,.25); }
 .gate-card .btn.btn-ghost { background: transparent; color: var(--on-wine); }
-.who-chip { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--on-wine-soft); }
-.who-chip button { background: none; border: 1px solid rgba(255,255,255,.3); color: var(--on-wine); border-radius: 4px; padding: 3px 8px; cursor: pointer; font-size: 0.8rem; }
-@media (max-width: 560px) { .who-chip span { display: none; } }
+.who-chip { position: relative; display: flex; align-items: center; }
+.who-btn { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: var(--on-wine); cursor: pointer; padding: 0; }
+.who-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.who-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; min-width: 200px; display: grid; gap: 2px; padding: 14px; border-radius: 12px; background: var(--bg); color: var(--ink); border: 1px solid var(--rule); box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+.who-menu span { font-size: .75rem; color: var(--mauve); }
+.who-menu b { font-size: .95rem; margin-bottom: 10px; overflow-wrap: anywhere; }
+.who-menu button { font: inherit; font-weight: 600; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--rule); background: var(--blush); color: var(--wine); cursor: pointer; }
+@media (max-width: 560px) { .pct { display: none; } }
 
 /* Pitch */
 .modes { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; padding: 3px; background: var(--blush); width: fit-content; }
@@ -915,7 +928,7 @@ button { font: inherit; }
 .lh-who small { font-weight: 400; color: var(--mauve); font-size: .8rem; }
 .lh-who .adot { display: none; }
 .lh-list li.more a { color: var(--wine); font-weight: 600; font-size: .9rem; }
-.lh-news { margin-top: 20px; }
+.lh-news, .home-news { margin-top: 20px; }
 /* compact Team progress */
 .tp-sort { align-items: center; }
 .tp-sort > span { color: var(--mauve); font-size: .85rem; margin-right: 2px; }
@@ -1020,7 +1033,7 @@ button { font: inherit; }
       <a class="bell" id="bell" href="#news" aria-label="Announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><i id="bellDot" hidden></i></a>
       <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
       <span class="pct" id="pct">0% complete</span>
-      <div class="who-chip" id="whoChip" hidden><span id="whoName"></span><button type="button" id="signOut">Sign out</button></div>
+      <div class="who-chip" id="whoChip" hidden><button type="button" class="who-btn" id="whoBtn" aria-label="Account" aria-expanded="false" aria-controls="whoMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div class="who-menu" id="whoMenu" hidden><span>Signed in as</span><b id="whoName"></b><button type="button" id="signOut">Sign out</button></div></div>
     </div>
   </div>
 </header>
@@ -1439,6 +1452,7 @@ button { font: inherit; }
   function closeCeleb() { var d = document.getElementById('celeb'); if (d) d.remove(); }
   document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) return; if (t.id === 'celeb' || t.closest('[data-celx]') || t.closest('[data-celgo]')) closeCeleb(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCeleb(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var z = document.getElementById('zoom'); if (z) z.remove(); } });
   function confetti(n) {
     try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
     var cv = document.createElement('canvas'); cv.className = 'confetti'; document.body.appendChild(cv);
@@ -1611,9 +1625,9 @@ button { font: inherit; }
     if (firstOpen) { var fp = lessonProgress(firstOpen); status = 'Up next: <b>' + esc(firstOpen.n ? 'Training ' + firstOpen.n + ': ' + firstOpen.short : firstOpen.title) + '</b> · ' + fp.n + ' of ' + fp.of + ' steps done'; }
     else status = '<b>Course complete.</b> Keep the pitch sharp.';
     var slides = newsSorted();
-    var h = '<div class="view"><div class="home-top' + (slides.length ? '' : ' solo') + '"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">The Atlas Masterclass</span><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ', ' + esc(nm) : '') + '.</h1>' +
-      '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p><span>' + status + '</span><span class="hero-pc">' + pc + '% of the course</span></p></div>' + cta + '</section>' + (slides.length ? carouselHTML(slides) : '') + '</div>';
-    h += weekTilesHTML() + pcHomeHTML() + rpHTML();
+    var h = '<div class="view"><div class="home-top solo"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">The Atlas Masterclass</span><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ', ' + esc(nm) : '') + '.</h1>' +
+      '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p><span>' + status + '</span><span class="hero-pc">' + pc + '% of the course</span></p></div>' + cta + '</section></div>';
+    h += weekTilesHTML() + (slides.length ? '<div class="home-news">' + carouselHTML(slides) + '</div>' : '') + pcHomeHTML() + rpHTML();
     h += mapHTML() + practiceHTML() + charmPeekHTML();
     return h + '</div>';
   }
@@ -2099,7 +2113,7 @@ button { font: inherit; }
     list = list.slice(0, 12);
     var h = '<section class="car" aria-label="Announcements"><div class="car-head"><span>Announcements</span><a href="#news">See all →</a></div><div class="car-track" id="carTrack">';
     list.forEach(function (a, i) {
-      h += '<a class="car-slide' + (a.img ? ' pic' : '') + '" href="#news" aria-label="' + esc((a.title || 'Announcement') + ' (' + (i + 1) + ' of ' + list.length + ')') + '">' +
+      h += '<a class="car-slide' + (a.img ? ' pic' : '') + '" href="#news"' + (a.img ? ' data-zoom="' + esc(a.id) + '"' : '') + ' aria-label="' + esc((a.title || 'Announcement') + ' (' + (i + 1) + ' of ' + list.length + ')') + '">' +
         (a.img ? '<img src="' + esc(a.img) + '" alt="" loading="lazy">' : '') +
         '<div class="car-cap">' + (a.pinned ? '<span class="ann-pin">Pinned</span>' : '') + (a.title ? '<b>' + esc(a.title) + '</b>' : '') +
         (!a.img && a.body ? '<p>' + esc(a.body.length > 220 ? a.body.slice(0, 220) + '…' : a.body) + '</p>' : '') +
@@ -2110,6 +2124,19 @@ button { font: inherit; }
       list.map(function (a, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div><button type="button" class="car-btn" data-car="1" aria-label="Next">›</button></div>';
     return h + '</section>';
   }
+  // tap a picture announcement to see it full size
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var z = e.target.closest('[data-zoom]');
+    if (z) { var a = (window.__atlasNews || []).filter(function (x) { return x.id === z.dataset.zoom; })[0]; if (!a || !a.img) return; e.preventDefault();
+      var d = document.createElement('div'); d.className = 'zoom-back'; d.id = 'zoom';
+      d.innerHTML = '<button type="button" class="cel-x" data-zoomx="1" aria-label="Close">×</button><div><img src="' + esc(a.img) + '" alt="' + esc(a.title || 'Announcement') + '"><a href="#news" data-zoomx="1">See all announcements →</a></div>';
+      document.body.appendChild(d); return; }
+    if (e.target.id === 'zoom' || e.target.closest('[data-zoomx]')) { var zz = document.getElementById('zoom'); if (zz) zz.remove(); }
+    var wb = e.target.closest('#whoBtn'), wm = document.getElementById('whoMenu');
+    if (wb && wm) { wm.hidden = !wm.hidden; wb.setAttribute('aria-expanded', String(!wm.hidden)); }
+    else if (wm && !wm.hidden && !e.target.closest('#whoMenu')) { wm.hidden = true; document.getElementById('whoBtn').setAttribute('aria-expanded', 'false'); }
+  });
   pane.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-car]'); if (!b) return;
     var tr = document.getElementById('carTrack'); if (!tr) return;
@@ -3055,7 +3082,7 @@ button { font: inherit; }
   var lastRoute = '';
   function route() {
     var h = (location.hash || '#home').slice(1);
-    if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } lastRoute = h; }
+    if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } lastRoute = h; }
     var l = L.filter(function (x) { return x.id === h; })[0];
     if (h === 'news') newsView();
     else if (h === 'swag') swagView();
