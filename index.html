@@ -1303,6 +1303,12 @@ body.has-play .view { padding-bottom: 110px; }
 .brp-av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--wine); color: #fff; font-weight: 700; font-size: .85rem; flex: none; }
 .brp-none { font-size: .82rem; color: var(--muted, #6b5a5e); padding: 7px 12px; border: 1px dashed var(--rule); border-radius: 999px; white-space: nowrap; }
 .cph .field { margin: 0; }
+.cph-own { margin-top: 18px; }
+.cph-own summary { cursor: pointer; list-style: none; }
+.cph-own summary small { color: var(--muted, #6b5a5e); margin-left: 6px; }
+.cph-own textarea { width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--rule); padding: 10px 12px; font: inherit; font-size: 16px; margin: 0 0 8px; background: #fff; color: var(--ink); }
+.cph-list li span:not(.brp-none) { color: var(--muted, #6b5a5e); font-variant-numeric: tabular-nums; }
+.cph-wait { font-size: .88rem; margin-top: 10px; }
 .cph input { width: 100%; max-width: 280px; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--rule); background: #fff; color: var(--ink); padding: 11px 12px; font: inherit; font-size: 16px; }
 .me-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); text-decoration: none; }
 .me-link span { display: grid; }
@@ -2210,8 +2216,8 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 
   // ---- coach view: live from the database ----
   function coachView() {
-    pane.innerHTML = '<div class="view coach"><div class="lhead"><span class="eyebrow">Coach</span><h1>Team progress</h1><p>Every rep who has signed in, updating live as they tick off tasks.</p></div><div class="cal-filter" id="calFilter"></div><div id="coachOut"><p class="hint">Loading the team…</p></div></div>';
-    renderCalFilter();
+    pane.innerHTML = '<div class="view coach"><div class="lhead"><span class="eyebrow">Coach</span><h1>Team progress</h1><p>Every rep who has signed in, updating live as they tick off tasks.</p></div><div class="cal-filter" id="calFilter"></div><div id="coachOut"><p class="hint">Loading the team…</p></div><div id="cphOut"></div></div>';
+    renderCalFilter(); renderCoachPhones();
     if (window.__atlasCoach) window.__atlasCoach();
   }
   // ---- activity dot: green < 36 hr since last progress, yellow 36 hr to 3 days, red over 3 days ----
@@ -2569,6 +2575,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   pane.addEventListener('toggle', function (e) { var d = e.target; if (d.dataset && d.dataset.tp) tpOpen[d.dataset.tp] = d.open; }, true);
   pane.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tpsort]'); if (b) { tpSort = b.dataset.tpsort; window.__atlasRenderCoach(lastRows); } });
   window.__atlasRenderCoach = function (rows) {
+    renderCoachPhones();
     syncStreaks();
     lastRows = rows;
     try { var ch = (location.hash || '#home').slice(1) || 'home'; renderChrome(ch); } catch (e) {}
@@ -3369,6 +3376,43 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     return '<section class="brp cph"><span class="eyebrow">Your mobile number</span><p>' + (ph ? 'Reps tap “Book a roleplay” and text you here.' : 'Add it so reps can text you to book a roleplay.') + '</p>' +
       '<div class="field"><input type="tel" inputmode="tel" autocomplete="tel" data-field="phone" maxlength="20" placeholder="(555) 555-5555" value="' + esc(ph) + '" aria-label="Your mobile number"></div></section>';
   }
+  // ---- owners: paste every coach's number once ("Simon - 385 555 0101", one per line) ----
+  function phoneBook() { try { var b = JSON.parse(S.fields['coach-phones'] || '{}'); return b && typeof b === 'object' ? b : {}; } catch (e) { return {}; } }
+  function bookKey(name) { var k = (String(name || '').trim().split(/\s+/)[0] || '').toLowerCase(); return k === 'reinhardt' ? 'ryan' : k; }
+  function parsePhones(txt) {
+    var out = {}, n = 0;
+    String(txt || '').split(/\n+/).forEach(function (line) {
+      var m = /^\s*([A-Za-z][A-Za-z.'\s]*?)\s*[-–—:,]?\s*(\+?[\d()\s.-]{7,})\s*$/.exec(line); if (!m) return;
+      var d = m[2].replace(/[^\d+]/g, ''); if (d.replace(/\D/g, '').length < 7) return;
+      out[bookKey(m[1])] = d; n++;
+    });
+    return n ? out : null;
+  }
+  function fmtPhone(d) { var x = String(d || '').replace(/\D/g, ''); if (x.length === 11 && x[0] === '1') x = x.slice(1); return x.length === 10 ? x.slice(0, 3) + '-' + x.slice(3, 6) + '-' + x.slice(6) : d; }
+  var cphOpen = false, cphMsg = '';
+  function renderCoachPhones() {
+    var o = document.getElementById('cphOut'); if (!o) return;
+    if (!window.__atlasIsOwner) { o.innerHTML = ''; return; }
+    var ta = document.getElementById('cphTxt'), keep = ta ? ta.value : '', foc = ta && document.activeElement === ta;
+    var b = phoneBook(), C = (window.__atlasCoaches || []).filter(function (x) { return x.name; }), used = {};
+    var rows = C.map(function (x) { var k = bookKey(x.name), ph = x.phone || b[k] || ''; used[k] = 1; return '<li><b>' + esc(x.name) + '</b>' + (ph ? '<span>' + esc(fmtPhone(ph)) + '</span>' : '<span class="brp-none">No number yet</span>') + '</li>'; }).join('');
+    var waiting = Object.keys(b).filter(function (k) { return !used[k]; });
+    o.innerHTML = '<details class="brp cph-own"' + (cphOpen ? ' open' : '') + '><summary><span class="eyebrow">Coach numbers</span> <small>for Book a roleplay</small></summary>' +
+      '<p>Paste one per line, like “Simon - 385 555 0101”. Only coaches and signed-in team members can see these, never the public site.</p>' +
+      '<textarea id="cphTxt" rows="6" placeholder="Ryan - 801 555 0100&#10;Simon - 385 555 0101"></textarea><div><button type="button" class="btn sm" data-cph="save">Save numbers</button></div>' +
+      (cphMsg ? '<p class="rp-ok">' + esc(cphMsg) + '</p>' : '') +
+      '<ul class="brp-list cph-list">' + rows + '</ul>' +
+      (waiting.length ? '<p class="cph-wait"><b>Saved, not coaches yet:</b> ' + waiting.map(function (k) { return esc(k.charAt(0).toUpperCase() + k.slice(1)); }).join(', ') + '. Their number shows once you turn on their Coach access.</p>' : '') + '</details>';
+    ta = document.getElementById('cphTxt'); if (ta && keep) { ta.value = keep; if (foc) ta.focus(); }
+  }
+  document.addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('cph-own')) cphOpen = e.target.open; }, true);
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-cph]'); if (!t) return;
+    var got = parsePhones((document.getElementById('cphTxt') || {}).value);
+    if (!got) { cphMsg = 'Couldn’t read any numbers. Use one line per coach, like “Simon - 385 555 0101”.'; renderCoachPhones(); return; }
+    S.fields['coach-phones'] = JSON.stringify(Object.assign(phoneBook(), got)); save();
+    var t2 = document.getElementById('cphTxt'); if (t2) t2.value = ''; cphMsg = 'Saved ' + Object.keys(got).length + ' number' + (Object.keys(got).length === 1 ? '' : 's') + '. Reps see them in a few seconds.'; cphOpen = true; renderCoachPhones();
+  });
   function rpHTML() {
     var list = rpList(), w = weekStartMs(), wk = list.filter(function (x) { return x.at >= w; }).length;
     var h = '<section class="rp" id="rpBox"><div class="rp-head"><div><span class="eyebrow">Roleplays</span><p><b>' + wk + '</b> this week · ' + list.length + ' total</p></div>' +
@@ -4024,6 +4068,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   });
 
   window.__atlasTabsChanged = function () {
+    renderCoachPhones();
     var h = (location.hash || '#home').slice(1);
     if (h === 'swag') renderSwag(); else if (h === 'book') renderBook(); else if (h === 'board') renderBoard(); else if (h === 'practice') { if (rpOpen) renderRp(); } else if (h === 'home') { if (lastRows.length) renderToday(lastRows); }
   };
@@ -4084,10 +4129,10 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 })();
 </script>
 
-<script src="firebase-config.js?v=1796390000"></script>
+<script src="firebase-config.js?v=1796400000"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796390000"></script>
+<script src="sync.js?v=1796400000"></script>
 </body>
 </html>
