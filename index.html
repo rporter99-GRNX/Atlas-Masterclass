@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-03-2325">
+<meta name="atlas-build" content="2026-12-03-2330">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1211,7 +1211,7 @@ body.has-play .view { padding-bottom: 110px; }
 .home-hero h1 { font-size: clamp(1.8rem, 6.5vw, 3rem); }
 .hero-next { color: var(--on-wine-soft); text-decoration: none; }
 .hero-next b { color: var(--on-wine); }
-.play-row { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 12px; align-items: center; position: relative; }
+.play-row { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: center; position: relative; }
 .play-btn { display: grid; justify-items: center; padding: 8px 16px 10px; border-radius: 18px; text-decoration: none; color: #fff; background: linear-gradient(180deg, #4FC266 0%, #2E9E4A 100%); border: 3px solid #F5D27A; box-shadow: 0 6px 0 #1E6E33, 0 10px 20px rgba(0,0,0,.28); animation: playPulse2 2.2s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
 .play-btn b { font-size: 2.1rem; font-weight: 900; letter-spacing: .06em; line-height: 1.05; text-shadow: 0 3px 0 #1E6E33; }
 .play-btn small { font-size: .8rem; font-weight: 700; opacity: .95; }
@@ -2021,7 +2021,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     var h = '<div class="view home"><section class="hero home-hero" id="homeStage"><i class="logo fig" aria-hidden="true"></i><div class="hh-main"><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ', ' + esc(nm) : '') + '.</h1>' +
       '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p>' + status + '<span class="hero-pc">' + pc + '%</span></p></div></div>' +
       '<div class="stage-mid">' + leftBubblesHTML() + '<a class="stage-av" href="#gear" aria-label="Your character">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g }, 150) + '<span>Gear up</span></a>' + sideQuestsHTML() + '</div>' +
-      '<div class="play-row">' + playHTML() + dailyBubbleHTML() + '</div></section>';
+      '<div class="play-row">' + playHTML() + '</div></section>';
     return h + '</div>';
   }
   // Home: the trainings as a short list (the person didn't want them as a map): what's next, then the rest folded away
@@ -2052,6 +2052,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     function bub(href, art, lab, cls, name) { return '<a class="sq' + (cls || '') + '" href="' + href + '" aria-label="' + esc(name) + '"><span class="sq-art">' + art + '</span><span class="sq-lab">' + lab + '</span></a>'; }
     return '<div class="sq-col" aria-label="Side quests">' +
       bub('#training-1', billSVG(x.won ? 'gold' : x.over && !x.inTime ? 'gray' : ''), pcLab, pcCls, '$100 Pitch Challenge') +
+dailyBubbleHTML() +
 '</div>';
   }
   function sqIc(p) { return '<svg viewBox="0 0 24 24" class="sq-ic" aria-hidden="true">' + p + '</svg>'; }
