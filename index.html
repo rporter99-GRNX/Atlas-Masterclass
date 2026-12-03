@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-03-2310">
+<meta name="atlas-build" content="2026-12-03-2320">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -2044,7 +2044,6 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     function bub(href, art, lab, cls, name) { return '<a class="sq' + (cls || '') + '" href="' + href + '" aria-label="' + esc(name) + '"><span class="sq-art">' + art + '</span><span class="sq-lab">' + lab + '</span></a>'; }
     return '<div class="sq-col" aria-label="Side quests">' +
       bub('#training-1', billSVG(x.won ? 'gold' : x.over && !x.inTime ? 'gray' : ''), pcLab, pcCls, '$100 Pitch Challenge') +
-      bub('#climb', MTN_SVG, 'Climb', '', 'Climb to doors') +
 '</div>';
   }
   function sqIc(p) { return '<svg viewBox="0 0 24 24" class="sq-ic" aria-hidden="true">' + p + '</svg>'; }
