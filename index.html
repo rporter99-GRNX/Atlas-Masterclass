@@ -459,6 +459,14 @@ button { font: inherit; }
 .swag-b h3 { font-size: 1.15rem; }
 .swag-b p { margin: 0; font-size: .95rem; color: var(--ink); }
 .swag-b p b { color: var(--wine); }
+.merch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
+.merch { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.merch img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.merch .swag-b small { color: var(--btn); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.m3-stage { width: min(84vw, 420px); height: min(84vw, 420px); position: relative; }
+.m3-stage .c3 { position: absolute; left: 0; right: 0; top: 50%; height: auto; }
+.m3-stage .c3 > * { background-size: 100% 100%; background-repeat: no-repeat; }
+.m3-glow { position: absolute; inset: 8%; border-radius: 50%; pointer-events: none; filter: blur(18px); }
 .slot-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .slot-row label { display: grid; gap: 4px; font-size: .85rem; font-weight: 600; color: var(--mauve); }
 .slot-row input, .slot-row select { font: inherit; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--ink); }
@@ -2075,6 +2083,46 @@ button { font: inherit; }
         (lead ? '<button type="button" class="linkbtn" data-swag-del="' + esc(s.id) + '">' + (swagDel === s.id ? 'Tap again to delete' : 'Delete') + '</button>' : '') + '</div></article>';
     }).join('') + '</div>';
   }
+  // Atlas merch (Reinhardt, Dec 3). Studio photos + 3D spin built from his front/back photos.
+  var MERCH = [
+    { id: 'jersey', name: 'Atlas jersey', note: 'White #1 soccer jersey, green trim', ar: 585 / 700, glow: 'rgba(217,182,106,.45)' },
+    { id: 'tee-atlas', name: 'Atlas GRNX tee', note: 'White tee, Atlas graphic on the back', ar: 455 / 700, glow: 'rgba(217,182,106,.45)' },
+    { id: 'tee-grnx', name: 'GRNX tee', note: 'Black tee, GRNX on the back', ar: 677 / 700, glow: 'rgba(251,246,236,.6)' }
+  ];
+  function merchHTML() {
+    return '<div class="merch-grid">' + MERCH.map(function (m) {
+      return '<button type="button" class="merch" data-merch="' + m.id + '"><img src="img/merch-' + m.id + '.jpg?v=1" alt="' + esc(m.name) + '" loading="lazy"><div class="swag-b"><h3>' + esc(m.name) + '</h3><p>' + esc(m.note) + '</p><small>Tap to spin in 3D</small></div></button>';
+    }).join('') + '</div>';
+  }
+  function openMerch(id) {
+    var m = MERCH.filter(function (q) { return q.id === id; })[0]; if (!m) return;
+    var old = document.getElementById('c3'); if (old) old.remove();
+    var TH = 12, N = 14, layers = '', u = 'img/merch-' + id;
+    for (var i = 1; i < N; i++) layers += '<div class="c3-edge" style="background-image:url(' + u + '-e.png?v=1);filter:brightness(.8);transform:translateZ(' + (-TH / 2 + TH * i / N).toFixed(2) + 'px)"></div>';
+    var d = document.createElement('div'); d.className = 'c3-back'; d.id = 'c3';
+    d.innerHTML = '<button type="button" class="c3-x" aria-label="Close" data-c3x="1">×</button><div class="c3-stage m3-stage" id="c3stage"><div class="m3-glow" style="background:radial-gradient(closest-side,' + m.glow + ',transparent)"></div><div class="c3" id="c3obj" style="height:' + (m.ar * 100).toFixed(2) + '%">' +
+      '<div style="background-image:url(' + u + '-b.webp?v=1);transform:rotateY(180deg) translateZ(' + TH / 2 + 'px)"></div>' + layers +
+      '<div style="background-image:url(' + u + '-f.webp?v=1);transform:translateZ(' + TH / 2 + 'px)"></div></div></div>' +
+      '<p class="c3-hint">Drag to spin</p><div class="c3-info"><b>' + esc(m.name) + '</b><p>' + esc(m.note) + '</p></div>';
+    document.body.appendChild(d);
+    var obj = document.getElementById('c3obj'), stage = document.getElementById('c3stage');
+    var rx = 20, ry = -540, vx = 0, vy = 0, drag = null, t0 = performance.now(), intro = true, alive = true;
+    function frame(t) {
+      if (!alive || !document.getElementById('c3')) return;
+      if (intro) { var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3); rx = 20 * (1 - e); ry = -540 * (1 - e); if (k >= 1) intro = false; }
+      else if (!drag) { ry += vy; rx += vx; vy *= .94; vx *= .9; if (Math.abs(vy) < .6) { var tg = Math.round(ry / 180) * 180; ry += (tg - ry) * .06; rx += (0 - rx) * .08; } }
+      var wob = intro || drag ? 0 : Math.sin(t / 900) * 6;
+      obj.style.transform = 'translateY(-50%) rotateX(' + (rx + wob * .4).toFixed(2) + 'deg) rotateY(' + (ry + wob).toFixed(2) + 'deg)';
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    stage.addEventListener('pointerdown', function (e) { intro = false; drag = { x: e.clientX, y: e.clientY }; vx = vy = 0; try { stage.setPointerCapture(e.pointerId); } catch (x) {} });
+    stage.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY }; ry += dx * .6; rx = Math.max(-60, Math.min(60, rx - dy * .5)); vy = dx * .6; vx = -dy * .2; });
+    function up() { drag = null; }
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    d.addEventListener('click', function (e) { if (e.target === d || (e.target.closest && e.target.closest('[data-c3x]'))) { alive = false; d.remove(); } });
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-merch]'); if (b) openMerch(b.dataset.merch); });
   var incFilter = 'all';
   var RW_PICK = ['Amazon, Visa or Starbucks gift card', '', '', '', ''];
   function rewardsHTML() {
@@ -2098,7 +2146,7 @@ button { font: inherit; }
     if (show('recruiting')) h += rewardsHTML() + (rec.length ? itemsHTML(rec) : '');
     if (show('training')) h += trainingIncHTML(trn);
     if (show('perks')) h += perksHTML();
-    if (show('swag')) h += '<section class="inc-sec" id="inc-swag"><div class="rw-head"><h2>Swag</h2><p>Atlas gear you can win. How to win each item is listed under it.</p></div>' + (swg.length ? itemsHTML(swg) : '<p class="hint">Swag is coming soon.</p>') + '</section>';
+    if (show('swag')) h += '<section class="inc-sec" id="inc-swag"><div class="rw-head"><h2>Swag</h2><p>Atlas gear. Tap any piece to spin it in 3D.</p></div>' + merchHTML() + (swg.length ? itemsHTML(swg) : '') + '</section>';
     if (oth.length && show('other')) h += '<section class="inc-sec" id="inc-other"><div class="rw-head"><span class="eyebrow">Other incentives</span><h2>More to earn</h2></div>' + itemsHTML(oth) + '</section>';
     out.innerHTML = h;
   }
