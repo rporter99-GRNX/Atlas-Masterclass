@@ -639,6 +639,17 @@ button { font: inherit; }
 .prof-charm.rare svg { filter: drop-shadow(0 0 4px rgba(230,174,62,.85)); }
 .prof-charm span { font-size: .78rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
 .prof-none { color: var(--mauve); text-align: center; margin: 8px 0; }
+.av-zoom { border: 0; padding: 0; background: none; border-radius: 50%; cursor: zoom-in; position: relative; margin-bottom: 8px; }
+.av-zoom .av-lg { margin: 0; }
+.av-zoom::after { content: '⤢'; position: absolute; right: 2px; bottom: 2px; width: 30px; height: 30px; border-radius: 50%; background: var(--wine); color: #fff; font-size: 1rem; display: grid; place-items: center; box-shadow: 0 0 0 3px #fff; }
+.pview { position: fixed; inset: 0; z-index: 100; background: rgba(12,3,5,.94); display: grid; grid-template-rows: 1fr auto; animation: profIn .18s ease-out; }
+.pview-stage { display: grid; place-items: center; overflow: hidden; touch-action: none; padding: 60px 12px 0; }
+.pview-stage img { width: min(92vw, 560px); height: auto; max-height: 72vh; object-fit: contain; border-radius: 14px; transform-origin: center; user-select: none; -webkit-user-select: none; cursor: grab; }
+.pview-none { width: 220px; height: 220px; border-radius: 50%; background: var(--blush-2); color: var(--wine); font-size: 4rem; font-weight: 700; display: grid; place-content: center; text-align: center; }
+.pview-none small { font-size: .85rem; font-weight: 600; color: var(--mauve); }
+.pview-name { margin: 0; padding: 14px 16px calc(22px + env(safe-area-inset-bottom)); text-align: center; color: #fff; font-family: var(--f-display); font-size: 1.4rem; display: grid; gap: 4px; }
+.pview-name small { font-family: inherit; font-size: .8rem; color: rgba(255,255,255,.6); font-weight: 500; }
+.pview-x { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 14px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; }
 .who-menu .who-prof { background: none; border: 0; padding: 4px 0; color: var(--wine); font-weight: 600; text-align: left; cursor: pointer; font: inherit; font-weight: 600; }
 body.noscroll { overflow: hidden; }
 @media (max-width: 560px) { .board li { grid-template-columns: 30px minmax(0, 1fr) 76px; } .board .bst { grid-column: 2; grid-row: 2; font-size: .85rem; } .board .bpc { grid-column: 3; grid-row: 1 / span 2; } }
@@ -2734,23 +2745,52 @@ body.noscroll { overflow: hidden; }
       : '<p class="prof-none">' + (mine ? 'No charms yet. Your first one comes with your first star.' : 'No charms yet.') + '</p>';
     var d = document.createElement('div'); d.id = 'prof'; d.className = 'prof-back';
     d.innerHTML = '<div class="prof" role="dialog" aria-modal="true" aria-label="' + esc(r.name || 'Rep') + '’s profile"><button type="button" class="prof-x" data-profx="1" aria-label="Close">×</button>' +
-      '<div class="prof-top">' + avatarHTML(r, 'lg') + '<h2>' + esc(r.name || 'Rep') + '</h2><p>' + (r.leader ? esc(r.leader) + '’s team' : 'No team picked yet') + (boardRank[uid] ? ' · #' + boardRank[uid] + ' on the board' : '') + '</p>' +
+      '<div class="prof-top"><button type="button" class="av-zoom" data-avzoom="' + esc(uid) + '" aria-label="See ' + esc(r.name || 'Rep') + '’s picture bigger">' + avatarHTML(r, 'lg') + '</button>' + '<h2>' + esc(r.name || 'Rep') + '</h2><p>' + (r.leader ? esc(r.leader) + '’s team' : 'No team picked yet') + (boardRank[uid] ? ' · #' + boardRank[uid] + ' on the board' : '') + '</p>' +
       (mine ? '<label class="pick sm prof-photo">' + (myPhoto() ? 'Change photo' : 'Add a photo') + '<input type="file" accept="image/*" id="profFile" hidden></label><span class="prof-msg" id="profMsg"></span>' : '') + '</div>' +
       '<div class="prof-stats"><div><b>' + (r.pct || 0) + '%</b><span>Course</span></div><div><b class="prof-st">' + stars + '</b><span>Stars</span></div><div><b>' + (r.ok || 0) + '</b><span>Videos approved</span></div></div>' +
       '<div class="prof-sec"><h3>Charms <small>' + got.length + ' of ' + CHARMS.length + '</small></h3>' + grid + '</div></div>';
     document.body.appendChild(d); document.body.classList.add('noscroll');
     var fi = document.getElementById('profFile'); if (fi) fi.addEventListener('change', function () { if (fi.files && fi.files[0]) setPhoto(fi.files[0], uid); });
   }
+  function photoOf(r) { var ph = r.uid === myUid() ? myPhoto() || r.photo : r.photo; if (!/^(data:image\/(jpeg|png|webp);base64,|https:\/\/)/.test(ph || '')) return ''; return /googleusercontent\.com/.test(ph) ? ph.replace(/=s\d+(-c)?$/, '=s800-c') : ph; }
+  // Full-screen picture: pinch or double-tap to zoom, drag to look around, tap outside or × to close.
+  function openPhoto(uid) {
+    var r = boardRowFor(uid); if (!r) return; var src = photoOf(r);
+    var d = document.createElement('div'); d.id = 'pview'; d.className = 'pview';
+    d.innerHTML = '<button type="button" class="pview-x" data-pvx="1" aria-label="Close">×</button><div class="pview-stage" id="pvStage">' +
+      (src ? '<img id="pvImg" src="' + esc(src) + '" alt="' + esc(r.name || 'Rep') + '" referrerpolicy="no-referrer" draggable="false">' : '<div class="pview-none">' + esc(initials(r.name)) + '<small>No picture yet</small></div>') +
+      '</div><p class="pview-name">' + esc(r.name || 'Rep') + (src ? '<small>Pinch or double-tap to zoom</small>' : '') + '</p>';
+    document.body.appendChild(d);
+    var img = document.getElementById('pvImg'), stage = document.getElementById('pvStage'); if (!img) return;
+    var z = 1, x = 0, y = 0, pts = {}, start = null, lastTap = 0;
+    function apply(anim) { img.style.transition = anim ? 'transform .2s ease' : 'none'; img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')'; }
+    function clamp() { z = Math.max(1, Math.min(5, z)); var w = img.clientWidth * (z - 1) / 2, h = img.clientHeight * (z - 1) / 2; x = Math.max(-w, Math.min(w, x)); y = Math.max(-h, Math.min(h, y)); if (z === 1) { x = 0; y = 0; } }
+    function dist() { var k = Object.keys(pts); if (k.length < 2) return 0; var a = pts[k[0]], b = pts[k[1]]; return Math.hypot(a.x - b.x, a.y - b.y); }
+    stage.addEventListener('pointerdown', function (e) {
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY }; try { stage.setPointerCapture(e.pointerId); } catch (q) {}
+      start = { z: z, x: x, y: y, d: dist(), px: e.clientX, py: e.clientY };
+      var now = Date.now(); if (Object.keys(pts).length === 1 && now - lastTap < 300) { var rc = img.getBoundingClientRect(); if (z > 1) { z = 1; } else { z = 2.5; x = (rc.left + rc.width / 2 - e.clientX) * 1.5; y = (rc.top + rc.height / 2 - e.clientY) * 1.5; } clamp(); apply(true); lastTap = 0; } else lastTap = now;
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!pts[e.pointerId] || !start) return; pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var dd = dist(); if (dd && start.d) z = start.z * dd / start.d; else if (z > 1) { x = start.x + e.clientX - start.px; y = start.y + e.clientY - start.py; }
+      clamp(); apply(false);
+    });
+    function up(e) { delete pts[e.pointerId]; var k = Object.keys(pts); start = k.length ? { z: z, x: x, y: y, d: dist(), px: pts[k[0]].x, py: pts[k[0]].y } : null; }
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    stage.addEventListener('wheel', function (e) { e.preventDefault(); z *= e.deltaY < 0 ? 1.15 : 1 / 1.15; clamp(); apply(false); }, { passive: false });
+  }
+  function closePhoto() { var d = document.getElementById('pview'); if (d) d.remove(); }
   function closeProfile() { var d = document.getElementById('prof'); if (d) { d.remove(); document.body.classList.remove('noscroll'); } }
-  // Shrink to a 160px square JPEG (about 10 KB) so it fits in the free database, no file storage needed.
+  // Shrink to a 400px square JPEG (about 30 KB) so it fits in the free database, no file storage needed.
   function setPhoto(file, uid) {
     var m = document.getElementById('profMsg'); if (m) m.textContent = 'Saving…';
     var url = URL.createObjectURL(file), img = new Image();
     img.onload = function () {
-      var c = document.createElement('canvas'), n = 160, side = Math.min(img.naturalWidth, img.naturalHeight); c.width = c.height = n;
+      var c = document.createElement('canvas'), n = 400, side = Math.min(img.naturalWidth, img.naturalHeight); c.width = c.height = n;
       c.getContext('2d').drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, n, n);
       URL.revokeObjectURL(url);
-      S.fields.photo = c.toDataURL('image/jpeg', .72); save();
+      S.fields.photo = c.toDataURL('image/jpeg', .78); save();
       if (window.__atlasBoardSoon) window.__atlasBoardSoon();
       renderBoard(); openProfile(uid);
       var m2 = document.getElementById('profMsg'); if (m2) m2.textContent = '✓ Saved';
@@ -2760,12 +2800,15 @@ body.noscroll { overflow: hidden; }
   }
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
+    var az = e.target.closest('[data-avzoom]'); if (az) { openPhoto(az.dataset.avzoom); return; }
+    if (e.target.closest('[data-pvx]') || e.target.id === 'pview') { closePhoto(); return; }
+    if (document.getElementById('pview')) return;
     var p = e.target.closest('[data-prof]'); if (p) { openProfile(p.dataset.prof); return; }
     if (e.target.closest('[data-profx]') || e.target.id === 'prof') closeProfile();
     if (e.target.closest('[data-myprof]')) { var wm = document.getElementById('whoMenu'); if (wm) wm.hidden = true; openProfile(myUid()); }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeProfile();
+    if (e.key === 'Escape') { if (document.getElementById('pview')) closePhoto(); else closeProfile(); }
     if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.prof) { e.preventDefault(); openProfile(e.target.dataset.prof); }
   });
 
@@ -3213,7 +3256,7 @@ body.noscroll { overflow: hidden; }
   var lastRoute = '';
   function route() {
     var h = (location.hash || '#home').slice(1);
-    if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } lastRoute = h; }
+    if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); closePhoto(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } lastRoute = h; }
     var l = L.filter(function (x) { return x.id === h; })[0];
     if (h === 'news') newsView();
     else if (h === 'swag') swagView();
@@ -3251,10 +3294,10 @@ body.noscroll { overflow: hidden; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796350000"></script>
+<script src="firebase-config.js?v=1796360000"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796350000"></script>
+<script src="sync.js?v=1796360000"></script>
 </body>
 </html>
