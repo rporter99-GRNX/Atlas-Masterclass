@@ -221,7 +221,7 @@
     db.collection('board').doc(me.uid).set({ name: me.displayName || pendingName || me.email || 'Rep', leader: (st.fields || {})['goal-leader'] || '', pct: Math.max(0, Math.min(100, Math.round(sum.pct || 0))), stars: Math.max(0, Math.min(5, sum.stars || 0)), charms: (A.charms ? A.charms() : []).slice(0, 40), ok: window.__atlasOkCount ? Math.max(0, Math.min(99, window.__atlasOkCount())) : 0, streak: +((window.__atlasMyAwards || {}).st) || 0, photo: boardPhoto(st), updatedAt: Date.now() }).catch(function () {});
   }
   // Profile picture on the leaderboard: their own upload (a ~10 KB square stored right in the doc), else their Google photo.
-  function boardPhoto(st) { var p = (st.fields || {}).photo || ''; if (/^data:image\/jpeg;base64,/.test(p) && p.length < 60000) return p; return (me && /^https:\/\//.test(me.photoURL || '') ? me.photoURL : ''); }
+  function boardPhoto(st) { /* own upload: a 400px JPEG, about 30 KB */ var p = (st.fields || {}).photo || ''; if (/^data:image\/jpeg;base64,/.test(p) && p.length < 120000) return p; return (me && /^https:\/\//.test(me.photoURL || '') ? me.photoURL : ''); }
   var boardT; function boardSoon() { clearTimeout(boardT); boardT = setTimeout(writeBoard, 1200); }
   window.__atlasBoardSoon = boardSoon;
   // Video reviews: any leader (owner or manager) checks a video off and leaves feedback; the rep reads their own.
