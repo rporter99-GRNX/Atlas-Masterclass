@@ -162,8 +162,8 @@ button { font: inherit; }
 .task small { color: var(--mauve); font-size: 0.92rem; display: block; }
 .task .s { color: var(--gold); }
 .task .field { margin-top: 10px; display: flex; gap: 8px; align-items: center; }
-.task .field input[type="text"] { appearance: auto; -webkit-appearance: auto; width: auto; height: auto; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); padding: 8px 10px; font: inherit; flex: 1 1 auto; min-width: 0; max-width: 260px; display: block; margin: 0; }
-.task .field input[type="text"]::after { content: none; }
+.task .field input[type="text"], .task .field input[type="tel"] { text-align: left; appearance: auto; -webkit-appearance: auto; width: auto; height: auto; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); padding: 8px 10px; font: inherit; flex: 1 1 auto; min-width: 0; max-width: 260px; display: block; margin: 0; }
+.task .field input[type="text"]::after, .task .field input[type="tel"]::after { content: none; }
 .task .field.range { gap: 12px; }
 .task .field.range input[type="range"] { appearance: auto; -webkit-appearance: auto; flex: 1 1 auto; max-width: 320px; accent-color: var(--wine); height: auto; width: auto; margin: 0; border: 0; background: none; }
 .task .field.range input[type="range"]::after { content: none; }
@@ -1944,11 +1944,9 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     h += '</div>';
     if (l.slides) h += '<a class="slides-card" href="' + l.slides + '" target="_blank" rel="noopener"><span class="ic">' + SLIDE_IC + '</span><span><b>Training ' + l.n + ' slides</b><small>Opens in Google Slides</small></span><span class="go">Open slides ↗</span></a>';
     if (l.groups) l.groups.forEach(function (g) { h += tasksBlock(g.name, g.tasks); });
+    else if (l.meeting) h += tasksBlock(next ? 'Before Training ' + next.n : 'Before doors start', l.tasks);
+    else if (l.tasks) h += tasksBlock('Your tasks', l.tasks);
     if (l.id === 'onboarding' && !window.__atlasIsCoach) h += '<section class="tasks phone-box"><h2>Your mobile number</h2><div class="task"><div><b>So your manager can text you</b><small>Reminders before training and a heads-up when something needs you. Only your managers can see it.</small><div class="field"><input type="tel" inputmode="tel" autocomplete="tel" data-field="phone" maxlength="20" placeholder="(555) 555-5555" value="' + esc(S.fields.phone || '') + '" aria-label="Your mobile number"></div></div></div></section>';
-    else if (l.meeting) {
-      h += tasksBlock(next ? 'Before Training ' + next.n : 'Before doors start', l.tasks);
-    }
-    else h += tasksBlock('Your tasks', l.tasks);
     if (l.n === 1 && !window.__atlasIsCoach) h += pcCardHTML();
     if (l.practice) h += '<a class="practice-link" href="#' + l.practice[0] + '">' + esc(l.practice[1]) + ' →</a>';
     if (p.n === p.of) h += '<div class="celebrate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12.5 10.5 16 17 9"/></svg><span>' + (l.n ? 'Training ' + l.n : l.title) + ' complete. ' + (next ? 'On to the next one.' : 'You have finished the Atlas Masterclass.') + '</span></div>';
