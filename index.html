@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-03-2245">
+<meta name="atlas-build" content="2026-12-03-2250">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -3370,13 +3370,20 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   }
   // ---- Book a roleplay: every coach, one tap opens Messages with the ask filled in ----
   var RP_ASK = 'When’s the next time you have to role-play with me?';
+  // Book roleplay roster (person's list, Dec 3; built in at their request). A number a coach saves in the app overrides these.
+  var RP_ROSTER = [['Ryan', '8157017407'], ['Qaiden', '8508651127'], ['Simon', '3853292353'], ['Carter', '4353395017'], ['Kolby', '4352725669'],
+    ['Skyler', '3852197288'], ['Tyler', '6072596632'], ['Orion', '8018503115'], ['Shane', '8178238062'], ['Caleb', '5204143051']];
+  function rosterKey(n) { var k = (String(n || '').trim().split(/\s+/)[0] || '').toLowerCase(); return k === 'reinhardt' ? 'ryan' : k; }
   function coachList() {
-    var c = window.__atlasCoaches, me = window.__atlasUid;
-    if (!c || !c.length) return LEADERS.map(function (n) { return { name: n, phone: '' }; });
-    return c.filter(function (x) { return x.uid !== me && x.name; }).sort(function (a, b) {
-      var ia = LEADERS.indexOf(a.name.split(' ')[0]), ib = LEADERS.indexOf(b.name.split(' ')[0]);
-      return ((ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib)) || a.name.localeCompare(b.name);
+    var c = window.__atlasCoaches || [], me = window.__atlasUid, myKey = rosterKey(window.__atlasName), out = [], at = {};
+    RP_ROSTER.forEach(function (r) { var k = rosterKey(r[0]); at[k] = out.length; out.push({ name: r[0], phone: r[1], key: k }); });
+    c.forEach(function (x) {
+      if (!x.name) return; var k = rosterKey(x.name);
+      if (x.uid === me) { myKey = k; return; }
+      if (k in at) { var o = out[at[k]]; if (x.phone && !x.listed) o.phone = x.phone; if (!x.listed && x.name.indexOf(' ') > 0) o.name = x.name; return; }
+      at[k] = out.length; out.push({ name: x.name, phone: x.phone || '', key: k });
     });
+    return out.filter(function (o) { return o.key !== myKey || !window.__atlasIsCoach; });
   }
   function bookRpHTML() {
     var L = coachList();
