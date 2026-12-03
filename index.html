@@ -774,6 +774,16 @@ body.noscroll { overflow: hidden; }
 .charm-btn.locked.rare svg { filter: none; animation: none; }
 @keyframes rareGlow { 50% { filter: drop-shadow(0 0 7px rgba(255,210,90,1)) brightness(1.12); } }
 /* ===== Pitch Quest ===== */
+.play-fab { position: fixed; z-index: 49; left: 50%; transform: translateX(-50%); bottom: 22px; width: min(78vw, 340px); display: grid; justify-items: center; gap: 0; padding: 10px 18px 12px; border-radius: 18px; text-decoration: none; color: #fff;
+  background: linear-gradient(180deg, #4FC266 0%, #2E9E4A 100%); border: 3px solid #F5D27A; box-shadow: 0 7px 0 #1E6E33, 0 12px 24px rgba(0,0,0,.28); animation: playPulse 2.2s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+.play-fab[hidden] { display: none; }
+.play-fab b { font-size: 2rem; font-weight: 900; letter-spacing: .06em; line-height: 1.05; text-shadow: 0 3px 0 #1E6E33; }
+.play-fab small { font-size: .78rem; font-weight: 700; opacity: .95; }
+.play-fab:active { transform: translate(-50%, 5px); box-shadow: 0 2px 0 #1E6E33, 0 6px 12px rgba(0,0,0,.2); animation: none; }
+@keyframes playPulse { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.035); } }
+@media (max-width: 880px) { .play-fab { bottom: calc(86px + env(safe-area-inset-bottom)); } }
+body.has-play .view { padding-bottom: 110px; }
+@media (prefers-reduced-motion: reduce) { .play-fab { animation: none; } }
 .q-promo { display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 12px; padding: 12px 14px; margin: 0 0 14px; border-radius: 14px; background: linear-gradient(135deg, #4E141E, #2B0D13); color: #fff; text-decoration: none; box-shadow: 0 8px 22px rgba(78,20,30,.25); }
 .q-promo-art { background: #F6E6D9; border-radius: 10px; padding: 4px; display: block; }
 .q-promo-art svg { display: block; width: 100%; }
@@ -970,6 +980,7 @@ body.noscroll { overflow: hidden; }
 .map-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 4px; }
 .map-head h2 { margin: 2px 0 0; font-size: 1.3rem; }
 .map-body { position: relative; max-width: 460px; margin: 0 auto; }
+.map-scroll { max-height: min(64vh, 620px); overflow-y: auto; overscroll-behavior: contain; margin: 8px -12px 0; padding: 0 12px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); }
 .mroad { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .mroad path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
 .mroad .r0 { stroke: var(--rule); stroke-width: 10; stroke-dasharray: 2 16; }
@@ -3077,10 +3088,16 @@ body.noscroll { overflow: hidden; }
     var all = '', walked = '';
     for (var i = 0; i + 1 < pts.length; i++) { var seg = path(pts[i], pts[i + 1]) + ' '; all += seg; if (pts[i][2] === 'done' && (pts[i + 1][2] === 'done' || pts[i + 1][2] === 'cur')) walked += seg; }
     var svg = '<svg class="mroad" viewBox="0 0 100 ' + total + '" preserveAspectRatio="none" aria-hidden="true"><path class="r0" d="' + all + '"/><path class="r1" d="' + walked + '"/></svg>';
-    return '<section class="map" aria-label="Your path"><div class="map-head"><div><span class="eyebrow">Your path</span><h2>Climb to doors</h2></div>' + (cur ? '<button type="button" class="linkbtn" data-mapgo="1">Go to my spot ↓</button>' : '') + '</div>' +
-      '<div class="map-body" style="height:' + total + 'px">' + svg + h + '</div></section>';
+    return '<section class="map" aria-label="Your path"><div class="map-head"><div><span class="eyebrow">Your path</span><h2>Climb to doors</h2></div>' + (cur ? '<button type="button" class="linkbtn" data-mapgo="1">Go to my spot</button>' : '') + '</div>' +
+      '<div class="map-scroll" id="mapScroll"><div class="map-body" style="height:' + total + 'px">' + svg + h + '</div></div></section>';
   }
-  pane.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-mapgo]')) { var n = pane.querySelector('.mnode.st-cur'); if (n) n.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
+  // open every map right where the rep is (Dec 3, person's ask)
+  function mapSnap(smooth) {
+    var box = document.getElementById('mapScroll'), n = box && box.querySelector('.mnode.st-cur');
+    if (box && n) { var t = n.offsetTop - box.clientHeight / 2; box.scrollTo({ top: Math.max(0, t), behavior: smooth ? 'smooth' : 'auto' }); }
+    else if (box) box.scrollTop = box.scrollHeight;
+  }
+  pane.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-mapgo]')) { mapSnap(true); var m = pane.querySelector('.map'); if (m) m.scrollIntoView({ block: 'start', behavior: 'smooth' }); } });
 
   // ---- rep Home: this week ----
   function weekTilesHTML() {
@@ -3416,6 +3433,7 @@ body.noscroll { overflow: hidden; }
   function questView() {
     pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Story mode</span><h1>Pitch Quest</h1></div><div id="questOut">' + (qg ? questPlayHTML() : questMapHTML()) + '</div></div>';
   }
+  function questSnap() { var c = document.querySelector('.q-house.q-cur'); if (c && !qg) { var r = c.getBoundingClientRect(); window.scrollTo(0, Math.max(0, window.scrollY + r.top - window.innerHeight / 2 + r.height / 2)); } }
   function questDraw() { var o = document.getElementById('questOut'); if (o) o.innerHTML = qg ? questPlayHTML() : questMapHTML(); }
   function questMiss() { qg.miss++; if (qg.miss >= 3) qg.phase = 'lost'; }
   function questAdvance() {
@@ -3431,7 +3449,7 @@ body.noscroll { overflow: hidden; }
     var t = e.target.closest('[data-qhouse],[data-qback],[data-qplay],[data-qpick],[data-qnext],[data-qsmoke]'); if (!t) return;
     var d = t.dataset;
     if (d.qhouse != null) { var i = +d.qhouse; if (!questOpen(i)) return; questStart(i); }
-    else if (d.qback) qg = null;
+    else if (d.qback) { qg = null; questDraw(); questSnap(); return; }
     else if (d.qplay) qg.phase = 'play';
     else if (d.qpick != null && qg.picked < 0) { qg.picked = +d.qpick; if (qg.opts[qg.picked] !== qg.correct) questMiss(); qg.end = 0; }
     else if (d.qnext) { if (qg.phase !== 'lost') questAdvance(); }
@@ -3446,6 +3464,19 @@ body.noscroll { overflow: hidden; }
     if (tt) { tt.style.setProperty('--t', (left / 10 * 100) + '%'); tt.firstChild.textContent = left || 'Time'; tt.classList.toggle('up', !left); }
     if (c) { c.textContent = left + 's'; c.classList.toggle('low', left <= 3); if (!left && qg.picked < 0) { qg.picked = 99; questMiss(); qg.end = 0; questDraw(); } }
   }, 250);
+  // Big game-style PLAY button on Home (Dec 3): jumps straight into the rep's next Pitch Quest door.
+  var playBtn = document.createElement('a'); playBtn.className = 'play-fab'; playBtn.href = '#quest'; playBtn.hidden = true; playBtn.setAttribute('data-playnow', '1'); document.body.appendChild(playBtn);
+  function questNext() { var q = questSave(); for (var i = 0; i < QUEST_HOUSES.length; i++) if (!q[QUEST_HOUSES[i].id]) return i; return -1; }
+  function renderPlay(h) {
+    var show = h === 'home' && !window.__atlasIsCoach; playBtn.hidden = !show; document.body.classList.toggle('has-play', show); if (!show) return;
+    var n = questNext(), hs = QUEST_HOUSES[n];
+    playBtn.innerHTML = '<b>PLAY</b><small>' + (hs ? 'Level ' + (n + 1) + ' · ' + esc(hs.name) : 'Maple Street cleared · Replay') + '</small>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-playnow]'); if (!b) return;
+    e.preventDefault(); var n = questNext(); if (n >= 0) questStart(n); else qg = null;
+    if (location.hash === '#quest') questView(); else location.hash = '#quest';
+  });
   function questHomeHTML() {
     var n = questStars(), max = QUEST_HOUSES.length * 3, q = questSave(), cur = QUEST_HOUSES.filter(function (h, i) { return questOpen(i) && !q[h.id]; })[0];
     return '<a class="q-promo" href="#quest"><span class="q-promo-art">' + houseSVG(QUEST_HOUSES[0], 'open') + '</span><span class="q-promo-txt"><span class="eyebrow">Story mode</span><b>Pitch Quest</b><small>' + (cur ? (n ? 'Next: ' + esc(cur.name) : 'Knock your first door on Maple Street') : 'Maple Street cleared!') + ' · ' + n + '/' + max + ' ★</small></span><span class="q-promo-go">Play →</span></a>';
@@ -3474,7 +3505,8 @@ body.noscroll { overflow: hidden; }
     else if (h.indexOf('pitch') === 0) pitchView(h);
     else if (l) pane.innerHTML = lessonView(l);
     else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { if (lastRows.length) renderToday(lastRows); if (window.__atlasCoach) window.__atlasCoach(); } }
-    renderChrome(h); renderTabs(h);
+    renderChrome(h); renderTabs(h); renderPlay(h);
+    setTimeout(function () { mapSnap(false); questSnap(); }, 0);
   }
   // Display names (Dec 3): reps know Reinhardt as Ryan. Stored ids (goal-leader, who=, slots, CALENDLY keys) stay 'Reinhardt' so nothing breaks; only the words on screen change.
   var SHOW_AS = [[/\bReinhardt\b/g, 'Ryan']];
