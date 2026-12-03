@@ -999,7 +999,7 @@ body.has-play .view { padding-bottom: 110px; }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } }
 @media (min-width: 881px) { .toast { bottom: 24px; } }
 /* text button */
-.txt-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: #2E7D4F; color: #fff; font-weight: 600; font-size: .85rem; text-decoration: none; white-space: nowrap; border: 0; }
+.txt-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: var(--btn); color: #fff; font-weight: 600; font-size: .85rem; text-decoration: none; white-space: nowrap; border: 0; }
 .txt-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .txt-btn:hover { filter: brightness(1.08); }
 /* rep Home: this week */
@@ -1192,6 +1192,135 @@ body.has-play .view { padding-bottom: 110px; }
 .dtimer b { font-family: var(--f-body); font-size: .85rem; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--wine-deep); }
 .dtimer.up b { color: #E6AE3E; font-size: .7rem; }
 @keyframes deal { from { transform: translateY(16px) rotate(-3deg); opacity: 0; } }
+/* ===== Dec 3 cleanup: one look everywhere ===== */
+/* cards: white, thin rule, 14px corners. Wine = normal buttons, gold = rewards, green = PLAY only */
+.card, .charms, .rp, .today, .lh-list, .map, .wt, .prt, .gear-promo, .news-bar, .me-link { border-radius: 14px; }
+.card { border: 1px solid var(--rule); background: var(--bg); padding: 16px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.sec-head h2 { margin: 2px 0 0; font-size: 1.3rem; }
+.view.home { gap: 16px; }
+.view.home > * { margin-top: 0; }
+.btn.sm { padding: 8px 14px; font-size: .9rem; border-radius: 8px; }
+.btn.gold { background: linear-gradient(180deg, #F5D27A, #E0A82E); border-color: #C98A12; color: #3A2606; font-weight: 800; }
+.btn.play-sm { background: linear-gradient(180deg, #4FC266, #2E9E4A); border-color: #1E6E33; }
+.cel-sub { display: block; margin: 10px auto 0; justify-self: center; }
+/* hero */
+.home-hero { grid-template-columns: minmax(0, 1fr) 72px; gap: 14px 12px; padding: 22px 16px 18px 20px; }
+.home-hero .hh-main { display: grid; gap: 12px; align-content: start; min-width: 0; position: relative; }
+.home-hero h1 { font-size: clamp(1.8rem, 6.5vw, 3rem); }
+.hero-next { color: var(--on-wine-soft); text-decoration: none; }
+.hero-next b { color: var(--on-wine); }
+.play-row { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 12px; align-items: center; position: relative; }
+.play-btn { display: grid; justify-items: center; padding: 8px 16px 10px; border-radius: 18px; text-decoration: none; color: #fff; background: linear-gradient(180deg, #4FC266 0%, #2E9E4A 100%); border: 3px solid #F5D27A; box-shadow: 0 6px 0 #1E6E33, 0 10px 20px rgba(0,0,0,.28); animation: playPulse2 2.2s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+.play-btn b { font-size: 2.1rem; font-weight: 900; letter-spacing: .06em; line-height: 1.05; text-shadow: 0 3px 0 #1E6E33; }
+.play-btn small { font-size: .8rem; font-weight: 700; opacity: .95; }
+.play-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #1E6E33; animation: none; }
+@keyframes playPulse2 { 50% { transform: scale(1.03); } }
+/* side quest bubbles */
+.sq-col { display: grid; gap: 10px; align-content: start; justify-items: center; position: relative; }
+.sq { display: grid; justify-items: center; text-decoration: none; color: #fff; width: 68px; }
+.sq-art { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #7A2E3A, #2B0D13); border: 3px solid #F5D27A; box-shadow: 0 4px 0 rgba(0,0,0,.3); overflow: hidden; }
+.sq-art svg { width: 42px; height: 42px; }
+.sq-art .sq-ic { width: 28px; height: 28px; fill: none; stroke: #F5D27A; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sq-lab { margin-top: -10px; position: relative; min-width: 58px; text-align: center; padding: 2px 6px; border-radius: 8px; background: #2B0D13; border: 2px solid #F5D27A; font-size: .7rem; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sq.live .sq-lab { background: #2E9E4A; }
+.sq.gold .sq-lab { background: #E0A82E; color: #3A2606; }
+.sq.dim { opacity: .6; }
+/* daily check-in */
+.daily { position: relative; width: 72px; height: 72px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; justify-items: center; align-content: center; font: inherit; color: #fff; }
+.daily-cal { width: 50px; height: 46px; border-radius: 9px; background: #fff; border-top: 12px solid #3E7BD6; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 5px; box-shadow: 0 4px 0 rgba(0,0,0,.3); }
+.daily-cal i { background: #3E7BD6; border-radius: 2px; }
+.daily.done .daily-cal { border-top-color: #8A5A66; }
+.daily.done .daily-cal i { background: #CDB9BE; }
+.daily-lab { margin-top: -6px; position: relative; padding: 2px 7px; border-radius: 8px; background: #E0A82E; color: #3A2606; border: 2px solid #F5D27A; font-size: .7rem; font-weight: 800; white-space: nowrap; }
+.daily.done .daily-lab { background: #2B0D13; color: #fff; }
+.daily-dot { position: absolute; top: 0; right: 4px; width: 20px; height: 20px; border-radius: 50%; background: #D93A3A; color: #fff; font-size: .75rem; display: grid; place-items: center; border: 2px solid #fff; }
+.daily.ready .daily-cal { animation: dailyBob 1.6s ease-in-out infinite; }
+@keyframes dailyBob { 50% { transform: translateY(-3px) rotate(-3deg); } }
+.daily-sheet .dl-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 12px 0 14px; }
+.dl-day { display: grid; justify-items: center; gap: 2px; padding: 6px 2px; border-radius: 10px; border: 1.5px solid var(--rule); background: var(--bg); }
+.dl-day small { font-size: .62rem; color: var(--mauve); font-weight: 700; }
+.dl-day b { font-size: .85rem; color: #6B4A0B; }
+.dl-day.got { background: #FFF6DE; border-color: #E0A82E; }
+.dl-day.cur { border-color: #2E9E4A; box-shadow: 0 0 0 2px #2E9E4A; }
+.dl-next { color: var(--mauve); }
+/* top bar */
+.coin-top { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 4px; border-radius: 999px; background: #FFF6DE; border: 2px solid #E0A82E; color: #6B4A0B; font-weight: 800; font-size: .85rem; text-decoration: none; flex: none; }
+.coin-top[hidden] { display: none; }
+.coin-top .coin-ic { width: 18px; height: 18px; }
+.who-btn.face { background: radial-gradient(circle at 50% 70%, #F6E6D9, #EADBD0); border: 2px solid #F5D27A; overflow: hidden; }
+.who-btn svg.avsvg { width: 100%; height: 100%; fill: initial; stroke: none; stroke-width: initial; }
+.who-menu a.who-prof { text-decoration: none; padding: 4px 0; }
+@media (max-width: 560px) { body.is-rep .top .bar, body.is-rep .top .pct { display: none; } .meter { gap: 10px; } }
+/* this week */
+.week .eyebrow { display: block; margin-bottom: 8px; }
+.week .wtiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 0; }
+.week .wt { padding: 12px; }
+.week .wt b { font-size: 1.1rem; }
+.week .wt small { font-size: .8rem; }
+/* trainings list */
+.tl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tl-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+.tl-row.cur { border-color: var(--wine); box-shadow: inset 3px 0 0 var(--wine); background: var(--blush); }
+.tl-n { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--blush); color: var(--wine); border: 1.5px solid var(--rule); }
+.tl-row.cur .tl-n { background: var(--wine); color: #fff; border-color: var(--wine); }
+.tl-row.fin .tl-n { background: #2E7D4F; color: #fff; border-color: #2E7D4F; }
+.tl-t { display: grid; min-width: 0; }
+.tl-t small { font-size: .75rem; color: var(--mauve); font-weight: 600; }
+.tl-t small { letter-spacing: 0; }
+.tl-t b { font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-p { color: var(--mauve); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.tl-go { background: var(--btn); color: #fff; font-weight: 700; font-size: .85rem; padding: 6px 12px; border-radius: 8px; }
+.tl-all { margin-top: 10px; }
+.tl-all summary { cursor: pointer; color: var(--wine); font-weight: 600; font-size: .9rem; padding: 4px 0; }
+.tl-all .tl-list { margin-top: 8px; }
+/* announcement bar */
+.news-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 12px 14px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); text-decoration: none; }
+.news-bar b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.nb-tag { background: var(--wine); color: #fff; font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.nb-go { color: var(--wine); font-weight: 700; }
+.lhome .news-bar { margin-top: 16px; }
+/* Practice + Me */
+.prac { margin-top: 0; }
+.prac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+.q-promo { margin: 0; }
+.q-promo-go { background: linear-gradient(180deg, #4FC266, #2E9E4A); color: #fff; border: 2px solid #F5D27A; }
+.rp { margin-top: 0; }
+.pc-home { margin: 0; border-color: #E0A82E; background: #FFF6DE; }
+.pc-home small { color: #6B4A0B; }
+.pc-home .go { color: #6B4A0B; }
+.me-hero { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 16px; border-radius: 14px; border: 1px solid var(--rule); background: var(--bg); }
+.me-av { display: grid; place-items: center; background: radial-gradient(circle at 50% 75%, #F6E6D9, #EADBD0); border-radius: 14px; }
+.me-side { display: grid; gap: 8px; justify-items: start; }
+.me-side > small { color: var(--mauve); margin-top: -4px; }
+.me-links { display: grid; gap: 8px; }
+.me-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); text-decoration: none; }
+.me-link span { display: grid; }
+.me-link small { color: var(--mauve); }
+.me-link i { color: var(--wine); font-style: normal; font-weight: 700; }
+.me-out { justify-self: start; }
+.view .charms { margin-top: 0; }
+/* world map */
+.qworld { display: grid; justify-items: center; margin-bottom: 4px; }
+.w-zone { width: 100%; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; color: #fff; background: linear-gradient(135deg, var(--wz), #1E1215); opacity: .82; filter: saturate(.7); }
+.w-zone .eyebrow { color: #F5D27A; }
+.w-zone b { display: block; font-family: var(--f-display); font-size: 1.2rem; }
+.w-zone small { color: rgba(255,255,255,.75); }
+.w-lock { width: 44px; height: 44px; border-radius: 50%; background: rgba(0,0,0,.3); display: grid; place-items: center; }
+.w-lock svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.w-road { display: block; width: 0; height: 26px; border-left: 4px dashed var(--rule); }
+.q-start { text-align: center; color: var(--mauve); font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 8px 0 2px; }
+/* leader to-do */
+.lh-line { margin: 0; }
+.todo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.todo-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 12px; }
+.todo-n { width: 40px; height: 40px; border-radius: 12px; background: var(--blush); color: var(--wine); font-weight: 800; font-size: 1.15rem; display: grid; place-items: center; }
+.todo-t { display: grid; min-width: 0; }
+.todo-t small { color: var(--mauve); font-size: .82rem; }
+.todo-sub { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.todo-sub li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0 0; border-top: 1px solid var(--rule); }
+.todo-sub small { display: block; color: var(--mauve); font-size: .8rem; }
+@media (prefers-reduced-motion: reduce) { .play-btn, .daily.ready .daily-cal { animation: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
@@ -1199,10 +1328,10 @@ body.has-play .view { padding-bottom: 110px; }
   <div class="row gutter">
     <a class="brand" href="#home" aria-label="Atlas Masterclass home"><i class="logo" aria-hidden="true"></i><span><b>ATLAS</b><small>Masterclass</small></span></a>
     <div class="meter">
-      <a class="bell" id="bell" href="#news" aria-label="Announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><i id="bellDot" hidden></i></a>
+      <a class="coin-top" id="coinTop" href="#gear" aria-label="Your coins" hidden></a><a class="bell" id="bell" href="#news" aria-label="Announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><i id="bellDot" hidden></i></a>
       <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
       <span class="pct" id="pct">0% complete</span>
-      <div class="who-chip" id="whoChip" hidden><button type="button" class="who-btn" id="whoBtn" aria-label="Account" aria-expanded="false" aria-controls="whoMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div class="who-menu" id="whoMenu" hidden><span>Signed in as</span><b id="whoName"></b><button type="button" class="who-prof" data-myprof="1">Your profile</button><button type="button" id="signOut">Sign out</button></div></div>
+      <div class="who-chip" id="whoChip" hidden><button type="button" class="who-btn" id="whoBtn" aria-label="Account" aria-expanded="false" aria-controls="whoMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div class="who-menu" id="whoMenu" hidden><span>Signed in as</span><b id="whoName"></b><button type="button" class="who-prof" data-myprof="1">Your profile</button><a class="who-prof" href="#swag" data-whox="1">Incentives</a><button type="button" id="signOut">Sign out</button></div></div>
     </div>
   </div>
 </header>
@@ -1609,7 +1738,9 @@ body.has-play .view { padding-bottom: 110px; }
     if (star) head = (head ? head + ' · ' : '') + 'Star ' + star + ' earned';
     if (charm) head = (head ? head + ' · ' : '') + 'New charm: ' + charm.name;
     var stars = ''; if (star) { for (var k = 1; k <= 5; k++) stars += k <= star ? '★' : '<i>★</i>'; }
-    var btn = l ? (next ? '<a class="btn" href="#' + next.id + '" data-celgo="1">Next: ' + esc(next.n ? 'Training ' + next.n : next.title) + ' →</a>' : '<a class="btn" href="#pitch" data-celgo="1">Study the pitch →</a>') : charm ? '<a class="btn" href="#charms" data-celgo="1">See your charms →</a>' : '<button type="button" class="btn" data-celgo="1">Next →</button>';
+    // Next always goes straight to the next thing: the next open training, else Pitch Quest
+    if (!next || lessonProgress(next).n === lessonProgress(next).of) next = L.filter(function (x) { var p = lessonProgress(x); return p.n < p.of; })[0];
+    var btn = (next ? '<a class="btn" href="#' + next.id + '" data-celgo="1">Next: ' + esc(next.n ? 'Training ' + next.n : next.title) + ' →</a>' : '<a class="btn play-sm" href="#quest" data-celgo="1">Play Pitch Quest →</a>') + (charm ? '<a class="linkbtn cel-sub" href="#charms" data-celgo="1">See your charms</a>' : '');
     var d = document.createElement('div'); d.className = 'cel-back'; d.id = 'celeb';
     d.innerHTML = '<div class="cel" role="dialog" aria-modal="true" aria-labelledby="celT"><button type="button" class="cel-x" aria-label="Close" data-celx="1">×</button>' +
       (charm ? '<div class="cel-ic charm" aria-hidden="true">' + charmSVG(charm) + '</div>' : '<div class="cel-ic' + (star ? ' star' : '') + '" aria-hidden="true">' + (star ? '★' : '✓') + '</div>') + '<span class="eyebrow">' + esc(head) + '</span>' + (stars ? '<div class="cel-stars">' + stars + '</div>' : '') +
@@ -1659,6 +1790,10 @@ body.has-play .view { padding-bottom: 110px; }
     var total = 0, done = 0; L.forEach(function (l) { var p = lessonProgress(l); total += p.of; done += p.n; });
     var pc = Math.round(done / total * 100);
     var bd = document.getElementById('bellDot'); if (bd) { bd.hidden = !nn; bd.textContent = nn > 9 ? '9+' : nn || ''; document.getElementById('bell').setAttribute('aria-label', 'Announcements' + (nn ? ', ' + nn + ' new' : '')); }
+    var a0 = avState(), wb = document.getElementById('whoBtn'), ct = document.getElementById('coinTop');
+    if (wb) { var face = avatarSVG({ s: a0.s, t: a0.t, h: a0.h, g: a0.g }, 36).replace('viewBox="0 0 120 140"', 'viewBox="22 14 76 76"'); if (wb.dataset.face !== face) { wb.innerHTML = face; wb.dataset.face = face; wb.classList.add('face'); } }
+    if (ct) { ct.hidden = !!window.__atlasIsCoach; if (!ct.hidden) ct.innerHTML = coinIcon() + '<b>' + coinsLeft() + '</b>'; }
+    document.body.classList.toggle('is-rep', !window.__atlasIsCoach);
     if (window.__atlasIsCoach) { var ts = teamStats(); document.getElementById('barFill').style.width = ts.avg + '%'; document.getElementById('pct').textContent = ts.n ? ts.n + ' rep' + (ts.n === 1 ? '' : 's') + ' · ' + ts.red + ' on red' : 'Your team'; return; }
     document.getElementById('barFill').style.width = pc + '%';
     document.getElementById('pct').textContent = pc + '% complete';
@@ -1792,19 +1927,99 @@ body.has-play .view { padding-bottom: 110px; }
     if (window.__atlasIsCoach) return leaderHomeView();
     var firstOpen = L.filter(function (l) { var p = lessonProgress(l); return p.n < p.of; })[0];
     var started = L.some(function (l) { return lessonProgress(l).n > 0; });
-    var cta = firstOpen ? '<a class="btn" href="#' + firstOpen.id + '">' + (started ? 'Continue: ' : 'Start: ') + esc(firstOpen.n ? 'Training ' + firstOpen.n : firstOpen.title) + ' →</a>' : '<a class="btn" href="#pitch">Review the pitch →</a>';
     var nm = window.__atlasName || '', tot = 0, dn = 0; L.forEach(function (l) { var p = lessonProgress(l); tot += p.of; dn += p.n; });
     var pc = Math.round(dn / tot * 100), status;
-    if (firstOpen) { var fp = lessonProgress(firstOpen); status = 'Up next: <b>' + esc(firstOpen.n ? 'Training ' + firstOpen.n + ': ' + firstOpen.short : firstOpen.title) + '</b> · ' + fp.n + ' of ' + fp.of + ' steps done'; }
-    else status = '<b>Course complete.</b> Keep the pitch sharp.';
-    var slides = newsSorted();
-    var h = '<div class="view"><div class="home-top solo"><section class="hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">The Atlas Masterclass</span><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ', ' + esc(nm) : '') + '.</h1>' +
-      '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p><span>' + status + '</span><span class="hero-pc">' + pc + '% of the course</span></p></div>' + cta + '</section></div>';
-    h += weekTilesHTML() + (slides.length ? '<div class="home-news">' + carouselHTML(slides) + '</div>' : '') + pcHomeHTML() + rpHTML();
-    h += mapHTML() + practiceHTML() + charmPeekHTML();
+    if (firstOpen) { var fp = lessonProgress(firstOpen); status = '<a class="hero-next" href="#' + firstOpen.id + '">Up next: <b>' + esc(firstOpen.n ? 'Training ' + firstOpen.n + ': ' + firstOpen.short : firstOpen.title) + '</b> · ' + fp.n + ' of ' + fp.of + ' steps →</a>'; }
+    else status = '<span><b>Course complete.</b> Keep the pitch sharp.</span>';
+    var h = '<div class="view home"><section class="hero home-hero"><i class="logo fig" aria-hidden="true"></i><div class="hh-main"><span class="eyebrow">The Atlas Masterclass</span><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ', ' + esc(nm) : '') + '.</h1>' +
+      '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p>' + status + '<span class="hero-pc">' + pc + '% done</span></p></div></div>' +
+      sideQuestsHTML() + '<div class="play-row">' + playHTML() + dailyBubbleHTML() + '</div></section>';
+    h += weekTilesHTML() + trainListHTML() + newsBarHTML();
     return h + '</div>';
   }
-  var practice = false, pmode = 'read';
+  // Home: the trainings as a short list (the person didn't want them as a map): what's next, then the rest folded away
+  function trainListHTML() {
+    var open = L.filter(function (l) { var p = lessonProgress(l); return p.n < p.of; }), done = L.length - open.length;
+    function row(l, cur) {
+      var p = lessonProgress(l), fin = p.n === p.of;
+      return '<li><a class="tl-row' + (cur ? ' cur' : '') + (fin ? ' fin' : '') + '" href="#' + l.id + '"><span class="tl-n">' + (fin ? '✓' : l.n || '·') + '</span><span class="tl-t"><small>' + esc(l.n ? 'Training ' + l.n : 'Onboarding') + (l.star ? ' · ' + '★'.repeat(l.star) : '') + '</small><b>' + esc(l.short || l.title) + '</b></span>' +
+        (cur ? '<span class="tl-go">' + (p.n ? 'Continue' : 'Start') + '</span>' : '<span class="tl-p">' + p.n + '/' + p.of + '</span>') + '</a></li>';
+    }
+    var h = '<section class="card tl"><div class="sec-head"><div><span class="eyebrow">Your trainings</span><h2>' + done + ' of ' + L.length + ' done</h2></div></div>';
+    if (open.length) h += '<ol class="tl-list">' + open.slice(0, 3).map(function (l, i) { return row(l, i === 0); }).join('') + '</ol>';
+    else h += '<p class="hint">Every training done. Keep the pitch sharp in Practice.</p>';
+    h += '<details class="tl-all"><summary>See all ' + L.length + ' trainings</summary><ol class="tl-list">' + L.map(function (l) { return row(l, l === open[0]); }).join('') + '</ol></details>';
+    return h + '</section>';
+  }
+  // one line for the newest announcement; tap it to open the poster
+  function newsBarHTML() {
+    var a = newsSorted()[0]; if (!a) return '';
+    var nn = newsUnread();
+    return '<a class="news-bar" href="#news"' + (a.img ? ' data-zoom="' + esc(a.id) + '"' : '') + '><span class="nb-tag">' + (nn ? nn + ' new' : 'News') + '</span><b>' + esc(a.title || (a.body || 'Announcement').slice(0, 80)) + '</b><span class="nb-go">→</span></a>';
+  }
+  // ---- side quests (Dec 3, person's design): round bubbles down the side of the Home hero ----
+  function pcShort(ms) { ms = Math.max(0, ms); var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4); return d ? d + 'd ' + h + 'h' : h ? h + 'h ' + m + 'm' : m + 'm'; }
+  function sideQuestsHTML() {
+    var x = pcState(S.fields, window.__atlasMyReviews || {}), pcLab, pcCls = '';
+    if (x.won) { pcLab = 'Won!'; pcCls = ' gold'; } else if (x.inTime) pcLab = 'Sent'; else if (x.over) { pcLab = 'Ended'; pcCls = ' dim'; } else if (x.st) { pcLab = '<span data-pcbub="' + x.end + '">' + pcShort(x.end - Date.now()) + '</span>'; pcCls = ' live'; } else pcLab = 'Start';
+    function bub(href, art, lab, cls, name) { return '<a class="sq' + (cls || '') + '" href="' + href + '" aria-label="' + esc(name) + '"><span class="sq-art">' + art + '</span><span class="sq-lab">' + lab + '</span></a>'; }
+    return '<div class="sq-col" aria-label="Side quests">' +
+      bub('#training-1', billSVG(x.won ? 'gold' : x.over && !x.inTime ? 'gray' : ''), pcLab, pcCls, '$100 Pitch Challenge') +
+      bub('#climb', '<svg viewBox="0 0 24 24" class="sq-ic" aria-hidden="true"><path d="M2.5 20 9 9l3.5 5.5L15 11l6.5 9z"/><path d="M15 11V4.5h4l-1.2 1.7L19 8h-4"/></svg>', 'Climb', '', 'Climb to doors') +
+      bub('#drill', '<svg viewBox="0 0 24 24" class="sq-ic" aria-hidden="true">' + PR_IC.drill + '</svg>', 'Roulette', '', 'Objection roulette') +
+      bub('#pitch-quiz', '<svg viewBox="0 0 24 24" class="sq-ic" aria-hidden="true">' + PR_IC.quiz + '</svg>', 'Quiz', '', 'Next-line quiz') + '</div>';
+  }
+  setInterval(function () { var b = document.querySelectorAll('[data-pcbub]'); for (var i = 0; i < b.length; i++) b[i].textContent = pcShort(+b[i].dataset.pcbub - Date.now()); }, 30000);
+  // Daily check-in: claim once a day. Day 1 = 1 coin, day 2 = 2 … up to 10, then 10 a day. Miss a day and it starts over.
+  // A day is the device's calendar day, so the next claim opens at midnight.
+  function dailyState() {
+    var d; try { d = JSON.parse(S.fields.daily || '{}') || {}; } catch (e) { d = {}; }
+    var today = ymd(new Date()), yest = ymd(addDays(new Date(), -1)), streak = +d.streak || 0, last = d.last || '';
+    var claimed = last === today, alive = claimed || last === yest;
+    return { last: last, streak: alive ? streak : 0, total: +d.total || 0, claimed: claimed, next: claimed ? streak : (alive ? streak : 0) + 1 };
+  }
+  function dailyCoins(n) { return Math.max(1, Math.min(10, n)); }
+  function dailyBubbleHTML() {
+    var d = dailyState();
+    return '<button type="button" class="daily' + (d.claimed ? ' done' : ' ready') + '" data-daily="1" aria-label="Daily check-in"><span class="daily-cal"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="daily-lab">' + (d.claimed ? 'Day ' + d.streak + ' ✓' : 'Claim +' + dailyCoins(d.next)) + '</span>' + (d.claimed ? '' : '<b class="daily-dot">!</b>') + '</button>';
+  }
+  function midnightLeft() { var n = new Date(), m = new Date(n); m.setHours(24, 0, 0, 0); return pcShort(m - n); }
+  function openDaily() {
+    var d = dailyState(), old = document.getElementById('dailySheet'); if (old) old.remove();
+    var cells = ''; for (var i = 1; i <= 10; i++) { var got = d.claimed ? i <= d.streak : i < d.next, cur = !d.claimed && i === d.next; cells += '<div class="dl-day' + (got ? ' got' : '') + (cur ? ' cur' : '') + '"><small>Day ' + i + (i === 10 ? '+' : '') + '</small>' + coinIcon() + '<b>' + i + '</b></div>'; }
+    var el = document.createElement('div'); el.className = 'cel-back'; el.id = 'dailySheet';
+    el.innerHTML = '<div class="cel daily-sheet" role="dialog" aria-modal="true" aria-labelledby="dlT"><button type="button" class="cel-x" aria-label="Close" data-dailyx="1">×</button><span class="eyebrow">Daily check-in</span><h2 id="dlT">' + (d.claimed ? 'Day ' + d.streak + ' claimed' : d.next > 1 ? 'Day ' + d.next + ' streak' : 'Start your streak') + '</h2>' +
+      '<p>Open the app every day. Each day in a row pays one more coin, up to 10 a day. Miss a day and it starts over at 1.</p><div class="dl-grid">' + cells + '</div>' +
+      (d.claimed ? '<p class="dl-next">Next claim opens in <b>' + midnightLeft() + '</b> (midnight).</p><button type="button" class="btn" data-dailyx="1">Got it</button>' : '<button type="button" class="btn gold" data-dailyclaim="1">Claim ' + coinIcon() + ' ' + dailyCoins(d.next) + '</button>') + '</div>';
+    document.body.appendChild(el);
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    if (e.target.closest('[data-daily]')) { openDaily(); return; }
+    if (e.target.closest('[data-dailyx]') || e.target.id === 'dailySheet') { var o = document.getElementById('dailySheet'); if (o) o.remove(); return; }
+    if (e.target.closest('[data-dailyclaim]')) {
+      var d = dailyState(); if (d.claimed) return;
+      var c = dailyCoins(d.next); S.fields.daily = JSON.stringify({ last: ymd(new Date()), streak: d.next, total: d.total + c }); save();
+      if (window.__atlasBoardSoon) window.__atlasBoardSoon();
+      var o2 = document.getElementById('dailySheet'); if (o2) o2.remove();
+      confetti(70); toast('+' + c + ' coin' + (c === 1 ? '' : 's') + ' · Day ' + d.next + ' streak'); var y = window.scrollY; route(); window.scrollTo(0, y);
+    }
+  });
+  // ---- Practice tab ----
+  function practiceView() {
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Practice</span><h1>Sharpen the pitch</h1></div>' + questHomeHTML() + pcHomeHTML() + practiceHTML() + rpHTML() + '</div>';
+  }
+  // ---- Me tab: your character, coins, charms, prizes ----
+  function meView() {
+    var a = avState(), nm = window.__atlasName || '';
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Me</span><h1>' + esc(nm || 'Your profile') + '</h1></div>' +
+      '<section class="me-hero"><a class="me-av" href="#gear">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g }, 128) + '</a><div class="me-side">' + coinPill(coinsLeft()) + '<small>coins to spend on gear</small><a class="btn" href="#gear">Gear up →</a><button type="button" class="linkbtn" data-myprof="1">Your profile and photo</button></div></section>' +
+      (S.fields.phone ? '' : '<a class="wt-note" href="#onboarding">Add your mobile number so your manager can text you →</a>') +
+      charmPeekHTML() +
+      '<nav class="me-links"><a class="me-link" href="#swag"><span><b>Incentives</b><small>Trips, prizes and Greenix perks</small></span><i>→</i></a><a class="me-link" href="#news"><span><b>Announcements</b><small>Everything from your leaders</small></span><i>→</i></a></nav>' +
+      '<button type="button" class="btn ghost me-out" data-signout="1">Sign out</button></div>';
+  }
+  var practice = false, pmode = 'read';  var practice = false, pmode = 'read';
   function pitchView(part) {
     if (part === 'pitch-quiz') pmode = 'quiz'; else if (part === 'pitch-say') pmode = 'say'; else if (part && part !== 'pitch') pmode = practice ? 'practice' : 'read';
     if (pmode !== 'say' && say.on) { say.on = false; try { say.rec && say.rec.stop(); } catch (e) {} }
@@ -2418,11 +2633,22 @@ body.has-play .view { padding-bottom: 110px; }
     book: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/>',
     home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     board: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4M8 21h8M9.5 17h5"/>',
-    videos: '<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-3v10l-4-3"/>'
+    videos: '<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-3v10l-4-3"/>',
+    practice: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+    me: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
+    coach: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="17" cy="9.5" r="2.6"/><path d="M15.5 14.2a5 5 0 0 1 6 5.3"/>'
   };
-  var TAB_NAME = { swag: 'Incentives', book: 'Calendar', home: 'Home', board: 'Leaderboard', videos: 'Videos' };
-  function tabList() { return ['swag', 'book', 'home', 'board'].concat(window.__atlasIsCoach ? ['videos'] : []); }
-  function tabOf(h) { return { swag: 'swag', book: 'book', board: 'board', videos: 'videos' }[h] || (h === 'coach' || h === 'meetings' ? '' : 'home'); }
+  var TAB_NAME = { swag: 'Incentives', book: 'Calendar', home: 'Home', board: 'Leaderboard', videos: 'Videos', practice: 'Practice', me: 'Me', coach: 'Team' };
+  // Dec 3 cleanup: reps get Practice · Calendar · Home · Leaderboard · Me; leaders get Team · Calendar · Home · Videos · Leaderboard
+  function tabList() { return window.__atlasIsCoach ? ['coach', 'book', 'home', 'videos', 'board'] : ['practice', 'book', 'home', 'board', 'me']; }
+  function tabOf(h) {
+    if (h === 'book' || h === 'meetings') return 'book';
+    if (h === 'board') return 'board';
+    if (window.__atlasIsCoach) return h === 'coach' || h === 'videos' ? h : h === 'swag' || h === 'news' ? '' : 'home';
+    if (h === 'practice' || h === 'quest' || h === 'drill' || h.indexOf('pitch') === 0) return 'practice';
+    if (h === 'me' || h === 'gear' || h === 'charms' || h === 'swag') return 'me';
+    return h === 'news' ? '' : 'home';
+  }
   var tabBar = document.createElement('nav'); tabBar.className = 'tabbar'; tabBar.setAttribute('aria-label', 'Main tabs'); document.body.appendChild(tabBar);
   function renderTabs(cur) {
     var t = tabOf(cur), list = tabList();
@@ -2761,6 +2987,7 @@ body.has-play .view { padding-bottom: 110px; }
     S.fields['tr-move'] = Object.keys(m).filter(function (k) { return k.slice(0, 10) >= cut; }).map(function (k) { return k + '>' + m[k]; }).join(';');
     save();
   }
+  function dayShort(k) { var d = parseYmd(k); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ' ' + (d.getMonth() + 1) + '/' + d.getDate(); }
   function dayLong(k) { var d = parseYmd(k); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ', ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getDate(); }
   function bookErr(t) { bookMsg = ''; renderBook(); var o = document.getElementById('bookOut'); if (o) o.insertAdjacentHTML('afterbegin', '<p class="coach-bad">' + t + '</p>'); }
   pane.addEventListener('click', function (e) {
@@ -2925,6 +3152,8 @@ body.has-play .view { padding-bottom: 110px; }
     if (document.getElementById('pview')) return;
     var p = e.target.closest('[data-prof]'); if (p) { openProfile(p.dataset.prof); return; }
     if (e.target.closest('[data-profx]') || e.target.id === 'prof') closeProfile();
+    if (e.target.closest('[data-whox]')) { var wx = document.getElementById('whoMenu'); if (wx) wx.hidden = true; }
+    if (e.target.closest('[data-signout]')) { var so = document.getElementById('signOut'); if (so) so.click(); }
     if (e.target.closest('[data-myprof]')) { var wm = document.getElementById('whoMenu'); if (wm) wm.hidden = true; openProfile(myUid()); }
   });
   document.addEventListener('keydown', function (e) {
@@ -2952,29 +3181,26 @@ body.has-play .view { padding-bottom: 110px; }
     var red = team.filter(function (r) { return !M[r.uid] && r.uid !== uid && activity(lastProgress(r)).c === 'red'; }).sort(function (a, b) { return lastProgress(a) - lastProgress(b); });
     var books = (window.__atlasSlots || []).filter(function (x) { return x.bookedBy && occStart(x.date, x.time) > now && (!mine || x.leader === me); });
     var ts = teamStats();
-    function card(n, label, sub, href, hot, attr) { return '<a class="td-card' + (n ? (hot ? ' hot' : '') : ' zero') + '" href="#' + href + '" ' + (attr || 'data-today="1"') + '><b>' + n + '</b><span>' + label + '</span><small>' + (n ? sub : 'All clear') + '</small></a>'; }
-    var h = '<section class="hero lh-hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">' + (mine ? me + '’s team' : 'Everyone') + '</span><h1>' + (me ? 'Hey ' + esc(me) + '.' : 'Your team') + '</h1>' +
-      (isLd ? '<div class="cal-filter lh-f"><button type="button" class="pick sm' + (mine ? ' on' : '') + '" data-todayf="mine">My team</button><button type="button" class="pick sm' + (mine ? '' : ' on') + '" data-todayf="all">Everyone</button></div>' : '') +
-      '<div class="lh-stats"><div><b>' + ts.n + '</b><span>Reps</span></div><div><b>' + ts.avg + '%</b><span>Average done</span></div><div><b>' + ts.red + '</b><span>On red</span></div><div><b>' + vids + '</b><span>Videos to review</span></div></div>' +
-      (vids ? '<button type="button" class="btn" data-revq="1">Review videos (' + vids + ') →</button>' : '<a class="btn" href="#coach" data-today="1">Team progress →</a>') + '</section>';
-    h += '<section class="today"><div class="today-head"><h2>Needs you today</h2></div><div class="today-grid">' +
-      card(vids, 'Video' + (vids === 1 ? '' : 's') + ' to review', 'Tap to review them one by one', 'videos', false, 'data-revq="1"') +
-      card(texts + marks, 'Meeting' + (texts + marks === 1 ? '' : 's') + ' to confirm or mark', [texts ? texts + ' text' + (texts === 1 ? '' : 's') + ' to send' : '', marks ? marks + ' to mark held or missed' : ''].filter(Boolean).join(' · '), 'meetings') +
-      card(resched, 'Missed, needs a new time', 'Pick a makeup time', 'meetings', true) +
-      card(red.length, 'Rep' + (red.length === 1 ? '' : 's') + ' on red', 'No progress in 3+ days', 'coach', true) +
-      (books.length ? card(books.length, 'Calendar booking' + (books.length === 1 ? '' : 's'), 'Booked in the app', 'book') : '') + '</div>';
-    if (!vids && !texts && !marks && !resched && !red.length) h += '<p class="today-clear">✓ You’re all caught up.</p>';
-    h += '</section>';
-    // today's trainings, with a reminder text for each
+    var rpN = 0; team.forEach(function (r) { if (!M[r.uid] && r.uid !== uid) rpN += rpUnscored(r.uid, r.fields || {}); });
     var todays = [];
-    reps.forEach(function (r) { if (mine && r.leader !== me) return; trainingsOf(r.f, now, now).forEach(function (o) { todays.push({ r: r, o: o }); }); });
+    reps.forEach(function (r) { if (mine && r.leader !== me) return; trainingsOf(r.f, now, now).forEach(function (o) { if (occStart(o.date, o.time) > now) todays.push({ r: r, o: o }); }); });
     todays.sort(function (a, b) { return occStart(a.o.date, a.o.time) - occStart(b.o.date, b.o.time); });
-    if (todays.length) h += '<section class="lh-list"><h3>Today’s trainings</h3><ul>' + todays.map(function (x) { var past = occStart(x.o.date, x.o.time) < now;
-      return '<li><b class="lh-t">' + esc(x.o.time) + '</b><span class="lh-who">' + dotHTML(x.r.act) + esc(x.r.name) + (x.r.leader && !mine ? '<small>with ' + esc(x.r.leader) + '</small>' : '') + '</span>' + (past ? '' : textBtn(x.r.name, x.r.f, remindText(x.r.name, x.o.time, 'today'), 'Remind')) + '</li>'; }).join('') + '</ul></section>';
-    // reps to nudge
-    if (red.length) h += '<section class="lh-list"><h3>Reps to nudge <small>No progress in 3+ days</small></h3><ul>' + red.slice(0, 8).map(function (r) { var f = r.fields || {}, sm = summarize({ done: r.done || {}, fields: f });
-      return '<li><span class="lh-who">' + dotHTML(lastProgress(r)) + esc(r.name || 'Rep') + '<small>' + esc(activity(lastProgress(r)).w.replace('Last progress ', 'Last active ')) + ' · ' + esc(sm.current.replace(/^Onboarding: /, '')) + '</small></span>' + textBtn(r.name, f, nudgeText(r.name, sm.current), 'Nudge') + '</li>'; }).join('') + (red.length > 8 ? '<li class="more"><a href="#coach" data-today="1">+' + (red.length - 8) + ' more on Team progress →</a></li>' : '') + '</ul></section>';
-    h += '<div class="today-links"><a href="#coach" data-today="1">Team progress →</a><a href="#meetings" data-today="1">Meetings calendar →</a><a href="#videos" data-today="1">Videos →</a></div>';
+    // Dec 3 cleanup: Home is one to-do list. Each row has one button and goes away when it's done.
+    function row(n, label, sub, btn, more) { return '<li class="todo-row"><span class="todo-n">' + n + '</span><span class="todo-t"><b>' + label + '</b><small>' + sub + '</small></span>' + btn + (more || '') + '</li>'; }
+    var rows = '';
+    if (vids) rows += row(vids, 'Video' + (vids === 1 ? '' : 's') + ' to review', 'One at a time: approve or send back', '<button type="button" class="btn sm" data-revq="1">Review</button>');
+    if (texts + marks) rows += row(texts + marks, 'Meeting' + (texts + marks === 1 ? '' : 's') + ' to confirm or mark', [texts ? texts + ' text' + (texts === 1 ? '' : 's') + ' to send' : '', marks ? marks + ' to mark held or missed' : ''].filter(Boolean).join(' · '), '<a class="btn sm" href="#meetings" data-today="1">Open</a>');
+    if (resched) rows += row(resched, 'Missed, needs a new time', 'Pick a makeup time', '<a class="btn sm" href="#meetings" data-today="1">Pick</a>');
+    if (rpN) rows += row(rpN, 'Roleplay' + (rpN === 1 ? '' : 's') + ' to score', 'Score out of 10 = the rep’s coins', '<a class="btn sm" href="#coach" data-today="1">Score</a>');
+    if (todays.length) rows += row(todays.length, 'Training' + (todays.length === 1 ? '' : 's') + ' later today', 'Send a reminder text', '', '<ul class="todo-sub">' + todays.map(function (x) {
+      return '<li><span class="lh-who"><b class="lh-t">' + esc(x.o.time) + '</b> ' + esc(x.r.name) + (x.r.leader && !mine ? ' <small>with ' + esc(x.r.leader) + '</small>' : '') + '</span>' + textBtn(x.r.name, x.r.f, remindText(x.r.name, x.o.time, 'today'), 'Remind') + '</li>'; }).join('') + '</ul>');
+    if (red.length) rows += row(red.length, 'Rep' + (red.length === 1 ? '' : 's') + ' to nudge', 'No progress in 3+ days', '', '<ul class="todo-sub">' + red.slice(0, 8).map(function (r) { var f = r.fields || {}, sm = summarize({ done: r.done || {}, fields: f });
+      return '<li><span class="lh-who">' + dotHTML(lastProgress(r)) + esc(r.name || 'Rep') + '<small>' + esc(activity(lastProgress(r)).w.replace('Last progress ', 'Last active ')) + ' · ' + esc(sm.current.replace(/^Onboarding: /, '')) + '</small></span>' + textBtn(r.name, f, nudgeText(r.name, sm.current), 'Nudge') + '</li>'; }).join('') + (red.length > 8 ? '<li class="more"><a href="#coach" data-today="1">+' + (red.length - 8) + ' more on Team →</a></li>' : '') + '</ul>');
+    if (books.length) rows += row(books.length, 'Calendar booking' + (books.length === 1 ? '' : 's'), 'Booked in the app', '<a class="btn sm" href="#book">See</a>');
+    var h = '<section class="hero lh-hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">' + (mine ? me + '’s team' : 'Everyone') + '</span><h1>' + (me ? 'Hey ' + esc(me) + '.' : 'Your team') + '</h1>' +
+      '<p class="lh-line">' + ts.n + ' rep' + (ts.n === 1 ? '' : 's') + ' · ' + ts.avg + '% average · ' + ts.red + ' on red</p>' +
+      (isLd ? '<div class="cal-filter lh-f"><button type="button" class="pick sm' + (mine ? ' on' : '') + '" data-todayf="mine">My team</button><button type="button" class="pick sm' + (mine ? '' : ' on') + '" data-todayf="all">Everyone</button></div>' : '') + '</section>';
+    h += '<section class="card todo"><div class="sec-head"><div><span class="eyebrow">Today</span><h2>Your to-do</h2></div></div>' + (rows ? '<ul class="todo-list">' + rows + '</ul>' : '<p class="today-clear">✓ All caught up.</p>') + '</section>';
     out.innerHTML = h;
   }
   pane.addEventListener('click', function (e) {
@@ -3141,21 +3367,22 @@ body.has-play .view { padding-bottom: 110px; }
   function weekTilesHTML() {
     var f = S.fields, now = new Date(), L0 = trainLeader(f);
     var nx = trainingsOf(f, addDays(now, -1), addDays(now, 14)).filter(function (o) { return occStart(o.date, o.time) > now; })[0];
-    var h = '<div class="wtiles">' + (nx ? '<a class="wt" href="#book"><span>Next training</span><b>' + esc(dayLong(nx.date)) + '</b><small>' + esc(nx.time) + (L0 ? ' with ' + esc(L0) : '') + '</small></a>'
-      : '<a class="wt" href="#onboarding"><span>Weekly training</span><b>Pick a time</b><small>Same time every week</small></a>') +
-      '<div class="wt gold"><span>Doors open</span><b>' + daysToDoors() + ' days</b><small>Late April</small></div></div>';
-    if (!f.phone) h += '<a class="wt-note" href="#onboarding">Add your mobile number so your manager can text you →</a>';
-    return h;
+    var w = weekStartMs(), rp = rpList().filter(function (x) { return x.at >= w; }).length;
+    return '<section class="week"><span class="eyebrow">This week</span><div class="wtiles">' + (nx ? '<a class="wt" href="#book"><span>Training</span><b>' + esc(dayShort(nx.date)) + '</b><small>' + esc(nx.time) + '</small></a>'
+      : '<a class="wt" href="#onboarding"><span>Training</span><b>Pick a time</b><small>Weekly</small></a>') +
+      '<a class="wt" href="#practice"><span>Roleplays</span><b>' + rp + '</b><small>' + (rp ? 'Log another' : 'Log one') + '</small></a>' +
+      '<div class="wt"><span>Doors open</span><b>' + daysToDoors() + ' days</b><small>Late April</small></div></div></section>';
   }
   // ---- Practice tiles ----
   var PR_IC = {
+    read: '<path d="M4 5.5A2 2 0 0 1 6 4h5v15H6a2 2 0 0 0-2 1.5zM20 5.5A2 2 0 0 0 18 4h-5v15h5a2 2 0 0 1 2 1.5z"/>',
     quiz: '<path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V14M12 17.5v.5"/><circle cx="12" cy="12" r="9.5"/>',
     say: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
     drill: '<rect x="4" y="3" width="12" height="16" rx="2" transform="rotate(-8 10 11)"/><rect x="9" y="5" width="12" height="16" rx="2"/><path d="M15 10v4M13 12h4"/>'
   };
   function practiceHTML() {
     function tile(href, ic, t, d) { return '<a class="prt" href="' + href + '"><span class="prt-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + PR_IC[ic] + '</svg></span><b>' + t + '</b><small>' + d + '</small></a>'; }
-    return '<section class="prac"><div class="charms-head"><div><span class="eyebrow">Practice</span><h2>Sharpen the pitch</h2></div></div>' + questHomeHTML() + gearHomeHTML() + '<div class="prac-grid">' +
+    return '<section class="prac"><div class="prac-grid">' + tile('#pitch', 'read', 'Read the pitch', 'Word for word, with Hide lines.') +
       tile('#pitch-quiz', 'quiz', 'Next-line quiz', 'Pick what comes next. Two minutes.') + tile('#pitch-say', 'say', 'Say it out loud', 'Get a word-for-word score.') + tile('#drill', 'drill', 'Objection roulette', 'A random homeowner line. Answer in 30 seconds.') + '</div></section>';
   }
   // ---- charms: a peek on Home, the full case on its own page ----
@@ -3176,7 +3403,7 @@ body.has-play .view { padding-bottom: 110px; }
   }
   function leaderHomeView() {
     var slides = newsSorted();
-    return '<div class="view lhome"><div id="todayOut"><p class="hint">Loading your team…</p></div>' + (slides.length ? '<div class="lh-news">' + carouselHTML(slides) + '</div>' : '') + '</div>';
+    return '<div class="view lhome"><div id="todayOut"><p class="hint">Loading your team…</p></div>' + newsBarHTML() + '</div>';
   }
 
   // ---- fast video review: one video at a time, approve or send back, then the next ----
@@ -3386,6 +3613,12 @@ body.has-play .view { padding-bottom: 110px; }
   ];
   var QUEST_REPLY = ['Hey… can I help you?', 'Yeah, that’s me.', 'Oh, okay.', 'Yeah, I’ve seen them around.', 'Huh. The neighbors, really?', 'We get some ants, sure.', 'A group rate?', 'Hmm, it’s been a while.'];
   var qg = null; // the game in progress
+  var QUEST_WORLD = [
+    { n: 2, part: 'The Service', name: 'Service Hill', c: '#3E5C76' },
+    { n: 3, part: 'Frequency', name: 'Frequency Falls', c: '#2F6B4F' },
+    { n: 4, part: 'Pricing', name: 'Price Point Plaza', c: '#B07A4F' },
+    { n: 5, part: 'The Close', name: 'Closing Summit', c: '#4E141E' }
+  ];
   function questSave() { try { return JSON.parse(S.fields.quest || '{}') || {}; } catch (e) { return {}; } }
   function questStars() { var q = questSave(); return QUEST_HOUSES.reduce(function (a, h) { return a + (+q[h.id] || 0); }, 0); }
   function questOpen(i) { if (i === 0) return true; return (+questSave()[QUEST_HOUSES[i - 1].id] || 0) > 0; }
@@ -3407,7 +3640,11 @@ body.has-play .view { padding-bottom: 110px; }
     var q = questSave(), cur = -1;
     QUEST_HOUSES.forEach(function (h, i) { if (cur < 0 && questOpen(i) && !q[h.id]) cur = i; });
     var total = questStars(), max = QUEST_HOUSES.length * 3, done = QUEST_HOUSES.every(function (h) { return q[h.id]; });
-    var h = '<div class="qmap"><div class="q-ch"><span class="eyebrow">Chapter 1 · The Intro</span><h2>Maple Street</h2><p>Every house adds the next lines of your intro. Say them in order to get the homeowner to the next step.</p>' +
+    // the world: later chapters sit above Maple Street, locked until they're built and unlocked
+    var h = '<div class="qworld">' + QUEST_WORLD.slice().reverse().map(function (c, k) {
+      return '<div class="w-zone" style="--wz:' + c.c + '"><span class="w-lock">' + mapIcon('lock') + '</span><span><span class="eyebrow">Chapter ' + c.n + ' · ' + esc(c.part) + '</span><b>' + esc(c.name) + '</b><small>' + (c.n === 2 && !done ? 'Clear Maple Street to unlock' : 'Coming soon') + '</small></span></div><i class="w-road" aria-hidden="true"></i>';
+    }).join('') + '</div>';
+    h += '<div class="qmap"><div class="q-ch"><span class="eyebrow">Chapter 1 · The Intro</span><h2>Maple Street</h2><p>Every house adds the next lines of your intro. Say them in order to get the homeowner to the next step.</p>' +
       '<div class="q-total"><b>' + total + '</b>/' + max + ' ★ · ' + coinPill(coinsLeft()) + (done ? ' · <span class="q-clear">Street cleared!</span>' : '') + '</div></div><ol class="q-street">';
     QUEST_HOUSES.slice().reverse().forEach(function (hs) {
       var i = QUEST_HOUSES.indexOf(hs), open = questOpen(i), st = +q[hs.id] || 0, state = !open ? 'locked' : i === cur ? 'cur' : st ? 'done' : 'open';
@@ -3415,7 +3652,7 @@ body.has-play .view { padding-bottom: 110px; }
         '<button type="button" class="q-hbtn" data-qhouse="' + i + '"' + (open ? '' : ' disabled') + ' aria-label="' + esc(hs.name + (open ? '' : ', locked')) + '">' + houseSVG(hs, state) + (state === 'cur' ? '<span class="q-go">' + (hs.boss ? 'Boss door' : 'Knock') + '</span>' : '') + '</button>' +
         '<div class="q-lab">' + (hs.boss ? '<span class="q-bosstag">BOSS</span>' : '') + '<b>' + esc(hs.name) + '</b><small>' + (hs.boss ? 'The whole intro, against the clock' : 'Lines 1 to ' + hs.upto + (hs.smoke ? ' + a smoke screen' : '')) + ' · ' + (QUEST_COINS[hs.id] || 1) + ' ' + coinIcon() + '</small>' + (open ? starRow(st) : '') + '</div></li>';
     });
-    h += '</ol><div class="q-next"><b>Chapter 2 · The Service</b><small>' + (done ? 'Coming soon' : 'Clear Maple Street to unlock') + '</small></div></div>';
+    h += '</ol><div class="q-start">Start of the trail</div></div>';
     return h;
   }
   function questStart(i) {
@@ -3469,7 +3706,7 @@ body.has-play .view { padding-bottom: 110px; }
   }
   window.__atlasQuestCorrect = function () { return qg && qg.correct; }; // used by the preview tests
   function questView() {
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Story mode</span><h1>Pitch Quest</h1></div><div id="questOut">' + (qg ? questPlayHTML() : questMapHTML()) + '</div></div>';
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Pitch Quest</span><h1>World map</h1></div><div id="questOut">' + (qg ? questPlayHTML() : questMapHTML()) + '</div></div>';
   }
   function questSnap() { var c = document.querySelector('.q-house.q-cur'); if (c && !qg) { var r = c.getBoundingClientRect(); window.scrollTo(0, Math.max(0, window.scrollY + r.top - window.innerHeight / 2 + r.height / 2)); } }
   function questDraw() { var o = document.getElementById('questOut'); if (o) o.innerHTML = qg ? questPlayHTML() : questMapHTML(); }
@@ -3502,22 +3739,20 @@ body.has-play .view { padding-bottom: 110px; }
     if (tt) { tt.style.setProperty('--t', (left / 10 * 100) + '%'); tt.firstChild.textContent = left || 'Time'; tt.classList.toggle('up', !left); }
     if (c) { c.textContent = left + 's'; c.classList.toggle('low', left <= 3); if (!left && qg.picked < 0) { qg.picked = 99; questMiss(); qg.end = 0; questDraw(); } }
   }, 250);
-  // Big game-style PLAY button on Home (Dec 3): jumps straight into the rep's next Pitch Quest door.
-  var playBtn = document.createElement('a'); playBtn.className = 'play-fab'; playBtn.href = '#quest'; playBtn.hidden = true; playBtn.setAttribute('data-playnow', '1'); document.body.appendChild(playBtn);
+  // PLAY (Dec 3 cleanup): one big green button in the Home hero. It opens the Pitch Quest world map, right on the rep's next door.
   function questNext() { var q = questSave(); for (var i = 0; i < QUEST_HOUSES.length; i++) if (!q[QUEST_HOUSES[i].id]) return i; return -1; }
-  function renderPlay(h) {
-    var show = h === 'home' && !window.__atlasIsCoach; playBtn.hidden = !show; document.body.classList.toggle('has-play', show); if (!show) return;
+  function playHTML() {
     var n = questNext(), hs = QUEST_HOUSES[n];
-    playBtn.innerHTML = '<b>PLAY</b><small>' + (hs ? 'Level ' + (n + 1) + ' · ' + esc(hs.name) : 'Maple Street cleared · Replay') + '</small>';
+    return '<a class="play-btn" href="#quest" data-playnow="1"><b>PLAY</b><small>' + (hs ? 'Level ' + (n + 1) + ' · ' + esc(hs.name) : 'Maple Street cleared · Replay') + '</small></a>';
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-playnow]'); if (!b) return;
-    e.preventDefault(); var n = questNext(); if (n >= 0) questStart(n); else qg = null;
-    if (location.hash === '#quest') questView(); else location.hash = '#quest';
+    e.preventDefault(); qg = null;
+    if (location.hash === '#quest') { questView(); questSnap(); } else location.hash = '#quest';
   });
   function questHomeHTML() {
     var n = questStars(), max = QUEST_HOUSES.length * 3, q = questSave(), cur = QUEST_HOUSES.filter(function (h, i) { return questOpen(i) && !q[h.id]; })[0];
-    return '<a class="q-promo" href="#quest"><span class="q-promo-art">' + houseSVG(QUEST_HOUSES[0], 'open') + '</span><span class="q-promo-txt"><span class="eyebrow">Story mode</span><b>Pitch Quest</b><small>' + (cur ? (n ? 'Next: ' + esc(cur.name) : 'Knock your first door on Maple Street') : 'Maple Street cleared!') + ' · ' + n + '/' + max + ' ★</small></span><span class="q-promo-go">Play →</span></a>';
+    return '<a class="q-promo" href="#quest"><span class="q-promo-art">' + houseSVG(QUEST_HOUSES[0], 'open') + '</span><span class="q-promo-txt"><span class="eyebrow">World map</span><b>Pitch Quest</b><small>' + (cur ? (n ? 'Next: ' + esc(cur.name) : 'Knock your first door on Maple Street') : 'Maple Street cleared!') + ' · ' + n + '/' + max + ' ★</small></span><span class="q-promo-go">Play →</span></a>';
   }
 
   // ---- Coins + your character (Dec 3, person's design) ----
@@ -3549,7 +3784,7 @@ body.has-play .view { padding-bottom: 110px; }
   function avSave(a) { S.fields.av = JSON.stringify({ own: a.own, s: a.s, t: a.t, h: a.h || '', g: a.g || '' }); save(); if (window.__atlasBoardSoon) window.__atlasBoardSoon(); }
   function questCoins() { var q = questSave(), n = 0; Object.keys(QUEST_COINS).forEach(function (k) { if (+q[k]) n += QUEST_COINS[k]; }); return n; }
   function rpCoins(aw) { aw = aw || window.__atlasMyAwards || {}; var n = 0; Object.keys(aw).forEach(function (k) { if (/^rp_\d+$/.test(k)) n += Math.max(0, Math.min(10, +aw[k] || 0)); }); return n; }
-  function coinsEarned() { return questCoins() + rpCoins(); }
+  function coinsEarned() { return questCoins() + rpCoins() + dailyState().total; }
   function coinsLeft() { var a = avState(); return coinsEarned() - a.own.reduce(function (t, id) { return t + ((GEAR_BY[id] || {}).price || 0); }, 0); }
   window.__atlasAvWear = function () { var a = avState(); return { s: a.s, t: a.t, h: a.h || '', g: a.g || '' }; };
   function coinIcon() { return '<svg class="coin-ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#E0A82E" stroke="#9A7420" stroke-width="1.5"/><circle cx="10" cy="10" r="5.6" fill="none" stroke="#FBE3A0" stroke-width="1.4"/><path d="M10 6.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#FBE3A0"/></svg>'; }
@@ -3643,7 +3878,7 @@ body.has-play .view { padding-bottom: 110px; }
 
   window.__atlasTabsChanged = function () {
     var h = (location.hash || '#home').slice(1);
-    if (h === 'swag') renderSwag(); else if (h === 'book') renderBook(); else if (h === 'board') renderBoard(); else if (h === 'home') { if (lastRows.length) renderToday(lastRows); if (rpOpen) renderRp(); }
+    if (h === 'swag') renderSwag(); else if (h === 'book') renderBook(); else if (h === 'board') renderBoard(); else if (h === 'practice') { if (rpOpen) renderRp(); } else if (h === 'home') { if (lastRows.length) renderToday(lastRows); }
   };
 
   var lastRoute = '';
@@ -3662,10 +3897,13 @@ body.has-play .view { padding-bottom: 110px; }
     else if (h === 'drill') drillView();
     else if (h === 'quest') questView();
     else if (h === 'gear') gearView();
+    else if (h === 'practice') practiceView();
+    else if (h === 'climb') pane.innerHTML = '<div class="view">' + mapHTML() + '</div>';
+    else if (h === 'me') meView();
     else if (h.indexOf('pitch') === 0) pitchView(h);
     else if (l) pane.innerHTML = lessonView(l);
     else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { if (lastRows.length) renderToday(lastRows); if (window.__atlasCoach) window.__atlasCoach(); } }
-    renderChrome(h); renderTabs(h); renderPlay(h);
+    renderChrome(h); renderTabs(h);
     setTimeout(function () { mapSnap(false); questSnap(); }, 0);
   }
   // Display names (Dec 3): reps know Reinhardt as Ryan. Stored ids (goal-leader, who=, slots, CALENDLY keys) stay 'Reinhardt' so nothing breaks; only the words on screen change.
