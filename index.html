@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-03-2330">
+<meta name="atlas-build" content="2026-12-03-2345">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1390,6 +1390,25 @@ body.on-home .pane { padding-top: 10px; padding-bottom: 0; }
 button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
 .sq-art { width: clamp(38px, 6.2vh, 56px); height: clamp(38px, 6.2vh, 56px); flex: none; }
 .stage-mid .sq { flex: none; }
+.stage-mid { display: block; }
+.stage-mid > .sq-col { position: absolute; top: 0; z-index: 3; width: 68px; }
+.stage-mid > .sq-left { left: 0; max-height: 100%; }
+.stage-mid > .sq-col:not(.sq-left) { right: 0; }
+.ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; --R: 120px; --n: 66px; z-index: 2; }
+.ring .stage-av { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
+.gm { position: absolute; left: 0; top: 0; transform: translate(calc(-50% + var(--x) * var(--R)), calc(-50% + var(--y) * var(--R))); display: grid; justify-items: center; gap: 3px; text-decoration: none; color: #fff; width: calc(var(--n) + 30px); }
+.gm-btn { width: var(--n); height: var(--n); border-radius: 50%; padding: 4px; background: conic-gradient(#F5C542 calc(var(--p) * 1%), rgba(255,255,255,.16) 0); box-shadow: 0 5px 0 rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.25); transition: transform .12s; }
+.gm:active .gm-btn { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.gm-ic { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 35% 30%, #8E2A3A, #4E141E 70%); border: 2px solid #2B0D13; }
+.gm-ic > svg { width: 100%; height: 100%; display: block; }
+.gm-ic .gm-line { width: 52%; height: 52%; fill: none; stroke: #FFE6A6; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.gm-camp .gm-ic { background: #F6E6D9; } .gm-camp .gm-ic > svg { width: 82%; height: 82%; }
+.gm-lab { font-size: .72rem; font-weight: 800; line-height: 1.1; text-align: center; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.gm-lab small { display: block; font-size: .66rem; font-weight: 700; color: #F5D27A; }
+.gm-start { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); background: #fff; color: #2E8B4F; font-weight: 900; font-size: .72rem; letter-spacing: .08em; padding: 4px 10px; border-radius: 10px; border: 2px solid #E2D6D9; animation: gmBob 1.6s ease-in-out infinite; white-space: nowrap; }
+.gm-start::after { content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #fff; }
+@keyframes gmBob { 50% { transform: translateX(-50%) translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .gm-start { animation: none; } }
 .sq-lab { margin-top: -8px; font-size: .66rem; }
 .play-row { margin-top: 0; }
 .bub-sheet { text-align: left; }
@@ -2020,8 +2039,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     var a = avState();
     var h = '<div class="view home"><section class="hero home-hero" id="homeStage"><i class="logo fig" aria-hidden="true"></i><div class="hh-main"><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ', ' + esc(nm) : '') + '.</h1>' +
       '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p>' + status + '<span class="hero-pc">' + pc + '%</span></p></div></div>' +
-      '<div class="stage-mid">' + leftBubblesHTML() + '<a class="stage-av" href="#gear" aria-label="Your character">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g }, 150) + '<span>Gear up</span></a>' + sideQuestsHTML() + '</div>' +
-      '<div class="play-row">' + playHTML() + '</div></section>';
+      '<div class="stage-mid">' + leftBubblesHTML() + sideQuestsHTML() + modeRingHTML(a) + '</div></section>';
     return h + '</div>';
   }
   // Home: the trainings as a short list (the person didn't want them as a map): what's next, then the rest folded away
@@ -2093,6 +2111,7 @@ dailyBubbleHTML() +
     var st = document.getElementById('homeStage'); if (!st) return;
     var top = st.getBoundingClientRect().top + window.scrollY, tb = document.querySelector('.tabbar'), tbh = tb && getComputedStyle(tb).display !== 'none' ? tb.offsetHeight : 0;
     st.style.height = Math.max(440, window.innerHeight - top - tbh - 12) + 'px';
+    fitRing();
   }
   window.addEventListener('resize', fitStage);
   setInterval(function () { var b = document.querySelectorAll('[data-pcbub]'); for (var i = 0; i < b.length; i++) b[i].textContent = pcShort(+b[i].dataset.pcbub - Date.now()); }, 30000);
@@ -3973,6 +3992,47 @@ dailyBubbleHTML() +
   }, 250);
   // PLAY (Dec 3 cleanup): one big green button in the Home hero. It opens the Pitch Quest world map, right on the rep's next door.
   function questNext() { var q = questSave(); for (var i = 0; i < QUEST_HOUSES.length; i++) if (!q[QUEST_HOUSES[i].id]) return i; return -1; }
+  // ---- Home game modes (Dec 3, person's design): six paths in a ring around your character ----
+  function modeCounts() { try { var m = JSON.parse(S.fields['mode-n'] || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } }
+  function bumpMode(k) { var m = modeCounts(); m[k] = (+m[k] || 0) + 1; S.fields['mode-n'] = JSON.stringify(m); save(); }
+  var ROUTE_MODE = { pitch: 'read', 'pitch-quiz': 'quiz', 'pitch-say': 'say', drill: 'drill' };
+  function modeRingHTML(a) {
+    var m = modeCounts(), qs = questStars(), qmax = QUEST_HOUSES.length * 3, nx = questNext();
+    var tr = L.filter(function (l) { return l.n; }), trDone = tr.filter(function (l) { var p = lessonProgress(l); return p.n >= p.of; }).length;
+    function lv(k) { var n = +m[k] || 0; return { lv: Math.floor(n / 3) + 1, p: Math.round(n % 3 / 3 * 100) }; }
+    function ic(k) { return '<svg viewBox="0 0 24 24" class="gm-line" aria-hidden="true">' + PR_IC[k] + '</svg>'; }
+    var r = lv('read'), q = lv('quiz'), sy = lv('say'), d = lv('drill');
+    var modes = [
+      { k: 'camp', href: '#quest', name: 'Campaign', art: houseSVG(QUEST_HOUSES[0], 'open'), p: Math.round(qs / qmax * 100), tag: qs + '/' + qmax + '★', x: 0, y: -1, play: 1 },
+      { k: 'mq', href: '#climb', name: 'Masterquest', art: MTN_SVG, p: Math.round(trDone / Math.max(1, tr.length) * 100), tag: trDone + '/' + tr.length, x: .866, y: -.5 },
+      { k: 'drill', href: '#drill', name: 'Roulette', art: ic('drill'), p: d.p, tag: 'Lv ' + d.lv, x: .866, y: .5 },
+      { k: 'say', href: '#pitch-say', name: 'Say it', art: ic('say'), p: sy.p, tag: 'Lv ' + sy.lv, x: 0, y: 1 },
+      { k: 'quiz', href: '#pitch-quiz', name: 'Quiz', art: ic('quiz'), p: q.p, tag: 'Lv ' + q.lv, x: -.866, y: .5 },
+      { k: 'read', href: '#pitch', name: 'Read pitch', art: ic('read'), p: r.p, tag: 'Lv ' + r.lv, x: -.866, y: -.5 }
+    ];
+    return '<div class="ring" id="modeRing" aria-label="Game modes">' + modes.map(function (o) {
+      return '<a class="gm gm-' + o.k + '" href="' + o.href + '"' + (o.play && nx >= 0 ? ' data-playnow="1"' : '') + ' style="--x:' + o.x + ';--y:' + o.y + ';--p:' + o.p + '" aria-label="' + esc(o.name + ', ' + o.tag) + '">' +
+        (o.play && nx >= 0 ? '<span class="gm-start">START</span>' : '') +
+        '<span class="gm-btn"><span class="gm-ic">' + o.art + '</span></span><span class="gm-lab">' + esc(o.name) + '<small>' + esc(o.tag) + '</small></span></a>';
+    }).join('') +
+      '<a class="stage-av" href="#gear" aria-label="Your character">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g }, 150) + '<span>Gear up</span></a></div>';
+  }
+  // size the ring to the space under the side bubbles
+  function fitRing() {
+    var ring = document.getElementById('modeRing'); if (!ring) return;
+    var mid = ring.parentNode, W = mid.clientWidth, H = mid.clientHeight, cols = mid.querySelectorAll('.sq-col'), side = 0;
+    for (var i = 0; i < cols.length; i++) side = Math.max(side, cols[i].offsetHeight);
+    var n = W < 360 ? 58 : 66, lab = 30, best = null;
+    for (var Rr = 150; Rr >= 64; Rr -= 2) {
+      if (2 * Rr * .866 + n + 24 > W) continue;
+      var cy = H - Rr - n / 2 - lab; if (cy - Rr - n / 2 - 18 < 0) continue;
+      var tlx = W / 2 - .866 * Rr - n / 2, tly = cy - Rr / 2 - n / 2;
+      best = { R: Rr, cy: cy }; if (tlx > 74 || tly > side + 14) break;
+    }
+    if (!best) best = { R: 64, cy: H / 2 };
+    ring.style.setProperty('--R', best.R + 'px'); ring.style.setProperty('--n', n + 'px'); ring.style.top = best.cy + 'px';
+    var av = ring.querySelector('.stage-av .avsvg'); if (av) av.style.width = Math.min(150, Math.round(best.R * .8)) + "px";
+  }
   function playHTML() {
     var n = questNext(), hs = QUEST_HOUSES[n];
     return '<a class="play-btn" href="#quest" data-playnow="1"><b>PLAY</b><small>' + (hs ? 'Level ' + (n + 1) + ' · ' + esc(hs.name) : 'Maple Street cleared · Replay') + '</small></a>';
@@ -4129,7 +4189,7 @@ dailyBubbleHTML() +
   pane.addEventListener('animationend', function (e) { if (e.target === pane) pane.classList.remove('slide-l', 'slide-r'); });
   function route() {
     var h = (location.hash || '#home').slice(1);
-    if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); closePhoto(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } lastRoute = h; }
+    if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); closePhoto(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } lastRoute = h; if (ROUTE_MODE[h] && !window.__atlasIsCoach) bumpMode(ROUTE_MODE[h]); }
     var l = L.filter(function (x) { return x.id === h; })[0];
     if (h === 'news') newsView();
     else if (h === 'swag') swagView();
