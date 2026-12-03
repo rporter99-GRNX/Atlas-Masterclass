@@ -783,6 +783,43 @@ body.noscroll { overflow: hidden; }
 @keyframes playPulse { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.035); } }
 @media (max-width: 880px) { .play-fab { bottom: calc(86px + env(safe-area-inset-bottom)); } }
 body.has-play .view { padding-bottom: 110px; }
+/* ===== Coins + character ===== */
+.coin-ic { width: 18px; height: 18px; display: inline-block; vertical-align: -3px; }
+.coin-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 6px; border-radius: 999px; background: #FFF6DE; border: 2px solid #E0A82E; color: #6B4A0B; font-weight: 800; }
+.coin-pill .coin-ic { width: 20px; height: 20px; }
+.gear-promo { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 12px; padding: 10px 14px; margin: 0 0 14px; border-radius: 14px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); text-decoration: none; }
+.gear-promo b { display: block; font-family: var(--f-display); font-size: 1.15rem; }
+.gear-promo small { color: var(--mauve); font-size: .82rem; }
+.gear-mini { background: radial-gradient(circle at 50% 70%, #F6E6D9, #EADBD0); border-radius: 12px; display: grid; place-items: center; overflow: hidden; height: 64px; }
+.gear-hero { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 16px; border-radius: 16px; background: radial-gradient(120% 90% at 30% 100%, #2F6B4F 0%, #1D3B2E 60%, #12261D 100%); color: #fff; margin-bottom: 14px; }
+.gear-stage { background: radial-gradient(circle at 50% 75%, rgba(245,210,122,.45), transparent 65%); border-radius: 14px; display: grid; place-items: center; }
+.gear-side { display: grid; gap: 8px; justify-items: start; }
+.gear-side > small { color: rgba(255,255,255,.75); margin-top: -4px; }
+.skin-row { display: flex; gap: 8px; }
+.skin { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); cursor: pointer; padding: 0; }
+.skin.on { border-color: #F5D27A; box-shadow: 0 0 0 2px #12261D, 0 0 0 4px #F5D27A; }
+.earn { display: grid; gap: 2px; font-size: .78rem; color: rgba(255,255,255,.8); }
+.earn b { color: #F5D27A; font-size: .82rem; }
+.gear-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.gear-item { display: grid; justify-items: center; gap: 4px; padding: 10px 6px 10px; border-radius: 14px; border: 2px solid var(--rule); background: var(--bg); cursor: pointer; font: inherit; color: var(--ink); }
+.gear-item b { font-size: .8rem; line-height: 1.2; text-align: center; }
+.gear-item .avsvg { background: radial-gradient(circle at 50% 75%, #F6E6D9, #EFE4DC); border-radius: 10px; }
+.gear-act { display: inline-flex; align-items: center; gap: 3px; font-weight: 800; font-size: .82rem; color: #6B4A0B; }
+.gear-item.own .gear-act { color: var(--wine); }
+.gear-item.on { border-color: #2E9E4A; background: #F1FAF3; }
+.gear-item.on .gear-act { color: #2E7D4F; }
+.gear-item.poor { opacity: .55; }
+.prof-av { display: grid; place-items: center; margin: -6px 0 12px; }
+.prof-av .avsvg { background: radial-gradient(circle at 50% 75%, #F6E6D9, transparent 70%); }
+.rps { margin-top: 12px; display: grid; gap: 6px; }
+.rps-h { font-size: .8rem; color: var(--mauve); font-weight: 600; }
+.rps-row { display: grid; gap: 6px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 10px; font-size: .88rem; }
+.rps-pick { display: flex; flex-wrap: wrap; gap: 4px; }
+.rps-pick button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--rule); background: var(--bg); font: inherit; font-weight: 700; color: var(--wine); cursor: pointer; padding: 0; }
+.rps-pick button:hover { background: var(--blush); }
+.rps-done { font-weight: 800; color: #2E7D4F; }
+.rp-sc { color: #6B4A0B; font-weight: 700; }
+.q-coins { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; color: #6B4A0B; }
 @media (prefers-reduced-motion: reduce) { .play-fab { animation: none; } }
 .q-promo { display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 12px; padding: 12px 14px; margin: 0 0 14px; border-radius: 14px; background: linear-gradient(135deg, #4E141E, #2B0D13); color: #fff; text-decoration: none; box-shadow: 0 8px 22px rgba(78,20,30,.25); }
 .q-promo-art { background: #F6E6D9; border-radius: 10px; padding: 4px; display: block; }
@@ -1612,12 +1649,12 @@ body.has-play .view { padding-bottom: 110px; }
     var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + link({ id: 'news' }, 'Announcements', nn ? nn + ' new' : '', cur) + link({ id: 'swag' }, 'Incentives', 'Rewards and perks', cur) + link({ id: 'book' }, 'Calendar', 'Book a meeting with a leader', cur) + link({ id: 'board' }, 'Leaderboard', 'Progress and stars', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
     h += '<div class="group">Trainings</div>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { h += link(l, l.short, '', cur); });
-    h += '<div class="group">Study</div>' + link({ id: 'pitch' }, 'The pitch', 'Read, quiz, say it', cur) + link({ id: 'quest' }, 'Pitch Quest', 'Story mode', cur) + link({ id: 'drill' }, 'Objection roulette', 'Practice', cur) + link({ id: 'charms' }, 'Your charms', 'Collection', cur);
+    h += '<div class="group">Study</div>' + link({ id: 'pitch' }, 'The pitch', 'Read, quiz, say it', cur) + link({ id: 'quest' }, 'Pitch Quest', 'Story mode', cur) + link({ id: 'gear' }, 'Your character', 'Coins and gear', cur) + link({ id: 'drill' }, 'Objection roulette', 'Practice', cur) + link({ id: 'charms' }, 'Your charms', 'Collection', cur);
     if (window.__atlasIsCoach) h += '<div class="group">Coach</div>' + link({ id: 'coach' }, 'Team progress', 'Everyone, live', cur) + link({ id: 'meetings' }, 'Meetings calendar', 'Every rep\u2019s weekly meeting', cur) + link({ id: 'videos' }, 'Videos', 'Every video submitted', cur);
     sideNav.innerHTML = h;
     var o = '<option value="home">Course overview</option><option value="news">Announcements' + (nn ? ' (' + nn + ' new)' : '') + '</option><option value="swag">Incentives</option><option value="book">Calendar</option><option value="board">Leaderboard</option><option value="onboarding">Onboarding 1: Your goals</option><option value="setup">Onboarding 2: Get set up</option>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { o += '<option value="' + l.id + '">Training ' + l.n + ': ' + esc(l.short) + '</option>'; });
-    o += '<option value="pitch">The pitch</option><option value="quest">Pitch Quest</option><option value="drill">Objection roulette</option><option value="charms">Your charms</option>' + (window.__atlasIsCoach ? '<option value="coach">Coach: team progress</option><option value="meetings">Coach: meetings calendar</option><option value="videos">Coach: videos</option>' : '');
+    o += '<option value="pitch">The pitch</option><option value="quest">Pitch Quest</option><option value="gear">Your character</option><option value="drill">Objection roulette</option><option value="charms">Your charms</option>' + (window.__atlasIsCoach ? '<option value="coach">Coach: team progress</option><option value="meetings">Coach: meetings calendar</option><option value="videos">Coach: videos</option>' : '');
     sel.innerHTML = o; sel.value = cur.indexOf('pitch') === 0 ? 'pitch' : cur;
     var total = 0, done = 0; L.forEach(function (l) { var p = lessonProgress(l); total += p.of; done += p.n; });
     var pc = Math.round(done / total * 100);
@@ -1634,7 +1671,7 @@ body.has-play .view { padding-bottom: 110px; }
       if (p.n === p.of) { cls += ' done'; dot = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5 10 17l9-10"/></svg>'; }
       else if (p.n > 0) { cls += ' part'; style = ' style="--p:' + Math.round(p.n / p.of * 100) + '%"'; dot = '<span>' + (l.n || '·') + '</span>'; }
       else dot = l.n || '·';
-    } else dot = l.id === 'home' ? '⌂' : (l.id === 'news' ? '✉' : l.id === 'swag' ? '★' : l.id === 'book' ? '▤' : l.id === 'board' ? '#' : l.id === 'coach' ? '☰' : l.id === 'meetings' ? '▦' : l.id === 'videos' ? '▶' : l.id === 'drill' ? '⟳' : l.id === 'quest' ? '⌂' : l.id === 'charms' ? '◆' : '¶');
+    } else dot = l.id === 'home' ? '⌂' : (l.id === 'news' ? '✉' : l.id === 'swag' ? '★' : l.id === 'book' ? '▤' : l.id === 'board' ? '#' : l.id === 'coach' ? '☰' : l.id === 'meetings' ? '▦' : l.id === 'videos' ? '▶' : l.id === 'drill' ? '⟳' : l.id === 'quest' ? '⌂' : l.id === 'gear' ? '●' : l.id === 'charms' ? '◆' : '¶');
     return '<a class="' + cls + '" href="#' + l.id + '"' + (isCur ? ' aria-current="page"' : '') + '><span class="dot"' + style + '>' + dot + '</span><span class="nm">' + esc(name) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></a>';
   }
   sel.addEventListener('change', function () { location.hash = sel.value; });
@@ -2240,13 +2277,13 @@ body.has-play .view { padding-bottom: 110px; }
       var f = r.st.fields, stars = ''; for (var i = 1; i <= 5; i++) stars += i <= r.sum.stars ? '★' : '<i>★</i>';
       var mg = (window.__atlasManagers || {})[r.uid] || null, role = mg ? (mg.owner ? 'Owner' : 'Manager') : 'Rep', cur = r.sum.current.replace(/^Onboarding: /, '');
       h += '<details class="tp" data-tp="' + esc(r.uid) + '"' + (tpOpen[r.uid] ? ' open' : '') + '><summary><span class="tp-who">' + dotHTML(r.act) + '<b>' + esc(r.name) + '</b>' + (role !== 'Rep' ? ' <span class="role role-' + role.toLowerCase() + '">' + role + '</span>' : '') +
-        '<small>' + (f['goal-leader'] ? esc(f['goal-leader']) + '’s team · ' : '') + 'Now on ' + esc(cur) + ' · ' + esc(activity(r.act).w.replace('Last progress ', 'last active ')) + missedNote(r.uid) + rpNote(f) + '</small></span>' +
+        '<small>' + (f['goal-leader'] ? esc(f['goal-leader']) + '’s team · ' : '') + 'Now on ' + esc(cur) + ' · ' + esc(activity(r.act).w.replace('Last progress ', 'last active ')) + missedNote(r.uid) + rpNote(f) + (rpUnscored(r.uid, f) ? ' · <b class="rp-sc">' + rpUnscored(r.uid, f) + ' to score</b>' : '') + '</small></span>' +
         '<span class="tp-num"><b>' + r.sum.pct + '%</b><span class="pb"><i style="width:' + r.sum.pct + '%"></i></span><span class="st">' + stars + '</span></span></summary>' +
         '<div class="tp-body"><div class="tp-row"><span>Weekly training</span><b>' + esc(f['goal-meeting'] || meetingsOf(f).map(meetText).join(', ') || 'Not picked yet') + '</b></div>' +
         '<div class="tp-row"><span>Lessons done</span><b>' + r.sum.lessons + ' of ' + r.sum.of + '</b></div>' +
         '<div class="tp-row"><span>Mobile</span><b>' + (f.phone ? esc(f.phone) : 'Not added yet') + '</b></div>' +
         '<div class="tp-acts">' + textBtn(r.name, f, nudgeText(r.name, r.sum.current), 'Text ' + firstName(r.name)) + (window.__atlasIsOwner && r.uid ? '<span class="tp-acc">Coach access ' + accessToggle(r, mg) + '</span>' : '') + '</div>' +
-        awRow(r.uid, r.name) + rmRow(r, mg) + '</div></details>';
+        awRow(r.uid, r.name) + rpScoreRow(r.uid, f) + rmRow(r, mg) + '</div></details>';
     });
     out.innerHTML = h + '</div>';
   };
@@ -2822,6 +2859,7 @@ body.has-play .view { padding-bottom: 110px; }
     d.innerHTML = '<div class="prof" role="dialog" aria-modal="true" aria-label="' + esc(r.name || 'Rep') + '’s profile"><button type="button" class="prof-x" data-profx="1" aria-label="Close">×</button>' +
       '<div class="prof-top"><button type="button" class="av-zoom" data-avzoom="' + esc(uid) + '" aria-label="See ' + esc(r.name || 'Rep') + '’s picture bigger">' + avatarHTML(r, 'lg') + '</button>' + '<h2>' + esc(r.name || 'Rep') + '</h2><p>' + (r.leader ? esc(r.leader) + '’s team' : 'No team picked yet') + (boardRank[uid] ? ' · #' + boardRank[uid] + ' on the board' : '') + '</p>' +
       (mine ? '<label class="pick sm prof-photo">' + (myPhoto() ? 'Change photo' : 'Add a photo') + '<input type="file" accept="image/*" id="profFile" hidden></label><span class="prof-msg" id="profMsg"></span>' : '') + '</div>' +
+      ((mine || r.av) ? '<div class="prof-av">' + avatarSVG(mine ? window.__atlasAvWear() : r.av, 120) + (mine ? '<a class="linkbtn" href="#gear">Change gear</a>' : '') + '</div>' : '') +
       '<div class="prof-stats"><div><b>' + (r.pct || 0) + '%</b><span>Course</span></div><div><b class="prof-st">' + stars + '</b><span>Stars</span></div><div><b>' + (r.ok || 0) + '</b><span>Videos approved</span></div></div>' +
       '<div class="prof-sec"><h3>Charms <small>' + got.length + ' of ' + CHARMS.length + '</small></h3>' + grid + '</div></div>';
     document.body.appendChild(d); document.body.classList.add('noscroll');
@@ -2971,7 +3009,7 @@ body.has-play .view { padding-bottom: 110px; }
         '<div><button type="button" class="pick on" data-rp="save"' + (rpWith ? '' : ' disabled') + '>Save roleplay</button> <button type="button" class="linkbtn" data-rp="cancel">Cancel</button></div></div>';
     }
     if (rpDone) h += '<p class="rp-ok">Logged. Nice work!</p>';
-    if (list.length) h += '<ul class="rp-recent">' + list.slice(0, 3).map(function (x) { return '<li><b>' + esc(x.w || 'Someone') + '</b> · ' + esc(agoShort(x.at)) + '</li>'; }).join('') + '</ul>';
+    if (list.length) h += '<ul class="rp-recent">' + list.slice(0, 3).map(function (x) { var sc = +((window.__atlasMyAwards || {})['rp_' + x.at]) || 0; return '<li><b>' + esc(x.w || 'Someone') + '</b> · ' + esc(agoShort(x.at)) + (sc ? ' · <span class="rp-sc">' + sc + '/10 +' + sc + ' ' + coinIcon() + '</span>' : ' · <small>waiting for a score</small>') + '</li>'; }).join('') + '</ul>';
     return h + '</section>';
   }
   function renderRp() { var b = document.getElementById('rpBox'), i = document.getElementById('rpName'), v = i ? i.value : ''; if (b) b.outerHTML = rpHTML(); i = document.getElementById('rpName'); if (i && v) i.value = v; }
@@ -3117,7 +3155,7 @@ body.has-play .view { padding-bottom: 110px; }
   };
   function practiceHTML() {
     function tile(href, ic, t, d) { return '<a class="prt" href="' + href + '"><span class="prt-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + PR_IC[ic] + '</svg></span><b>' + t + '</b><small>' + d + '</small></a>'; }
-    return '<section class="prac"><div class="charms-head"><div><span class="eyebrow">Practice</span><h2>Sharpen the pitch</h2></div></div>' + questHomeHTML() + '<div class="prac-grid">' +
+    return '<section class="prac"><div class="charms-head"><div><span class="eyebrow">Practice</span><h2>Sharpen the pitch</h2></div></div>' + questHomeHTML() + gearHomeHTML() + '<div class="prac-grid">' +
       tile('#pitch-quiz', 'quiz', 'Next-line quiz', 'Pick what comes next. Two minutes.') + tile('#pitch-say', 'say', 'Say it out loud', 'Get a word-for-word score.') + tile('#drill', 'drill', 'Objection roulette', 'A random homeowner line. Answer in 30 seconds.') + '</div></section>';
   }
   // ---- charms: a peek on Home, the full case on its own page ----
@@ -3370,12 +3408,12 @@ body.has-play .view { padding-bottom: 110px; }
     QUEST_HOUSES.forEach(function (h, i) { if (cur < 0 && questOpen(i) && !q[h.id]) cur = i; });
     var total = questStars(), max = QUEST_HOUSES.length * 3, done = QUEST_HOUSES.every(function (h) { return q[h.id]; });
     var h = '<div class="qmap"><div class="q-ch"><span class="eyebrow">Chapter 1 · The Intro</span><h2>Maple Street</h2><p>Every house adds the next lines of your intro. Say them in order to get the homeowner to the next step.</p>' +
-      '<div class="q-total"><b>' + total + '</b>/' + max + ' ★' + (done ? ' · <span class="q-clear">Street cleared!</span>' : '') + '</div></div><ol class="q-street">';
+      '<div class="q-total"><b>' + total + '</b>/' + max + ' ★ · ' + coinPill(coinsLeft()) + (done ? ' · <span class="q-clear">Street cleared!</span>' : '') + '</div></div><ol class="q-street">';
     QUEST_HOUSES.slice().reverse().forEach(function (hs) {
       var i = QUEST_HOUSES.indexOf(hs), open = questOpen(i), st = +q[hs.id] || 0, state = !open ? 'locked' : i === cur ? 'cur' : st ? 'done' : 'open';
       h += '<li class="q-house q-' + state + (hs.boss ? ' q-boss' : '') + (i % 2 ? ' q-r' : ' q-l') + '">' +
         '<button type="button" class="q-hbtn" data-qhouse="' + i + '"' + (open ? '' : ' disabled') + ' aria-label="' + esc(hs.name + (open ? '' : ', locked')) + '">' + houseSVG(hs, state) + (state === 'cur' ? '<span class="q-go">' + (hs.boss ? 'Boss door' : 'Knock') + '</span>' : '') + '</button>' +
-        '<div class="q-lab">' + (hs.boss ? '<span class="q-bosstag">BOSS</span>' : '') + '<b>' + esc(hs.name) + '</b><small>' + (hs.boss ? 'The whole intro, against the clock' : 'Lines 1 to ' + hs.upto + (hs.smoke ? ' + a smoke screen' : '')) + '</small>' + (open ? starRow(st) : '') + '</div></li>';
+        '<div class="q-lab">' + (hs.boss ? '<span class="q-bosstag">BOSS</span>' : '') + '<b>' + esc(hs.name) + '</b><small>' + (hs.boss ? 'The whole intro, against the clock' : 'Lines 1 to ' + hs.upto + (hs.smoke ? ' + a smoke screen' : '')) + ' · ' + (QUEST_COINS[hs.id] || 1) + ' ' + coinIcon() + '</small>' + (open ? starRow(st) : '') + '</div></li>';
     });
     h += '</ol><div class="q-next"><b>Chapter 2 · The Service</b><small>' + (done ? 'Coming soon' : 'Clear Maple Street to unlock') + '</small></div></div>';
     return h;
@@ -3408,7 +3446,7 @@ body.has-play .view { padding-bottom: 110px; }
     }
     if (qg.phase === 'won' || qg.phase === 'lost') {
       var st = qg.phase === 'won' ? Math.max(1, 3 - qg.miss) : 0, best = +questSave()[hs.id] || 0, nxt = QUEST_HOUSES[qg.house + 1];
-      return top + '<section class="q-card q-end ' + qg.phase + '">' + (qg.phase === 'won' ? '<div class="q-bigstars">' + starRow(st) + '</div><h3>' + (hs.boss ? 'You beat the boss door!' : esc(hs.who) + ' is in.') + '</h3><p>' + (st === 3 ? 'Perfect door. Word for word.' : 'Go again for 3 stars.') + (best > st ? ' Your best here is ' + best + ' ★.' : '') + '</p>' +
+      return top + '<section class="q-card q-end ' + qg.phase + '">' + (qg.phase === 'won' ? '<div class="q-bigstars">' + starRow(st) + '</div><h3>' + (hs.boss ? 'You beat the boss door!' : esc(hs.who) + ' is in.') + '</h3><p>' + (st === 3 ? 'Perfect door. Word for word.' : 'Go again for 3 stars.') + (best > st ? ' Your best here is ' + best + ' ★.' : '') + '</p>' + (qg.coins ? '<p class="q-coins">+' + qg.coins + ' ' + coinIcon() + ' coin' + (qg.coins === 1 ? '' : 's') + ' · <a href="#gear">Spend them</a></p>' : '') +
         '<div class="q-endbtns">' + (nxt ? '<button type="button" class="btn" data-qhouse="' + (qg.house + 1) + '">Next door →</button>' : '<button type="button" class="btn" data-qback="1">Back to the street</button>') + '<button type="button" class="pick sm" data-qhouse="' + qg.house + '">Try again</button></div>'
         : '<div class="q-slam">🚪</div><h3>The door closed.</h3><p>Three misses. Read the lines once more and knock again.</p><div class="q-endbtns"><button type="button" class="btn" data-qhouse="' + qg.house + '">Try again</button><button type="button" class="pick sm" data-qback="1">Back to the street</button></div>') + '</section>';
     }
@@ -3439,7 +3477,7 @@ body.has-play .view { padding-bottom: 110px; }
   function questAdvance() {
     qg.s++; qg.picked = -1; qg.opts = null; qg.end = 0;
     if (qg.s >= qg.steps.length) {
-      qg.phase = 'won'; var st = Math.max(1, 3 - qg.miss), q = questSave(), hs = QUEST_HOUSES[qg.house];
+      qg.phase = 'won'; var st = Math.max(1, 3 - qg.miss), q = questSave(), hs = QUEST_HOUSES[qg.house]; qg.coins = +q[hs.id] ? 0 : (QUEST_COINS[hs.id] || 1);
       if (st > (+q[hs.id] || 0)) { q[hs.id] = st; S.fields.quest = JSON.stringify(q); save(); }
       confetti(hs.boss ? 160 : st === 3 ? 90 : 40);
     }
@@ -3482,6 +3520,127 @@ body.has-play .view { padding-bottom: 110px; }
     return '<a class="q-promo" href="#quest"><span class="q-promo-art">' + houseSVG(QUEST_HOUSES[0], 'open') + '</span><span class="q-promo-txt"><span class="eyebrow">Story mode</span><b>Pitch Quest</b><small>' + (cur ? (n ? 'Next: ' + esc(cur.name) : 'Knock your first door on Maple Street') : 'Maple Street cleared!') + ' · ' + n + '/' + max + ' ★</small></span><span class="q-promo-go">Play →</span></a>';
   }
 
+  // ---- Coins + your character (Dec 3, person's design) ----
+  // Earn: Pitch Quest doors pay 1-3 coins the first time you clear them; every roleplay a coach scores pays its score (1-10).
+  // Spend: Greenix-style gear for your character. Coins are for looks only; real prizes stay separate.
+  var QUEST_COINS = { h1: 1, h2: 1, h3: 2, h4: 2, boss: 3 };
+  var SKINS = ['#F6D3B3', '#E3B08A', '#B97E56', '#7A4A2C'];
+  var GEAR = [
+    { id: 'tee', slot: 't', name: 'Plain tee', price: 0, c: '#FFFFFF', c2: '#E5DDD8' },
+    { id: 'grnx-tee', slot: 't', name: 'Black GRNX tee', price: 4, c: '#1E1E1E', c2: '#000', txt: 'GRNX', tc: '#fff' },
+    { id: 'polo', slot: 't', name: 'Green tech polo', price: 8, c: '#2F6B4F', c2: '#1F4A36', collar: 1 },
+    { id: 'hoodie', slot: 't', name: 'Atlas hoodie', price: 12, c: '#4E141E', c2: '#2B0D13', txt: 'ATLAS', tc: '#F5D27A', hood: 1 },
+    { id: 'zip', slot: 't', name: 'Quarter-zip', price: 15, c: '#6B7280', c2: '#4B5260', zip: 1 },
+    { id: 'jersey', slot: 't', name: 'Atlas #1 jersey', price: 25, c: '#FFFFFF', c2: '#2F5D50', txt: '1', tc: '#2F5D50', stripe: '#2F5D50' },
+    { id: 'cap', slot: 'h', name: 'GRNX cap', price: 5, c: '#2F6B4F', txt: 'GRNX' },
+    { id: 'visor', slot: 'h', name: 'Sun visor', price: 6, c: '#FFFFFF' },
+    { id: 'beanie', slot: 'h', name: 'Atlas beanie', price: 8, c: '#4E141E' },
+    { id: 'bucket', slot: 'h', name: 'Bucket hat', price: 10, c: '#C8B48A' },
+    { id: 'cowboy', slot: 'h', name: 'Ranch hat', price: 15, c: '#8B5A2B' },
+    { id: 'crown', slot: 'h', name: 'Gold crown', price: 40, c: '#E0A82E' },
+    { id: 'badge', slot: 'g', name: 'Rep badge', price: 4 },
+    { id: 'shades', slot: 'g', name: 'Shades', price: 6 },
+    { id: 'tablet', slot: 'g', name: 'Sales tablet', price: 8 },
+    { id: 'sprayer', slot: 'g', name: 'Backpack sprayer', price: 18 },
+    { id: 'chain', slot: 'g', name: 'Gold chain', price: 20 }
+  ];
+  var GEAR_BY = {}; GEAR.forEach(function (g) { GEAR_BY[g.id] = g; });
+  function avState() { var a; try { a = JSON.parse(S.fields.av || '{}') || {}; } catch (e) { a = {}; } a.own = a.own || []; a.s = a.s || 0; a.t = a.t || 'tee'; return a; }
+  function avSave(a) { S.fields.av = JSON.stringify({ own: a.own, s: a.s, t: a.t, h: a.h || '', g: a.g || '' }); save(); if (window.__atlasBoardSoon) window.__atlasBoardSoon(); }
+  function questCoins() { var q = questSave(), n = 0; Object.keys(QUEST_COINS).forEach(function (k) { if (+q[k]) n += QUEST_COINS[k]; }); return n; }
+  function rpCoins(aw) { aw = aw || window.__atlasMyAwards || {}; var n = 0; Object.keys(aw).forEach(function (k) { if (/^rp_\d+$/.test(k)) n += Math.max(0, Math.min(10, +aw[k] || 0)); }); return n; }
+  function coinsEarned() { return questCoins() + rpCoins(); }
+  function coinsLeft() { var a = avState(); return coinsEarned() - a.own.reduce(function (t, id) { return t + ((GEAR_BY[id] || {}).price || 0); }, 0); }
+  window.__atlasAvWear = function () { var a = avState(); return { s: a.s, t: a.t, h: a.h || '', g: a.g || '' }; };
+  function coinIcon() { return '<svg class="coin-ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#E0A82E" stroke="#9A7420" stroke-width="1.5"/><circle cx="10" cy="10" r="5.6" fill="none" stroke="#FBE3A0" stroke-width="1.4"/><path d="M10 6.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#FBE3A0"/></svg>'; }
+  function coinPill(n) { return '<span class="coin-pill">' + coinIcon() + '<b>' + n + '</b></span>'; }
+  // the character, drawn in code (no images, no brand logos)
+  function avatarSVG(w, size) {
+    w = w || { s: 0, t: 'tee' }; var sk = SKINS[w.s] || SKINS[0], t = GEAR_BY[w.t] || GEAR_BY.tee, hat = GEAR_BY[w.h], g = GEAR_BY[w.g];
+    var o = '<svg class="avsvg" viewBox="0 0 120 140" width="' + (size || 120) + '" aria-hidden="true">';
+    if (g && g.id === 'sprayer') o += '<rect x="22" y="78" width="20" height="42" rx="6" fill="#2F6B4F" stroke="#1F4A36" stroke-width="2"/><rect x="26" y="70" width="12" height="10" rx="3" fill="#E0A82E"/><path d="M30 120 q-14 6 -12 18" stroke="#333" stroke-width="3" fill="none"/>';
+    // body + top
+    o += '<path d="M24 140 Q24 92 60 90 Q96 92 96 140 Z" fill="' + t.c + '" stroke="' + t.c2 + '" stroke-width="2.5"/>';
+    if (t.stripe) o += '<path d="M30 104 L30 140 M90 104 L90 140" stroke="' + t.stripe + '" stroke-width="4"/>';
+    if (t.hood) o += '<path d="M40 94 Q60 112 80 94" fill="none" stroke="' + t.c2 + '" stroke-width="4"/><path d="M54 104 v14 M66 104 v14" stroke="#F5D27A" stroke-width="2"/>';
+    if (t.collar) o += '<path d="M48 92 L60 104 L72 92" fill="' + t.c2 + '" stroke="' + t.c2 + '" stroke-width="2"/>';
+    if (t.zip) o += '<path d="M60 92 L60 112" stroke="#D6D9DE" stroke-width="3"/><path d="M50 92 Q60 98 70 92" fill="none" stroke="' + t.c2 + '" stroke-width="5"/>';
+    if (!t.collar && !t.zip && !t.hood) o += '<path d="M48 91 Q60 100 72 91" fill="none" stroke="' + t.c2 + '" stroke-width="3"/>';
+    if (t.txt) o += '<text x="60" y="' + (t.txt.length > 2 ? 124 : 128) + '" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="' + (t.txt.length > 2 ? 11 : 22) + '" fill="' + t.tc + '">' + t.txt + '</text>';
+    // neck + head
+    o += '<rect x="53" y="78" width="14" height="14" rx="4" fill="' + sk + '"/><circle cx="60" cy="56" r="27" fill="' + sk + '" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>';
+    o += '<circle cx="33" cy="58" r="5" fill="' + sk + '"/><circle cx="87" cy="58" r="5" fill="' + sk + '"/>';
+    if (!hat || hat.id === 'visor') o += '<path d="M33 50 Q35 26 60 27 Q86 26 87 50 Q80 38 60 38 Q42 38 33 50Z" fill="#3B2A20"/>';
+    // face
+    if (g && g.id === 'shades') o += '<rect x="40" y="52" width="17" height="10" rx="4" fill="#111"/><rect x="63" y="52" width="17" height="10" rx="4" fill="#111"/><path d="M57 56 h6" stroke="#111" stroke-width="2.5"/>';
+    else o += '<circle cx="50" cy="57" r="3.2" fill="#2B0D13"/><circle cx="70" cy="57" r="3.2" fill="#2B0D13"/>';
+    o += '<path d="M50 68 Q60 76 70 68" fill="none" stroke="#2B0D13" stroke-width="3" stroke-linecap="round"/>';
+    // hats
+    if (hat) {
+      if (hat.id === 'cap') o += '<path d="M32 46 Q34 24 60 24 Q86 24 88 46 Z" fill="' + hat.c + '"/><path d="M60 44 Q86 42 100 50 Q86 52 60 48Z" fill="#1F4A36"/><text x="60" y="41" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="8" font-weight="900" fill="#fff">' + hat.txt + '</text>';
+      if (hat.id === 'visor') o += '<path d="M32 42 Q60 34 88 42 L88 46 Q60 38 32 46Z" fill="#fff" stroke="#C9C1BC" stroke-width="1.5"/><path d="M48 44 Q72 40 98 52 Q72 50 48 47Z" fill="#fff" stroke="#C9C1BC" stroke-width="1.5"/>';
+      if (hat.id === 'beanie') o += '<path d="M31 48 Q31 18 60 18 Q89 18 89 48 Z" fill="' + hat.c + '"/><rect x="29" y="42" width="62" height="10" rx="4" fill="#2B0D13"/><circle cx="60" cy="16" r="6" fill="#F5D27A"/>';
+      if (hat.id === 'bucket') o += '<path d="M36 44 Q38 20 60 20 Q82 20 84 44 Z" fill="' + hat.c + '"/><path d="M24 48 Q60 36 96 48 L92 52 Q60 42 28 52Z" fill="#A8946B"/>';
+      if (hat.id === 'cowboy') o += '<path d="M40 40 Q40 16 60 20 Q80 16 80 40 Z" fill="' + hat.c + '"/><path d="M16 42 Q30 50 60 44 Q90 50 104 42 Q100 54 60 52 Q20 54 16 42Z" fill="#6E4520"/><rect x="40" y="36" width="40" height="5" fill="#2B0D13"/>';
+      if (hat.id === 'crown') o += '<path d="M36 40 L38 18 L49 30 L60 14 L71 30 L82 18 L84 40 Z" fill="' + hat.c + '" stroke="#9A7420" stroke-width="2"/><circle cx="60" cy="30" r="3.5" fill="#D2453A"/>';
+    }
+    if (g) {
+      if (g.id === 'chain') o += '<path d="M46 92 Q60 112 74 92" fill="none" stroke="#E0A82E" stroke-width="3.5" stroke-dasharray="3 1.5"/><circle cx="60" cy="108" r="4" fill="#E0A82E"/>';
+      if (g.id === 'badge') o += '<path d="M48 92 L56 114 M72 92 L64 114" stroke="#4E141E" stroke-width="2.5"/><rect x="53" y="112" width="14" height="18" rx="2" fill="#fff" stroke="#4E141E" stroke-width="2"/><rect x="56" y="115" width="8" height="6" fill="#4E141E"/>';
+      if (g.id === 'tablet') o += '<rect x="76" y="108" width="24" height="30" rx="3" fill="#2B2B2B" transform="rotate(-10 88 123)"/><rect x="79" y="112" width="18" height="22" rx="1.5" fill="#BFE0F0" transform="rotate(-10 88 123)"/>';
+    }
+    return o + '</svg>';
+  }
+  // ---- the character page (#gear) ----
+  var gearTab = 't';
+  function gearView() {
+    var a = avState(), left = coinsLeft(), wear = { s: a.s, t: a.t, h: a.h, g: a.g };
+    var h = '<div class="view"><div class="lhead"><span class="eyebrow">Your character</span><h1>Gear up</h1><p>Earn coins in Pitch Quest and from coach-scored roleplays. Spend them on gear. Coins are just for looks.</p></div>' +
+      '<section class="gear-hero"><div class="gear-stage">' + avatarSVG(wear, 170) + '</div><div class="gear-side">' + coinPill(left) + '<small>coins to spend</small>' +
+      '<div class="skin-row" role="radiogroup" aria-label="Skin tone">' + SKINS.map(function (c, i) { return '<button type="button" class="skin' + (a.s === i ? ' on' : '') + '" style="background:' + c + '" data-skin="' + i + '" aria-label="Skin tone ' + (i + 1) + '"></button>'; }).join('') + '</div>' +
+      '<div class="earn"><b>How to earn</b><span>Pitch Quest door: 1 to 3 coins the first time</span><span>Roleplay: your coach’s score out of 10</span></div></div></section>' +
+      '<div class="cal-filter gear-tabs">' + [['t', 'Shirts'], ['h', 'Hats'], ['g', 'Gear']].map(function (x) { return '<button type="button" class="pick sm' + (gearTab === x[0] ? ' on' : '') + '" data-geartab="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div><div class="gear-grid">';
+    GEAR.filter(function (g) { return g.slot === gearTab; }).forEach(function (g) {
+      var own = !g.price || a.own.indexOf(g.id) >= 0, on = a[g.slot] === g.id, can = left >= g.price, preview = { s: a.s, t: a.t, h: a.h, g: a.g }; preview[g.slot] = g.id;
+      h += '<button type="button" class="gear-item' + (on ? ' on' : '') + (own ? ' own' : can ? '' : ' poor') + '" data-gear="' + g.id + '">' + avatarSVG(preview, 86) + '<b>' + esc(g.name) + '</b>' +
+        '<span class="gear-act">' + (on ? '✓ Wearing' : own ? 'Wear' : coinIcon() + g.price) + '</span></button>';
+    });
+    h += '</div>';
+    pane.innerHTML = h + '</div>';
+  }
+  pane.addEventListener('click', function (e) {
+    if (!e.target.closest || !pane.querySelector('.gear-grid')) return;
+    var tb = e.target.closest('[data-geartab]'), sk = e.target.closest('[data-skin]'), it = e.target.closest('[data-gear]'); if (!tb && !sk && !it) return;
+    var a = avState();
+    if (tb) gearTab = tb.dataset.geartab;
+    if (sk) { a.s = +sk.dataset.skin; avSave(a); }
+    if (it) {
+      var g = GEAR_BY[it.dataset.gear], own = !g.price || a.own.indexOf(g.id) >= 0;
+      if (!own) { if (coinsLeft() < g.price) { toast('You need ' + (g.price - coinsLeft()) + ' more coins. Play a door or log a roleplay.'); return; } a.own.push(g.id); a[g.slot] = g.id; avSave(a); confetti(60); toast('Unlocked: ' + esc(g.name) + '!'); }
+      else { a[g.slot] = a[g.slot] === g.id && g.slot !== 't' ? '' : g.id; avSave(a); }
+    }
+    var y = window.scrollY; gearView(); window.scrollTo(0, y);
+  });
+  function gearHomeHTML() {
+    var a = avState();
+    return '<a class="gear-promo" href="#gear"><span class="gear-mini">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g }, 64) + '</span><span><span class="eyebrow">Your character</span><b>Gear up</b><small>Spend coins on hats, shirts and gear</small></span>' + coinPill(coinsLeft()) + '</a>';
+  }
+  // ---- coaches score roleplays (stored on /awards as rp_<time>: score) ----
+  function rpScoreRow(uid, f) {
+    var aw = (window.__atlasAwards || {})[uid] || {}, list = rpList(f).slice(0, 8); if (!list.length) return '';
+    return '<div class="rps"><span class="rps-h">Roleplays · score out of 10 = coins</span>' + list.map(function (x) {
+      var k = 'rp_' + x.at, sc = +aw[k] || 0;
+      return '<div class="rps-row"><span><b>' + esc(x.w || 'Someone') + '</b> · ' + esc(agoShort(x.at)) + '</span>' + (sc ? '<span class="rps-done">' + sc + '/10 <button type="button" class="linkbtn" data-rpsc="' + esc(uid) + '" data-k="' + k + '" data-v="0">change</button></span>' :
+        '<span class="rps-pick">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return '<button type="button" data-rpsc="' + esc(uid) + '" data-k="' + k + '" data-v="' + n + '">' + n + '</button>'; }).join('') + '</span>') + '</div>';
+    }).join('') + '</div>';
+  }
+  function rpUnscored(uid, f) { var aw = (window.__atlasAwards || {})[uid] || {}; return rpList(f).slice(0, 8).filter(function (x) { return !aw['rp_' + x.at]; }).length; }
+  pane.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-rpsc]'); if (!b) return;
+    var uid = b.dataset.rpsc, p = {}; p[b.dataset.k] = +b.dataset.v || 0; b.disabled = true; tpOpen[uid] = true;
+    window.__atlasAwardSave(uid, p).then(function () { if (+b.dataset.v) toast('Scored ' + b.dataset.v + '/10 · ' + b.dataset.v + ' coins sent'); }).catch(function () { b.disabled = false; toast('Couldn’t save the score.'); });
+  });
+
   window.__atlasTabsChanged = function () {
     var h = (location.hash || '#home').slice(1);
     if (h === 'swag') renderSwag(); else if (h === 'book') renderBook(); else if (h === 'board') renderBoard(); else if (h === 'home') { if (lastRows.length) renderToday(lastRows); if (rpOpen) renderRp(); }
@@ -3502,6 +3661,7 @@ body.has-play .view { padding-bottom: 110px; }
     else if (h === 'charms') charmsView();
     else if (h === 'drill') drillView();
     else if (h === 'quest') questView();
+    else if (h === 'gear') gearView();
     else if (h.indexOf('pitch') === 0) pitchView(h);
     else if (l) pane.innerHTML = lessonView(l);
     else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { if (lastRows.length) renderToday(lastRows); if (window.__atlasCoach) window.__atlasCoach(); } }
@@ -3530,10 +3690,10 @@ body.has-play .view { padding-bottom: 110px; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796370000"></script>
+<script src="firebase-config.js?v=1796380000"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796370000"></script>
+<script src="sync.js?v=1796380000"></script>
 </body>
 </html>
