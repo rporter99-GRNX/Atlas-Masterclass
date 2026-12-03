@@ -157,6 +157,7 @@ button { font: inherit; }
 .task input:checked { background: var(--done); border-color: var(--done); }
 .task input:checked::after { opacity: 1; }
 .task b { font-weight: 600; display: block; }
+.task-head { display: block; cursor: pointer; }
 .task input:checked + div > b { text-decoration: line-through; text-decoration-color: var(--mauve); color: var(--mauve); }
 .task small { color: var(--mauve); font-size: 0.92rem; display: block; }
 .task .s { color: var(--gold); }
@@ -1510,7 +1511,11 @@ button { font: inherit; }
   // ---- views ----
   function taskHTML(t) {
     var f = isVideoTask(t) ? videoHTML(t) + exampleHTML(t.id) : t.meeting ? meetingHTML(t) : t.range ? rangeHTML(t) : t.choose ? chooseHTML(t) : t.field ? '<div class="field"><input type="text" id="f-' + t.id + '" data-field="' + t.id + '" placeholder="' + esc(t.field) + '" value="' + esc(S.fields[t.id] || '') + '" aria-label="' + esc(t.t) + '"></div>' : '';
-    return '<label class="task" for="c-' + t.id + '"><input type="checkbox" id="c-' + t.id + '" data-task="' + t.id + '"' + (S.done[t.id] ? ' checked' : '') + '><div><b>' + esc(t.t) + (t.star ? ' <span class="s">' + '★'.repeat(t.star) + '</span>' : '') + '</b>' + (t.d ? '<small>' + esc(t.d) + (t.ls ? ' <a href="https://vt.lightspeedvt.com/index.cfm" target="_blank" rel="noopener" style="font-weight:600;color:var(--mauve)">Open LightSpeed ↗</a>' : '') + (t.link ? ' <a href="' + t.link + '" target="_blank" rel="noopener" style="font-weight:600;color:var(--mauve)">' + esc(t.linkText) + ' ↗</a>' : '') + '</small>' : '') + f + '</div></label>';
+    var head = '<b>' + esc(t.t) + (t.star ? ' <span class="s">' + '★'.repeat(t.star) + '</span>' : '') + '</b>' + (t.d ? '<small>' + esc(t.d) + (t.ls ? ' <a href="https://vt.lightspeedvt.com/index.cfm" target="_blank" rel="noopener" style="font-weight:600;color:var(--mauve)">Open LightSpeed ↗</a>' : '') + (t.link ? ' <a href="' + t.link + '" target="_blank" rel="noopener" style="font-weight:600;color:var(--mauve)">' + esc(t.linkText) + ' ↗</a>' : '') + '</small>' : '');
+    var box = '<input type="checkbox" id="c-' + t.id + '" data-task="' + t.id + '"' + (S.done[t.id] ? ' checked' : '') + '>';
+    // A task with buttons or inputs inside is a div, not a label: on iPhone Safari a label swallows taps on the buttons inside it.
+    if (f) return '<div class="task">' + box + '<div><label class="task-head" for="c-' + t.id + '">' + head + '</label>' + f + '</div></div>';
+    return '<label class="task" for="c-' + t.id + '">' + box + '<div>' + head + '</div></label>';
   }
   // ---- homework videos ----
   function isVideoTask(t) { return /^Record a video/.test(t.t || ''); }
@@ -3098,6 +3103,15 @@ button { font: inherit; }
     else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { if (lastRows.length) renderToday(lastRows); if (window.__atlasCoach) window.__atlasCoach(); } }
     renderChrome(h); renderTabs(h);
   }
+  // Display names (Dec 3): reps know Reinhardt as Ryan. Stored ids (goal-leader, who=, slots, CALENDLY keys) stay 'Reinhardt' so nothing breaks; only the words on screen change.
+  var SHOW_AS = [[/\bReinhardt\b/g, 'Ryan']];
+  function showAs(node) {
+    var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { var v = n.nodeValue, v0 = v; if (v.indexOf('Reinhardt') < 0 || /^(SCRIPT|STYLE|TEXTAREA)$/.test((n.parentNode || {}).nodeName)) continue; SHOW_AS.forEach(function (r) { v = v.replace(r[0], r[1]); }); if (v !== v0) n.nodeValue = v; }
+  }
+  showAs(document.body);
+  new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') { if (m.target.nodeValue.indexOf('Reinhardt') >= 0) showAs(m.target.parentNode || m.target); } else m.addedNodes.forEach(function (x) { if (x.nodeType === 1 || x.nodeType === 3) showAs(x.nodeType === 3 ? x.parentNode || x : x); }); }); })
+    .observe(document.body, { childList: true, subtree: true, characterData: true });
   window.__atlas = {
     get: function () { return S; },
     set: function (st) { S = { done: st.done || {}, fields: st.fields || {} }; celebBase = snapWins(S); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} route(); },
