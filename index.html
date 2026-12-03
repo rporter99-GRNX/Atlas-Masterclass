@@ -2800,12 +2800,13 @@ dailyBubbleHTML() +
     coach: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="17" cy="9.5" r="2.6"/><path d="M15.5 14.2a5 5 0 0 1 6 5.3"/>'
   };
   var TAB_NAME = { swag: 'Incentives', book: 'Calendar', home: 'Home', board: 'Leaderboard', videos: 'Videos', practice: 'Practice', me: 'Me', coach: 'Team' };
-  // Dec 3: no Calendar tab. Reps get Practice · Home · Leaderboard · Me; leaders get Team · Home · Videos · Leaderboard. #book stays reachable from Me and leader Home.
+  // Dec 3: no Calendar or Practice tab. Reps get Me · Home · Leaderboard (the practice games live in the Home ring); leaders get Team · Home · Videos · Leaderboard. #book stays reachable from Me and leader Home.
   function tabList() { return window.__atlasIsCoach ? ['coach', 'home', 'videos', 'board'] : ['me', 'home', 'board']; }
   function tabOf(h) {
     if (h === 'book' || h === 'meetings') return window.__atlasIsCoach ? 'home' : 'me';
     if (h === 'board') return 'board';
     if (window.__atlasIsCoach) return h === 'coach' || h === 'videos' ? h : h === 'swag' || h === 'news' ? '' : 'home';
+    if (h === 'practice' || h === 'quest' || h === 'drill' || h.indexOf('pitch') === 0) return 'home';
     if (h === 'me' || h === 'gear' || h === 'charms' || h === 'swag') return 'me';
     return h === 'news' ? '' : 'home';
   }
