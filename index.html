@@ -2512,7 +2512,7 @@ button { font: inherit; }
   window.__atlasTrainingsOf = trainingsOf;
   var bookLead = '', trEdit = '', trDay = '';
   // Roleplays book through each leader's free Calendly. A leader without a link here uses the built-in times.
-  var CALENDLY = { Reinhardt: 'https://calendly.com/rdporter-04/30min', Qaiden: 'https://calendly.com/qaidencooley/30min', Simon: 'https://calendly.com/spwarren789' };
+  var CALENDLY = { Reinhardt: 'https://calendly.com/rdporter-04/30min', Qaiden: 'https://calendly.com/qaidencooley/30min', Simon: 'https://calendly.com/spwarren789/30min' };
   function calendlyUrl(n) { var u = CALENDLY[n]; if (!u) return ''; var nm = window.__atlasName || ''; return u + (nm ? (u.indexOf('?') < 0 ? '?' : '&') + 'name=' + encodeURIComponent(nm) : ''); }
   function dayStrip(n, sel, attr, skipSun) {
     var d0 = new Date(); d0.setHours(0, 0, 0, 0); var h = '<div class="dpick">';
