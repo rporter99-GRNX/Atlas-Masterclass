@@ -159,11 +159,15 @@
   function syncCoaches() {
     var m = window.__atlasManagers, c = window.__atlasCoaches;
     if (!window.__atlasIsOwner || !m || !c) return;
+    var book = {};
+    coachRows.forEach(function (r) { try { var b = JSON.parse(((r.fields || {})['coach-phones']) || '{}'); Object.keys(b).forEach(function (k) { if (b[k] && !book[k]) book[k] = String(b[k]).replace(/[^\d+]/g, '').slice(0, 16); }); } catch (e) {} });
     Object.keys(m).forEach(function (id) {
       // each coach's own mobile number (from their account) goes on the public list so reps can text them to book a roleplay
       var row = coachRows.filter(function (r) { return r.uid === id; })[0], ph = String(((row || {}).fields || {}).phone || '').replace(/[^\d+]/g, '').slice(0, 16);
       var nm = m[id].name || '', cur = c.filter(function (x) { return x.uid === id; })[0];
-      if (!row && cur) ph = cur.phone || '';
+      // else the number an owner pasted on Team (kept in the owner's private progress, matched by first name)
+      if (!ph) { var fn = (nm.trim().split(/\s+/)[0] || '').toLowerCase(); ph = book[fn] || (fn === 'reinhardt' ? book.ryan : '') || ''; }
+      if (!ph && cur) ph = cur.phone || '';
       if (!cur || cur.name !== nm || !!cur.owner !== !!m[id].owner || (cur.phone || '') !== ph) db.collection('coaches').doc(id).set({ name: nm, owner: !!m[id].owner, phone: ph }).catch(function () {});
     });
     c.forEach(function (x) { if (!m[x.uid]) db.collection('coaches').doc(x.uid).delete().catch(function () {}); });
