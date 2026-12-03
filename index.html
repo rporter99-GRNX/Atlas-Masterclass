@@ -608,7 +608,7 @@ button { font: inherit; }
 .board .who-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .board .who-top b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .av { flex: none; display: inline-grid; place-items: center; border-radius: 50%; overflow: hidden; background: var(--blush-2); color: var(--wine); font-weight: 700; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--rule); }
-.av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.av img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .av i { font-style: normal; letter-spacing: .02em; }
 .av-sm { width: 34px; height: 34px; font-size: .8rem; }
 .av-lg { width: 112px; height: 112px; font-size: 2.2rem; box-shadow: 0 0 0 4px #fff, 0 0 0 6px #C9962B, 0 10px 24px rgba(78,20,30,.25); }
@@ -644,7 +644,7 @@ button { font: inherit; }
 .av-zoom::after { content: '⤢'; position: absolute; right: 2px; bottom: 2px; width: 30px; height: 30px; border-radius: 50%; background: var(--wine); color: #fff; font-size: 1rem; display: grid; place-items: center; box-shadow: 0 0 0 3px #fff; }
 .pview { position: fixed; inset: 0; z-index: 100; background: rgba(12,3,5,.94); display: grid; grid-template-rows: 1fr auto; animation: profIn .18s ease-out; }
 .pview-stage { display: grid; place-items: center; overflow: hidden; touch-action: none; padding: 60px 12px 0; }
-.pview-stage img { width: min(92vw, 560px); height: auto; max-height: 72vh; object-fit: contain; border-radius: 14px; transform-origin: center; user-select: none; -webkit-user-select: none; cursor: grab; }
+.pview-stage img { -webkit-touch-callout: none; width: min(92vw, 560px); height: auto; max-height: 72vh; object-fit: contain; border-radius: 14px; transform-origin: center; user-select: none; -webkit-user-select: none; cursor: grab; }
 .pview-none { width: 220px; height: 220px; border-radius: 50%; background: var(--blush-2); color: var(--wine); font-size: 4rem; font-weight: 700; display: grid; place-content: center; text-align: center; }
 .pview-none small { font-size: .85rem; font-weight: 600; color: var(--mauve); }
 .pview-name { margin: 0; padding: 14px 16px calc(22px + env(safe-area-inset-bottom)); text-align: center; color: #fff; font-family: var(--f-display); font-size: 1.4rem; display: grid; gap: 4px; }
@@ -773,6 +773,70 @@ body.noscroll { overflow: hidden; }
 .charm-btn.rare svg, .bch i.rare svg { filter: drop-shadow(0 0 3px rgba(230,174,62,.85)); animation: rareGlow 2.4s ease-in-out infinite; }
 .charm-btn.locked.rare svg { filter: none; animation: none; }
 @keyframes rareGlow { 50% { filter: drop-shadow(0 0 7px rgba(255,210,90,1)) brightness(1.12); } }
+/* ===== Pitch Quest ===== */
+.q-promo { display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 12px; padding: 12px 14px; margin: 0 0 14px; border-radius: 14px; background: linear-gradient(135deg, #4E141E, #2B0D13); color: #fff; text-decoration: none; box-shadow: 0 8px 22px rgba(78,20,30,.25); }
+.q-promo-art { background: #F6E6D9; border-radius: 10px; padding: 4px; display: block; }
+.q-promo-art svg { display: block; width: 100%; }
+.q-promo-txt { display: grid; gap: 2px; min-width: 0; }
+.q-promo-txt .eyebrow { color: #F5D27A; }
+.q-promo-txt b { font-family: var(--f-display); font-size: 1.3rem; }
+.q-promo-txt small { color: rgba(255,255,255,.75); font-size: .82rem; }
+.q-promo-go { background: #F5D27A; color: #2B0D13; font-weight: 800; padding: 8px 14px; border-radius: 999px; font-size: .9rem; }
+.qmap { display: grid; gap: 14px; }
+.q-ch { text-align: center; display: grid; gap: 4px; }
+.q-ch h2 { margin: 0; font-family: var(--f-display); font-size: 1.8rem; }
+.q-ch p { margin: 0 auto; max-width: 440px; color: var(--mauve); }
+.q-total { margin-top: 6px; font-size: .95rem; color: #9A7420; font-weight: 700; }
+.q-total b { font-size: 1.3rem; }
+.q-clear { color: #2E7D4F; }
+.q-street { list-style: none; margin: 0; padding: 18px 0; display: grid; gap: 4px; position: relative; background: linear-gradient(90deg, transparent calc(50% - 26px), #E9DFD6 calc(50% - 26px), #E9DFD6 calc(50% + 26px), transparent calc(50% + 26px)); border-radius: 12px; }
+.q-street::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 0; border-left: 3px dashed #fff; transform: translateX(-50%); }
+.q-house { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; position: relative; z-index: 1; }
+.q-house.q-r .q-hbtn { order: 2; } .q-house.q-r .q-lab { order: 1; text-align: right; justify-items: end; }
+.q-hbtn { border: 0; background: none; padding: 0; cursor: pointer; position: relative; width: 130px; justify-self: center; }
+.q-boss .q-hbtn { width: 160px; }
+.q-hbtn[disabled] { cursor: default; }
+.qh-svg { width: 100%; display: block; }
+.q-cur .q-hbtn { animation: qBob 1.6s ease-in-out infinite; }
+@keyframes qBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.q-go { position: absolute; left: 50%; top: -8px; transform: translateX(-50%); background: #C9962B; color: #fff; font-weight: 800; font-size: .8rem; padding: 4px 12px; border-radius: 999px; white-space: nowrap; box-shadow: 0 4px 10px rgba(201,150,43,.45); }
+.q-lab { display: grid; gap: 2px; }
+.q-lab b { font-size: 1rem; }
+.q-lab small { color: var(--mauve); font-size: .8rem; }
+.q-locked .q-lab { opacity: .55; }
+.q-bosstag { justify-self: start; background: #2B0D13; color: #F5D27A; font-size: .66rem; font-weight: 800; letter-spacing: .12em; padding: 2px 8px; border-radius: 4px; }
+.q-r .q-bosstag { justify-self: end; }
+.q-stars { display: inline-flex; gap: 2px; font-size: 1.05rem; }
+.q-stars i { font-style: normal; color: #DCCFD3; }
+.q-stars i.on { color: #E0A82E; text-shadow: 0 1px 0 #9A7420; }
+.q-next { text-align: center; padding: 14px; border: 2px dashed var(--rule); border-radius: 12px; display: grid; gap: 2px; color: var(--mauve); }
+.q-next b { color: var(--ink); }
+.q-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.q-hearts i { font-style: normal; font-size: 1.2rem; color: #E3D6DA; margin-left: 2px; }
+.q-hearts i.on { color: #D2453A; }
+.q-prog { display: flex; gap: 4px; margin-bottom: 12px; }
+.q-prog i { flex: 1; height: 6px; border-radius: 3px; background: var(--blush-2); }
+.q-prog i.on { background: var(--wine); } .q-prog i.cur { background: #C9962B; } .q-prog i.sm.cur { background: #D2453A; }
+.q-scene { position: relative; width: 150px; margin: 0 auto; }
+.q-ho { position: absolute; left: 50%; bottom: 8px; width: 24px; transform: translateX(-50%); }
+.q-ho svg { display: block; width: 100%; }
+.q-bubble { position: relative; margin: 6px auto 14px; max-width: 420px; background: #fff; border: 2px solid #2B0D13; border-radius: 16px; padding: 10px 14px; font-size: 1.05rem; font-weight: 600; text-align: center; }
+.q-bubble small { display: block; font-size: .72rem; font-weight: 700; color: var(--mauve); text-transform: uppercase; letter-spacing: .08em; }
+.q-bubble::before { content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); border: 9px solid transparent; border-top: 0; border-bottom-color: #2B0D13; }
+.q-bubble.smoke { border-color: #D2453A; background: #FDF1F0; } .q-bubble.smoke::before { border-bottom-color: #D2453A; }
+.q-card { border: 1px solid var(--rule); border-radius: 14px; padding: 16px; background: var(--bg); display: grid; gap: 10px; position: relative; }
+.q-card h3 { margin: 0; font-size: 1.1rem; }
+.q-lines { margin: 0; padding-left: 22px; display: grid; gap: 6px; color: var(--mauve); }
+.q-lines li.new { color: var(--ink); font-weight: 600; }
+.q-lines li.new::marker { color: #C9962B; }
+.q-clock { position: absolute; top: 14px; right: 14px; font-weight: 800; color: var(--wine); font-variant-numeric: tabular-nums; }
+.q-clock.low { color: #D2453A; }
+.q-end { text-align: center; justify-items: center; }
+.q-bigstars .q-stars { font-size: 2.6rem; gap: 6px; }
+.q-endbtns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.q-slam { font-size: 3rem; }
+.q-card .dtimer { justify-self: center; }
+@media (prefers-reduced-motion: reduce) { .q-cur .q-hbtn { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .charm-btn.rare svg, .bch i.rare svg { animation: none; } }
 .bch { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
 .bch i { display: block; width: 22px; height: 22px; }
@@ -1537,12 +1601,12 @@ body.noscroll { overflow: hidden; }
     var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + link({ id: 'news' }, 'Announcements', nn ? nn + ' new' : '', cur) + link({ id: 'swag' }, 'Incentives', 'Rewards and perks', cur) + link({ id: 'book' }, 'Calendar', 'Book a meeting with a leader', cur) + link({ id: 'board' }, 'Leaderboard', 'Progress and stars', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
     h += '<div class="group">Trainings</div>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { h += link(l, l.short, '', cur); });
-    h += '<div class="group">Study</div>' + link({ id: 'pitch' }, 'The pitch', 'Read, quiz, say it', cur) + link({ id: 'drill' }, 'Objection roulette', 'Practice', cur) + link({ id: 'charms' }, 'Your charms', 'Collection', cur);
+    h += '<div class="group">Study</div>' + link({ id: 'pitch' }, 'The pitch', 'Read, quiz, say it', cur) + link({ id: 'quest' }, 'Pitch Quest', 'Story mode', cur) + link({ id: 'drill' }, 'Objection roulette', 'Practice', cur) + link({ id: 'charms' }, 'Your charms', 'Collection', cur);
     if (window.__atlasIsCoach) h += '<div class="group">Coach</div>' + link({ id: 'coach' }, 'Team progress', 'Everyone, live', cur) + link({ id: 'meetings' }, 'Meetings calendar', 'Every rep\u2019s weekly meeting', cur) + link({ id: 'videos' }, 'Videos', 'Every video submitted', cur);
     sideNav.innerHTML = h;
     var o = '<option value="home">Course overview</option><option value="news">Announcements' + (nn ? ' (' + nn + ' new)' : '') + '</option><option value="swag">Incentives</option><option value="book">Calendar</option><option value="board">Leaderboard</option><option value="onboarding">Onboarding 1: Your goals</option><option value="setup">Onboarding 2: Get set up</option>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { o += '<option value="' + l.id + '">Training ' + l.n + ': ' + esc(l.short) + '</option>'; });
-    o += '<option value="pitch">The pitch</option><option value="drill">Objection roulette</option><option value="charms">Your charms</option>' + (window.__atlasIsCoach ? '<option value="coach">Coach: team progress</option><option value="meetings">Coach: meetings calendar</option><option value="videos">Coach: videos</option>' : '');
+    o += '<option value="pitch">The pitch</option><option value="quest">Pitch Quest</option><option value="drill">Objection roulette</option><option value="charms">Your charms</option>' + (window.__atlasIsCoach ? '<option value="coach">Coach: team progress</option><option value="meetings">Coach: meetings calendar</option><option value="videos">Coach: videos</option>' : '');
     sel.innerHTML = o; sel.value = cur.indexOf('pitch') === 0 ? 'pitch' : cur;
     var total = 0, done = 0; L.forEach(function (l) { var p = lessonProgress(l); total += p.of; done += p.n; });
     var pc = Math.round(done / total * 100);
@@ -1559,7 +1623,7 @@ body.noscroll { overflow: hidden; }
       if (p.n === p.of) { cls += ' done'; dot = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5 10 17l9-10"/></svg>'; }
       else if (p.n > 0) { cls += ' part'; style = ' style="--p:' + Math.round(p.n / p.of * 100) + '%"'; dot = '<span>' + (l.n || '·') + '</span>'; }
       else dot = l.n || '·';
-    } else dot = l.id === 'home' ? '⌂' : (l.id === 'news' ? '✉' : l.id === 'swag' ? '★' : l.id === 'book' ? '▤' : l.id === 'board' ? '#' : l.id === 'coach' ? '☰' : l.id === 'meetings' ? '▦' : l.id === 'videos' ? '▶' : l.id === 'drill' ? '⟳' : l.id === 'charms' ? '◆' : '¶');
+    } else dot = l.id === 'home' ? '⌂' : (l.id === 'news' ? '✉' : l.id === 'swag' ? '★' : l.id === 'book' ? '▤' : l.id === 'board' ? '#' : l.id === 'coach' ? '☰' : l.id === 'meetings' ? '▦' : l.id === 'videos' ? '▶' : l.id === 'drill' ? '⟳' : l.id === 'quest' ? '⌂' : l.id === 'charms' ? '◆' : '¶');
     return '<a class="' + cls + '" href="#' + l.id + '"' + (isCur ? ' aria-current="page"' : '') + '><span class="dot"' + style + '>' + dot + '</span><span class="nm">' + esc(name) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></a>';
   }
   sel.addEventListener('change', function () { location.hash = sel.value; });
@@ -2754,14 +2818,17 @@ body.noscroll { overflow: hidden; }
   }
   function photoOf(r) { var ph = r.uid === myUid() ? myPhoto() || r.photo : r.photo; if (!/^(data:image\/(jpeg|png|webp);base64,|https:\/\/)/.test(ph || '')) return ''; return /googleusercontent\.com/.test(ph) ? ph.replace(/=s\d+(-c)?$/, '=s800-c') : ph; }
   // Full-screen picture: pinch or double-tap to zoom, drag to look around, tap outside or × to close.
+  var bigPhotos = {};
   function openPhoto(uid) {
-    var r = boardRowFor(uid); if (!r) return; var src = photoOf(r);
+    var r = boardRowFor(uid); if (!r) return; var src = bigPhotos[uid] || photoOf(r);
     var d = document.createElement('div'); d.id = 'pview'; d.className = 'pview';
     d.innerHTML = '<button type="button" class="pview-x" data-pvx="1" aria-label="Close">×</button><div class="pview-stage" id="pvStage">' +
       (src ? '<img id="pvImg" src="' + esc(src) + '" alt="' + esc(r.name || 'Rep') + '" referrerpolicy="no-referrer" draggable="false">' : '<div class="pview-none">' + esc(initials(r.name)) + '<small>No picture yet</small></div>') +
       '</div><p class="pview-name">' + esc(r.name || 'Rep') + (src ? '<small>Pinch or double-tap to zoom</small>' : '') + '</p>';
     document.body.appendChild(d);
     var img = document.getElementById('pvImg'), stage = document.getElementById('pvStage'); if (!img) return;
+    // swap in the sharp full-size copy when it arrives
+    if (!bigPhotos[uid] && window.__atlasPhotoGet) window.__atlasPhotoGet(uid).then(function (b) { if (!b) return; bigPhotos[uid] = b; var pi = document.getElementById('pvImg'); if (pi) pi.src = b; }).catch(function () {});
     var z = 1, x = 0, y = 0, pts = {}, start = null, lastTap = 0;
     function apply(anim) { img.style.transition = anim ? 'transform .2s ease' : 'none'; img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')'; }
     function clamp() { z = Math.max(1, Math.min(5, z)); var w = img.clientWidth * (z - 1) / 2, h = img.clientHeight * (z - 1) / 2; x = Math.max(-w, Math.min(w, x)); y = Math.max(-h, Math.min(h, y)); if (z === 1) { x = 0; y = 0; } }
@@ -2787,13 +2854,17 @@ body.noscroll { overflow: hidden; }
     var m = document.getElementById('profMsg'); if (m) m.textContent = 'Saving…';
     var url = URL.createObjectURL(file), img = new Image();
     img.onload = function () {
-      var c = document.createElement('canvas'), n = 400, side = Math.min(img.naturalWidth, img.naturalHeight); c.width = c.height = n;
-      c.getContext('2d').drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, n, n);
+      var side = Math.min(img.naturalWidth, img.naturalHeight);
+      function sq(n, q) { var c = document.createElement('canvas'); c.width = c.height = n; var g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, n, n); return c.toDataURL('image/jpeg', q); }
+      // Two copies: a small one for lists and the profile (~20 KB, on the leaderboard), and a sharp full one (up to 1080px) in its own doc, loaded only when someone zooms in.
+      var big = sq(Math.min(1080, side), .86); if (big.length > 900000) big = sq(Math.min(900, side), .78);
       URL.revokeObjectURL(url);
-      S.fields.photo = c.toDataURL('image/jpeg', .78); save();
+      S.fields.photo = sq(Math.min(320, side), .82); save(); bigPhotos[uid] = big;
       if (window.__atlasBoardSoon) window.__atlasBoardSoon();
       renderBoard(); openProfile(uid);
-      var m2 = document.getElementById('profMsg'); if (m2) m2.textContent = '✓ Saved';
+      var m2 = document.getElementById('profMsg'); if (m2) m2.textContent = 'Saving…';
+      (window.__atlasPhotoSave ? window.__atlasPhotoSave(big) : Promise.resolve()).then(function () { var m4 = document.getElementById('profMsg'); if (m4) m4.textContent = '✓ Saved'; })
+        .catch(function () { var m5 = document.getElementById('profMsg'); if (m5) m5.textContent = '✓ Saved. (The extra-sharp version needs the database rules update.)'; });
     };
     img.onerror = function () { URL.revokeObjectURL(url); var m3 = document.getElementById('profMsg'); if (m3) m3.textContent = 'That picture didn’t open. Try a different one.'; };
     img.src = url;
@@ -3029,7 +3100,7 @@ body.noscroll { overflow: hidden; }
   };
   function practiceHTML() {
     function tile(href, ic, t, d) { return '<a class="prt" href="' + href + '"><span class="prt-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + PR_IC[ic] + '</svg></span><b>' + t + '</b><small>' + d + '</small></a>'; }
-    return '<section class="prac"><div class="charms-head"><div><span class="eyebrow">Practice</span><h2>Sharpen the pitch</h2></div></div><div class="prac-grid">' +
+    return '<section class="prac"><div class="charms-head"><div><span class="eyebrow">Practice</span><h2>Sharpen the pitch</h2></div></div>' + questHomeHTML() + '<div class="prac-grid">' +
       tile('#pitch-quiz', 'quiz', 'Next-line quiz', 'Pick what comes next. Two minutes.') + tile('#pitch-say', 'say', 'Say it out loud', 'Get a word-for-word score.') + tile('#drill', 'drill', 'Objection roulette', 'A random homeowner line. Answer in 30 seconds.') + '</div></section>';
   }
   // ---- charms: a peek on Home, the full case on its own page ----
@@ -3248,6 +3319,138 @@ body.noscroll { overflow: hidden; }
     o.innerHTML = drillHTML();
   });
 
+  // ---- Pitch Quest (Dec 3): story mode. Chapter 1, Maple Street = the Intro. Each house adds the next lines;
+  // you say them in order by picking the right line at the door. Smoke-screen homeowners make you answer out loud.
+  // Stars per house: no misses 3, one miss 2, two misses 1, three misses and the door closes. Saved in fields['quest'].
+  var QUEST_HOUSES = [
+    { id: 'h1', name: 'The Parkers', upto: 2, who: 'Mrs. Parker', roof: '#7A2E3A', door: '#2F5D50' },
+    { id: 'h2', name: 'The Nguyens', upto: 4, who: 'Mr. Nguyen', roof: '#3E5C76', door: '#B07A4F' },
+    { id: 'h3', name: 'The Hendersons', upto: 6, who: 'Mr. Henderson', roof: '#5B7F3A', door: '#7A2E3A', smoke: ['Too busy.'] },
+    { id: 'h4', name: 'The Ramirezes', upto: 8, who: 'Mrs. Ramirez', roof: '#B07A4F', door: '#3E5C76', smoke: ['Not interested.'] },
+    { id: 'boss', name: 'The Corner House', upto: 8, who: 'The Gatekeeper', roof: '#2B0D13', door: '#C9962B', boss: 1, timer: 8, smoke: ['Give me a card.', 'I don’t have any bugs.'] }
+  ];
+  var QUEST_REPLY = ['Hey… can I help you?', 'Yeah, that’s me.', 'Oh, okay.', 'Yeah, I’ve seen them around.', 'Huh. The neighbors, really?', 'We get some ants, sure.', 'A group rate?', 'Hmm, it’s been a while.'];
+  var qg = null; // the game in progress
+  function questSave() { try { return JSON.parse(S.fields.quest || '{}') || {}; } catch (e) { return {}; } }
+  function questStars() { var q = questSave(); return QUEST_HOUSES.reduce(function (a, h) { return a + (+q[h.id] || 0); }, 0); }
+  function questOpen(i) { if (i === 0) return true; return (+questSave()[QUEST_HOUSES[i - 1].id] || 0) > 0; }
+  function introLines() { var all = pitchLines(), p0 = all.length ? all[0].part : ''; return { intro: all.filter(function (x) { return x.part === p0; }), rest: all.filter(function (x) { return x.part !== p0; }) }; }
+  function houseSVG(h, state) {
+    var lock = state === 'locked', big = h.boss;
+    return '<svg viewBox="0 0 120 110" aria-hidden="true" class="qh-svg">' +
+      '<ellipse cx="60" cy="104" rx="50" ry="5" fill="rgba(0,0,0,.12)"/>' +
+      '<rect x="18" y="46" width="84" height="56" rx="3" fill="' + (lock ? '#D9CCD0' : big ? '#F3E3D3' : '#FBF4EE') + '" stroke="' + (lock ? '#BFAEB3' : '#2B0D13') + '" stroke-width="2.5"/>' +
+      '<path d="M10 50 L60 12 L110 50 Z" fill="' + (lock ? '#BFAEB3' : h.roof) + '" stroke="' + (lock ? '#A9979C' : '#2B0D13') + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+      (big ? '<rect x="80" y="18" width="10" height="20" fill="' + (lock ? '#BFAEB3' : '#2B0D13') + '"/>' : '') +
+      '<rect x="49" y="66" width="22" height="36" rx="2" fill="' + (lock ? '#A9979C' : h.door) + '" stroke="#2B0D13" stroke-width="2"/><circle cx="66" cy="85" r="1.8" fill="#F5D27A"/>' +
+      '<rect x="26" y="60" width="16" height="14" rx="1.5" fill="' + (lock ? '#CBBDC1' : '#BFE0F0') + '" stroke="#2B0D13" stroke-width="2"/><rect x="78" y="60" width="16" height="14" rx="1.5" fill="' + (lock ? '#CBBDC1' : '#BFE0F0') + '" stroke="#2B0D13" stroke-width="2"/>' +
+      (lock ? '<g transform="translate(60 40)"><rect x="-9" y="-2" width="18" height="15" rx="3" fill="#6E5A60"/><path d="M-5 -2 v-5 a5 5 0 0 1 10 0 v5" fill="none" stroke="#6E5A60" stroke-width="3"/></g>' : '') +
+      '</svg>';
+  }
+  function starRow(n) { var s = ''; for (var i = 1; i <= 3; i++) s += '<i class="' + (i <= n ? 'on' : '') + '">★</i>'; return '<span class="q-stars">' + s + '</span>'; }
+  function questMapHTML() {
+    var q = questSave(), cur = -1;
+    QUEST_HOUSES.forEach(function (h, i) { if (cur < 0 && questOpen(i) && !q[h.id]) cur = i; });
+    var total = questStars(), max = QUEST_HOUSES.length * 3, done = QUEST_HOUSES.every(function (h) { return q[h.id]; });
+    var h = '<div class="qmap"><div class="q-ch"><span class="eyebrow">Chapter 1 · The Intro</span><h2>Maple Street</h2><p>Every house adds the next lines of your intro. Say them in order to get the homeowner to the next step.</p>' +
+      '<div class="q-total"><b>' + total + '</b>/' + max + ' ★' + (done ? ' · <span class="q-clear">Street cleared!</span>' : '') + '</div></div><ol class="q-street">';
+    QUEST_HOUSES.slice().reverse().forEach(function (hs) {
+      var i = QUEST_HOUSES.indexOf(hs), open = questOpen(i), st = +q[hs.id] || 0, state = !open ? 'locked' : i === cur ? 'cur' : st ? 'done' : 'open';
+      h += '<li class="q-house q-' + state + (hs.boss ? ' q-boss' : '') + (i % 2 ? ' q-r' : ' q-l') + '">' +
+        '<button type="button" class="q-hbtn" data-qhouse="' + i + '"' + (open ? '' : ' disabled') + ' aria-label="' + esc(hs.name + (open ? '' : ', locked')) + '">' + houseSVG(hs, state) + (state === 'cur' ? '<span class="q-go">' + (hs.boss ? 'Boss door' : 'Knock') + '</span>' : '') + '</button>' +
+        '<div class="q-lab">' + (hs.boss ? '<span class="q-bosstag">BOSS</span>' : '') + '<b>' + esc(hs.name) + '</b><small>' + (hs.boss ? 'The whole intro, against the clock' : 'Lines 1 to ' + hs.upto + (hs.smoke ? ' + a smoke screen' : '')) + '</small>' + (open ? starRow(st) : '') + '</div></li>';
+    });
+    h += '</ol><div class="q-next"><b>Chapter 2 · The Service</b><small>' + (done ? 'Coming soon' : 'Clear Maple Street to unlock') + '</small></div></div>';
+    return h;
+  }
+  function questStart(i) {
+    var hs = QUEST_HOUSES[i], L0 = introLines(), lines = L0.intro.slice(0, hs.upto), steps = [];
+    lines.forEach(function (ln, k) { steps.push({ k: 'line', i: k }); if (hs.smoke && k === Math.floor(lines.length / 2) - 1) steps.push({ k: 'smoke', t: hs.smoke[0] }); });
+    if (hs.smoke && hs.smoke[1]) steps.splice(steps.length - 1, 0, { k: 'smoke', t: hs.smoke[1] });
+    qg = { house: i, lines: lines, decoys: L0.rest.concat(L0.intro.slice(hs.upto)), steps: steps, s: 0, miss: 0, picked: -1, opts: null, phase: 'learn', end: 0, said: false };
+  }
+  function questOpts() {
+    // wrong answers come from the intro first (closest to the real line), then the rest of the pitch
+    var rnd = function () { return Math.random() - .5; }, correct = qg.lines[qg.steps[qg.s].i].t;
+    var near = introLines().intro.map(function (x) { return x.t; }).filter(function (t) { return t !== correct; }).sort(rnd);
+    var pool = near.slice(0, 3).concat(qg.decoys.map(function (x) { return x.t; }).sort(rnd)).slice(0, 4).sort(rnd);
+    var wrong = []; pool.forEach(function (t) { if (wrong.length < 2 && wrong.indexOf(t) < 0 && t !== correct) wrong.push(t); });
+    qg.opts = [correct].concat(wrong).sort(function () { return Math.random() - .5; }); qg.correct = correct;
+    var hs = QUEST_HOUSES[qg.house]; qg.end = hs.timer ? Date.now() + hs.timer * 1000 : 0;
+  }
+  function hearts() { var h = ''; for (var i = 0; i < 3; i++) h += '<i class="' + (i < 3 - qg.miss ? 'on' : '') + '">♥</i>'; return '<span class="q-hearts" aria-label="' + (3 - qg.miss) + ' tries left">' + h + '</span>'; }
+  function questPlayHTML() {
+    var hs = QUEST_HOUSES[qg.house];
+    var top = '<div class="q-top"><button type="button" class="linkbtn" data-qback="1">← Street</button><b>' + esc(hs.name) + '</b>' + hearts() + '</div>';
+    if (qg.phase === 'learn') {
+      var prev = hs.upto - (qg.house > 0 && !hs.boss ? 2 : hs.upto);
+      return top + '<section class="q-card q-learn"><span class="eyebrow">' + (hs.boss ? 'Boss door' : 'New at this door') + '</span><h3>' + (hs.boss ? 'The whole intro. ' + hs.timer + ' seconds a line. Two smoke screens.' : 'Learn ' + (prev > 0 ? 'lines ' + (prev + 1) + ' and ' + hs.upto : 'your first two lines') + ', then knock.') + '</h3>' +
+        '<ol class="q-lines" start="1">' + qg.lines.map(function (x, k) { return '<li class="' + (k >= prev && !hs.boss ? 'new' : '') + '">' + esc(x.t) + '</li>'; }).join('') + '</ol>' +
+        (hs.smoke ? '<p class="hint">Watch out: ' + esc(hs.who) + ' will throw ' + (hs.smoke.length > 1 ? 'smoke screens' : 'a smoke screen') + '. You’ll answer out loud.</p>' : '') +
+        '<button type="button" class="btn" data-qplay="1">Knock on the door →</button></section>';
+    }
+    if (qg.phase === 'won' || qg.phase === 'lost') {
+      var st = qg.phase === 'won' ? Math.max(1, 3 - qg.miss) : 0, best = +questSave()[hs.id] || 0, nxt = QUEST_HOUSES[qg.house + 1];
+      return top + '<section class="q-card q-end ' + qg.phase + '">' + (qg.phase === 'won' ? '<div class="q-bigstars">' + starRow(st) + '</div><h3>' + (hs.boss ? 'You beat the boss door!' : esc(hs.who) + ' is in.') + '</h3><p>' + (st === 3 ? 'Perfect door. Word for word.' : 'Go again for 3 stars.') + (best > st ? ' Your best here is ' + best + ' ★.' : '') + '</p>' +
+        '<div class="q-endbtns">' + (nxt ? '<button type="button" class="btn" data-qhouse="' + (qg.house + 1) + '">Next door →</button>' : '<button type="button" class="btn" data-qback="1">Back to the street</button>') + '<button type="button" class="pick sm" data-qhouse="' + qg.house + '">Try again</button></div>'
+        : '<div class="q-slam">🚪</div><h3>The door closed.</h3><p>Three misses. Read the lines once more and knock again.</p><div class="q-endbtns"><button type="button" class="btn" data-qhouse="' + qg.house + '">Try again</button><button type="button" class="pick sm" data-qback="1">Back to the street</button></div>') + '</section>';
+    }
+    var step = qg.steps[qg.s], prog = '<div class="q-prog">' + qg.steps.map(function (x, k) { return '<i class="' + (k < qg.s ? 'on' : k === qg.s ? 'cur' : '') + (x.k === 'smoke' ? ' sm' : '') + '"></i>'; }).join('') + '</div>';
+    var scene = '<div class="q-scene">' + houseSVG(hs, 'open') + '<span class="q-ho" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="13" r="8" fill="#2B0D13"/><path d="M5 40 a15 15 0 0 1 30 0z" fill="#2B0D13"/></svg></span></div>';
+    if (step.k === 'smoke') {
+      var left = qg.end ? Math.max(0, Math.ceil((qg.end - Date.now()) / 1000)) : 0;
+      return top + prog + scene + '<div class="q-bubble smoke"><small>' + esc(hs.who) + '</small>“' + esc(step.t) + '”</div>' +
+        '<section class="q-card"><span class="eyebrow">Smoke screen</span><h3>Answer out loud, the way you would at the door.</h3>' +
+        (qg.end ? '<span class="dtimer' + (left ? '' : ' up') + '" id="qT" style="--t:' + (left / 10 * 100) + '%"><b>' + (left || 'Time') + '</b></span>' : '<button type="button" class="btn" data-qsmoke="go">I’m ready: start 10 seconds</button>') +
+        (qg.end ? '<div class="q-endbtns"><button type="button" class="btn" data-qsmoke="ok">I handled it</button><button type="button" class="pick sm" data-qsmoke="froze">I froze</button></div>' : '') + '</section>';
+    }
+    if (!qg.opts) questOpts();
+    var ask = step.i === 0 ? '(The door opens.)' : QUEST_REPLY[Math.min(step.i, QUEST_REPLY.length - 1)];
+    var tl = qg.end ? Math.max(0, Math.ceil((qg.end - Date.now()) / 1000)) : 0;
+    return top + prog + scene + '<div class="q-bubble"><small>' + esc(hs.who) + '</small>' + esc(ask) + '</div>' +
+      '<section class="q-card"><span class="eyebrow">Line ' + (step.i + 1) + ' of ' + qg.lines.length + '</span><h3>What do you say?</h3>' + (qg.end && qg.picked < 0 ? '<span class="q-clock" id="qC">' + tl + 's</span>' : '') +
+      '<div class="qz-opts">' + qg.opts.map(function (t, k) { var cls = qg.picked < 0 ? '' : t === qg.correct ? ' right' : k === qg.picked ? ' wrong' : ' dim'; return '<button type="button" class="qz-opt' + cls + '" data-qpick="' + k + '"' + (qg.picked >= 0 ? ' disabled' : '') + '>' + esc(t) + '</button>'; }).join('') + '</div>' +
+      (qg.picked >= 0 ? '<button type="button" class="btn" data-qnext="1">Keep going →</button>' : '') + '</section>';
+  }
+  window.__atlasQuestCorrect = function () { return qg && qg.correct; }; // used by the preview tests
+  function questView() {
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Story mode</span><h1>Pitch Quest</h1></div><div id="questOut">' + (qg ? questPlayHTML() : questMapHTML()) + '</div></div>';
+  }
+  function questDraw() { var o = document.getElementById('questOut'); if (o) o.innerHTML = qg ? questPlayHTML() : questMapHTML(); }
+  function questMiss() { qg.miss++; if (qg.miss >= 3) qg.phase = 'lost'; }
+  function questAdvance() {
+    qg.s++; qg.picked = -1; qg.opts = null; qg.end = 0;
+    if (qg.s >= qg.steps.length) {
+      qg.phase = 'won'; var st = Math.max(1, 3 - qg.miss), q = questSave(), hs = QUEST_HOUSES[qg.house];
+      if (st > (+q[hs.id] || 0)) { q[hs.id] = st; S.fields.quest = JSON.stringify(q); save(); }
+      confetti(hs.boss ? 160 : st === 3 ? 90 : 40);
+    }
+  }
+  pane.addEventListener('click', function (e) {
+    if (!e.target.closest || !document.getElementById('questOut')) return;
+    var t = e.target.closest('[data-qhouse],[data-qback],[data-qplay],[data-qpick],[data-qnext],[data-qsmoke]'); if (!t) return;
+    var d = t.dataset;
+    if (d.qhouse != null) { var i = +d.qhouse; if (!questOpen(i)) return; questStart(i); }
+    else if (d.qback) qg = null;
+    else if (d.qplay) qg.phase = 'play';
+    else if (d.qpick != null && qg.picked < 0) { qg.picked = +d.qpick; if (qg.opts[qg.picked] !== qg.correct) questMiss(); qg.end = 0; }
+    else if (d.qnext) { if (qg.phase !== 'lost') questAdvance(); }
+    else if (d.qsmoke === 'go') qg.end = Date.now() + 10000;
+    else if (d.qsmoke === 'ok' || d.qsmoke === 'froze') { if (d.qsmoke === 'froze') questMiss(); if (qg.phase !== 'lost') questAdvance(); }
+    questDraw(); var o = document.getElementById('questOut'); if (o && (d.qhouse != null || d.qback)) o.scrollIntoView({ block: 'start' });
+  });
+  // timers: a boss line runs out = a miss; a smoke-screen countdown just shows "Time"
+  setInterval(function () {
+    if (!qg || qg.phase !== 'play' || !qg.end) return;
+    var c = document.getElementById('qC'), tt = document.getElementById('qT'), left = Math.max(0, Math.ceil((qg.end - Date.now()) / 1000));
+    if (tt) { tt.style.setProperty('--t', (left / 10 * 100) + '%'); tt.firstChild.textContent = left || 'Time'; tt.classList.toggle('up', !left); }
+    if (c) { c.textContent = left + 's'; c.classList.toggle('low', left <= 3); if (!left && qg.picked < 0) { qg.picked = 99; questMiss(); qg.end = 0; questDraw(); } }
+  }, 250);
+  function questHomeHTML() {
+    var n = questStars(), max = QUEST_HOUSES.length * 3, q = questSave(), cur = QUEST_HOUSES.filter(function (h, i) { return questOpen(i) && !q[h.id]; })[0];
+    return '<a class="q-promo" href="#quest"><span class="q-promo-art">' + houseSVG(QUEST_HOUSES[0], 'open') + '</span><span class="q-promo-txt"><span class="eyebrow">Story mode</span><b>Pitch Quest</b><small>' + (cur ? (n ? 'Next: ' + esc(cur.name) : 'Knock your first door on Maple Street') : 'Maple Street cleared!') + ' · ' + n + '/' + max + ' ★</small></span><span class="q-promo-go">Play →</span></a>';
+  }
+
   window.__atlasTabsChanged = function () {
     var h = (location.hash || '#home').slice(1);
     if (h === 'swag') renderSwag(); else if (h === 'book') renderBook(); else if (h === 'board') renderBoard(); else if (h === 'home') { if (lastRows.length) renderToday(lastRows); if (rpOpen) renderRp(); }
@@ -3267,6 +3470,7 @@ body.noscroll { overflow: hidden; }
     else if (h === 'videos') videosView();
     else if (h === 'charms') charmsView();
     else if (h === 'drill') drillView();
+    else if (h === 'quest') questView();
     else if (h.indexOf('pitch') === 0) pitchView(h);
     else if (l) pane.innerHTML = lessonView(l);
     else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { if (lastRows.length) renderToday(lastRows); if (window.__atlasCoach) window.__atlasCoach(); } }
@@ -3294,10 +3498,10 @@ body.noscroll { overflow: hidden; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796360000"></script>
+<script src="firebase-config.js?v=1796370000"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796360000"></script>
+<script src="sync.js?v=1796370000"></script>
 </body>
 </html>

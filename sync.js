@@ -224,6 +224,9 @@
   function boardPhoto(st) { /* own upload: a 400px JPEG, about 30 KB */ var p = (st.fields || {}).photo || ''; if (/^data:image\/jpeg;base64,/.test(p) && p.length < 120000) return p; return (me && /^https:\/\//.test(me.photoURL || '') ? me.photoURL : ''); }
   var boardT; function boardSoon() { clearTimeout(boardT); boardT = setTimeout(writeBoard, 1200); }
   window.__atlasBoardSoon = boardSoon;
+  // Full-size profile photo, one doc per person, read only when someone zooms in.
+  window.__atlasPhotoSave = function (img) { return db.collection('photos').doc(me.uid).set({ img: img, at: Date.now() }); };
+  window.__atlasPhotoGet = function (uid) { return db.collection('photos').doc(uid).get().then(function (d) { var x = d.exists ? d.data().img : ''; return /^data:image\/jpeg;base64,/.test(x || '') ? x : ''; }); };
   // Video reviews: any leader (owner or manager) checks a video off and leaves feedback; the rep reads their own.
   window.__atlasReviewSave = function (repUid, taskId, patch) {
     return db.collection('reviews').doc(repUid + '_' + taskId).set(Object.assign({ repUid: repUid, taskId: taskId }, patch, { by: (me && me.email) || '', byName: (me && (me.displayName || '').split(' ')[0]) || '', at: Date.now() }), { merge: true });
@@ -242,6 +245,7 @@
         var b2 = db.batch(), n = 0;
         res[0].docs.concat(res[1].docs).forEach(function (d) { b2.delete(d.ref); n++; });
         res[2].docs.forEach(function (d) { b2.update(d.ref, { bookedBy: '', bookedName: '', bookedAt: 0 }); n++; });
+        db.collection('photos').doc(uid).delete().catch(function () {});
         return n ? b2.commit().catch(function () {}) : null;
       });
     });
