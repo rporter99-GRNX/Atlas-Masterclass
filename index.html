@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-03-2345">
+<meta name="atlas-build" content="2026-12-03-2355">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1394,6 +1394,8 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 .stage-mid > .sq-col { position: absolute; top: 0; z-index: 3; width: 68px; }
 .stage-mid > .sq-left { left: 0; max-height: 100%; }
 .stage-mid > .sq-col:not(.sq-left) { right: 0; }
+.stage-mid.tight > .sq-col { transform: scale(.72); transform-origin: top left; }
+.stage-mid.tight > .sq-col:not(.sq-left) { transform-origin: top right; }
 .ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; --R: 120px; --n: 66px; z-index: 2; }
 .ring .stage-av { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
 .gm { position: absolute; left: 0; top: 0; transform: translate(calc(-50% + var(--x) * var(--R)), calc(-50% + var(--y) * var(--R))); display: grid; justify-items: center; gap: 3px; text-decoration: none; color: #fff; width: calc(var(--n) + 30px); }
@@ -2084,7 +2086,12 @@ dailyBubbleHTML() +
     function bb(kind, art, lab, name, href) { return (href ? '<a class="sq" href="' + href + '"' : '<button type="button" class="sq" data-bub="' + kind + '"') + ' aria-label="' + esc(name) + '"><span class="sq-art">' + art + '</span><span class="sq-lab">' + lab + '</span>' + (href ? '</a>' : '</button>'); }
     return '<div class="sq-col sq-left" aria-label="This week and mini games">' +
       bb('doors', '<svg viewBox="0 0 60 60" class="sq-full" aria-hidden="true"><defs><linearGradient id="dWood" x1="0" x2="1"><stop offset="0" stop-color="#2F6B4F"/><stop offset=".5" stop-color="#3D8A63"/><stop offset="1" stop-color="#2A5E46"/></linearGradient><radialGradient id="dGlow" cx=".5" cy=".9" r=".7"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs><circle cx="30" cy="30" r="30" fill="#F3E3D3"/><rect x="0" y="45" width="60" height="15" fill="#C9B29A"/><path d="M14 47V14h32v33z" fill="#FBF4EE" stroke="#2B0D13" stroke-width="1.6"/><rect x="18" y="17" width="24" height="30" rx="1.5" fill="url(#dWood)" stroke="#1F4A36" stroke-width="1.4"/><rect x="21" y="20" width="18" height="10" rx="1" fill="none" stroke="#1F4A36" stroke-width="1.2" opacity=".8"/><rect x="21" y="33" width="18" height="11" rx="1" fill="none" stroke="#1F4A36" stroke-width="1.2" opacity=".8"/><circle cx="37" cy="32" r="1.8" fill="#F5D27A" stroke="#9A7420" stroke-width=".6"/><rect x="26" y="23.5" width="8" height="2" rx="1" fill="#F5D27A"/><rect x="16" y="47" width="28" height="4" rx="1" fill="#7A2E3A"/><text x="30" y="50.4" text-anchor="middle" font-size="3" font-weight="800" fill="#F5D27A" font-family="Arial, sans-serif">WELCOME</text><ellipse cx="30" cy="54" rx="20" ry="5" fill="url(#dGlow)"/><path d="M9 47c0-6 3-9 5-9s1 5 0 9z" fill="#5B7F3A"/><path d="M51 47c0-6-3-9-5-9s-1 5 0 9z" fill="#5B7F3A"/></svg>', daysToDoors() + ' days', 'Doors open') +
-      newsBub() + '</div>';
+      newsBub() +
+      bb('rp', '<svg viewBox="0 0 60 60" class="sq-full" aria-hidden="true"><defs><linearGradient id="rpBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4F1FF"/><stop offset="1" stop-color="#BFD9F5"/></linearGradient></defs><circle cx="30" cy="30" r="30" fill="url(#rpBg)"/>' +
+        '<path d="M9 16h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H20l-7 6v-6h-4a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z" fill="#7A2E3A" stroke="#2B0D13" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<path d="M27 26h22a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4h-3v6l-7-6H27a4 4 0 0 1-4-4V30a4 4 0 0 1 4-4z" fill="#F5D27A" stroke="#2B0D13" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<circle cx="31" cy="35.5" r="1.8" fill="#2B0D13"/><circle cx="38" cy="35.5" r="1.8" fill="#2B0D13"/><circle cx="45" cy="35.5" r="1.8" fill="#2B0D13"/>' +
+        '<path d="M12 24h18M12 29h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>', rp ? rp + ' this wk' : 'Roleplay', 'Book or log a roleplay', '#practice') + '</div>';
   }
   // tap a left bubble: it opens up as a card
   function openBub(kind) {
@@ -4020,18 +4027,26 @@ dailyBubbleHTML() +
   // size the ring to the space under the side bubbles
   function fitRing() {
     var ring = document.getElementById('modeRing'); if (!ring) return;
-    var mid = ring.parentNode, W = mid.clientWidth, H = mid.clientHeight, cols = mid.querySelectorAll('.sq-col'), side = 0;
-    for (var i = 0; i < cols.length; i++) side = Math.max(side, cols[i].offsetHeight);
-    var n = W < 360 ? 58 : 66, lab = 30, best = null;
-    for (var Rr = 150; Rr >= 64; Rr -= 2) {
-      if (2 * Rr * .866 + n + 24 > W) continue;
-      var cy = H - Rr - n / 2 - lab; if (cy - Rr - n / 2 - 18 < 0) continue;
-      var tlx = W / 2 - .866 * Rr - n / 2, tly = cy - Rr / 2 - n / 2;
-      best = { R: Rr, cy: cy }; if (tlx > 74 || tly > side + 14) break;
+    var mid = ring.parentNode, W = mid.clientWidth, H = mid.clientHeight, cols = mid.querySelectorAll('.sq-col'), side0 = 0;
+    mid.classList.remove('tight');
+    for (var i = 0; i < cols.length; i++) side0 = Math.max(side0, cols[i].offsetHeight);
+    var n = W < 360 ? 58 : 66, lab = 30;
+    function pick(side) {
+      var best = null;
+      for (var Rr = 150; Rr >= 64; Rr -= 2) {
+        if (2 * Rr * .866 + n + 24 > W) continue;
+        var cy = H - Rr - n / 2 - lab; if (cy - Rr - n / 2 - 18 < 0) continue;
+        var tlx = W / 2 - .866 * Rr - n / 2, tly = cy - Rr / 2 - n / 2;
+        best = { R: Rr, cy: cy }; if (tlx > 74 || tly > side + 14) return best;
+      }
+      return best;
     }
+    var best = pick(side0);
+    // short screens: shrink the side bubbles so the ring keeps its size
+    if (!best || best.R < 112) { mid.classList.add('tight'); var b2 = pick(side0 * .72); if (b2 && (!best || b2.R > best.R)) best = b2; }
     if (!best) best = { R: 64, cy: H / 2 };
     ring.style.setProperty('--R', best.R + 'px'); ring.style.setProperty('--n', n + 'px'); ring.style.top = best.cy + 'px';
-    var av = ring.querySelector('.stage-av .avsvg'); if (av) av.style.width = Math.min(150, Math.round(best.R * .8)) + "px";
+    var av = ring.querySelector('.stage-av .avsvg'); if (av) av.style.width = Math.min(150, Math.round(best.R * .8)) + 'px';
   }
   function playHTML() {
     var n = questNext(), hs = QUEST_HOUSES[n];
