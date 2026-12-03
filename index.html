@@ -1296,8 +1296,24 @@ body.has-play .view { padding-bottom: 110px; }
 .me-links { display: grid; gap: 8px; }
 .brp { border: 1px solid var(--rule); background: var(--bg); border-radius: 14px; padding: 14px 16px; margin: 0 0 16px; }
 .brp p { margin: 4px 0 10px; color: var(--muted, #6b5a5e); font-size: .9rem; }
+.rp-acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.rp-acts .btn { flex: 1 1 0; justify-content: center; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+.rp-acts .rp-book { flex-grow: 1.6; }
+.rp-book svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.rp-book i { font-style: normal; font-size: .8em; transition: transform .15s; }
+.rp-book.on i { transform: rotate(180deg); }
+.brp-drop { margin-top: 10px; border: 1px solid var(--rule); border-radius: 12px; padding: 4px 12px 6px; background: #fff; }
+.brp-drop p { margin: 8px 0 4px; color: var(--mauve); font-size: .85rem; }
+.brp-pick { display: flex; align-items: center; gap: 10px; width: 100%; color: var(--ink); text-decoration: none; }
+.brp-go { color: var(--wine); font-weight: 700; font-size: .9rem; white-space: nowrap; }
+.pr-games { display: grid; gap: 10px; margin: 0 0 14px; }
+.climb-promo .q-promo-art svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.prac .eyebrow { display: block; margin-bottom: 8px; }
+.prac .prt { grid-template-columns: 40px 1fr; column-gap: 10px; align-items: center; padding: 10px 12px; }
+.prac .prt-ic { grid-row: auto; margin: 0; width: 40px; height: 40px; }
+#rpBox { margin-bottom: 14px; }
 .brp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.brp-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--rule); }
+.brp-list li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--rule); }
 .brp-list li:first-child { border-top: 0; }
 .brp-list b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .brp-av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--wine); color: #fff; font-weight: 700; font-size: .85rem; flex: none; }
@@ -2019,7 +2035,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     function bub(href, art, lab, cls, name) { return '<a class="sq' + (cls || '') + '" href="' + href + '" aria-label="' + esc(name) + '"><span class="sq-art">' + art + '</span><span class="sq-lab">' + lab + '</span></a>'; }
     return '<div class="sq-col" aria-label="Side quests">' +
       bub('#training-1', billSVG(x.won ? 'gold' : x.over && !x.inTime ? 'gray' : ''), pcLab, pcCls, '$100 Pitch Challenge') +
-      bub('#climb', '<svg viewBox="0 0 60 60" class="sq-full" aria-hidden="true"><defs><linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB7E6"/><stop offset="1" stop-color="#F6D8B8"/></linearGradient><linearGradient id="mRock" x1="0" x2="1"><stop offset="0" stop-color="#8A7A80"/><stop offset="1" stop-color="#5E4F55"/></linearGradient></defs><circle cx="30" cy="30" r="30" fill="url(#mSky)"/><circle cx="46" cy="16" r="4" fill="#FFF3C4"/><path d="M-2 60L18 30l8 10 6-8 30 28z" fill="#B9A4AA"/><path d="M6 60L30 11l26 49z" fill="url(#mRock)"/><path d="M30 11l-7.5 15 4-2 3.5 3 3-3.5 4.5 2.5z" fill="#fff"/><path d="M30 11v-7" stroke="#2B0D13" stroke-width="1"/><path d="M30 4h7l-2 2 2 2h-7z" fill="#E0A82E"/><path d="M30 24 C 27 34, 37 38, 34 52" fill="none" stroke="#F5D27A" stroke-width="1" stroke-dasharray="1.6 1.4"/><g transform="translate(33 33) rotate(-28)"><circle cx="0" cy="-5.2" r="2.1" fill="#F6D3B3"/><path d="M-2.2 -6.3a2.2 2.2 0 0 1 4.4 0z" fill="#2F6B4F"/><rect x="-1.9" y="-3.2" width="3.8" height="5" rx="1.2" fill="#7A2E3A"/><rect x="-3.4" y="-3" width="2" height="3.4" rx=".6" fill="#3E5C76"/><path d="M1.6 -2.4l2.6-2.6M-1.6 -2.4l-1.8-2.8" stroke="#F6D3B3" stroke-width="1.1" stroke-linecap="round"/><path d="M-.9 1.8l-1.2 3.2M.9 1.8l1.8 2.8" stroke="#2B2B2B" stroke-width="1.3" stroke-linecap="round"/></g><path d="M0 52c10-3 20-1 30 1s20 2 30-1v8H0z" fill="#5B7F3A" opacity=".9"/></svg>', 'Climb', '', 'Climb to doors') +
+      bub('#climb', MTN_SVG, 'Climb', '', 'Climb to doors') +
 '</div>';
   }
   function sqIc(p) { return '<svg viewBox="0 0 24 24" class="sq-ic" aria-hidden="true">' + p + '</svg>'; }
@@ -2109,7 +2125,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   });
   // ---- Practice tab ----
   function practiceView() {
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Practice</span><h1>Sharpen the pitch</h1></div>' + bookRpHTML() + questHomeHTML() + pcHomeHTML() + practiceHTML() + rpHTML() + '</div>';
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Practice</span><h1>Sharpen the pitch</h1></div>' + rpHTML() + '<div class="pr-games">' + questHomeHTML() + climbPromoHTML() + '</div>' + pcHomeHTML() + practiceHTML() + '</div>';
   }
   // ---- Me tab: your character, coins, charms, prizes ----
   function meView() {
@@ -3336,7 +3352,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   });
 
   // ---- Roleplay log (reps, on Home) ----
-  var rpOpen = false, rpWith = '', rpDone = false;
+  var rpOpen = false, rpWith = '', rpDone = false, rpBook = false;
   function rpList(f) { try { var a = JSON.parse((f || S.fields)['rp-list'] || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function weekStartMs() { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); }
   function rpNote(f) { var w = weekStartMs(), n = rpList(f).filter(function (x) { return x.at >= w; }).length; return n ? ' · <b class="rp-n">' + n + ' roleplay' + (n === 1 ? '' : 's') + ' this week</b>' : ''; }
@@ -3362,13 +3378,11 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   }
   function bookRpHTML() {
     var L = coachList();
-    return '<section class="brp"><div class="brp-head"><span class="eyebrow">Book a roleplay</span><p>Tap a coach and Messages opens with the ask ready to send.</p></div><ul class="brp-list">' +
+    return '<div class="brp-drop"><p>Pick a coach. Messages opens with the ask ready to send.</p><ul class="brp-list">' +
       L.map(function (x) {
-        var ph = String(x.phone || '').replace(/[^\d+]/g, '');
-        return '<li><span class="brp-av">' + esc(initials(x.name)) + '</span><b>' + esc(x.name) + '</b>' +
-          (ph ? '<a class="txt-btn" href="' + esc(smsHref(ph, RP_ASK)) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Book a roleplay</a>'
-            : '<span class="brp-none">No number yet</span>') + '</li>';
-      }).join('') + '</ul></section>';
+        var ph = String(x.phone || '').replace(/[^\d+]/g, ''), inner = '<span class="brp-av">' + esc(initials(x.name)) + '</span><b>' + esc(x.name) + '</b>';
+        return '<li>' + (ph ? '<a class="brp-pick" href="' + esc(smsHref(ph, RP_ASK)) + '">' + inner + '<span class="brp-go">Text →</span></a>' : '<span class="brp-pick off">' + inner + '<span class="brp-none">No number yet</span></span>') + '</li>';
+      }).join('') + '</ul></div>';
   }
   // coaches add their own mobile number on leader Home so reps can text them
   function coachPhoneHTML() {
@@ -3415,8 +3429,9 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   });
   function rpHTML() {
     var list = rpList(), w = weekStartMs(), wk = list.filter(function (x) { return x.at >= w; }).length;
-    var h = '<section class="rp" id="rpBox"><div class="rp-head"><div><span class="eyebrow">Roleplays</span><p><b>' + wk + '</b> this week · ' + list.length + ' total</p></div>' +
-      (rpOpen ? '' : '<button type="button" class="btn" data-rp="open">Log a roleplay</button>') + '</div>';
+    var h = '<section class="rp" id="rpBox"><div class="rp-head"><div><span class="eyebrow">Roleplays</span><p><b>' + wk + '</b> this week · ' + list.length + ' total</p></div></div>' +
+      '<div class="rp-acts"><button type="button" class="btn rp-book' + (rpBook ? ' on' : '') + '" data-rp="book" aria-expanded="' + rpBook + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Book roleplay<i>▾</i></button>' +
+      (rpOpen ? '' : '<button type="button" class="btn ghost" data-rp="open">Log one</button>') + '</div>' + (rpBook ? bookRpHTML() : '');
     if (rpOpen) {
       h += '<div class="rp-form"><p>Who did you roleplay with?</p><div class="cal-filter">' + rpPartners().concat(['Another rep']).map(function (n) { return '<button type="button" class="pick sm' + (rpWith === n ? ' on' : '') + '" data-rpwith="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>' +
         (rpWith === 'Another rep' ? '<input id="rpName" maxlength="60" placeholder="Their name" autocomplete="off">' : '') +
@@ -3431,7 +3446,8 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     var t = e.target.closest && e.target.closest('[data-rp], [data-rpwith]'); if (!t) return;
     if (t.dataset.rpwith) { rpWith = t.dataset.rpwith; renderRp(); var i = document.getElementById('rpName'); if (i) i.focus(); return; }
     var a = t.dataset.rp;
-    if (a === 'open') { rpOpen = true; rpDone = false; rpWith = ''; renderRp(); }
+    if (a === 'book') { rpBook = !rpBook; renderRp(); return; }
+    if (a === 'open') { rpBook = false; rpOpen = true; rpDone = false; rpWith = ''; renderRp(); }
     else if (a === 'cancel') { rpOpen = false; rpWith = ''; renderRp(); }
     else if (a === 'save') {
       var who = rpWith === 'Another rep' ? ((document.getElementById('rpName') || {}).value || '').trim() : rpWith;
@@ -3571,10 +3587,11 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     say: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
     drill: '<rect x="4" y="3" width="12" height="16" rx="2" transform="rotate(-8 10 11)"/><rect x="9" y="5" width="12" height="16" rx="2"/><path d="M15 10v4M13 12h4"/>'
   };
+  var MTN_SVG = '<svg viewBox="0 0 60 60" class="sq-full" aria-hidden="true"><defs><linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB7E6"/><stop offset="1" stop-color="#F6D8B8"/></linearGradient><linearGradient id="mRock" x1="0" x2="1"><stop offset="0" stop-color="#8A7A80"/><stop offset="1" stop-color="#5E4F55"/></linearGradient></defs><circle cx="30" cy="30" r="30" fill="url(#mSky)"/><circle cx="46" cy="16" r="4" fill="#FFF3C4"/><path d="M-2 60L18 30l8 10 6-8 30 28z" fill="#B9A4AA"/><path d="M6 60L30 11l26 49z" fill="url(#mRock)"/><path d="M30 11l-7.5 15 4-2 3.5 3 3-3.5 4.5 2.5z" fill="#fff"/><path d="M30 11v-7" stroke="#2B0D13" stroke-width="1"/><path d="M30 4h7l-2 2 2 2h-7z" fill="#E0A82E"/><path d="M30 24 C 27 34, 37 38, 34 52" fill="none" stroke="#F5D27A" stroke-width="1" stroke-dasharray="1.6 1.4"/><g transform="translate(33 33) rotate(-28)"><circle cx="0" cy="-5.2" r="2.1" fill="#F6D3B3"/><path d="M-2.2 -6.3a2.2 2.2 0 0 1 4.4 0z" fill="#2F6B4F"/><rect x="-1.9" y="-3.2" width="3.8" height="5" rx="1.2" fill="#7A2E3A"/><rect x="-3.4" y="-3" width="2" height="3.4" rx=".6" fill="#3E5C76"/><path d="M1.6 -2.4l2.6-2.6M-1.6 -2.4l-1.8-2.8" stroke="#F6D3B3" stroke-width="1.1" stroke-linecap="round"/><path d="M-.9 1.8l-1.2 3.2M.9 1.8l1.8 2.8" stroke="#2B2B2B" stroke-width="1.3" stroke-linecap="round"/></g><path d="M0 52c10-3 20-1 30 1s20 2 30-1v8H0z" fill="#5B7F3A" opacity=".9"/></svg>';
   function practiceHTML() {
-    function tile(href, ic, t, d) { return '<a class="prt" href="' + href + '"><span class="prt-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + PR_IC[ic] + '</svg></span><b>' + t + '</b><small>' + d + '</small></a>'; }
-    return '<section class="prac"><div class="prac-grid">' + tile('#pitch', 'read', 'Read the pitch', 'Word for word, with Hide lines.') +
-      tile('#pitch-quiz', 'quiz', 'Next-line quiz', 'Pick what comes next. Two minutes.') + tile('#pitch-say', 'say', 'Say it out loud', 'Get a word-for-word score.') + tile('#drill', 'drill', 'Objection roulette', 'A random homeowner line. Answer in 30 seconds.') + '</div></section>';
+    function tile(href, ic, t, d) { return '<a class="prt" href="' + href + '"><span class="prt-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + PR_IC[ic] + '</svg></span><b>' + t + '</b></a>'; }
+    return '<section class="prac"><span class="eyebrow">Drills</span><div class="prac-grid">' + tile('#pitch', 'read', 'Read pitch', 'Word for word, with Hide lines.') +
+      tile('#pitch-quiz', 'quiz', 'Quiz', 'Pick what comes next. Two minutes.') + tile('#pitch-say', 'say', 'Say it', 'Get a word-for-word score.') + tile('#drill', 'drill', 'Roulette', 'A random homeowner line. Answer in 30 seconds.') + '</div></section>';
   }
   // ---- charms: a peek on Home, the full case on its own page ----
   function charmPeekHTML() {
@@ -3941,6 +3958,10 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     e.preventDefault(); qg = null;
     if (location.hash === '#quest') { questView(); questSnap(); } else location.hash = '#quest';
   });
+  function climbPromoHTML() {
+    var L = window.__atlasLessons || [], d = daysToDoors();
+    return '<a class="q-promo climb-promo" href="#climb"><span class="q-promo-art">' + MTN_SVG + '</span><span class="q-promo-txt"><span class="eyebrow">Side quest</span><b>Climb to doors</b><small>' + d + ' days until doors open</small></span><span class="q-promo-go">Climb →</span></a>';
+  }
   function questHomeHTML() {
     var n = questStars(), max = QUEST_HOUSES.length * 3, q = questSave(), cur = QUEST_HOUSES.filter(function (h, i) { return questOpen(i) && !q[h.id]; })[0];
     return '<a class="q-promo" href="#quest"><span class="q-promo-art">' + houseSVG(QUEST_HOUSES[0], 'open') + '</span><span class="q-promo-txt"><span class="eyebrow">World map</span><b>Pitch Quest</b><small>' + (cur ? (n ? 'Next: ' + esc(cur.name) : 'Knock your first door on Maple Street') : 'Maple Street cleared!') + ' · ' + n + '/' + max + ' ★</small></span><span class="q-promo-go">Play →</span></a>';
