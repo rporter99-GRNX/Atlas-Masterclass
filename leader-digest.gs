@@ -45,7 +45,7 @@ function sendDigest(test) {
     });
     if (!test && !vids.length && !red.length && !todays.length) return; // nothing to say, no email
     var html = '<div style="font-family:Arial,sans-serif;color:#2B0D13;max-width:520px">' +
-      '<h2 style="color:#4E141E;margin:0 0 4px">Good morning, ' + leader + '</h2><p style="color:#8A5A66;margin:0 0 16px">Here’s what your team needs today.</p>' +
+      '<h2 style="color:#4E141E;margin:0 0 4px">Good morning, ' + (leader === 'Reinhardt' ? 'Ryan' : leader) + '</h2><p style="color:#8A5A66;margin:0 0 16px">Here’s what your team needs today.</p>' +
       section_('Videos to review', vids.length ? vids.length + ' waiting: ' + uniq_(vids).join(', ') : 'All caught up.') +
       section_('Reps on red', red.length ? red.join('<br>') : 'Nobody. Nice.') +
       section_('Today’s trainings', todays.length ? todays.sort().join('<br>') : 'None today.') +
