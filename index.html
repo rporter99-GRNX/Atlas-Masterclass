@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="atlas-build" content="2026-12-03-2235">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -4155,5 +4156,24 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="sync.js?v=1796400000"></script>
+<script>
+// Auto-update: the home screen app can keep an old copy for a while. When the app opens or comes back,
+// check the live page's build stamp (skipping every cache) and reload once if a newer one is out.
+(function () {
+  var mine = (document.querySelector('meta[name="atlas-build"]') || {}).content || '', busy = false;
+  function check() {
+    if (busy || !window.fetch || document.visibilityState === 'hidden') return; busy = true;
+    fetch(location.pathname + '?b=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      busy = false; var m = /name="atlas-build" content="([^"]+)"/.exec(t || ''), live = m && m[1];
+      if (!live || live === mine) return;
+      try { if (sessionStorage.getItem('atlas-upd') === live) return; sessionStorage.setItem('atlas-upd', live); } catch (e) {}
+      var el = document.activeElement; if (el && /^(INPUT|TEXTAREA)$/.test(el.tagName)) return; // never reload while someone is typing
+      location.replace(location.pathname + '?b=' + encodeURIComponent(live) + location.hash);
+    }).catch(function () { busy = false; });
+  }
+  check(); document.addEventListener('visibilitychange', check); window.addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+  setInterval(check, 5 * 60000);
+})();
+</script>
 </body>
 </html>
