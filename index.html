@@ -603,6 +603,44 @@ button { font: inherit; }
 .board li.pod2 { box-shadow: inset 4px 0 0 #9AA3AD; } .board li.pod2 .rk { color: #8A939D; }
 .board li.pod3 { box-shadow: inset 4px 0 0 #B07A4F; } .board li.pod3 .rk { color: #B07A4F; }
 .board li.me { background: var(--blush); }
+.board li[data-prof] { cursor: pointer; transition: transform .12s ease; }
+.board li[data-prof]:active { transform: scale(.985); }
+.board .who-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.board .who-top b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.av { flex: none; display: inline-grid; place-items: center; border-radius: 50%; overflow: hidden; background: var(--blush-2); color: var(--wine); font-weight: 700; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--rule); }
+.av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.av i { font-style: normal; letter-spacing: .02em; }
+.av-sm { width: 34px; height: 34px; font-size: .8rem; }
+.av-lg { width: 112px; height: 112px; font-size: 2.2rem; box-shadow: 0 0 0 4px #fff, 0 0 0 6px #C9962B, 0 10px 24px rgba(78,20,30,.25); }
+.av.ld-0 { background: #F3E3E6; } .av.ld-1 { background: #E2EFEA; } .av.ld-2 { background: #F6E6D9; }
+.prof-back { position: fixed; inset: 0; z-index: 90; background: rgba(30,8,12,.55); display: grid; align-items: end; justify-items: center; animation: profIn .18s ease-out; }
+@keyframes profIn { from { opacity: 0; } to { opacity: 1; } }
+.prof { position: relative; width: min(560px, 100%); max-height: 88vh; overflow-y: auto; background: var(--bg); border-radius: 22px 22px 0 0; padding: 22px 18px calc(26px + env(safe-area-inset-bottom)); animation: profUp .26s cubic-bezier(.2,.8,.2,1); }
+@keyframes profUp { from { transform: translateY(40px); } to { transform: none; } }
+@media (min-width: 700px) { .prof-back { align-items: center; } .prof { border-radius: 22px; } }
+.prof-x { position: absolute; top: 10px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--blush); color: var(--wine); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.prof-top { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 8px 0 14px; }
+.prof-top .av-lg { margin-bottom: 8px; }
+.prof-top h2 { margin: 0; font-family: var(--f-display); font-size: 1.6rem; color: var(--ink); }
+.prof-top p { margin: 0; color: var(--mauve); font-size: .92rem; }
+.prof-photo { margin-top: 8px; cursor: pointer; }
+.prof-msg { font-size: .82rem; color: var(--mauve); min-height: 1em; }
+.prof-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 16px; }
+.prof-stats div { border: 1px solid var(--rule); border-radius: 12px; padding: 10px 6px; text-align: center; display: grid; gap: 2px; }
+.prof-stats b { font-size: 1.25rem; color: var(--wine); }
+.prof-stats .prof-st { font-size: .95rem; color: #C9962B; letter-spacing: 1px; }
+.prof-stats .prof-st i { font-style: normal; color: var(--rule); }
+.prof-stats span { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--mauve); }
+.prof-sec h3 { margin: 0 0 10px; font-size: 1rem; display: flex; justify-content: space-between; align-items: baseline; }
+.prof-sec h3 small { color: var(--mauve); font-weight: 600; font-size: .82rem; }
+.prof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
+.prof-charm { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.prof-charm svg { width: 72px; height: 72px; display: block; }
+.prof-charm.rare svg { filter: drop-shadow(0 0 4px rgba(230,174,62,.85)); }
+.prof-charm span { font-size: .78rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
+.prof-none { color: var(--mauve); text-align: center; margin: 8px 0; }
+.who-menu .who-prof { background: none; border: 0; padding: 4px 0; color: var(--wine); font-weight: 600; text-align: left; cursor: pointer; font: inherit; font-weight: 600; }
+body.noscroll { overflow: hidden; }
 @media (max-width: 560px) { .board li { grid-template-columns: 30px minmax(0, 1fr) 76px; } .board .bst { grid-column: 2; grid-row: 2; font-size: .85rem; } .board .bpc { grid-column: 3; grid-row: 1 / span 2; } }
 .home-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
 .home-top.solo { grid-template-columns: minmax(0, 1fr); }
@@ -1041,7 +1079,7 @@ button { font: inherit; }
       <a class="bell" id="bell" href="#news" aria-label="Announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><i id="bellDot" hidden></i></a>
       <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
       <span class="pct" id="pct">0% complete</span>
-      <div class="who-chip" id="whoChip" hidden><button type="button" class="who-btn" id="whoBtn" aria-label="Account" aria-expanded="false" aria-controls="whoMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div class="who-menu" id="whoMenu" hidden><span>Signed in as</span><b id="whoName"></b><button type="button" id="signOut">Sign out</button></div></div>
+      <div class="who-chip" id="whoChip" hidden><button type="button" class="who-btn" id="whoBtn" aria-label="Account" aria-expanded="false" aria-controls="whoMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div class="who-menu" id="whoMenu" hidden><span>Signed in as</span><b id="whoName"></b><button type="button" class="who-prof" data-myprof="1">Your profile</button><button type="button" id="signOut">Sign out</button></div></div>
     </div>
   </div>
 </header>
@@ -2662,14 +2700,75 @@ button { font: inherit; }
     var me = myUid(), list = (window.__atlasBoard || []).filter(function (r) { return boardFilter === 'All' || r.leader === boardFilter; })
       .sort(function (a, b) { return boardOrder(a, b) || String(a.name).localeCompare(String(b.name)); });
     if (!list.length) { out.innerHTML = '<p class="hint">No one on the board yet. Reps show up here as soon as they open the site.</p>'; return; }
-    var rank = 0, prev = null, roy = royUids();
+    var rank = 0, prev = null, roy = royUids(); boardRank = {};
     out.innerHTML = '<ol class="board">' + list.map(function (r, i) {
       var key = (r.pct || 0) + '|' + (r.ok || 0) + '|' + (r.stars || 0); if (key !== prev) { rank = i + 1; prev = key; }
-      return '<li class="' + (rank <= 3 ? 'pod pod' + rank : '') + (r.uid === me ? ' me' : '') + '"><span class="rk">' + rank + '</span><span class="who"><b>' + esc(r.name || 'Rep') + (r.uid === me ? ' <small class="you">You</small>' : '') + '</b><small>' + (r.leader ? esc(r.leader) + '’s team' : '') + (r.ok ? ' · ' + r.ok + ' video' + (r.ok === 1 ? '' : 's') + ' approved' : '') + '</small>' + boardCharms((r.charms || []).filter(function (k) { return k !== 'roy'; }).concat(roy.indexOf(r.uid) >= 0 ? ['roy'] : []), { stars: r.stars || 0, streak: r.streak || 0 }) + '</span>' +
+      boardRank[r.uid] = rank;
+      return '<li class="' + (rank <= 3 ? 'pod pod' + rank : '') + (r.uid === me ? ' me' : '') + '" data-prof="' + esc(r.uid) + '" tabindex="0" role="button" aria-label="See ' + esc(r.name || 'Rep') + '’s profile"><span class="rk">' + rank + '</span><span class="who"><span class="who-top">' + avatarHTML(r, 'sm') + '<b>' + esc(r.name || 'Rep') + (r.uid === me ? ' <small class="you">You</small>' : '') + '</b></span><small>' + (r.leader ? esc(r.leader) + '’s team' : '') + (r.ok ? ' · ' + r.ok + ' video' + (r.ok === 1 ? '' : 's') + ' approved' : '') + '</small>' + boardCharms((r.charms || []).filter(function (k) { return k !== 'roy'; }).concat(roy.indexOf(r.uid) >= 0 ? ['roy'] : []), { stars: r.stars || 0, streak: r.streak || 0 }) + '</span>' +
         '<span class="bst">' + '★'.repeat(r.stars || 0) + '<i>' + '★'.repeat(5 - (r.stars || 0)) + '</i></span><span class="bpc"><b>' + (r.pct || 0) + '%</b><span class="pb"><i style="width:' + (r.pct || 0) + '%"></i></span></span></li>';
     }).join('') + '</ol>';
   }
   pane.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-boardf]'); if (b) { boardFilter = b.dataset.boardf; renderBoard(); } });
+  // ---- Profiles (Dec 3): tap anyone on the Leaderboard to see their picture and the charms they've earned. ----
+  // Only what the leaderboard already shows: name, team, %, stars, approved videos, earned charms. Photo = their own upload, else their Google photo, else initials.
+  var boardRank = {};
+  function myPhoto() { return (S.fields || {}).photo || window.__atlasPhotoURL || ''; }
+  function initials(n) { var p = String(n || 'Rep').trim().split(/\s+/); return ((p[0] || '')[0] || '').toUpperCase() + ((p.length > 1 ? p[p.length - 1][0] : '') || '').toUpperCase(); }
+  function avatarHTML(r, size) {
+    var ph = r.uid === myUid() ? myPhoto() || r.photo : r.photo, ok = /^(data:image\/(jpeg|png|webp);base64,|https:\/\/)/.test(ph || '');
+    return '<span class="av av-' + (size || 'sm') + ' ' + leaderClass(r.leader) + '">' + (ok ? '<img src="' + esc(ph) + '" alt="" referrerpolicy="no-referrer" loading="lazy">' : '<i>' + esc(initials(r.name)) + '</i>') + '</span>';
+  }
+  function boardRowFor(uid) {
+    var r = (window.__atlasBoard || []).filter(function (x) { return x.uid === uid; })[0];
+    if (!r && uid === myUid()) { var sm = summarize(S); r = { uid: uid, name: (document.getElementById('whoName') || {}).textContent || window.__atlasName || 'You', leader: S.fields['goal-leader'] || '', pct: Math.round(sm.pct || 0), stars: sm.stars || 0, ok: window.__atlasOkCount ? window.__atlasOkCount() : 0, charms: window.__atlas.charms(), streak: +((window.__atlasMyAwards || {}).st) || 0 }; }
+    return r;
+  }
+  function openProfile(uid) {
+    var r = boardRowFor(uid); if (!r) return;
+    var old = document.getElementById('prof'); if (old) old.remove();
+    var mine = uid === myUid(), v = { stars: r.stars || 0, streak: r.streak || 0 };
+    var ids = (r.charms || []).filter(function (k) { return k !== 'roy'; }).concat(isRoy(uid) ? ['roy'] : []);
+    var got = CHARMS.filter(function (c) { return ids.indexOf(c.id) >= 0; });
+    var stars = ''; for (var i = 1; i <= 5; i++) stars += i <= (r.stars || 0) ? '★' : '<i>★</i>';
+    var grid = got.length ? '<div class="prof-grid">' + got.map(function (c) { var dc = charmDyn(c, v); return '<div class="prof-charm' + (dc.rare ? ' rare' : '') + '">' + charmSVG(c, '', v) + '<span>' + esc(c.name) + '</span></div>'; }).join('') + '</div>'
+      : '<p class="prof-none">' + (mine ? 'No charms yet. Your first one comes with your first star.' : 'No charms yet.') + '</p>';
+    var d = document.createElement('div'); d.id = 'prof'; d.className = 'prof-back';
+    d.innerHTML = '<div class="prof" role="dialog" aria-modal="true" aria-label="' + esc(r.name || 'Rep') + '’s profile"><button type="button" class="prof-x" data-profx="1" aria-label="Close">×</button>' +
+      '<div class="prof-top">' + avatarHTML(r, 'lg') + '<h2>' + esc(r.name || 'Rep') + '</h2><p>' + (r.leader ? esc(r.leader) + '’s team' : 'No team picked yet') + (boardRank[uid] ? ' · #' + boardRank[uid] + ' on the board' : '') + '</p>' +
+      (mine ? '<label class="pick sm prof-photo">' + (myPhoto() ? 'Change photo' : 'Add a photo') + '<input type="file" accept="image/*" id="profFile" hidden></label><span class="prof-msg" id="profMsg"></span>' : '') + '</div>' +
+      '<div class="prof-stats"><div><b>' + (r.pct || 0) + '%</b><span>Course</span></div><div><b class="prof-st">' + stars + '</b><span>Stars</span></div><div><b>' + (r.ok || 0) + '</b><span>Videos approved</span></div></div>' +
+      '<div class="prof-sec"><h3>Charms <small>' + got.length + ' of ' + CHARMS.length + '</small></h3>' + grid + '</div></div>';
+    document.body.appendChild(d); document.body.classList.add('noscroll');
+    var fi = document.getElementById('profFile'); if (fi) fi.addEventListener('change', function () { if (fi.files && fi.files[0]) setPhoto(fi.files[0], uid); });
+  }
+  function closeProfile() { var d = document.getElementById('prof'); if (d) { d.remove(); document.body.classList.remove('noscroll'); } }
+  // Shrink to a 160px square JPEG (about 10 KB) so it fits in the free database, no file storage needed.
+  function setPhoto(file, uid) {
+    var m = document.getElementById('profMsg'); if (m) m.textContent = 'Saving…';
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var c = document.createElement('canvas'), n = 160, side = Math.min(img.naturalWidth, img.naturalHeight); c.width = c.height = n;
+      c.getContext('2d').drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, n, n);
+      URL.revokeObjectURL(url);
+      S.fields.photo = c.toDataURL('image/jpeg', .72); save();
+      if (window.__atlasBoardSoon) window.__atlasBoardSoon();
+      renderBoard(); openProfile(uid);
+      var m2 = document.getElementById('profMsg'); if (m2) m2.textContent = '✓ Saved';
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); var m3 = document.getElementById('profMsg'); if (m3) m3.textContent = 'That picture didn’t open. Try a different one.'; };
+    img.src = url;
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var p = e.target.closest('[data-prof]'); if (p) { openProfile(p.dataset.prof); return; }
+    if (e.target.closest('[data-profx]') || e.target.id === 'prof') closeProfile();
+    if (e.target.closest('[data-myprof]')) { var wm = document.getElementById('whoMenu'); if (wm) wm.hidden = true; openProfile(myUid()); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeProfile();
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.prof) { e.preventDefault(); openProfile(e.target.dataset.prof); }
+  });
+
 
   // ---- Needs you today (leaders, on Home) ----
   var todayMine = true;
@@ -3114,7 +3213,7 @@ button { font: inherit; }
   var lastRoute = '';
   function route() {
     var h = (location.hash || '#home').slice(1);
-    if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } lastRoute = h; }
+    if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } lastRoute = h; }
     var l = L.filter(function (x) { return x.id === h; })[0];
     if (h === 'news') newsView();
     else if (h === 'swag') swagView();
@@ -3152,10 +3251,10 @@ button { font: inherit; }
 })();
 </script>
 
-<script src="firebase-config.js?v=1796340000"></script>
+<script src="firebase-config.js?v=1796350000"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796340000"></script>
+<script src="sync.js?v=1796350000"></script>
 </body>
 </html>
