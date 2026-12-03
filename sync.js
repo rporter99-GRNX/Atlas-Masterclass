@@ -171,10 +171,18 @@
   };
   // Announcements: everyone signed in reads them; leaders post, pin and delete (the rules enforce it).
   window.__atlasNewsPost = function (a) {
-    return db.collection('announcements').add({ title: a.title || '', body: a.body || '', img: a.img || '', pinned: !!a.pinned, by: (me && (me.displayName || me.email)) || '', byUid: me ? me.uid : '', at: Date.now() });
+    var doc = { title: a.title || '', body: a.body || '', img: a.img || '', pinned: !!a.pinned, by: (me && (me.displayName || me.email)) || '', byUid: me ? me.uid : '', at: Date.now() };
+    if (a.kind) doc.kind = a.kind; if (a.key) doc.key = a.key; // automatic shout-outs
+    return db.collection('announcements').add(doc);
   };
   window.__atlasNewsUpdate = function (id, patch) { return db.collection('announcements').doc(id).update(patch); };
   window.__atlasNewsDelete = function (id) { return db.collection('announcements').doc(id).delete(); };
+  // "Watch how they did it": a leader pins one approved video as the example for a step. Kept in /announcements
+  // (everyone reads it, leaders write it, so no new rules are needed) with kind 'example'; the news list skips these.
+  window.__atlasExampleSet = function (task, x) {
+    var ref = db.collection('announcements').doc('ex-' + String(task).replace(/[^A-Za-z0-9_-]/g, ''));
+    return x ? ref.set({ kind: 'example', task: task, uid: x.uid || '', name: x.name || '', url: x.url || '', title: '', body: '', by: (me && (me.displayName || me.email)) || '', at: Date.now() }) : ref.delete();
+  };
   // Swag (leaders add, everyone sees)
   window.__atlasSwagAdd = function (it) { return db.collection('swag').add({ name: it.name, how: it.how || '', img: it.img || '', cat: it.cat || 'other', at: Date.now(), by: (me && me.email) || '' }); };
   window.__atlasSwagDelete = function (id) { return db.collection('swag').doc(id).delete(); };
@@ -207,7 +215,7 @@
   function writeBoard() {
     if (!me || window.__atlasIsCoach) return;
     var st = A.get(), sum = A.summary();
-    db.collection('board').doc(me.uid).set({ name: me.displayName || pendingName || me.email || 'Rep', leader: (st.fields || {})['goal-leader'] || '', pct: Math.max(0, Math.min(100, Math.round(sum.pct || 0))), stars: Math.max(0, Math.min(5, sum.stars || 0)), charms: (A.charms ? A.charms() : []).slice(0, 40), streak: +((window.__atlasMyAwards || {}).st) || 0, updatedAt: Date.now() }).catch(function () {});
+    db.collection('board').doc(me.uid).set({ name: me.displayName || pendingName || me.email || 'Rep', leader: (st.fields || {})['goal-leader'] || '', pct: Math.max(0, Math.min(100, Math.round(sum.pct || 0))), stars: Math.max(0, Math.min(5, sum.stars || 0)), charms: (A.charms ? A.charms() : []).slice(0, 40), ok: window.__atlasOkCount ? Math.max(0, Math.min(99, window.__atlasOkCount())) : 0, streak: +((window.__atlasMyAwards || {}).st) || 0, updatedAt: Date.now() }).catch(function () {});
   }
   var boardT; function boardSoon() { clearTimeout(boardT); boardT = setTimeout(writeBoard, 1200); }
   // Video reviews: any leader (owner or manager) checks a video off and leaves feedback; the rep reads their own.
@@ -263,6 +271,10 @@
       window.__atlasNews = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
       if (window.__atlasNewsChanged) window.__atlasNewsChanged();
     }, function () { window.__atlasNews = []; if (window.__atlasNewsChanged) window.__atlasNewsChanged(); });
+    unsubTabs.push(db.collection('announcements').where('kind', '==', 'example').onSnapshot(function (snap) {
+      var m = {}; snap.forEach(function (d) { var x = d.data(); if (x.task) m[x.task] = x; });
+      window.__atlasExamples = m; if (window.__atlasExamplesChanged) window.__atlasExamplesChanged();
+    }, function () {}));
     ref = db.collection('progress').doc(u.uid);
     note('Loading your progress…');
     ref.get().then(function (d) {
