@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-03-2250">
+<meta name="atlas-build" content="2026-12-03-2300">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1297,6 +1297,9 @@ body.has-play .view { padding-bottom: 110px; }
 .me-links { display: grid; gap: 8px; }
 .brp { border: 1px solid var(--rule); background: var(--bg); border-radius: 14px; padding: 14px 16px; margin: 0 0 16px; }
 .brp p { margin: 4px 0 10px; color: var(--muted, #6b5a5e); font-size: .9rem; }
+.back-btn { display: inline-flex; width: auto; justify-self: start; align-self: flex-start; align-items: center; gap: 4px; margin: 0 0 6px -6px; padding: 6px 12px 6px 6px; border: 0; border-radius: 999px; background: rgba(78,20,30,.07); color: var(--wine); font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; }
+.back-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.back-btn:active { background: rgba(78,20,30,.14); }
 .rp-acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .rp-acts .btn { flex: 1 1 0; justify-content: center; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
 .rp-acts .rp-book { flex-grow: 1.6; }
@@ -2719,7 +2722,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   }
   function newsView() {
     var lead = !!window.__atlasIsCoach;
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Team</span><h1>Announcements</h1><p>News and updates from your leaders.</p></div>' +
+    pane.innerHTML = '<div class="view"><div class="lhead"><h1>Announcements</h1><p>News and updates from your leaders.</p></div>' +
       (lead ? '<form class="ann-new" id="annForm"><label class="pick sm ann-file">＋ Add picture<input type="file" accept="image/*" id="annFile" hidden></label><div id="annPrev" class="ann-prev"></div><input type="text" id="annTitle" maxlength="120" placeholder="Title" aria-label="Title">' +
         '<textarea id="annBody" rows="4" maxlength="4000" placeholder="Write your announcement (optional with a picture)…" aria-label="Announcement"></textarea>' +
         '<div class="ann-row"><label class="ann-chk"><input type="checkbox" id="annPin"> Pin to top</label><button type="submit" class="pick on">Post</button></div><p class="coach-bad" id="annMsg" hidden></p></form>' : '') +
@@ -4134,9 +4137,23 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     else if (l) pane.innerHTML = lessonView(l);
     else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { if (lastRows.length) renderToday(lastRows); if (window.__atlasCoach) window.__atlasCoach(); } }
     renderChrome(h); renderTabs(h); document.body.classList.toggle('on-home', h === 'home' && !window.__atlasIsCoach); fitStage();
-    slideTo(h);
+    slideTo(h); addBack(h);
     setTimeout(function () { mapSnap(false); questSnap(); }, 0);
   }
+  // ---- small Back button on every page that isn't a main tab ----
+  var navInApp = false; window.addEventListener('hashchange', function () { navInApp = true; });
+  function addBack(h) {
+    if (h === 'home' || tabList().indexOf(h) >= 0) return;
+    var v = pane.querySelector('.view') || pane.firstElementChild; if (!v || v.querySelector('.back-btn')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'back-btn'; b.setAttribute('data-back', '1'); b.setAttribute('aria-label', 'Back');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back';
+    v.insertBefore(b, v.firstChild);
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('[data-back]')) return;
+    var h = (location.hash || '#home').slice(1);
+    if (navInApp && history.length > 1) history.back(); else location.hash = '#' + (tabOf(h) || 'home');
+  });
   // Display names (Dec 3): reps know Reinhardt as Ryan. Stored ids (goal-leader, who=, slots, CALENDLY keys) stay 'Reinhardt' so nothing breaks; only the words on screen change.
   var SHOW_AS = [[/\bReinhardt\b/g, 'Ryan']];
   function showAs(node) {
