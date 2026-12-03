@@ -2795,7 +2795,12 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     golf: '<path d="M8 21V3l9 4-9 4"/><path d="M4 21h12"/>',
     snack: '<path d="M7 3h10l-1 18H8z"/><path d="M7 7h10M9.5 11h.01M14 13h.01M11 16h.01"/>',
     drink: '<path d="M6 4h12l-1.5 17h-9z"/><path d="M6.5 9h11M12 4l2-2"/>',
-    ball: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.5 5.5c3 3 3 10 0 13M18.5 5.5c-3 3-3 10 0 13"/>'
+    ball: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.5 5.5c3 3 3 10 0 13M18.5 5.5c-3 3-3 10 0 13"/>',
+    handheld: '<rect x="6.5" y="6" width="11" height="12" rx="1"/><path d="M6.5 6H5a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h1.5M17.5 6H19a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-1.5"/><circle cx="4.3" cy="9.5" r=".8"/><circle cx="19.7" cy="14.5" r=".8"/>',
+    pad: '<path d="M7 7h10a5 5 0 0 1 4.6 7l-1.2 3a2.4 2.4 0 0 1-4 .6L14.5 16h-5l-1.9 1.6a2.4 2.4 0 0 1-4-.6l-1.2-3A5 5 0 0 1 7 7z"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="16" cy="11" r=".7"/><circle cx="17.8" cy="12.8" r=".7"/>',
+    vr: '<path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-2.5h-2L9 17H5a2 2 0 0 1-2-2z"/><path d="M7 7V5h10v2"/>',
+    couch: '<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 17v2M19 17v2"/>',
+    tv: '<rect x="2.5" y="5" width="19" height="12.5" rx="1.5"/><path d="M8 21h8M12 17.5V21M9 2l3 3 3-3"/>'
   };
   var PERKS = [
     ['ski', 'Sundance ski passes', 'Sundance Mountain Resort. Reserve a pass and hit the slopes.'],
@@ -2809,7 +2814,12 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     ['golf', 'Golf simulator', ''],
     ['snack', 'Snacks', ''],
     ['drink', 'Drink fountain', ''],
-    ['ball', 'Indoor and outdoor basketball', '']
+    ['ball', 'Indoor and outdoor basketball', ''],
+    ['handheld', 'Nintendo Switch', ''],
+    ['pad', 'Xbox', ''],
+    ['vr', 'Oculus headset', ''],
+    ['couch', 'Couch', ''],
+    ['tv', 'TV', '']
   ];
   function perksHTML() {
     return '<section class="inc-sec" id="inc-perks"><div class="rw-head"><span class="eyebrow">Just for signing on</span><h2>Greenix perks</h2><p>Yours the day you sign on with Greenix.</p><p class="perk-book">To book or reserve, text <a href="sms:+13854527535">385-452-7535</a>.</p></div><div class="perk-grid">' +
