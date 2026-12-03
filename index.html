@@ -1332,7 +1332,7 @@ body.on-home { overflow-x: hidden; }
 .home-hero .hero-status p > *:first-child { display: block; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .stage-mid { flex: 1; min-height: 0; display: grid; grid-template-columns: 68px minmax(0, 1fr) 68px; gap: 6px; align-items: stretch; position: relative; }
 .stage-mid .sq-col { gap: clamp(2px, 1vh, 10px); align-content: start; }
-.stage-mid .sq-left { align-content: space-between; overflow-y: auto; scrollbar-width: none; min-height: 0; }
+.stage-mid .sq-left { align-content: start; overflow-y: auto; scrollbar-width: none; min-height: 0; }
 .stage-mid .sq-left::-webkit-scrollbar { display: none; }
 .stage-av { align-self: center; display: grid; justify-items: center; gap: 4px; text-decoration: none; color: #fff; }
 .stage-av .avsvg { width: min(150px, 100%); height: auto; filter: drop-shadow(0 10px 12px rgba(0,0,0,.35)); }
@@ -2004,12 +2004,8 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     var w = weekStartMs(), rp = rpList().filter(function (x) { return x.at >= w; }).length;
     function bb(kind, art, lab, name, href) { return (href ? '<a class="sq" href="' + href + '"' : '<button type="button" class="sq" data-bub="' + kind + '"') + ' aria-label="' + esc(name) + '"><span class="sq-art">' + art + '</span><span class="sq-lab">' + lab + '</span>' + (href ? '</a>' : '</button>'); }
     return '<div class="sq-col sq-left" aria-label="This week and mini games">' +
-      bb('train', sqIc(PR_IC.cal), nx ? esc(dayShort(nx.date).split(' ')[0] + ' ' + nx.time.replace(':00', '').replace(' ', '')) : 'Pick time', 'Weekly training') +
       bb('doors', sqIc(PR_IC.door), daysToDoors() + ' days', 'Doors open') +
-      bb('rp', sqIc(PR_IC.rp), rp + ' this wk', 'Roleplays') +
-      bb('', sqIc(PR_IC.quiz), 'Quiz', 'Next-line quiz', '#pitch-quiz') +
-      bb('', sqIc(PR_IC.say), 'Say it', 'Say it out loud', '#pitch-say') +
-      bb('', sqIc(PR_IC.drill), 'Roulette', 'Objection roulette', '#drill') + '</div>';
+      bb('rp', sqIc(PR_IC.rp), rp + ' this wk', 'Roleplays') + '</div>';
   }
   // tap a left bubble: it opens up as a card
   function openBub(kind) {
