@@ -116,12 +116,12 @@
 
   window.__atlasCoach = function () {
     if (unsubCoach) unsubCoach();
-    var rowsNow = [];
+    var rowsNow = coachRows = [];
     function rc() { var R = window.__atlasRemoved || {}; window.__atlasRenderCoach(rowsNow.filter(function (r) { return !R[r.uid]; })); }
     window.__atlasRemovedChanged = rc;
     unsubCoach = db.collection('progress').onSnapshot(function (snap) {
-      rowsNow = snap.docs.map(function (d) { return Object.assign({ uid: d.id }, d.data()); });
-      rc();
+      rowsNow = coachRows = snap.docs.map(function (d) { return Object.assign({ uid: d.id }, d.data()); });
+      rc(); syncCoaches();
     }, function () { var o = document.getElementById('coachOut'); if (o) o.innerHTML = '<p class="coach-bad">You don’t have access to the team view.</p>'; });
     // who has coach access (managers) and whether I'm an owner who can change it
     if (unsubMgr) unsubMgr();
@@ -155,12 +155,16 @@
   // Coach access: owners (the 3 emails in the rules) can turn it on or off for anyone.
   // Public list of who has coach access (names only, no emails) so reps can pick a roleplay partner.
   // Only owners can write it (rules), so an owner's browser keeps it in step with /managers.
+  var coachRows = [];
   function syncCoaches() {
     var m = window.__atlasManagers, c = window.__atlasCoaches;
     if (!window.__atlasIsOwner || !m || !c) return;
     Object.keys(m).forEach(function (id) {
+      // each coach's own mobile number (from their account) goes on the public list so reps can text them to book a roleplay
+      var row = coachRows.filter(function (r) { return r.uid === id; })[0], ph = String(((row || {}).fields || {}).phone || '').replace(/[^\d+]/g, '').slice(0, 16);
       var nm = m[id].name || '', cur = c.filter(function (x) { return x.uid === id; })[0];
-      if (!cur || cur.name !== nm || !!cur.owner !== !!m[id].owner) db.collection('coaches').doc(id).set({ name: nm, owner: !!m[id].owner }).catch(function () {});
+      if (!row && cur) ph = cur.phone || '';
+      if (!cur || cur.name !== nm || !!cur.owner !== !!m[id].owner || (cur.phone || '') !== ph) db.collection('coaches').doc(id).set({ name: nm, owner: !!m[id].owner, phone: ph }).catch(function () {});
     });
     c.forEach(function (x) { if (!m[x.uid]) db.collection('coaches').doc(x.uid).delete().catch(function () {}); });
   }

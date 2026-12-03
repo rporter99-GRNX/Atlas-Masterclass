@@ -1294,6 +1294,16 @@ body.has-play .view { padding-bottom: 110px; }
 .me-side { display: grid; gap: 8px; justify-items: start; }
 .me-side > small { color: var(--mauve); margin-top: -4px; }
 .me-links { display: grid; gap: 8px; }
+.brp { border: 1px solid var(--rule); background: var(--bg); border-radius: 14px; padding: 14px 16px; margin: 0 0 16px; }
+.brp p { margin: 4px 0 10px; color: var(--muted, #6b5a5e); font-size: .9rem; }
+.brp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.brp-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--rule); }
+.brp-list li:first-child { border-top: 0; }
+.brp-list b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brp-av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--wine); color: #fff; font-weight: 700; font-size: .85rem; flex: none; }
+.brp-none { font-size: .82rem; color: var(--muted, #6b5a5e); padding: 7px 12px; border: 1px dashed var(--rule); border-radius: 999px; white-space: nowrap; }
+.cph .field { margin: 0; }
+.cph input { width: 100%; max-width: 280px; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--rule); background: #fff; color: var(--ink); padding: 11px 12px; font: inherit; font-size: 16px; }
 .me-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); text-decoration: none; }
 .me-link span { display: grid; }
 .me-link small { color: var(--mauve); }
@@ -2093,7 +2103,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   });
   // ---- Practice tab ----
   function practiceView() {
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Practice</span><h1>Sharpen the pitch</h1></div>' + questHomeHTML() + pcHomeHTML() + practiceHTML() + rpHTML() + '</div>';
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Practice</span><h1>Sharpen the pitch</h1></div>' + bookRpHTML() + questHomeHTML() + pcHomeHTML() + practiceHTML() + rpHTML() + '</div>';
   }
   // ---- Me tab: your character, coins, charms, prizes ----
   function meView() {
@@ -2101,7 +2111,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Me</span><h1>' + esc(nm || 'Your profile') + '</h1></div>' +
       '<section class="me-hero"><a class="me-av" href="#gear">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g }, 128) + '</a><div class="me-side">' + coinPill(coinsLeft()) + '<small>coins to spend on gear</small><a class="btn" href="#gear">Gear up →</a><button type="button" class="linkbtn" data-myprof="1">Your profile and photo</button></div></section>' +
       (S.fields.phone ? '' : '<a class="wt-note" href="#onboarding">Add your mobile number so your manager can text you →</a>') +
-      '<nav class="me-links"><a class="me-link" href="#swag" data-inccol="1"><span><b>Your collection</b><small>Every charm you’ve earned</small></span><i>→</i></a><a class="me-link" href="#swag"><span><b>Incentives</b><small>Trips, prizes and Greenix perks</small></span><i>→</i></a><a class="me-link" href="#news"><span><b>Announcements</b><small>Everything from your leaders</small></span><i>→</i></a></nav>' +
+      '<nav class="me-links"><a class="me-link" href="#book"><span><b>Your weekly training</b><small>Your time with your manager each week</small></span><i>→</i></a><a class="me-link" href="#swag" data-inccol="1"><span><b>Your collection</b><small>Every charm you’ve earned</small></span><i>→</i></a><a class="me-link" href="#swag"><span><b>Incentives</b><small>Trips, prizes and Greenix perks</small></span><i>→</i></a><a class="me-link" href="#news"><span><b>Announcements</b><small>Everything from your leaders</small></span><i>→</i></a></nav>' +
       '<button type="button" class="btn ghost me-out" data-signout="1">Sign out</button></div>';
   }
   var practice = false, pmode = 'read';  var practice = false, pmode = 'read';
@@ -2724,10 +2734,10 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     coach: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="17" cy="9.5" r="2.6"/><path d="M15.5 14.2a5 5 0 0 1 6 5.3"/>'
   };
   var TAB_NAME = { swag: 'Incentives', book: 'Calendar', home: 'Home', board: 'Leaderboard', videos: 'Videos', practice: 'Practice', me: 'Me', coach: 'Team' };
-  // Dec 3 cleanup: reps get Practice · Calendar · Home · Leaderboard · Me; leaders get Team · Calendar · Home · Videos · Leaderboard
-  function tabList() { return window.__atlasIsCoach ? ['coach', 'book', 'home', 'videos', 'board'] : ['practice', 'book', 'home', 'board', 'me']; }
+  // Dec 3: no Calendar tab. Reps get Practice · Home · Leaderboard · Me; leaders get Team · Home · Videos · Leaderboard. #book stays reachable from Me and leader Home.
+  function tabList() { return window.__atlasIsCoach ? ['coach', 'home', 'videos', 'board'] : ['practice', 'home', 'board', 'me']; }
   function tabOf(h) {
-    if (h === 'book' || h === 'meetings') return 'book';
+    if (h === 'book' || h === 'meetings') return window.__atlasIsCoach ? 'home' : 'me';
     if (h === 'board') return 'board';
     if (window.__atlasIsCoach) return h === 'coach' || h === 'videos' ? h : h === 'swag' || h === 'news' ? '' : 'home';
     if (h === 'practice' || h === 'quest' || h === 'drill' || h.indexOf('pitch') === 0) return 'practice';
@@ -3333,6 +3343,32 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     }).forEach(function (x) { var f = x.name.split(' ')[0]; out.push(c.filter(function (y) { return y.name && y.name.split(' ')[0] === f; }).length > 1 ? x.name : f); });
     return out.filter(function (n, i) { return out.indexOf(n) === i; });
   }
+  // ---- Book a roleplay: every coach, one tap opens Messages with the ask filled in ----
+  var RP_ASK = 'When’s the next time you have to role-play with me?';
+  function coachList() {
+    var c = window.__atlasCoaches, me = window.__atlasUid;
+    if (!c || !c.length) return LEADERS.map(function (n) { return { name: n, phone: '' }; });
+    return c.filter(function (x) { return x.uid !== me && x.name; }).sort(function (a, b) {
+      var ia = LEADERS.indexOf(a.name.split(' ')[0]), ib = LEADERS.indexOf(b.name.split(' ')[0]);
+      return ((ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib)) || a.name.localeCompare(b.name);
+    });
+  }
+  function bookRpHTML() {
+    var L = coachList();
+    return '<section class="brp"><div class="brp-head"><span class="eyebrow">Book a roleplay</span><p>Tap a coach and Messages opens with the ask ready to send.</p></div><ul class="brp-list">' +
+      L.map(function (x) {
+        var ph = String(x.phone || '').replace(/[^\d+]/g, '');
+        return '<li><span class="brp-av">' + esc(initials(x.name)) + '</span><b>' + esc(x.name) + '</b>' +
+          (ph ? '<a class="txt-btn" href="' + esc(smsHref(ph, RP_ASK)) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Book a roleplay</a>'
+            : '<span class="brp-none">No number yet</span>') + '</li>';
+      }).join('') + '</ul></section>';
+  }
+  // coaches add their own mobile number on leader Home so reps can text them
+  function coachPhoneHTML() {
+    var ph = S.fields.phone || '';
+    return '<section class="brp cph"><span class="eyebrow">Your mobile number</span><p>' + (ph ? 'Reps tap “Book a roleplay” and text you here.' : 'Add it so reps can text you to book a roleplay.') + '</p>' +
+      '<div class="field"><input type="tel" inputmode="tel" autocomplete="tel" data-field="phone" maxlength="20" placeholder="(555) 555-5555" value="' + esc(ph) + '" aria-label="Your mobile number"></div></section>';
+  }
   function rpHTML() {
     var list = rpList(), w = weekStartMs(), wk = list.filter(function (x) { return x.at >= w; }).length;
     var h = '<section class="rp" id="rpBox"><div class="rp-head"><div><span class="eyebrow">Roleplays</span><p><b>' + wk + '</b> this week · ' + list.length + ' total</p></div>' +
@@ -3514,7 +3550,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   }
   function leaderHomeView() {
     var slides = newsSorted();
-    return '<div class="view lhome"><div id="todayOut"><p class="hint">Loading your team…</p></div>' + newsBarHTML() + '</div>';
+    return '<div class="view lhome">' + coachPhoneHTML() + '<div id="todayOut"><p class="hint">Loading your team…</p></div>' + newsBarHTML() + '</div>';
   }
 
   // ---- fast video review: one video at a time, approve or send back, then the next ----
@@ -4048,10 +4084,10 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 })();
 </script>
 
-<script src="firebase-config.js?v=1796380000"></script>
+<script src="firebase-config.js?v=1796390000"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796380000"></script>
+<script src="sync.js?v=1796390000"></script>
 </body>
 </html>
