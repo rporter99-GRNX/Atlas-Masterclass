@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-04-0730">
+<meta name="atlas-build" content="2026-12-04-0735">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -2965,35 +2965,35 @@ dailyBubbleHTML() +
   }
   // Atlas merch (Reinhardt, Dec 3). Studio photos + 3D spin built from his front/back photos.
   var MERCH = [
-    { id: 'jersey', name: 'Atlas jersey', note: 'White #1 soccer jersey, green trim', ar: 553 / 700, glow: 'rgba(217,182,106,.45)' },
-    { id: 'tee-atlas', name: 'Atlas GRNX tee', note: 'White tee, Atlas graphic on the back', ar: 549 / 700, glow: 'rgba(217,182,106,.45)' },
-    { id: 'tee-gowhere', name: "Go Where Others Won't tee", note: 'Black tee, topo A on the front', ar: 592 / 700, glow: 'rgba(251,246,236,.6)' },
-    { id: 'tee-cream-arch', name: 'ATLAS cream tee', note: 'Cream tee, ATLAS arch print', ar: 592 / 700, glow: 'rgba(217,182,106,.45)' },
+    { id: 'jersey', name: 'Atlas jersey', note: 'White #1 soccer jersey, green trim', ar: 557 / 700, glow: 'rgba(240,244,248,.6)' },
+    { id: 'tee-atlas', name: 'Atlas GRNX tee', note: 'White tee, Atlas graphic on the back', ar: 474 / 700, glow: 'rgba(240,244,248,.6)' },
+    { id: 'tee-gowhere', name: "Go Where Others Won't tee", note: 'Black tee, topo A on the front', ar: 592 / 700, glow: 'rgba(240,244,248,.6)' },
+    { id: 'tee-cream-arch', name: 'ATLAS cream tee', note: 'Cream tee, ATLAS arch print', ar: 592 / 700, glow: 'rgba(240,244,248,.6)' },
     { id: 'quarter-zip', name: 'A-001 quarter-zip', note: 'Charcoal training quarter-zip', ar: 564 / 700, glow: 'rgba(240,244,248,.6)' },
-    { id: 'tee-statue-drop', name: 'Atlas statue tee', note: 'Black drop-shoulder tee, A. on the front', ar: 579 / 700, glow: 'rgba(253,236,240,.6)' },
-    { id: 'hoodie-grnx', name: 'GRNX hoodie', note: 'Snow-wash hoodie, red Atlas on the back', ar: 611 / 700, glow: 'rgba(251,246,236,.6)' },
+    { id: 'tee-statue-drop', name: 'Atlas statue tee', note: 'Black drop-shoulder tee, A. on the front', ar: 579 / 700, glow: 'rgba(240,244,248,.6)' },
+    { id: 'hoodie-grnx', name: 'GRNX hoodie', note: 'Snow-wash hoodie, red Atlas on the back', ar: 611 / 700, glow: 'rgba(240,244,248,.6)' },
     { id: 'tee-wolf', name: 'Wolf tee', note: 'Snow-washed black tee', ar: 563 / 700, glow: 'rgba(240,244,248,.6)' },
-    { id: 'tee-statue-boxy', name: 'Boxy statue tee', note: 'Black boxy tee, Atlas statue on the back', ar: 414 / 700, glow: 'rgba(253,236,240,.6)' },
-    { id: 'tee-mountain', name: 'ATLAS mountain tee', note: 'Cream tee, A and mountain logo', ar: 602 / 700, glow: 'rgba(217,182,106,.45)' },
-    { id: 'polo', name: 'Laurel polo', note: 'Green polo, gold laurel on the sleeve', ar: 623 / 700, glow: 'rgba(251,246,236,.6)' },
-    { id: 'rugby', name: 'Striped rugby', note: 'Black and white stripes, A on the chest', ar: 534 / 700, glow: 'rgba(217,182,106,.45)' },
-    { id: 'shorts', name: 'ATLAS mesh shorts', note: 'Black mesh shorts', ar: 569 / 700, glow: 'rgba(253,236,240,.6)' },
+    { id: 'tee-statue-boxy', name: 'Boxy statue tee', note: 'Black boxy tee, Atlas statue on the back', ar: 414 / 700, glow: 'rgba(240,244,248,.6)' },
+    { id: 'tee-mountain', name: 'ATLAS mountain tee', note: 'Cream tee, A and mountain logo', ar: 602 / 700, glow: 'rgba(240,244,248,.6)' },
+    { id: 'polo', name: 'Laurel polo', note: 'Green polo, gold laurel on the sleeve', ar: 623 / 700, glow: 'rgba(240,244,248,.6)' },
+    { id: 'rugby', name: 'Striped rugby', note: 'Black and white stripes, A on the chest', ar: 534 / 700, glow: 'rgba(240,244,248,.6)' },
+    { id: 'shorts', name: 'ATLAS mesh shorts', note: 'Black mesh shorts', ar: 569 / 700, glow: 'rgba(240,244,248,.6)' },
     { id: 'hoodie-green', name: 'Atlas Worldwide hoodie', note: 'Green hoodie, ATLAS Worldwide on the back', ar: 611 / 700, glow: 'rgba(240,244,248,.6)' }
   ];
   function merchHTML() {
     return '<div class="merch-grid">' + MERCH.map(function (m) {
-      return '<button type="button" class="merch" data-merch="' + m.id + '"><img src="img/merch-' + m.id + '.jpg?v=2" alt="' + esc(m.name) + '" loading="lazy"><div class="swag-b"><h3>' + esc(m.name) + '</h3><p>' + esc(m.note) + '</p><small>Tap to spin in 3D</small></div></button>';
+      return '<button type="button" class="merch" data-merch="' + m.id + '"><img src="img/merch-' + m.id + '.jpg?v=3" alt="' + esc(m.name) + '" loading="lazy"><div class="swag-b"><h3>' + esc(m.name) + '</h3><p>' + esc(m.note) + '</p><small>Tap to spin in 3D</small></div></button>';
     }).join('') + '</div>';
   }
   function openMerch(id) {
     var m = MERCH.filter(function (q) { return q.id === id; })[0]; if (!m) return;
     var old = document.getElementById('c3'); if (old) old.remove();
     var TH = 12, N = 14, layers = '', u = 'img/merch-' + id;
-    for (var i = 1; i < N; i++) layers += '<div class="c3-edge" style="background-image:url(' + u + '-e.png?v=2);filter:brightness(.8);transform:translateZ(' + (-TH / 2 + TH * i / N).toFixed(2) + 'px)"></div>';
+    for (var i = 1; i < N; i++) layers += '<div class="c3-edge" style="background-image:url(' + u + '-e.png?v=3);filter:brightness(.8);transform:translateZ(' + (-TH / 2 + TH * i / N).toFixed(2) + 'px)"></div>';
     var d = document.createElement('div'); d.className = 'c3-back'; d.id = 'c3';
     d.innerHTML = '<button type="button" class="c3-x" aria-label="Close" data-c3x="1">×</button><div class="c3-stage m3-stage" id="c3stage"><div class="m3-glow" style="background:radial-gradient(closest-side,' + m.glow + ',transparent)"></div><div class="c3" id="c3obj" style="height:' + (m.ar * 100).toFixed(2) + '%">' +
-      '<div style="background-image:url(' + u + '-b.webp?v=2);transform:rotateY(180deg) translateZ(' + TH / 2 + 'px)"></div>' + layers +
-      '<div style="background-image:url(' + u + '-f.webp?v=2);transform:translateZ(' + TH / 2 + 'px)"></div></div></div>' +
+      '<div style="background-image:url(' + u + '-b.webp?v=3);transform:rotateY(180deg) translateZ(' + TH / 2 + 'px)"></div>' + layers +
+      '<div style="background-image:url(' + u + '-f.webp?v=3);transform:translateZ(' + TH / 2 + 'px)"></div></div></div>' +
       '<p class="c3-hint">Drag to spin</p><div class="c3-info"><b>' + esc(m.name) + '</b><p>' + esc(m.note) + '</p></div>';
     document.body.appendChild(d);
     var obj = document.getElementById('c3obj'), stage = document.getElementById('c3stage');
