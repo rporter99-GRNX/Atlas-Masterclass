@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-04-0715">
+<meta name="atlas-build" content="2026-12-04-0725">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -2965,8 +2965,8 @@ dailyBubbleHTML() +
   }
   // Atlas merch (Reinhardt, Dec 3). Studio photos + 3D spin built from his front/back photos.
   var MERCH = [
-    { id: 'jersey', name: 'Atlas jersey', note: 'White #1 soccer jersey, green trim', ar: 585 / 700, glow: 'rgba(217,182,106,.45)' },
-    { id: 'tee-atlas', name: 'Atlas GRNX tee', note: 'White tee, Atlas graphic on the back', ar: 455 / 700, glow: 'rgba(217,182,106,.45)' },
+    { id: 'jersey', name: 'Atlas jersey', note: 'White #1 soccer jersey, green trim', ar: 553 / 700, glow: 'rgba(217,182,106,.45)' },
+    { id: 'tee-atlas', name: 'Atlas GRNX tee', note: 'White tee, Atlas graphic on the back', ar: 549 / 700, glow: 'rgba(217,182,106,.45)' },
     { id: 'tee-grnx', name: 'GRNX tee', note: 'Black tee, GRNX on the back', ar: 677 / 700, glow: 'rgba(251,246,236,.6)' },
     { id: 'tee-gowhere', name: "Go Where Others Won't tee", note: 'Black tee, topo A on the front', ar: 592 / 700, glow: 'rgba(251,246,236,.6)' },
     { id: 'tee-cream-arch', name: 'ATLAS cream tee', note: 'Cream tee, ATLAS arch print', ar: 592 / 700, glow: 'rgba(217,182,106,.45)' },
@@ -2983,18 +2983,18 @@ dailyBubbleHTML() +
   ];
   function merchHTML() {
     return '<div class="merch-grid">' + MERCH.map(function (m) {
-      return '<button type="button" class="merch" data-merch="' + m.id + '"><img src="img/merch-' + m.id + '.jpg?v=1" alt="' + esc(m.name) + '" loading="lazy"><div class="swag-b"><h3>' + esc(m.name) + '</h3><p>' + esc(m.note) + '</p><small>Tap to spin in 3D</small></div></button>';
+      return '<button type="button" class="merch" data-merch="' + m.id + '"><img src="img/merch-' + m.id + '.jpg?v=2" alt="' + esc(m.name) + '" loading="lazy"><div class="swag-b"><h3>' + esc(m.name) + '</h3><p>' + esc(m.note) + '</p><small>Tap to spin in 3D</small></div></button>';
     }).join('') + '</div>';
   }
   function openMerch(id) {
     var m = MERCH.filter(function (q) { return q.id === id; })[0]; if (!m) return;
     var old = document.getElementById('c3'); if (old) old.remove();
     var TH = 12, N = 14, layers = '', u = 'img/merch-' + id;
-    for (var i = 1; i < N; i++) layers += '<div class="c3-edge" style="background-image:url(' + u + '-e.png?v=1);filter:brightness(.8);transform:translateZ(' + (-TH / 2 + TH * i / N).toFixed(2) + 'px)"></div>';
+    for (var i = 1; i < N; i++) layers += '<div class="c3-edge" style="background-image:url(' + u + '-e.png?v=2);filter:brightness(.8);transform:translateZ(' + (-TH / 2 + TH * i / N).toFixed(2) + 'px)"></div>';
     var d = document.createElement('div'); d.className = 'c3-back'; d.id = 'c3';
     d.innerHTML = '<button type="button" class="c3-x" aria-label="Close" data-c3x="1">×</button><div class="c3-stage m3-stage" id="c3stage"><div class="m3-glow" style="background:radial-gradient(closest-side,' + m.glow + ',transparent)"></div><div class="c3" id="c3obj" style="height:' + (m.ar * 100).toFixed(2) + '%">' +
-      '<div style="background-image:url(' + u + '-b.webp?v=1);transform:rotateY(180deg) translateZ(' + TH / 2 + 'px)"></div>' + layers +
-      '<div style="background-image:url(' + u + '-f.webp?v=1);transform:translateZ(' + TH / 2 + 'px)"></div></div></div>' +
+      '<div style="background-image:url(' + u + '-b.webp?v=2);transform:rotateY(180deg) translateZ(' + TH / 2 + 'px)"></div>' + layers +
+      '<div style="background-image:url(' + u + '-f.webp?v=2);transform:translateZ(' + TH / 2 + 'px)"></div></div></div>' +
       '<p class="c3-hint">Drag to spin</p><div class="c3-info"><b>' + esc(m.name) + '</b><p>' + esc(m.note) + '</p></div>';
     document.body.appendChild(d);
     var obj = document.getElementById('c3obj'), stage = document.getElementById('c3stage');
