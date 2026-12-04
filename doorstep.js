@@ -76,17 +76,67 @@
     return n;
   }
 
-  // ---------- voice out (homeowner) ----------
-  function speak(t, then) {
+  // ---------- voices (Dec 4): best free voices the device has; homeowners vary, the coach has its own ----------
+  var JUNK = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|kathy|ralph|fred|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+  var FEM = /female|samantha|\bava\b|allison|susan|\bzoe|victoria|karen|moira|tessa|fiona|nicky|serena|\bkate\b|martha|joelle|noelle|catherine|aria|jenny|michelle|emma|libby|sonia|natasha|ana\b|nora|kendra|joanna|salli|ivy/i;
+  var MALE = /\bmale|alex\b|daniel|\btom\b|aaron|evan|nathan|oliver|arthur|gordon|rishi|\bguy\b|davis|tony|christopher|eric\b|\blee\b|james|andrew|brian|matthew|joey|justin|steffan|roger/i;
+  function vScore(v) {
+    var n = v.name || '', sc = 0;
+    if (/^en[-_]US/i.test(v.lang)) sc += 3; else if (/^en/i.test(v.lang)) sc += 1;
+    if (/premium/i.test(n)) sc += 12; else if (/enhanced/i.test(n)) sc += 8;
+    if (/natural|neural|online/i.test(n)) sc += 10; if (/google/i.test(n)) sc += 5; if (/siri/i.test(n)) sc += 6;
+    if (/compact/i.test(n)) sc -= 3; return sc;
+  }
+  function vGender(v) { var n = v.name || ''; return FEM.test(n) ? 'f' : MALE.test(n) ? 'm' : ''; }
+  function voices() {
+    if (!window.speechSynthesis) return [];
+    var seen = {}, list = speechSynthesis.getVoices().filter(function (v) { if (!/^en/i.test(v.lang) || JUNK.test(v.name) || seen[v.name]) return false; seen[v.name] = 1; return true; });
+    return list.sort(function (a, b) { return vScore(b) - vScore(a); });
+  }
+  if (window.speechSynthesis) { try { speechSynthesis.getVoices(); speechSynthesis.addEventListener('voiceschanged', function () { if (pane && !G && document.getElementById('dsVoices')) draw(); }); } catch (e) {} }
+  function byName(n) { return voices().filter(function (v) { return v.name === n; })[0] || null; }
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+  function homeownerVoice(name) {
+    var st = save(), V = voices(); if (st.hoVoice) return { v: byName(st.hoVoice), pitch: 1, rate: 1 };
+    if (!V.length) return { v: null, pitch: 1, rate: 1 };
+    var g = /^mrs|^ms/i.test(name) ? 'f' : /^mr\b|^mr\./i.test(name) ? 'm' : (hash(name) % 2 ? 'f' : 'm');
+    var pool = V.filter(function (v) { return vGender(v) === g; }); if (!pool.length) pool = V;
+    var top = vScore(pool[0]), good = pool.filter(function (v) { return vScore(v) >= top - 3; }), h = hash(name);
+    return { v: good[h % good.length], pitch: [0.92, 1, 1.06, 0.96][h % 4], rate: [0.98, 1.04, 1, 1.08][(h >> 2) % 4] };
+  }
+  function coachVoice() {
+    var st = save(); if (st.coachVoice === 'off') return null; if (st.coachVoice) return { v: byName(st.coachVoice), pitch: 1, rate: 1.03 };
+    var V = voices(), ho = G && G.voice && G.voice.v; return { v: V.filter(function (v) { return v !== ho; })[0] || V[0] || null, pitch: 1, rate: 1.03 };
+  }
+  function say(t, vo, then) {
     var st = save();
-    if (st.mute || !window.speechSynthesis || !t) { if (then) setTimeout(then, 0); return; }
+    if (st.mute || !window.speechSynthesis || !t || !vo) { if (then) setTimeout(then, 0); return; }
     try {
-      speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(String(t).replace(/\(.*?\)/g, '')); u.rate = 1.02; u.lang = 'en-US';
+      var u = new SpeechSynthesisUtterance(String(t).replace(/\(.*?\)/g, '')); u.lang = (vo.v && vo.v.lang) || 'en-US';
+      if (vo.v) u.voice = vo.v; u.pitch = vo.pitch || 1; u.rate = vo.rate || 1;
       var done = false; function fin() { if (done) return; done = true; if (then) then(); }
-      u.onend = fin; u.onerror = fin; setTimeout(fin, 1200 + t.length * 90);
+      u.onend = fin; u.onerror = fin; setTimeout(fin, 1500 + t.length * 95);
       speechSynthesis.speak(u);
     } catch (e) { if (then) then(); }
+  }
+  function speak(t, then) { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} say(t, G ? G.voice : homeownerVoice('x'), then); }
+  function feedbackText() {
+    var miss = [];
+    if (G.pitch && G.pitch.pct < G.t.pitchPass) miss.push('the pitch only hit ' + G.pitch.pct + ' percent of the key points');
+    G.objs.forEach(function (o) { var m = o.slots.filter(function (x) { return !x.ok; }).map(function (x) { return x.name; }); if (m.length) miss.push('on ' + o.line.replace(/[.?!]+$/, '') + ', you missed ' + m.join(' and ')); });
+    if (G.fillers > G.t.maxFillers / 2) miss.push('you used ' + G.fillers + ' filler words');
+    if (G.pauses) miss.push('you paused too long ' + (G.pauses > 1 ? G.pauses + ' times' : 'once'));
+    var head = G.phase === 'won' ? (G.stars === 3 ? 'Clean close. Three stars.' : 'Nice, you got the yes. ' + G.stars + ' stars.') : 'Door closed. ' + String(G.why || '').replace(/[“”]/g, '');
+    return head + (miss.length ? ' ' + miss.slice(0, 3).join('. ').replace(/^./, function (c) { return c.toUpperCase(); }) + '.' : '');
+  }
+  function voicesHTML() {
+    var st = save(), V = voices(), on = !st.mute;
+    function opts(cur, auto, off) { return '<option value="">' + auto + '</option>' + (off ? '<option value="off"' + (cur === 'off' ? ' selected' : '') + '>Off</option>' : '') + V.map(function (v) { return '<option value="' + esc(v.name) + '"' + (cur === v.name ? ' selected' : '') + '>' + esc(v.name) + '</option>'; }).join(''); }
+    var best = V[0] && vScore(V[0]) >= 9;
+    return '<div class="ds-voices" id="dsVoices"><div class="ds-vrow"><b>Voices</b><button type="button" class="pick sm' + (on ? ' on' : '') + '" data-ds="mute">' + (on ? 'On' : 'Off') + '</button></div>' +
+      (!window.speechSynthesis ? '<p class="hint">This browser can’t talk.</p>' : V.length ? '<label>Homeowner<select data-dsv="hoVoice">' + opts(st.hoVoice || '', 'Mix it up (best voices)') + '</select></label><button type="button" class="linkbtn" data-ds="testho">Test</button>' +
+        '<label>Coach feedback<select data-dsv="coachVoice">' + opts(st.coachVoice || '', 'Auto (best voice)', 1) + '</select></label><button type="button" class="linkbtn" data-ds="testco">Test</button>' : '<p class="hint">Loading voices…</p>') +
+      (best ? '' : '<p class="ds-vtip">Sounds robotic? On iPhone, open <b>Settings</b>, search <b>Voices</b>, tap <b>English</b>, and download a voice marked <b>Premium</b> or <b>Enhanced</b> (Ava, Zoe, Evan, Nathan). It’s free. Then close and reopen Atlas and pick it here.</p>') + '</div>';
   }
 
   // ---------- a door ----------
@@ -103,7 +153,8 @@
     var t = tiers()[ti], interest = rollInterest(t), pool = shuffle(objPool(ti));
     var nObj = Math.max(1, (t.objections || 1) + (interest <= 4 ? 1 : 0) - (interest >= 9 ? 1 : 0));
     G = { ti: ti, di: di, t: t, name: pick(D().names) || 'Homeowner', interest: interest, start: interest, phase: 'pitch',
-      queue: pool.slice(0, nObj), spare: pool.slice(nObj), cur: null, log: [], pitch: null, objs: [], fillers: 0, pauses: 0, fails: 0, rec: null, on: false, fin: '', tmp: '', heard: 0 };
+      voice: null, queue: pool.slice(0, nObj), spare: pool.slice(nObj), cur: null, log: [], pitch: null, objs: [], fillers: 0, pauses: 0, fails: 0, rec: null, on: false, fin: '', tmp: '', heard: 0 };
+    G.voice = homeownerVoice(G.name);
     var O = D().openers || {}, line = interest <= 2 ? pick(O.slam) : interest <= 5 ? pick(O.low) : interest <= 8 ? pick(O.mid) : pick(O.high);
     ho(line);
     if (interest <= 2) { G.phase = 'slam'; draw(); speak(line); return; }
@@ -115,7 +166,7 @@
     G.cur = G.queue.shift(); G.phase = 'obj';
     var line = (prefix ? prefix + ' ' : '') + G.cur.line; ho(line); draw(); speak(line);
   }
-  function lose(line, why) { stopRec(true); G.phase = 'lost'; G.why = why; if (line) ho(line); bumpStreak(false); draw(); speak(line); }
+  function lose(line, why) { stopRec(true); G.phase = 'lost'; G.why = why; if (line) ho(line); bumpStreak(false); draw(); speak(line, coachSays); }
   function win() {
     stopRec(true); G.phase = 'won'; var line = pick((D().lines || {}).yes) || 'Let’s do it.'; ho(line);
     var issues = G.fails + G.pauses + (G.fillers > G.t.maxFillers / 2 ? 1 : 0);
@@ -125,9 +176,10 @@
     G.xp = G.stars * 10; st.xp = (+st.xp || 0) + G.xp;
     st.doors[id] = { stars: Math.max(G.stars, +prev.stars || 0), at: Date.now() };
     store.set(st); bumpStreak(true);
-    draw(); speak(line);
+    draw(); speak(line, coachSays);
     if (store.confetti) store.confetti(G.stars === 3 ? 120 : 60);
   }
+  function coachSays() { if (!G || (G.phase !== 'won' && G.phase !== 'lost')) return; var g = G; setTimeout(function () { if (G === g) say(feedbackText(), coachVoice()); }, 350); }
   function bumpStreak(won) { var st = save(); st.streak = won ? (+st.streak || 0) + 1 : 0; st.best = Math.max(+st.best || 0, st.streak); store.set(st); }
 
   // ---------- listening ----------
@@ -199,11 +251,12 @@
     var st = save().doors || {}, pti = di > 0 ? ti : ti - 1, pdi = di > 0 ? di - 1 : T[ti - 1].doors - 1;
     return !!(st[doorId(pti, pdi)] || {}).stars;
   }
+  var showV = false;
   function mapHTML() {
     var st = save(), T = tiers(), doors = st.doors || {}, h = '', stars = 0, total = 0, cur = null;
     T.forEach(function (t, ti) { for (var di = 0; di < t.doors; di++) { if (t.ready) total += 3; stars += +(doors[doorId(ti, di)] || {}).stars || 0; if (!cur && isOpen(ti, di) && !(doors[doorId(ti, di)] || {}).stars) cur = [ti, di]; } });
     h += '<div class="ds-hud"><span title="Doorstep XP"><b>' + (+st.xp || 0) + '</b> XP</span><span title="Doors won in a row">🔥 <b>' + (+st.streak || 0) + '</b> streak</span><span><b>' + stars + '</b>/' + total + ' ★</span>' +
-      '<button type="button" class="ds-mute" data-ds="mute" aria-label="Homeowner voice">' + (st.mute ? '🔇 Voice off' : '🔊 Voice on') + '</button></div>';
+      '<button type="button" class="ds-mute" data-ds="vpanel" aria-label="Voices">' + (st.mute ? '🔇 Voices' : '🔊 Voices') + '</button></div>' + (showV ? voicesHTML() : '');
     if (!SR) h += '<p class="coach-bad">This browser can’t listen. Open Atlas in Safari on iPhone or Chrome on Android or a computer.</p>';
     T.forEach(function (t, ti) {
       if (!t.ready) { h += '<section class="ds-tier ds-soon"><div class="ds-tier-h"><span class="ds-tname">' + esc(t.name) + '</span><small>' + t.doors + ' doors · Coming soon</small></div></section>'; return; }
@@ -247,6 +300,7 @@
     G.objs.forEach(function (o) {
       h += '<h4>“' + esc(o.line) + '”</h4><ul class="ds-chk">' + o.slots.map(function (s) { return '<li class="' + (s.ok ? 'ok' : 'no') + '">' + esc(s.name) + (s.said ? ' <small>“' + esc(s.said) + '”' + (s.order ? ' · out of order' : '') + '</small>' : '') + '</li>'; }).join('') + '</ul>';
     });
+    h += '<button type="button" class="linkbtn" data-ds="replayfb">🔊 Hear the coach’s feedback</button>';
     h += '<p class="hint">Fillers: ' + G.fillers + ' of ' + G.t.maxFillers + ' allowed · Long pauses: ' + G.pauses + '</p></div>';
     var T = tiers(), nti = G.di + 1 < G.t.doors ? G.ti : G.ti + 1, ndi = G.di + 1 < G.t.doors ? G.di + 1 : 0;
     h += '<div class="ds-btns">' + (won && T[nti] && T[nti].ready ? '<button class="btn" data-dsgo="' + nti + ',' + ndi + '">Next door →</button>' : '') +
@@ -266,12 +320,20 @@
     if (go) { var p = go.getAttribute('data-dsgo').split(','); stopRec(); startDoor(+p[0], +p[1]); window.scrollTo(0, 0); return; }
     if (!b) return; var a = b.getAttribute('data-ds');
     if (a === 'mute') { var st = save(); st.mute = !st.mute; store.set(st); if (st.mute && window.speechSynthesis) speechSynthesis.cancel(); draw(); }
+    else if (a === 'vpanel') { showV = !showV; draw(); }
+    else if (a === 'testho') { try { speechSynthesis.cancel(); } catch (x) {} var nm = pick(D().names) || 'Mrs. Carter'; say('Hi, can I help you? I\'m ' + nm.replace(/^The /, '') + '.', homeownerVoice(nm)); }
+    else if (a === 'testco') { try { speechSynthesis.cancel(); } catch (x) {} say('Nice work. You hit every slot. Next time, slow down on the price.', coachVoice()); }
+    else if (a === 'replayfb') { try { speechSynthesis.cancel(); } catch (x) {} say(feedbackText(), coachVoice()); }
     else if (a === 'map') { stopRec(); try { speechSynthesis.cancel(); } catch (x) {} G = null; draw(); }
     else if (a === 'again') { var ti = G.ti, di = G.di; startDoor(ti, di); }
     else if (a === 'talk') { G.micErr = 0; startRec(); }
     else if (a === 'done') finishTurn();
   });
 
+  document.addEventListener('change', function (e) {
+    var sel = e.target.closest && e.target.closest('[data-dsv]'); if (!sel) return;
+    var st = save(); st[sel.getAttribute('data-dsv')] = sel.value; store.set(st);
+  });
   window.__atlasDoorstep = function (p, s) {
     pane = p; store = s; if (G && G.on) stopRec(); G = null;
     if (!tick) tick = setInterval(onTick, 200);
@@ -292,6 +354,7 @@
     '.ds-hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}',
     '.ds-hud>span{background:#fff;border:1px solid #E8DADD;border-radius:999px;padding:5px 11px;font-size:.85rem;color:#6B4E55}.ds-hud b{color:#4E141E}',
     '.ds-mute{margin-left:auto;background:none;border:1px solid #E8DADD;border-radius:999px;padding:5px 11px;font:inherit;font-size:.8rem;color:#6B4E55;cursor:pointer}',
+    '.ds-voices{background:#fff;border:1px solid #EBDDE0;border-radius:16px;padding:12px;margin:-4px 0 14px;display:grid;gap:8px}.ds-vrow{display:flex;justify-content:space-between;align-items:center}.ds-voices label{display:grid;gap:4px;font-size:.82rem;color:#6B4E55}.ds-voices select{font:inherit;padding:8px;border-radius:10px;border:1px solid #E2D6D9;background:#FBF6F4;color:#3A1D23}.ds-voices .linkbtn{justify-self:start;margin-top:-4px}.ds-vtip{font-size:.8rem;color:#6B4E55;background:#FBF3EF;border-radius:10px;padding:8px 10px;margin:0}',
     '.ds-tier{background:linear-gradient(#FBF3EF,#fff);border:1px solid #EBDDE0;border-radius:18px;padding:12px 12px 18px;margin-bottom:14px}',
     '.ds-tier-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.ds-tname{font-family:inherit;font-weight:900;font-size:1.05rem;color:#4E141E;letter-spacing:.02em}.ds-tier-h small{color:#8A6F76}',
     '.ds-soon{filter:grayscale(1);opacity:.55}',
