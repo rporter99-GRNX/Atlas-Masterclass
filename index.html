@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-04-0110">
+<meta name="atlas-build" content="2026-12-04-0300">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1464,6 +1464,8 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 <details><summary><span class="n">05</span><span class="t"><b>Close</b><small>Collect the details and get the account set up before you leave the porch.</small></span></summary><div class="lines"><p>You’re going to love it, I’ll take really good care of those <span class="blank" aria-label="blank">______</span> for you, what’s your last name?</p><p>My technicians will text and call before coming out, what’s your phone number?</p><p>I’ll get the information sent over to your email before coming out today, where can I send that to?</p><p>Does this address look correct? <span class="cue">(Confirm with homeowner)</span></p><p>Great, and I can get that set up with a credit card, do you have that on you, or do you need to go grab it?</p></div></details>
 </div></template>
 
+<script src="doorstep-data.js?v=1796430000"></script>
+<script src="doorstep.js?v=1796430000"></script>
 <script>
 (function () {
   var SLIDE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M12 17v3M8 20h8M10 8.5v5l4-2.5-4-2.5Z"/></svg>';
@@ -2825,7 +2827,7 @@ dailyBubbleHTML() +
     if (h === 'book' || h === 'meetings') return window.__atlasIsCoach ? 'home' : 'me';
     if (h === 'board') return 'board';
     if (window.__atlasIsCoach) return h === 'coach' || h === 'videos' ? h : h === 'swag' || h === 'news' ? '' : 'home';
-    if (h === 'practice' || h === 'quest' || h === 'drill' || h.indexOf('pitch') === 0) return 'home';
+    if (h === 'practice' || h === 'quest' || h === 'drill' || h === 'doorstep' || h.indexOf('pitch') === 0) return 'home';
     if (h === 'me' || h === 'gear' || h === 'charms' || h === 'swag') return 'me';
     return h === 'news' ? '' : 'home';
   }
@@ -4022,6 +4024,14 @@ dailyBubbleHTML() +
   function modeCounts() { try { var m = JSON.parse(S.fields['mode-n'] || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } }
   function bumpMode(k) { var m = modeCounts(); m[k] = (+m[k] || 0) + 1; S.fields['mode-n'] = JSON.stringify(m); save(); }
   var ROUTE_MODE = { pitch: 'read', 'pitch-quiz': 'quiz', 'pitch-say': 'say', drill: 'drill' };
+  // ---- Doorstep Campaign (Dec 4): owner-only while it's being built; everyone else sees a gray "Coming soon" bubble ----
+  function dsAllowed() { return !!window.__atlasIsOwner && /^(reinhardt|ryan)$/i.test(window.__atlasName || ''); }
+  function dsSave() { try { var o = JSON.parse(S.fields['doorstep'] || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function dsStore() { return { get: dsSave, set: function (o) { S.fields['doorstep'] = JSON.stringify(o); save(); }, confetti: confetti }; }
+  function dsPct() { var D = window.DOORSTEP_DATA, d = dsSave().doors || {}, n = 0, of = 0; if (!D) return 0; D.tiers.forEach(function (t) { if (!t.ready) return; for (var i = 1; i <= t.doors; i++) { of += 3; n += +(d[t.id + '-' + i] || {}).stars || 0; } }); return of ? Math.round(n / of * 100) : 0; }
+  var dsWas = null;
+  setInterval(function () { var a = dsAllowed(); if (a === dsWas) return; var first = dsWas === null; dsWas = a; if (!first && (location.hash || '#home') === '#home' && document.getElementById('modeRing')) route(); }, 1000);
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-dssoon]'); if (!b) return; e.preventDefault(); toast('Doorstep Campaign is coming soon.'); });
   function modeRingHTML(a) {
     var m = modeCounts(), qs = questStars(), qmax = QUEST_HOUSES.length * 3, nx = questNext();
     var tr = L.filter(function (l) { return l.n; }), trDone = tr.filter(function (l) { var p = lessonProgress(l); return p.n >= p.of; }).length;
@@ -4033,11 +4043,11 @@ dailyBubbleHTML() +
       { k: 'mq', href: '#climb', name: 'Masterquest', art: MTN_SVG, p: Math.round(trDone / Math.max(1, tr.length) * 100), tag: trDone + '/' + tr.length, x: .866, y: -.5 },
       { k: 'drill', href: '#drill', name: 'Roulette', art: ic('drill'), p: d.p, tag: 'Lv ' + d.lv, x: .866, y: .5 },
       { k: 'say', href: '#pitch-say', name: 'Say it', art: ic('say'), p: sy.p, tag: 'Lv ' + sy.lv, x: 0, y: 1 },
-      { k: 'quiz', href: '#pitch-quiz', name: 'Quiz', art: ic('quiz'), p: q.p, tag: 'Lv ' + q.lv, x: -.866, y: .5 },
+      dsAllowed() ? { k: 'door', href: '#doorstep', name: 'Doorstep', art: window.__atlasDoorIcon || ic('quiz'), p: dsPct(), tag: 'Campaign', x: -.866, y: .5 } : { k: 'door gm-soon', href: '#home', name: 'Doorstep', art: window.__atlasDoorIcon || ic('quiz'), p: 0, tag: 'Coming soon', x: -.866, y: .5, soon: 1 },
       { k: 'read', href: '#pitch', name: 'Read pitch', art: ic('read'), p: r.p, tag: 'Lv ' + r.lv, x: -.866, y: -.5 }
     ];
     return '<div class="ring" id="modeRing" aria-label="Game modes">' + modes.map(function (o) {
-      return '<a class="gm gm-' + o.k + '" href="' + o.href + '"' + (o.play && nx >= 0 ? ' data-playnow="1"' : '') + ' style="--x:' + o.x + ';--y:' + o.y + ';--p:' + o.p + '" aria-label="' + esc(o.name + ', ' + o.tag) + '">' +
+      return '<a class="gm gm-' + o.k + '" href="' + o.href + '"' + (o.soon ? ' data-dssoon="1" aria-disabled="true"' : '') + (o.play && nx >= 0 ? ' data-playnow="1"' : '') + ' style="--x:' + o.x + ';--y:' + o.y + ';--p:' + o.p + '" aria-label="' + esc(o.name + ', ' + o.tag) + '">' +
         (o.play && nx >= 0 ? '<span class="gm-start">START</span>' : '') +
         '<span class="gm-btn"><span class="gm-ic">' + o.art + '</span></span><span class="gm-lab">' + esc(o.name) + '<small>' + esc(o.tag) + '</small></span></a>';
     }).join('') +
@@ -4114,7 +4124,7 @@ dailyBubbleHTML() +
   function avSave(a) { S.fields.av = JSON.stringify({ own: a.own, s: a.s, t: a.t, h: a.h || '', g: a.g || '' }); save(); if (window.__atlasBoardSoon) window.__atlasBoardSoon(); }
   function questCoins() { var q = questSave(), n = 0; Object.keys(QUEST_COINS).forEach(function (k) { if (+q[k]) n += QUEST_COINS[k]; }); return n; }
   function rpCoins(aw) { aw = aw || window.__atlasMyAwards || {}; var n = 0; Object.keys(aw).forEach(function (k) { if (/^rp_\d+$/.test(k)) n += Math.max(0, Math.min(10, +aw[k] || 0)); }); return n; }
-  function coinsEarned() { return questCoins() + rpCoins() + dailyState().total; }
+  function coinsEarned() { return questCoins() + rpCoins() + dailyState().total + (window.__atlasDoorstepCoins ? window.__atlasDoorstepCoins(dsSave()) : 0); }
   function coinsLeft() { var a = avState(); return coinsEarned() - a.own.reduce(function (t, id) { return t + ((GEAR_BY[id] || {}).price || 0); }, 0); }
   window.__atlasAvWear = function () { var a = avState(); return { s: a.s, t: a.t, h: a.h || '', g: a.g || '' }; };
   function coinIcon() { return '<svg class="coin-ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#E0A82E" stroke="#9A7420" stroke-width="1.5"/><circle cx="10" cy="10" r="5.6" fill="none" stroke="#FBE3A0" stroke-width="1.4"/><path d="M10 6.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#FBE3A0"/></svg>'; }
@@ -4223,7 +4233,7 @@ dailyBubbleHTML() +
   pane.addEventListener('animationend', function (e) { if (e.target === pane) pane.classList.remove('slide-l', 'slide-r'); });
   function route() {
     var h = (location.hash || '#home').slice(1);
-    if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); closePhoto(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } lastRoute = h; if (ROUTE_MODE[h] && !window.__atlasIsCoach) bumpMode(ROUTE_MODE[h]); }
+    if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); closePhoto(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } if (lastRoute === 'doorstep' && window.__atlasDoorstepLeave) window.__atlasDoorstepLeave(); lastRoute = h; if (ROUTE_MODE[h] && !window.__atlasIsCoach) bumpMode(ROUTE_MODE[h]); }
     var l = L.filter(function (x) { return x.id === h; })[0];
     if (h === 'news') newsView();
     else if (h === 'swag') swagView();
@@ -4235,6 +4245,7 @@ dailyBubbleHTML() +
     else if (h === 'charms') charmsView();
     else if (h === 'drill') drillView();
     else if (h === 'quest') questView();
+    else if (h === 'doorstep' && dsAllowed() && window.__atlasDoorstep) window.__atlasDoorstep(pane, dsStore());
     else if (h === 'gear') gearView();
     else if (h === 'practice') practiceView();
     else if (h === 'climb') pane.innerHTML = '<div class="view">' + mapHTML() + '</div>';
