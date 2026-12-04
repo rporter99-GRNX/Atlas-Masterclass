@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-04-0300">
+<meta name="atlas-build" content="2026-12-04-0315">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1407,6 +1407,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 .gm-ic > svg { width: 100%; height: 100%; display: block; }
 .gm-ic .gm-line { width: 52%; height: 52%; fill: none; stroke: #FFE6A6; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .gm-camp .gm-ic { background: #F6E6D9; } .gm-camp .gm-ic > svg { width: 82%; height: 82%; }
+.gm-read .gm-ic, .gm-say .gm-ic, .gm-drill .gm-ic { background: radial-gradient(circle at 35% 30%, #FFF7EC, #F3DCCB 75%); } .gm-read .gm-ic > svg, .gm-say .gm-ic > svg, .gm-drill .gm-ic > svg { width: 80%; height: 80%; }
 .gm-lab { font-size: .72rem; font-weight: 800; line-height: 1.1; text-align: center; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
 .gm-lab small { display: block; font-size: .66rem; font-weight: 700; color: #F5D27A; }
 .gm-start { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); background: #fff; color: #2E8B4F; font-weight: 900; font-size: .72rem; letter-spacing: .08em; padding: 4px 10px; border-radius: 10px; border: 2px solid #E2D6D9; animation: gmBob 1.6s ease-in-out infinite; white-space: nowrap; }
@@ -4032,6 +4033,8 @@ dailyBubbleHTML() +
   var dsWas = null;
   setInterval(function () { var a = dsAllowed(); if (a === dsWas) return; var first = dsWas === null; dsWas = a; if (!first && (location.hash || '#home') === '#home' && document.getElementById('modeRing')) route(); }, 1000);
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-dssoon]'); if (!b) return; e.preventDefault(); toast('Doorstep Campaign is coming soon.'); });
+  // illustrated bubble art (Dec 4, person: no line icons)
+  var GM_ART = { read: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="56" rx="24" ry="3" fill="rgba(0,0,0,.15)"/><path d="M5 18c9-3 18-2 27 3c9-5 18-6 27-3v34c-9-3-18-2-27 3c-9-5-18-6-27-3z" fill="#4E141E"/><path d="M8 15c8-2 16-1 24 4v32c-8-5-16-6-24-4z" fill="#FFFDF7" stroke="#E2D0C4" stroke-width="1"/><path d="M56 15c-8-2-16-1-24 4v32c8-5 16-6 24-4z" fill="#FFF7EA" stroke="#E2D0C4" stroke-width="1"/><g stroke="#C9A9A0" stroke-width="1.6" stroke-linecap="round"><path d="M12 22c5-1 10 0 15 2M12 27c5-1 10 0 15 2M12 32c5-1 10 0 15 2M12 37c4-1 8 0 11 1"/><path d="M37 24c5-2 10-3 15-2M37 29c5-2 10-3 15-2M37 34c5-2 10-3 15-2"/></g><path d="M44 10v16l3-3 3 3V10z" fill="#F5C542" stroke="#8A6512" stroke-width="1"/><path d="M42 40l2 3 4-6" fill="none" stroke="#2E8B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', say: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="59" rx="14" ry="2.6" fill="rgba(0,0,0,.15)"/><path d="M12 18q-5 8 0 16M7 14q-8 12 0 24M52 18q5 8 0 16M57 14q8 12 0 24" fill="none" stroke="#F5C542" stroke-width="2.4" stroke-linecap="round"/><path d="M20 28v3a12 12 0 0 0 24 0v-3" fill="none" stroke="#8A6512" stroke-width="3" stroke-linecap="round"/><path d="M32 43v10M24 55h16" stroke="#4E141E" stroke-width="3.4" stroke-linecap="round"/><rect x="22" y="5" width="20" height="34" rx="10" fill="#D9DCE1" stroke="#6B7280" stroke-width="1.5"/><path d="M22 15a10 10 0 0 1 20 0v8H22z" fill="#B8BDC6"/><g fill="#6B7280"><circle cx="27" cy="11" r="1.1"/><circle cx="32" cy="9" r="1.1"/><circle cx="37" cy="11" r="1.1"/><circle cx="27" cy="16" r="1.1"/><circle cx="32" cy="15" r="1.1"/><circle cx="37" cy="16" r="1.1"/><circle cx="29.5" cy="20" r="1.1"/><circle cx="34.5" cy="20" r="1.1"/></g><rect x="22" y="23" width="20" height="4" fill="#8E2A3A"/><rect x="25" y="30" width="3" height="6" rx="1.5" fill="#fff" opacity=".6"/></svg>', drill: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="20" ry="3" fill="rgba(0,0,0,.15)"/><circle cx="32" cy="34" r="25" fill="#C9961E"/><circle cx="32" cy="34" r="23.5" fill="#4E141E"/><path d="M32 34L23.6 13.7A22 22 0 0 1 40.4 13.7Z" fill="#8E2A3A"/><path d="M32 34L40.4 13.7A22 22 0 0 1 52.3 25.6Z" fill="#2F6B4F"/><path d="M32 34L52.3 25.6A22 22 0 0 1 52.3 42.4Z" fill="#F5C542"/><path d="M32 34L52.3 42.4A22 22 0 0 1 40.4 54.3Z" fill="#2F6B4F"/><path d="M32 34L40.4 54.3A22 22 0 0 1 23.6 54.3Z" fill="#8E2A3A"/><path d="M32 34L23.6 54.3A22 22 0 0 1 11.7 42.4Z" fill="#2F6B4F"/><path d="M32 34L11.7 42.4A22 22 0 0 1 11.7 25.6Z" fill="#F5C542"/><path d="M32 34L11.7 25.6A22 22 0 0 1 23.6 13.7Z" fill="#2F6B4F"/><circle cx="32" cy="34" r="22" fill="none" stroke="#FFF5DC" stroke-width="1"/><circle cx="32" cy="34" r="7" fill="#F5C542" stroke="#8A6512" stroke-width="1.5"/><circle cx="32" cy="34" r="2.4" fill="#8A6512"/><circle cx="45" cy="25" r="2.6" fill="#fff" stroke="#bbb" stroke-width=".6"/><path d="M26 4h12l-6 10z" fill="#FFF5DC" stroke="#4E141E" stroke-width="2" stroke-linejoin="round"/></svg>' };
   function modeRingHTML(a) {
     var m = modeCounts(), qs = questStars(), qmax = QUEST_HOUSES.length * 3, nx = questNext();
     var tr = L.filter(function (l) { return l.n; }), trDone = tr.filter(function (l) { var p = lessonProgress(l); return p.n >= p.of; }).length;
@@ -4041,10 +4044,10 @@ dailyBubbleHTML() +
     var modes = [
       { k: 'camp', href: '#quest', name: 'Campaign', art: houseSVG(QUEST_HOUSES[0], 'open'), p: Math.round(qs / qmax * 100), tag: qs + '/' + qmax + '★', x: 0, y: -1, play: 1 },
       { k: 'mq', href: '#climb', name: 'Masterquest', art: MTN_SVG, p: Math.round(trDone / Math.max(1, tr.length) * 100), tag: trDone + '/' + tr.length, x: .866, y: -.5 },
-      { k: 'drill', href: '#drill', name: 'Roulette', art: ic('drill'), p: d.p, tag: 'Lv ' + d.lv, x: .866, y: .5 },
-      { k: 'say', href: '#pitch-say', name: 'Say it', art: ic('say'), p: sy.p, tag: 'Lv ' + sy.lv, x: 0, y: 1 },
-      dsAllowed() ? { k: 'door', href: '#doorstep', name: 'Doorstep', art: window.__atlasDoorIcon || ic('quiz'), p: dsPct(), tag: 'Campaign', x: -.866, y: .5 } : { k: 'door gm-soon', href: '#home', name: 'Doorstep', art: window.__atlasDoorIcon || ic('quiz'), p: 0, tag: 'Coming soon', x: -.866, y: .5, soon: 1 },
-      { k: 'read', href: '#pitch', name: 'Read pitch', art: ic('read'), p: r.p, tag: 'Lv ' + r.lv, x: -.866, y: -.5 }
+      { k: 'drill', href: '#drill', name: 'Roulette', art: GM_ART.drill, p: d.p, tag: 'Lv ' + d.lv, x: .866, y: .5 },
+      { k: 'say', href: '#pitch-say', name: 'Say it', art: GM_ART.say, p: sy.p, tag: 'Lv ' + sy.lv, x: 0, y: 1 },
+      dsAllowed() ? { k: 'door', href: '#doorstep', name: 'Doorstep', art: window.__atlasDoorIcon || ic('quiz'), p: dsPct(), tag: 'Campaign', x: -.866, y: -.5 } : { k: 'door gm-soon', href: '#home', name: 'Doorstep', art: window.__atlasDoorIcon || ic('quiz'), p: 0, tag: 'Coming soon', x: -.866, y: -.5, soon: 1 },
+      { k: 'read', href: '#pitch', name: 'Read pitch', art: GM_ART.read, p: r.p, tag: 'Lv ' + r.lv, x: -.866, y: .5 }
     ];
     return '<div class="ring" id="modeRing" aria-label="Game modes">' + modes.map(function (o) {
       return '<a class="gm gm-' + o.k + '" href="' + o.href + '"' + (o.soon ? ' data-dssoon="1" aria-disabled="true"' : '') + (o.play && nx >= 0 ? ' data-playnow="1"' : '') + ' style="--x:' + o.x + ';--y:' + o.y + ';--p:' + o.p + '" aria-label="' + esc(o.name + ', ' + o.tag) + '">' +
