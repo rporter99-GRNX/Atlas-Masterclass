@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-04-1240">
+<meta name="atlas-build" content="2026-12-04-1945">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -3917,8 +3917,8 @@ dailyBubbleHTML() +
 
   // ---- objection roulette ----
   var DRILL = {
-    smoke: ['Not interested.', 'Too busy.', 'Do you have a card?', 'I don’t need lawn care.', 'No soliciting.', 'I don’t have any bugs.', 'I do it myself.'], // Reinhardt's 7 smoke screens (Dec 4)
-    rac: [['That sounds good, but it’s more than I wanted to spend.', 'Garage RAC'], ['That’s still a little high for us.', 'Deck/patio RAC'], ['That first payment is what’s killing me.', 'Initial price drop RAC'], ['I don’t want to be locked in that long.', 'Term length drop RAC'], ['The monthly is still too much for us.', 'Monthly price drop RAC']]
+    smoke: ['Not interested.', 'Too busy.', 'Do you have a card?', 'I don’t need lawn care.', 'No soliciting.', 'I don’t have any bugs.', 'I do it myself.', 'I’m renting.'], // Reinhardt's smoke screens (Dec 4)
+    rac: [['Yeah, let me talk to the neighbors.'], ['Do you have a card?'], ['Give me some literature.'], ['Let me do some research.'], ['I want to look you guys up.'], ['I need to talk to my spouse.'], ['I need to talk to my husband.'], ['I need to talk to my wife.'], ['I just want to think about it.'], ['Come back tomorrow.'], ['I’m just renting.'], ['Sorry, that’s just too expensive.'], ['Not today.'], ['I don’t like contracts.']] // Reinhardt's real objections (Dec 4); tab says Objections
   };
   var drill = { mode: 'smoke', card: null, show: false, end: 0, last: -1 };
   function drillDeal() {
@@ -3927,7 +3927,7 @@ dailyBubbleHTML() +
     drill.last = i; drill.card = pool[i]; drill.show = false; drill.end = Date.now() + 30000;
   }
   function drillHTML() {
-    var h = '<div class="cal-filter">' + [['smoke', 'Smoke screens'], ['rac', 'RACs'], ['mix', 'Mix']].map(function (m) { return '<button type="button" class="pick sm' + (drill.mode === m[0] ? ' on' : '') + '" data-drillm="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>';
+    var h = '<div class="cal-filter">' + [['smoke', 'Smoke screens'], ['rac', 'Objections'], ['mix', 'Mix']].map(function (m) { return '<button type="button" class="pick sm' + (drill.mode === m[0] ? ' on' : '') + '" data-drillm="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>';
     if (!drill.card) return h + '<section class="drill"><div class="dcard back"><i class="logo" aria-hidden="true"></i><b>Ready?</b><small>The homeowner says something. You answer out loud before the timer runs out.</small></div><button type="button" class="btn" data-drill="deal">Deal a card</button></section>';
     var left = Math.max(0, Math.ceil((drill.end - Date.now()) / 1000));
     return h + '<section class="drill"><div class="dcard"><span class="eyebrow">The homeowner says</span><b>“' + esc(drill.card[0]) + '”</b>' +
