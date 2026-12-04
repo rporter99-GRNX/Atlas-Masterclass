@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-04-1130">
+<meta name="atlas-build" content="2026-12-04-1125">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1299,6 +1299,15 @@ body.has-play .view { padding-bottom: 110px; }
 .brp p { margin: 4px 0 10px; color: var(--muted, #6b5a5e); font-size: .9rem; }
 .sv-bar { display: flex; width: 100%; justify-content: center; align-items: center; gap: 8px; margin: 0 0 8px; padding: 6px 12px; border-radius: 999px; border: 2px solid #F5C542; background: #2B0D13; color: #fff; font: inherit; font-size: .78rem; cursor: pointer; white-space: nowrap; }
 .sv-bar span { color: #F5D27A; font-weight: 800; letter-spacing: .04em; }
+.sv-tog { display: inline-grid; gap: 4px; padding: 5px; border-radius: 14px; background: #2B0D13; border: 2px solid #F5C542; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+.sv-tog-lab { font-size: .6rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #F5D27A; text-align: center; }
+.sv-tog button { border: 0; border-radius: 9px; padding: 6px 8px; font: inherit; font-size: .74rem; font-weight: 800; background: transparent; color: rgba(255,255,255,.7); cursor: pointer; }
+.sv-tog button.on { background: #F5C542; color: #2B0D13; }
+.sv-tog.in-stage { position: absolute; right: 0; bottom: 0; z-index: 4; width: 72px; gap: 3px; padding: 4px; border-radius: 12px; }
+.sv-tog.in-stage .sv-tog-lab { display: none; }
+.sv-tog.in-stage button { padding: 5px 4px; font-size: .7rem; }
+.lhome > .sv-tog { grid-auto-flow: column; align-items: center; margin: 0 0 12px; }
+.lhome > .sv-tog .sv-tog-lab { padding: 0 6px; }
 .back-btn { display: inline-flex; width: auto; justify-self: start; align-self: flex-start; align-items: center; gap: 4px; margin: 0 0 6px -6px; padding: 6px 12px 6px 6px; border: 0; border-radius: 999px; background: rgba(78,20,30,.07); color: var(--wine); font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; }
 .back-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .back-btn:active { background: rgba(78,20,30,.14); }
@@ -1892,13 +1901,18 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   function svSync() {
     var real = !!window.__atlasRealCoach, on = real && !window.__atlasIsCoach;
     document.querySelectorAll('[data-sv]').forEach(function (b) { if (b.classList.contains('who-sv')) { b.hidden = !real; b.textContent = on ? 'Back to coach view' : 'Student view'; } });
-    var bar = document.getElementById('svBar'), v = pane.querySelector('.view') || pane.firstElementChild;
-    if (bar) bar.remove();
-    if (on && v) { bar = document.createElement('button'); bar.type = 'button'; bar.id = 'svBar'; bar.className = 'sv-bar'; bar.setAttribute('data-sv', '1'); bar.innerHTML = '<span>Student view</span><b>Back to coach →</b>'; v.insertBefore(bar, v.firstChild); fitStage(); }
+    var bar = document.getElementById('svBar'), v = pane.querySelector('.view') || pane.firstElementChild, stage = document.querySelector('#homeStage .stage-mid'), lh = pane.querySelector('.lhome');
+    if (bar) bar.remove(); var old = document.getElementById('svTog'); if (old) old.remove();
+    if (!real || !v) return;
+    // Home: a Student / Coach switch (rep Home bottom-right corner; leader Home at the top). Other pages: the gold bar in student view.
+    var tog = '<span class="sv-tog-lab">View</span><button type="button" data-sv="student" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">Student</button><button type="button" data-sv="coach" class="' + (on ? '' : 'on') + '" aria-pressed="' + !on + '">Coach</button>';
+    if (stage || lh) { var t = document.createElement('div'); t.id = 'svTog'; t.className = 'sv-tog' + (stage ? ' in-stage' : ''); t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Student or coach view'); t.innerHTML = tog; if (stage) stage.appendChild(t); else lh.insertBefore(t, lh.firstChild); return; }
+    if (on) { bar = document.createElement('button'); bar.type = 'button'; bar.id = 'svBar'; bar.className = 'sv-bar'; bar.setAttribute('data-sv', '1'); bar.innerHTML = '<span>Student view</span><b>Back to coach →</b>'; v.insertBefore(bar, v.firstChild); fitStage(); }
   }
   document.addEventListener('click', function (e) {
-    if (!e.target.closest || !e.target.closest('[data-sv]') || !window.__atlasRealCoach) return;
+    var el = e.target.closest && e.target.closest('[data-sv]'); if (!el || !window.__atlasRealCoach) return;
     var on = !!window.__atlasIsCoach; // turning student view on?
+    if ((el.dataset.sv === 'student' && !on) || (el.dataset.sv === 'coach' && on)) return;
     try { localStorage.setItem('atlas-student', on ? '1' : '0'); } catch (er) {}
     window.__atlasIsCoach = !on; var wm = document.getElementById('whoMenu'); if (wm) wm.hidden = true;
     if (!on && window.__atlasCoach) window.__atlasCoach();
