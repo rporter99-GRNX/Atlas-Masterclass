@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-04-1125">
+<meta name="atlas-build" content="2026-12-04-1150">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1044,6 +1044,19 @@ body.has-play .view { padding-bottom: 110px; }
 .mbub { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); padding: 6px 12px; border-radius: 10px; background: var(--bg); border: 2px solid var(--rule); color: var(--wine); font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; animation: bob 1.6s ease-in-out infinite; }
 .mbub::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--rule); }
 @keyframes bob { 50% { transform: translate(-50%, -4px); } }
+/* islands (Dec 4) */
+.mbtn { width: 86px; height: 70px; border-radius: 0; background: none !important; box-shadow: none !important; position: relative; }
+.mring { width: 92px; height: 92px; }
+.st-cur .mring { background: radial-gradient(circle, rgba(245,197,66,.35) 0 55%, transparent 56%), conic-gradient(#E6AE3E var(--p), rgba(78,20,30,.12) 0); padding: 3px; }
+.mbtn .isle { width: 86px; height: 70px; display: block; filter: drop-shadow(0 4px 3px rgba(43,13,19,.25)); transition: transform .1s; }
+.mnode:active .mbtn { transform: translateY(3px); }
+.st-lock .mbtn .isle { filter: grayscale(.45) opacity(.85) drop-shadow(0 3px 2px rgba(43,13,19,.15)); }
+.isl-badge { position: absolute; left: 2px; top: 2px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 999px; display: grid; place-items: center; background: var(--wine); color: #fff; font-size: .72rem; font-weight: 800; border: 2px solid #fff; box-sizing: border-box; }
+.st-lock .isl-badge { background: #B9AEB1; }
+.isl-badge.ok { background: #E6AE3E; color: #4A2A05; padding: 0 3px; }
+.isl-badge.ok svg { width: 14px; height: 14px; }
+.isl-name { font-style: italic; font-size: .74rem; color: #B07A1E; font-weight: 600; }
+.st-lock .isl-name { color: #B9AEB1; }
 .mlab { position: absolute; top: 50%; transform: translateY(-50%); width: 130px; display: grid; gap: 1px; line-height: 1.2; }
 .mlab.r { left: calc(100% + 10px); text-align: left; }
 .mlab.l { right: calc(100% + 10px); text-align: right; }
@@ -3613,6 +3626,28 @@ dailyBubbleHTML() +
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
   };
   function mapIcon(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + MAP_IC[k] + '</svg>'; }
+  // Masterquest islands (Dec 4, person's ask): each training is a little themed island
+  var ISLES = {
+    'onboarding': ['Base Camp', '<path d="M24 44L40 18l16 26z" fill="#E07A3A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M40 18v26M35 44l5-9 5 9" fill="#7A2E3A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M40 18v-9" stroke="#2B0D13" stroke-width="1.4"/><path d="M40 9h9l-2 3 2 3h-9z" fill="#F5C542" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/>'],
+    'setup': ['Gear Cove', '<circle cx="40" cy="32" r="11" fill="none" stroke="#8E8A96" stroke-width="6" stroke-dasharray="4.3 2.6"/><circle cx="40" cy="32" r="8.5" fill="#B9B4C2" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><circle cx="40" cy="32" r="3.5" fill="#2B0D13"/><rect x="38" y="42" width="4" height="4" fill="#8E8A96"/>'],
+    'training-1': ['Straight Line Strand', '<path d="M40 44V18" stroke="#7A4E2A" stroke-width="3"/><path d="M28 20h22l6 5-6 5H28z" fill="#F5C542" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M32 25h16" stroke="#7A2E3A" stroke-width="2" stroke-linecap="round"/><path d="M14 46l52-2" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3" opacity=".8"/>'],
+    'training-2': ['Echo Isle', '<path d="M26 30h6l14-8v22l-14-8h-6a3 3 0 0 1-3-3v0a3 3 0 0 1 3-3z" fill="#F5D27A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="46" cy="33" rx="3" ry="11" fill="#D93A3A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M53 25q4 8 0 16M57 21q7 12 0 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'],
+    'training-3': ['Smoke Stack Isle', '<path d="M24 46l10-20h12l10 20z" fill="#7A6A70" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M34 26h12l-2 4h-8z" fill="#E0582F" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><circle cx="38" cy="18" r="5" fill="#D9D3D6"/><circle cx="45" cy="13" r="6" fill="#E8E3E5"/><circle cx="52" cy="8" r="5" fill="#F2EEEF"/>'],
+    'training-4': ['Bug Bay', '<ellipse cx="40" cy="34" rx="11" ry="10" fill="#D93A3A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M40 24v20" stroke="#2B0D13" stroke-width="1.4"/><circle cx="40" cy="23" r="5" fill="#2B0D13"/><circle cx="35" cy="31" r="2" fill="#2B0D13"/><circle cx="45" cy="31" r="2" fill="#2B0D13"/><circle cx="35" cy="38" r="1.8" fill="#2B0D13"/><circle cx="45" cy="38" r="1.8" fill="#2B0D13"/><path d="M37 19l-3-4M43 19l3-4" stroke="#2B0D13" stroke-width="1.4" stroke-linecap="round"/>'],
+    'training-5': ['Gift Box Key', '<rect x="28" y="26" width="24" height="18" rx="2" fill="#3E7BD6" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><rect x="26" y="22" width="28" height="6" rx="1.5" fill="#5A93E3" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M40 22v22" stroke="#F5C542" stroke-width="4"/><path d="M40 22c-4-7-11-5-8-1 2 2 8 1 8 1zm0 0c4-7 11-5 8-1-2 2-8 1-8 1z" fill="#F5C542" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/>'],
+    'training-6': ['Closer’s Lighthouse', '<path d="M34 46l2-26h8l2 26z" fill="#fff" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M35 38h10M35.5 30h9" stroke="#D93A3A" stroke-width="4"/><rect x="34" y="14" width="12" height="7" rx="1" fill="#F5C542" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M33 14l7-5 7 5z" fill="#7A2E3A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M46 17l14-4v8z" fill="#FFF3C4" opacity=".8"/>'],
+    'training-7': ['Garage Grotto', '<path d="M24 46V30l16-10 16 10v16z" fill="#E9DCC8" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><rect x="30" y="32" width="20" height="14" fill="#9AA3AD" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M30 36h20M30 40h20" stroke="#6F7882" stroke-width="1.2"/>'],
+    'training-8': ['Patio Point', '<path d="M40 22v22" stroke="#7A4E2A" stroke-width="2"/><path d="M24 24q16-14 32 0z" fill="#D93A3A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M32 24q8-8 8 0q0-8 8 0" fill="#fff" opacity=".7"/><rect x="26" y="42" width="28" height="4" rx="1" fill="#B07A4A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/>'],
+    'training-9': ['Price Drop Peak', '<path d="M27 22h16l9 9-11 11-14-14z" fill="#F5C542" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><circle cx="31" cy="26" r="2" fill="#2B0D13"/><path d="M52 34v10M48 40l4 4 4-4" fill="none" stroke="#D93A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'],
+    'training-10': ['Hourglass Haven', '<rect x="30" y="16" width="20" height="3" rx="1" fill="#7A4E2A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><rect x="30" y="43" width="20" height="3" rx="1" fill="#7A4E2A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M32 19h16c0 8-6 9-6 12s6 4 6 12H32c0-8 6-9 6-12s-6-4-6-12z" fill="#DDEFFA" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M35 40h10l-5-6z" fill="#E6AE3E"/>'],
+    'training-11': ['Calendar Cay', '<rect x="28" y="20" width="24" height="24" rx="3" fill="#fff" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M28 23a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v5H28z" fill="#D93A3A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><rect x="33" y="16" width="3" height="7" rx="1.5" fill="#C9962B"/><rect x="44" y="16" width="3" height="7" rx="1.5" fill="#C9962B"/><path d="M33 33h3M39 33h3M45 33h3M33 39h3M39 39h3" stroke="#7A2E3A" stroke-width="2.2" stroke-linecap="round"/>'],
+    'training-upselling': ['Rocket Reef', '<path d="M40 12c7 6 8 16 5 26h-10c-3-10-2-20 5-26z" fill="#fff" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><circle cx="40" cy="25" r="3.5" fill="#3E7BD6" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M35 32l-6 8h7M45 32l6 8h-7" fill="#D93A3A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M37 39l3 7 3-7" fill="#F5A52E"/>'],
+    'training-12': ['Switchback Shores', '<path d="M28 28a12 12 0 0 1 22-4" fill="none" stroke="#2E8B4F" stroke-width="3.4" stroke-linecap="round"/><path d="M47 19l4 5-6 1z" fill="#2E8B4F"/><path d="M52 34a12 12 0 0 1-22 4" fill="none" stroke="#E07A3A" stroke-width="3.4" stroke-linecap="round"/><path d="M33 43l-4-5 6-1z" fill="#E07A3A"/>']
+  };
+  function isleSVG(id) {
+    var p = ISLES[id] || ISLES.onboarding;
+    return '<svg viewBox="0 0 80 64" class="isle" aria-hidden="true"><ellipse cx="40" cy="55" rx="38" ry="8" fill="#8FCBE3" opacity=".75"/><path d="M10 49q30 14 60 0l-4-6H14z" fill="#C9A66B"/><ellipse cx="40" cy="46" rx="30" ry="8.5" fill="#E9CF97"/><ellipse cx="40" cy="44" rx="25" ry="6.5" fill="#6DBA5E"/><path d="M18 46q4-3 7 0M57 45q3-3 6 0" stroke="#4E9A44" stroke-width="1.4" fill="none"/>' + p[1] + '</svg>';
+  }
   function mapHTML() {
     var cur = L.filter(function (l) { var p = lessonProgress(l); return p.n < p.of; })[0] || null;
     var rows = [];
@@ -3634,13 +3669,13 @@ dailyBubbleHTML() +
         var l = r.l, p = lessonProgress(l), done = p.n === p.of, isCur = l === cur, x = 50 + Math.sin(ni * 1.1) * 24, cy = top + r.h / 2 + (isCur ? 12 : 0);
         var st = done ? 'done' : isCur ? 'cur' : 'lock'; if (isCur) { curIdx = pts.length; seenCur = true; }
         pts.push([x, cy, st]);
-        var face = done ? mapIcon('check') : l.n ? '<b>' + l.n + '</b>' : mapIcon(l.id === 'setup' ? 'gear' : 'flag');
+        var face = isleSVG(l.id) + (done ? '<span class="isl-badge ok">' + mapIcon('check') + '</span>' : l.n ? '<span class="isl-badge">' + l.n + '</span>' : '');
         var side = x > 50 ? 'l' : 'r', stars = '';
         if (l.star) { var sd = l.all.some(function (t) { return t.star && S.done[t.id]; }); stars = '<i class="mstar' + (sd ? ' on' : '') + '">' + '★'.repeat(l.star) + '</i>'; }
         h += '<a class="mnode st-' + st + '" href="#' + l.id + '" style="left:' + x.toFixed(1) + '%;top:' + cy + 'px" aria-label="' + esc((l.n ? 'Training ' + l.n + ': ' : '') + l.title + (done ? ', done' : isCur ? ', up next' : '')) + '">' +
           (isCur ? '<span class="mbub">' + (p.n ? 'Continue' : 'Start') + '</span>' : '') +
           '<span class="mring" style="--p:' + (isCur ? Math.round(p.n / p.of * 100) : 0) + '%"><span class="mbtn">' + face + '</span></span>' +
-          '<span class="mlab ' + side + '"><small>' + esc(l.n ? 'Training ' + l.n : l.tag) + (done ? '' : ' · ' + p.n + '/' + p.of) + '</small><b>' + esc(l.short || l.title) + '</b>' + stars + '</span></a>';
+          '<span class="mlab ' + side + '"><small>' + esc(l.n ? 'Training ' + l.n : l.tag) + (done ? '' : ' · ' + p.n + '/' + p.of) + '</small><b>' + esc(l.short || l.title) + '</b><em class="isl-name">' + esc((ISLES[l.id] || ['Island'])[0]) + '</em>' + stars + '</span></a>';
         ni++;
       } else {
         var d = daysToDoors(), fin = !cur;
