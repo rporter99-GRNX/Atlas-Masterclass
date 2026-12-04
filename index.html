@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-04-1120">
+<meta name="atlas-build" content="2026-12-04-1125">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1474,8 +1474,8 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 <details><summary><span class="n">05</span><span class="t"><b>Close</b><small>Collect the details and get the account set up before you leave the porch.</small></span></summary><div class="lines"><p>You’re going to love it, I’ll take really good care of those <span class="blank" aria-label="blank">______</span> for you, what’s your last name?</p><p>My technicians will text and call before coming out, what’s your phone number?</p><p>I’ll get the information sent over to your email before coming out today, where can I send that to?</p><p>Does this address look correct? <span class="cue">(Confirm with homeowner)</span></p><p>Great, and I can get that set up with a credit card, do you have that on you, or do you need to go grab it?</p></div></details>
 </div></template>
 
-<script src="doorstep-data.js?v=1796430000"></script>
-<script src="doorstep.js?v=1796440000"></script>
+<script src="doorstep-data.js?v=1796450000"></script>
+<script src="doorstep.js?v=1796450000"></script>
 <script>
 (function () {
   var SLIDE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M12 17v3M8 20h8M10 8.5v5l4-2.5-4-2.5Z"/></svg>';
@@ -1509,8 +1509,8 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
       tasks: [ { id: 't2-video', t: 'Record a video of the intro with proper paraverbals and door presence', d: 'Memorized, in a roleplay at a practice door, the way you’d deliver it to a homeowner.' }, { id: 't2-read', t: 'Keep reading Way of the Wolf, chapters 4 to 6', d: 'Listen on Audible.' }, { id: 't2-star', t: 'Complete the 2 Star course on LightSpeed', d: 'Work through the 2 Star course in the GRNX Training Center.', star: 2, ls: 1 } ] },
     { id: 'training-3', n: 3, title: 'Smoke screens', short: 'Smoke screens', slides: G + '1gi6dD5q-V55a4tJA49l35VOwY8fvRMuEYb-pabcmkWc/edit?usp=drivesdk', star: 3,
       intro: 'Understanding buyers are liars through the acknowledge and transition method to re-qualifying customers in the intro.',
-      meeting: ['Go through the Training 3 slides together', 'The 4 smoke screens you\u2019ll hear at the door, and why they\u2019re not a real \u201cno\u201d', 'The answer to each one, and how to get back to the straight line', 'Live drill: your trainer throws smoke screens, you answer'],
-      tasks: [ { id: 't3-video', t: 'Record a video of the intro, then answering all 4 smoke screens', d: 'Have someone play the homeowner and throw each smoke screen at you.' }, { id: 't3-read', t: 'Keep reading Way of the Wolf, chapters 7 to 9', d: 'Listen on Audible.' }, { id: 't4-star', t: 'Complete the 3 Star course on LightSpeed', d: 'Work through the 3 Star course in the GRNX Training Center.', star: 3, ls: 1 } ] },
+      meeting: ['Go through the Training 3 slides together', 'The 7 smoke screens you\u2019ll hear in the intro (not interested, too busy, do you have a card, I don\u2019t need lawn care, no soliciting, I don\u2019t have any bugs, I do it myself), and why they\u2019re not a real \u201cno\u201d', 'Acknowledge (for sure, I\u2019m with ya, totally\u2026), resolve with a question (Are you the homeowner? When\u2019s the last time you had the home treated?\u2026), then go right back to where you left off in the pitch', 'Live drill: your trainer throws smoke screens, you answer'],
+      tasks: [ { id: 't3-video', t: 'Record a video of the intro, then answering all 7 smoke screens', d: 'Have someone play the homeowner and throw each smoke screen at you.' }, { id: 't3-read', t: 'Keep reading Way of the Wolf, chapters 7 to 9', d: 'Listen on Audible.' }, { id: 't4-star', t: 'Complete the 3 Star course on LightSpeed', d: 'Work through the 3 Star course in the GRNX Training Center.', star: 3, ls: 1 } ] },
     { id: 'training-4', n: 4, title: 'Service, PFB and the yard', short: 'Service / PFB / Yard', slides: G + '12eoK_EaJ_Zc2WjePIY9PEmewFmOvjUZSqGdEcB-SS38/edit?usp=sharing', star: 4,
       intro: 'Learning to create and meet need through knowing the entire service inside and out.',
       practice: ['pitch-service', 'Practice the service'],
@@ -3877,7 +3877,7 @@ dailyBubbleHTML() +
 
   // ---- objection roulette ----
   var DRILL = {
-    smoke: ['Not interested.', 'Too busy.', 'Give me a card.', 'I don’t have any bugs.'], // Reinhardt's 4 smoke screens (Dec 3)
+    smoke: ['Not interested.', 'Too busy.', 'Do you have a card?', 'I don’t need lawn care.', 'No soliciting.', 'I don’t have any bugs.', 'I do it myself.'], // Reinhardt's 7 smoke screens (Dec 4)
     rac: [['That sounds good, but it’s more than I wanted to spend.', 'Garage RAC'], ['That’s still a little high for us.', 'Deck/patio RAC'], ['That first payment is what’s killing me.', 'Initial price drop RAC'], ['I don’t want to be locked in that long.', 'Term length drop RAC'], ['The monthly is still too much for us.', 'Monthly price drop RAC']]
   };
   var drill = { mode: 'smoke', card: null, show: false, end: 0, last: -1 };
@@ -4053,7 +4053,7 @@ dailyBubbleHTML() +
   // ---- Doorstep Campaign (Dec 4): owner-only while it's being built; everyone else sees a gray "Coming soon" bubble ----
   function dsAllowed() { return !!window.__atlasIsOwner && /^(reinhardt|ryan)$/i.test(window.__atlasName || ''); }
   function dsSave() { try { var o = JSON.parse(S.fields['doorstep'] || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
-  function dsStore() { return { get: dsSave, set: function (o) { S.fields['doorstep'] = JSON.stringify(o); save(); }, confetti: confetti }; }
+  function dsStore() { return { get: dsSave, set: function (o) { S.fields['doorstep'] = JSON.stringify(o); save(); }, confetti: confetti, script: function () { return pitchLines().map(function (x) { return x.t; }).join(' '); } }; }
   function dsPct() { var D = window.DOORSTEP_DATA, d = dsSave().doors || {}, n = 0, of = 0; if (!D) return 0; D.tiers.forEach(function (t) { if (!t.ready) return; for (var i = 1; i <= t.doors; i++) { of += 3; n += +(d[t.id + '-' + i] || {}).stars || 0; } }); return of ? Math.round(n / of * 100) : 0; }
   var dsWas = null;
   setInterval(function () { var a = dsAllowed(); if (a === dsWas) return; var first = dsWas === null; dsWas = a; if (!first && (location.hash || '#home') === '#home' && document.getElementById('modeRing')) route(); }, 1000);

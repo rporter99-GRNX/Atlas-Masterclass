@@ -122,6 +122,7 @@
   function speak(t, then) { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} say(t, G ? G.voice : homeownerVoice('x'), then); }
   function feedbackText() {
     var miss = [];
+    (G.smokes || []).forEach(function (r) { var m = []; if (!r.ack) m.push('the acknowledge'); if (!r.q || r.noAck) m.push('a resolve question'); if (r.back === false) m.push('getting back to the pitch'); if (m.length) miss.push('on ' + r.line.replace(/[.?!]+$/, '') + ', you missed ' + m.join(' and ')); });
     if (G.pitch && G.pitch.pct < G.t.pitchPass) miss.push('the pitch only hit ' + G.pitch.pct + ' percent of the key points');
     G.objs.forEach(function (o) { var m = o.slots.filter(function (x) { return !x.ok; }).map(function (x) { return x.name; }); if (m.length) miss.push('on ' + o.line.replace(/[.?!]+$/, '') + ', you missed ' + m.join(' and ')); });
     if (G.fillers > G.t.maxFillers / 2) miss.push('you used ' + G.fillers + ' filler words');
@@ -154,11 +155,71 @@
     var nObj = Math.max(1, (t.objections || 1) + (interest <= 4 ? 1 : 0) - (interest >= 9 ? 1 : 0));
     G = { ti: ti, di: di, t: t, name: pick(D().names) || 'Homeowner', interest: interest, start: interest, phase: 'pitch',
       voice: null, queue: pool.slice(0, nObj), spare: pool.slice(nObj), cur: null, log: [], pitch: null, objs: [], fillers: 0, pauses: 0, fails: 0, rec: null, on: false, fin: '', tmp: '', heard: 0 };
-    G.voice = homeownerVoice(G.name);
+    G.voice = homeownerVoice(G.name); G.plan = planSmoke(t, interest); G.smokes = []; G.pitchText = ''; G.resume = null;
     var O = D().openers || {}, line = interest <= 2 ? pick(O.slam) : interest <= 5 ? pick(O.low) : interest <= 8 ? pick(O.mid) : pick(O.high);
     ho(line);
     if (interest <= 2) { G.phase = 'slam'; draw(); speak(line); return; }
+    if (G.plan.length && G.plan[0].moment === 'start') { var sm = G.plan.shift(); G.curSmoke = sm; G.phase = 'smoke'; ho(sm.line); draw(); speak(line + ' ' + sm.line); return; }
     draw(); speak(line);
+  }
+  // ---- smoke screens (Ryan's method): fake objections thrown at set moments in the intro ----
+  var MOMENTS = ['start', 'intro', 'neighbors', 'bugs', 'introClose'];
+  function planSmoke(t, interest) {
+    var n = t.smoke || 0, used = {}, out = [];
+    shuffle((D().smokeScreens || []).filter(function (x) { return !x.toughOnly || interest <= 5; })).forEach(function (x) {
+      if (out.length >= n) return;
+      var ms = shuffle((x.when || ['intro']).filter(function (m) { return !used[m]; })); if (!ms.length) return;
+      used[ms[0]] = 1; var trig = ((D().moments || {})[ms[0]] || []).slice();
+      if (ms[0] === 'intro') trig = [pick(trig)];
+      out.push({ id: x.id, line: x.line, moment: ms[0], trig: trig });
+    });
+    return out.sort(function (a, b) { return MOMENTS.indexOf(a.moment) - MOMENTS.indexOf(b.moment); });
+  }
+  function scriptWords() { try { return words(store.script ? store.script() : ''); } catch (e) { return []; } }
+  function cutPos(text) { // where in the word-for-word pitch the rep had got to
+    var sw = scriptWords(), ws = words(text), best = 0; if (!sw.length) return 0;
+    for (var e = ws.length; e >= 3 && e > ws.length - 25; e--) {
+      var a = ws[e - 3], b = ws[e - 2], c = ws[e - 1];
+      for (var i = sw.length - 3; i >= 0; i--) if (sw[i] === a && sw[i + 1] === b && sw[i + 2] === c) { best = Math.max(best, i + 3); break; }
+      if (best) return best;
+    }
+    return best;
+  }
+  function backOk(text, from) { // did they pick the pitch back up near where they left off (within a few words)?
+    var sw = scriptWords(), ws = words(text).slice(0, 15); if (!sw.length) return ws.length >= 3;
+    for (var k = 0; k + 2 < ws.length; k++) for (var i = Math.max(0, from - 15); i + 2 < sw.length; i++) if (sw[i] === ws[k] && sw[i + 1] === ws[k + 1] && sw[i + 2] === ws[k + 2]) return true;
+    return false;
+  }
+  function smokeHit() { // during the pitch: has the rep reached the next smoke screen's moment?
+    if (!G || G.phase !== 'pitch' || !G.plan || !G.plan.length || G.cutTimer) return false;
+    var ws = words(G.fin + ' ' + G.tmp); return !!findAny(ws, G.plan[0].trig, 0);
+  }
+  function throwSmoke() {
+    if (!G) return; G.cutTimer = 0; if (G.phase !== 'pitch') return;
+    var said = stopRec(); if (said) { rep(said); G.fillers += countFillers(said); pitchSeg(said); }
+    G.cut = cutPos(G.pitchText);
+    var sm = G.plan.shift(); G.curSmoke = sm; G.phase = 'smoke'; ho(sm.line); draw(); speak(sm.line);
+  }
+  function pitchSeg(said) {
+    G.pitchText += ' ' + said;
+    if (G.resume) { G.resume.back = backOk(said, G.resume.cut); if (!G.resume.back) G.fails++; G.resume = null; }
+  }
+  function answerSmoke(said) {
+    var ws = words(said), ack = findAny(ws, D().smokeAcknowledge, 0), qm = null, qq = null;
+    (D().smokeQuestions || []).forEach(function (q) { var m = findAny(ws, q.say, ack ? ack.s : 0); if (m && (!qm || m.s < qm.s)) { qm = m; qq = q; } });
+    var r = { line: G.curSmoke.line, ack: !!ack, ackSaid: ack && ack.p, q: !!(qm && ack && qm.s >= ack.s), qSaid: qq && qq.ask, back: null, cut: G.cut || 0 };
+    if (qm && !ack) r.q = true, r.noAck = 1;
+    G.smokes.push(r);
+    var L = D().lines || {};
+    if (r.ack && r.q) {
+      G.interest = Math.min(10, G.interest + 1);
+      var rest = ws.slice(qm.e).join(' ');
+      if (rest.split(' ').length >= 5) { r.back = backOk(rest, r.cut); if (!r.back) G.fails++; G.pitchText += ' ' + rest; G.phase = 'pitch'; ho(pick(['Okay.', 'Uh huh.'])); draw(); return; }
+      G.resume = r; G.phase = 'pitch'; var ans = pick(qq.answer) || 'Okay.'; ho(ans); draw(); speak(ans); return;
+    }
+    G.fails++; G.interest -= 2;
+    if (G.interest <= 2) { lose(pick(L.walkAway), 'Didn’t acknowledge and resolve “' + G.curSmoke.line + '”.'); return; }
+    G.resume = r; G.phase = 'pitch'; ho('Uh huh...'); draw(); speak('Uh huh...');
   }
   function ho(t) { G.log.push({ who: 'ho', t: t }); }
   function rep(t) { G.log.push({ who: 'rep', t: t || '(silence)' }); }
@@ -191,6 +252,7 @@
     rec.onresult = function (ev) {
       var tmp = ''; for (var i = ev.resultIndex; i < ev.results.length; i++) { if (ev.results[i].isFinal) G.fin += ' ' + ev.results[i][0].transcript; else tmp += ev.results[i][0].transcript; }
       G.tmp = tmp; G.heard = Date.now(); var lv = document.getElementById('dsLive'); if (lv) lv.textContent = (G.fin + ' ' + G.tmp).trim();
+      if (smokeHit()) G.cutTimer = setTimeout(throwSmoke, 700);
     };
     rec.onerror = function (ev) { if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') { G.on = false; G.micErr = 1; draw(); } };
     rec.onend = function () { if (G && G.on && G.rec === rec) { try { rec.start(); } catch (x) {} } };
@@ -198,7 +260,7 @@
     draw();
   }
   function stopRec(silent) {
-    if (!G) return ''; var said = (G.fin + ' ' + G.tmp).trim(); G.on = false;
+    if (!G) return ''; var said = (G.fin + ' ' + G.tmp).trim(); G.on = false; if (G.cutTimer && G.phase !== 'pitch') { clearTimeout(G.cutTimer); G.cutTimer = 0; }
     try { G.rec && G.rec.stop(); } catch (e) {} G.rec = null;
     return said;
   }
@@ -207,8 +269,12 @@
     G.fillers += countFillers(said);
     var L = D().lines || {};
     if (G.fillers > G.t.maxFillers) { lose(pick(L.tooManyFillers) || 'Sorry, I’ve got to run.', 'Too many filler words (' + G.fillers + ', the limit is ' + G.t.maxFillers + ').'); return; }
+    if (G.phase === 'smoke') { answerSmoke(said); return; }
     if (G.phase === 'pitch') {
-      G.pitch = gradePitch(said);
+      pitchSeg(said);
+      if (G.plan && G.plan.length && findAny(words(said), G.plan[0].trig, 0)) { G.cut = cutPos(G.pitchText); var sm = G.plan.shift(); G.curSmoke = sm; G.phase = 'smoke'; ho(sm.line); draw(); speak(sm.line); return; }
+      G.plan = [];
+      G.pitch = gradePitch(G.pitchText);
       if (G.pitch.pct >= G.t.pitchPass) { G.interest = Math.min(10, G.interest + 1); nextObjection(''); }
       else {
         G.interest -= 2;
@@ -282,7 +348,7 @@
       '<div class="ds-log">' + G.log.map(function (l) { return '<p class="ds-' + l.who + '">' + esc(l.t) + '</p>'; }).join('') + '</div>';
     if (G.phase === 'slam') return h + '<div class="ds-end"><h3>Door slammed</h3><p>That was a 1 or 2. Nobody closes those, and it doesn’t count against you. Knock again.</p><button class="btn" data-ds="again">Knock again</button></div>';
     if (G.phase === 'won' || G.phase === 'lost') return h + resultHTML();
-    var ask = G.phase === 'pitch' ? 'Your turn: give the pitch, out loud.' : 'Answer it: Acknowledge, Resolve, Ace, Price, Business reason, Close.';
+    var ask = G.phase === 'smoke' ? 'Smoke screen! Acknowledge, ask a resolve question, then go right back to the pitch.' : G.phase === 'pitch' ? (G.resume ? 'Pick the pitch back up right where you left off.' : G.pitchText ? 'Keep going with the pitch.' : 'Your turn: give the pitch, out loud.') : 'Answer it: Acknowledge, Resolve, Ace, Price, Business reason, Close.';
     h += '<p class="hint ds-ask">' + ask + '</p>';
     if (G.micErr) h += '<p class="coach-bad">Allow the microphone for this site, then tap the mic again.</p>';
     if (G.on) h += '<p class="ds-live" id="dsLive">' + esc((G.fin + ' ' + G.tmp).trim() || '…') + '</p><div class="ds-pause" id="dsPause"><i></i><span>Silence <b></b></span></div>';
@@ -296,6 +362,11 @@
     if (won) h += '<div class="ds-bigstars">' + starStr(G.stars) + '</div><p class="ds-earn">+' + G.xp + ' XP' + (G.first ? ' · +' + (G.t.coins || 1) + ' coin' + ((G.t.coins || 1) > 1 ? 's' : '') : '') + '</p>';
     else h += '<p>' + esc(G.why || '') + '</p>';
     h += '<div class="ds-res">';
+    (G.smokes || []).forEach(function (r) {
+      h += '<h4>Smoke screen: “' + esc(r.line) + '”</h4><ul class="ds-chk"><li class="' + (r.ack ? 'ok' : 'no') + '">Acknowledge' + (r.ackSaid ? ' <small>“' + esc(r.ackSaid) + '”</small>' : '') + '</li>' +
+        '<li class="' + (r.q && !r.noAck ? 'ok' : 'no') + '">Resolve question' + (r.qSaid ? ' <small>' + esc(r.qSaid) + '</small>' : '') + '</li>' +
+        (r.back == null ? '' : '<li class="' + (r.back ? 'ok' : 'no') + '">Back to the pitch where you left off</li>') + '</ul>';
+    });
     if (G.pitch) h += '<h4>Pitch · ' + G.pitch.pct + '% of key points</h4><ul class="ds-chk">' + G.pitch.list.map(function (r) { return '<li class="' + (r.ok ? 'ok' : 'no') + '">' + esc(r.part + ': ' + r.name) + '</li>'; }).join('') + '</ul>';
     G.objs.forEach(function (o) {
       h += '<h4>“' + esc(o.line) + '”</h4><ul class="ds-chk">' + o.slots.map(function (s) { return '<li class="' + (s.ok ? 'ok' : 'no') + '">' + esc(s.name) + (s.said ? ' <small>“' + esc(s.said) + '”' + (s.order ? ' · out of order' : '') + '</small>' : '') + '</li>'; }).join('') + '</ul>';

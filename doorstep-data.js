@@ -35,6 +35,7 @@ window.DOORSTEP_DATA = {
   /* -------------------------------------------------------------------
      2. DIFFICULTY TIERS  (in order on the map)
      doors        how many doors in this tier
+     smoke        how many smoke screens the homeowner throws in the intro
      objections   how many objections each homeowner raises
      interest     the range of homeowner interest, 1 to 10
      slamChance   how often a 1 or 2 answers (0.05 = 1 in 20 doors)
@@ -46,11 +47,11 @@ window.DOORSTEP_DATA = {
      ready        false = shows "Coming soon" on the map
      ------------------------------------------------------------------- */
   tiers: [
-    { id: 'peaceful', name: 'Peaceful', doors: 5, objections: 1, interest: [6, 10], slamChance: 0,    pauseSeconds: 8, maxFillers: 10, pitchPass: 40, anyOrder: true,  coins: 1, ready: true },
-    { id: 'easy',     name: 'Easy',     doors: 5, objections: 2, interest: [4, 9],  slamChance: 0.05, pauseSeconds: 6, maxFillers: 6,  pitchPass: 55, anyOrder: false, coins: 2, ready: true },
-    { id: 'medium',   name: 'Medium',   doors: 5, objections: 2, interest: [3, 8],  slamChance: 0.07, pauseSeconds: 5, maxFillers: 4,  pitchPass: 65, anyOrder: false, coins: 3, ready: false },
-    { id: 'hard',     name: 'Hard',     doors: 5, objections: 3, interest: [3, 7],  slamChance: 0.08, pauseSeconds: 4, maxFillers: 3,  pitchPass: 75, anyOrder: false, coins: 4, ready: false },
-    { id: 'expert',   name: 'Expert',   doors: 5, objections: 4, interest: [2, 6],  slamChance: 0.10, pauseSeconds: 3, maxFillers: 2,  pitchPass: 85, anyOrder: false, coins: 5, ready: false }
+    { id: 'peaceful', name: 'Peaceful', doors: 5, smoke: 1, objections: 1, interest: [6, 10], slamChance: 0,    pauseSeconds: 8, maxFillers: 10, pitchPass: 40, anyOrder: true,  coins: 1, ready: true },
+    { id: 'easy',     name: 'Easy',     doors: 5, smoke: 2, objections: 2, interest: [4, 9],  slamChance: 0.05, pauseSeconds: 6, maxFillers: 6,  pitchPass: 55, anyOrder: false, coins: 2, ready: true },
+    { id: 'medium',   name: 'Medium',   doors: 5, smoke: 2, objections: 2, interest: [3, 8],  slamChance: 0.07, pauseSeconds: 5, maxFillers: 4,  pitchPass: 65, anyOrder: false, coins: 3, ready: false },
+    { id: 'hard',     name: 'Hard',     doors: 5, smoke: 3, objections: 3, interest: [3, 7],  slamChance: 0.08, pauseSeconds: 4, maxFillers: 3,  pitchPass: 75, anyOrder: false, coins: 4, ready: false },
+    { id: 'expert',   name: 'Expert',   doors: 5, smoke: 3, objections: 4, interest: [2, 6],  slamChance: 0.10, pauseSeconds: 3, maxFillers: 2,  pitchPass: 85, anyOrder: false, coins: 5, ready: false }
   ],
 
   /* -------------------------------------------------------------------
@@ -80,6 +81,56 @@ window.DOORSTEP_DATA = {
   },
 
   /* -------------------------------------------------------------------
+     4b. SMOKE SCREENS  (Ryan's method, Dec 4)
+     Smoke screens are fake objections. They only come up during the
+     intro, never once the service starts. The rep does two things:
+       1. Acknowledge  (one of the phrases below)
+       2. Resolve      (one of the questions below, or close to it)
+     ...then goes right back to where they left off in the pitch,
+     within a few words.
+
+     when = the moment in the intro the homeowner says it:
+       start       right when the door opens
+       intro       anytime during the intro
+       neighbors   right after "I take care of the Jacksons, Johnsons..."
+       bugs        right after the rep brings up bugs
+       introClose  right at the end of the intro
+     toughOnly: true = only harder homeowners (interest 5 or lower) say it
+     ------------------------------------------------------------------- */
+  smokeScreens: [
+    { id: 'not-interested', line: 'I\'m not interested.',      when: ['start', 'intro'] },
+    { id: 'too-busy',       line: 'I\'m too busy right now.',  when: ['start', 'intro'] },
+    { id: 'card',           line: 'Do you have a card?',       when: ['start', 'intro'] },
+    { id: 'lawn',           line: 'I don\'t need lawn care.',  when: ['neighbors'] },
+    { id: 'no-soliciting',  line: 'No soliciting.',            when: ['start'], toughOnly: true },
+    { id: 'no-bugs',        line: 'I don\'t have any bugs.',   when: ['bugs'] },
+    { id: 'diy',            line: 'I do it myself.',           when: ['introClose'] }
+  ],
+
+  /* Step 1: acknowledge with any of these */
+  smokeAcknowledge: ['for sure', 'i\'m with you', 'i\'m with ya', 'i understand', 'definitely', 'totally', '100%', 'a hundred percent', 'makes sense', 'that\'s exactly why i\'m here', 'of course', 'great'],
+
+  /* Step 2: resolve with one of these questions (any phrase in "say"
+     counts, so close variations work). "answer" is what the homeowner
+     says back before the rep returns to the pitch. */
+  smokeQuestions: [
+    { ask: 'Are you the homeowner?',                      say: ['the homeowner', 'own the home', 'own this home', 'own the house'],       answer: ['Yeah, that\'s me.', 'Yep.'] },
+    { ask: 'Did anyone mention I\'d be stopping by?',      say: ['mention', 'stopping by', 'stop by', 'tell you i'],                     answer: ['No, nobody said anything.', 'Uh, no.'] },
+    { ask: 'What was your name?',                         say: ['your name', 'name again'],                                             answer: ['Dave.', 'It\'s Jen.', 'Mike.'] },
+    { ask: 'How long have you been in the home?',          say: ['how long', 'been in the home', 'been here', 'lived here'],             answer: ['About five years.', 'Couple years now.'] },
+    { ask: 'When\'s the last time you had the home treated?', say: ['last time', 'had the home treated', 'had it treated', 'been treated', 'last treated'], answer: ['Uh, it\'s been a while.', 'Never, really.'] },
+    { ask: 'Do you have a company or not yet?',            say: ['have a company', 'a company', 'got a company', 'not yet'],             answer: ['Not right now.', 'No, not yet.'] }
+  ],
+
+  /* Words that tell the app the rep has reached each moment */
+  moments: {
+    intro:      ['greenix', 'green x', 'homeowner', 'trucks'],
+    neighbors:  ['15 other', 'fifteen other', 'other neighbors', 'about 15', 'neighbors'],
+    bugs:       ['ants', 'spiders', 'mosquitoes', 'mosquitos', 'bugs'],
+    introClose: ['home treated', 'had it treated', 'last time', 'group rate']
+  },
+
+  /* -------------------------------------------------------------------
      5. THE PITCH  (graded by key points, not word for word)
      The full word-for-word pitch lives in the app under Read pitch.
      Here, list the key points the rep must hit, with a few ways to
@@ -103,7 +154,7 @@ window.DOORSTEP_DATA = {
     ] },
     { part: 'Frequency', points: [
       { name: 'Monthly yard',        say: ['monthly', 'every month'] },
-      { name: 'Quarterly home',      say: ['quarter', 'seasonally'] },
+      { name: 'Quarterly home',      say: ['quarter', 'quarterly', 'seasonally'] },
       { name: 'Warranty',            say: ['warranty', 'warrantied', 'free re service', 'call me'] }
     ] },
     { part: 'Pricing', points: [
