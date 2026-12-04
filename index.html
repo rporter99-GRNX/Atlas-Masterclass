@@ -1321,6 +1321,11 @@ body.has-play .view { padding-bottom: 110px; }
 .sv-tog.in-stage button { padding: 5px 4px; font-size: .7rem; }
 .lhome > .sv-tog { grid-auto-flow: column; align-items: center; margin: 0 0 12px; }
 .lhome > .sv-tog .sv-tog-lab { padding: 0 6px; }
+.sv-tog.in-top { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; border-width: 2px; box-shadow: none; flex: none; margin: 0 auto; }
+.sv-tog.in-top button { border-radius: 999px; padding: 4px 9px; font-size: .72rem; line-height: 1.2; }
+.top .meter:has(.sv-tog.in-top) { flex: 1; justify-content: flex-end; }
+@media (max-width: 560px) { body.has-sv .top .bar, body.has-sv .top .pct { display: none; } body.has-sv .top .row { gap: 8px; } body.has-sv .top .meter { gap: 8px; } }
+@media (max-width: 420px) { body.has-sv .brand b { font-size: 1.05rem; letter-spacing: .04em; } body.has-sv .brand { gap: 6px; } .sv-tog.in-top button { padding: 4px 7px; font-size: .68rem; } }
 .back-btn { display: inline-flex; width: auto; justify-self: start; align-self: flex-start; align-items: center; gap: 4px; margin: 0 0 6px -6px; padding: 6px 12px 6px 6px; border: 0; border-radius: 999px; background: rgba(78,20,30,.07); color: var(--wine); font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; }
 .back-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .back-btn:active { background: rgba(78,20,30,.14); }
@@ -1916,11 +1921,11 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
     document.querySelectorAll('[data-sv]').forEach(function (b) { if (b.classList.contains('who-sv')) { b.hidden = !real; b.textContent = on ? 'Back to coach view' : 'Student view'; } });
     var bar = document.getElementById('svBar'), v = pane.querySelector('.view') || pane.firstElementChild, stage = document.querySelector('#homeStage .stage-mid'), lh = pane.querySelector('.lhome');
     if (bar) bar.remove(); var old = document.getElementById('svTog'); if (old) old.remove();
-    if (!real || !v) return;
-    // Home: a Student / Coach switch (rep Home bottom-right corner; leader Home at the top). Other pages: the gold bar in student view.
-    var tog = '<span class="sv-tog-lab">View</span><button type="button" data-sv="student" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">Student</button><button type="button" data-sv="coach" class="' + (on ? '' : 'on') + '" aria-pressed="' + !on + '">Coach</button>';
-    if (stage || lh) { var t = document.createElement('div'); t.id = 'svTog'; t.className = 'sv-tog' + (stage ? ' in-stage' : ''); t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Student or coach view'); t.innerHTML = tog; if (stage) stage.appendChild(t); else lh.insertBefore(t, lh.firstChild); return; }
-    if (on) { bar = document.createElement('button'); bar.type = 'button'; bar.id = 'svBar'; bar.className = 'sv-bar'; bar.setAttribute('data-sv', '1'); bar.innerHTML = '<span>Student view</span><b>Back to coach →</b>'; v.insertBefore(bar, v.firstChild); fitStage(); }
+    if (!real) { document.body.classList.remove('has-sv'); return; }
+    // Dec 4 (person's ask): the Student / Coach switch lives in the top bar, next to the coins, on every page.
+    var tog = '<button type="button" data-sv="student" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">Student</button><button type="button" data-sv="coach" class="' + (on ? '' : 'on') + '" aria-pressed="' + !on + '">Coach</button>';
+    var meter = document.querySelector('.top .meter'); document.body.classList.toggle('has-sv', real && !!meter);
+    if (meter) { var t = document.createElement('div'); t.id = 'svTog'; t.className = 'sv-tog in-top'; t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Student or coach view'); t.innerHTML = tog; meter.insertBefore(t, meter.firstChild); }
   }
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-sv]'); if (!el || !window.__atlasRealCoach) return;
