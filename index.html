@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-04-1150">
+<meta name="atlas-build" content="2026-12-04-1240">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -4107,7 +4107,7 @@ dailyBubbleHTML() +
     function ic(k) { return '<svg viewBox="0 0 24 24" class="gm-line" aria-hidden="true">' + PR_IC[k] + '</svg>'; }
     var r = lv('read'), q = lv('quiz'), sy = lv('say'), d = lv('drill');
     var modes = [
-      { k: 'camp', href: '#quest', name: 'Campaign', art: houseSVG(QUEST_HOUSES[0], 'open'), p: Math.round(qs / qmax * 100), tag: qs + '/' + qmax + '★', x: 0, y: -1, play: 1 },
+      { k: 'camp', href: '#quest', name: 'Master the pitch', art: houseSVG(QUEST_HOUSES[0], 'open'), p: Math.round(qs / qmax * 100), tag: qs + '/' + qmax + '★', x: 0, y: -1, play: 1 },
       { k: 'mq', href: '#climb', name: 'Masterquest', art: MTN_SVG, p: Math.round(trDone / Math.max(1, tr.length) * 100), tag: trDone + '/' + tr.length, x: .866, y: -.5 },
       { k: 'drill', href: '#drill', name: 'Roulette', art: GM_ART.drill, p: d.p, tag: 'Lv ' + d.lv, x: .866, y: .5 },
       { k: 'say', href: '#pitch-say', name: 'Say it', art: GM_ART.say, p: sy.p, tag: 'Lv ' + sy.lv, x: 0, y: 1 },
@@ -4160,7 +4160,7 @@ dailyBubbleHTML() +
   }
   function questHomeHTML() {
     var n = questStars(), max = QUEST_HOUSES.length * 3, q = questSave(), cur = QUEST_HOUSES.filter(function (h, i) { return questOpen(i) && !q[h.id]; })[0];
-    return '<a class="q-promo" href="#quest"><span class="q-promo-art">' + houseSVG(QUEST_HOUSES[0], 'open') + '</span><span class="q-promo-txt"><span class="eyebrow">Campaign</span><small>' + (cur ? (n ? 'Next: ' + esc(cur.name) : 'Knock your first door on Maple Street') : 'Maple Street cleared!') + ' · ' + n + '/' + max + ' ★</small></span><span class="q-promo-go">Play →</span></a>';
+    return '<a class="q-promo" href="#quest"><span class="q-promo-art">' + houseSVG(QUEST_HOUSES[0], 'open') + '</span><span class="q-promo-txt"><span class="eyebrow">Master the pitch</span><small>' + (cur ? (n ? 'Next: ' + esc(cur.name) : 'Knock your first door on Maple Street') : 'Maple Street cleared!') + ' · ' + n + '/' + max + ' ★</small></span><span class="q-promo-go">Play →</span></a>';
   }
 
   // ---- Coins + your character (Dec 3, person's design) ----
