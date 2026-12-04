@@ -234,7 +234,7 @@
   };
   // Leaderboard: each rep publishes only their name, team, progress % and stars
   function writeBoard() {
-    if (!me || window.__atlasIsCoach || removedMe) return;
+    if (!me || window.__atlasIsCoach || window.__atlasRealCoach || removedMe) return;
     var st = A.get(), sum = A.summary();
     db.collection('board').doc(me.uid).set({ name: me.displayName || pendingName || me.email || 'Rep', leader: (st.fields || {})['goal-leader'] || '', pct: Math.max(0, Math.min(100, Math.round(sum.pct || 0))), stars: Math.max(0, Math.min(5, sum.stars || 0)), charms: (A.charms ? A.charms() : []).slice(0, 40), ok: window.__atlasOkCount ? Math.max(0, Math.min(99, window.__atlasOkCount())) : 0, streak: +((window.__atlasMyAwards || {}).st) || 0, photo: boardPhoto(st), av: window.__atlasAvWear ? window.__atlasAvWear() : null, updatedAt: Date.now() }).catch(function () {});
   }
@@ -281,11 +281,11 @@
     window.__atlasName = String(u.displayName || pendingName || '').trim().split(/\s+/)[0] || '';
     // Leader check: the database rules decide. Only leaders are allowed to read the whole team list,
     // so leader emails never have to appear in this public code.
-    window.__atlasIsCoach = false;
+    window.__atlasIsCoach = false; window.__atlasRealCoach = false;
     // If they confirmed their email since signing in, refresh so the database sees it (leaders must be verified).
     (u.emailVerified ? Promise.resolve() : u.reload().then(function () { return auth.currentUser && auth.currentUser.emailVerified ? auth.currentUser.getIdToken(true) : null; }).catch(function () {}))
       .then(function () { return db.collection('progress').limit(1).get(); })
-      .then(function () { window.__atlasIsCoach = true; db.collection('board').doc(u.uid).delete().catch(function () {}); A.route(); }).catch(function () { setTimeout(writeBoard, 1500); });
+      .then(function () { window.__atlasRealCoach = true; var sv = false; try { sv = localStorage.getItem('atlas-student') === '1'; } catch (e) {} window.__atlasIsCoach = !sv; db.collection('board').doc(u.uid).delete().catch(function () {}); A.route(); }).catch(function () { setTimeout(writeBoard, 1500); });
     window.__atlasUid = u.uid;
     window.__atlasPhotoURL = /^https:\/\//.test(u.photoURL || '') ? u.photoURL : '';
     unsubTabs.forEach(function (f) { f(); }); unsubTabs = [];

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-03-2355">
+<meta name="atlas-build" content="2026-12-04-0110">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1297,6 +1297,8 @@ body.has-play .view { padding-bottom: 110px; }
 .me-links { display: grid; gap: 8px; }
 .brp { border: 1px solid var(--rule); background: var(--bg); border-radius: 14px; padding: 14px 16px; margin: 0 0 16px; }
 .brp p { margin: 4px 0 10px; color: var(--muted, #6b5a5e); font-size: .9rem; }
+.sv-bar { display: flex; width: 100%; justify-content: center; align-items: center; gap: 8px; margin: 0 0 8px; padding: 6px 12px; border-radius: 999px; border: 2px solid #F5C542; background: #2B0D13; color: #fff; font: inherit; font-size: .78rem; cursor: pointer; white-space: nowrap; }
+.sv-bar span { color: #F5D27A; font-weight: 800; letter-spacing: .04em; }
 .back-btn { display: inline-flex; width: auto; justify-self: start; align-self: flex-start; align-items: center; gap: 4px; margin: 0 0 6px -6px; padding: 6px 12px 6px 6px; border: 0; border-radius: 999px; background: rgba(78,20,30,.07); color: var(--wine); font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; }
 .back-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .back-btn:active { background: rgba(78,20,30,.14); }
@@ -1439,7 +1441,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
       <a class="coin-top" id="coinTop" href="#gear" aria-label="Your coins" hidden></a><a class="bell" id="bell" href="#news" aria-label="Announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><i id="bellDot" hidden></i></a>
       <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
       <span class="pct" id="pct">0% complete</span>
-      <div class="who-chip" id="whoChip" hidden><button type="button" class="who-btn" id="whoBtn" aria-label="Account" aria-expanded="false" aria-controls="whoMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div class="who-menu" id="whoMenu" hidden><span>Signed in as</span><b id="whoName"></b><button type="button" class="who-prof" data-myprof="1">Your profile</button><a class="who-prof" href="#swag" data-whox="1">Incentives</a><button type="button" id="signOut">Sign out</button></div></div>
+      <div class="who-chip" id="whoChip" hidden><button type="button" class="who-btn" id="whoBtn" aria-label="Account" aria-expanded="false" aria-controls="whoMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div class="who-menu" id="whoMenu" hidden><span>Signed in as</span><b id="whoName"></b><button type="button" class="who-prof" data-myprof="1">Your profile</button><a class="who-prof" href="#swag" data-whox="1">Incentives</a><button type="button" class="who-prof who-sv" data-sv="1" hidden>Student view</button><button type="button" id="signOut">Sign out</button></div></div>
     </div>
   </div>
 </header>
@@ -1883,6 +1885,23 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 
   // ---- chrome ----
   var sideNav = document.getElementById('sideNav'), sel = document.getElementById('lessonSelect'), pane = document.getElementById('pane');
+  // ---- Student view (Dec 4, person's ask): any coach can flip to see the app exactly as a rep does, and back ----
+  function svSync() {
+    var real = !!window.__atlasRealCoach, on = real && !window.__atlasIsCoach;
+    document.querySelectorAll('[data-sv]').forEach(function (b) { if (b.classList.contains('who-sv')) { b.hidden = !real; b.textContent = on ? 'Back to coach view' : 'Student view'; } });
+    var bar = document.getElementById('svBar'), v = pane.querySelector('.view') || pane.firstElementChild;
+    if (bar) bar.remove();
+    if (on && v) { bar = document.createElement('button'); bar.type = 'button'; bar.id = 'svBar'; bar.className = 'sv-bar'; bar.setAttribute('data-sv', '1'); bar.innerHTML = '<span>Student view</span><b>Back to coach →</b>'; v.insertBefore(bar, v.firstChild); fitStage(); }
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('[data-sv]') || !window.__atlasRealCoach) return;
+    var on = !!window.__atlasIsCoach; // turning student view on?
+    try { localStorage.setItem('atlas-student', on ? '1' : '0'); } catch (er) {}
+    window.__atlasIsCoach = !on; var wm = document.getElementById('whoMenu'); if (wm) wm.hidden = true;
+    if (!on && window.__atlasCoach) window.__atlasCoach();
+    if (location.hash && location.hash !== '#home') location.hash = '#home'; else route();
+    window.scrollTo(0, 0);
+  });
   function renderChrome(cur) {
     var nn = newsUnread();
     var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + link({ id: 'news' }, 'Announcements', nn ? nn + ' new' : '', cur) + link({ id: 'swag' }, 'Incentives', 'Rewards and perks', cur) + link({ id: 'book' }, 'Calendar', 'Book a meeting with a leader', cur) + link({ id: 'board' }, 'Leaderboard', 'Progress and stars', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
@@ -4224,7 +4243,7 @@ dailyBubbleHTML() +
     else if (l) pane.innerHTML = lessonView(l);
     else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { if (lastRows.length) renderToday(lastRows); if (window.__atlasCoach) window.__atlasCoach(); } }
     renderChrome(h); renderTabs(h); document.body.classList.toggle('on-home', h === 'home' && !window.__atlasIsCoach); fitStage();
-    slideTo(h); addBack(h);
+    slideTo(h); addBack(h); svSync();
     setTimeout(function () { mapSnap(false); questSnap(); }, 0);
   }
   // ---- small Back button on every page that isn't a main tab ----
@@ -4263,11 +4282,11 @@ dailyBubbleHTML() +
 })();
 </script>
 
-<script src="firebase-config.js?v=1796410000"></script>
+<script src="firebase-config.js?v=1796420000"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796410000"></script>
+<script src="sync.js?v=1796420000"></script>
 <script>
 // Auto-update: the home screen app can keep an old copy for a while. When the app opens or comes back,
 // check the live page's build stamp (skipping every cache) and reload once if a newer one is out.
