@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-04-1150">
+<meta name="atlas-build" content="2026-12-04-1230">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1316,6 +1316,11 @@ body.has-play .view { padding-bottom: 110px; }
 .sv-tog-lab { font-size: .6rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #F5D27A; text-align: center; }
 .sv-tog button { border: 0; border-radius: 9px; padding: 6px 8px; font: inherit; font-size: .74rem; font-weight: 800; background: transparent; color: rgba(255,255,255,.7); cursor: pointer; }
 .sv-tog button.on { background: #F5C542; color: #2B0D13; }
+.sv-top { display: inline-flex; gap: 2px; padding: 2px; margin-left: auto; border-radius: 999px; border-width: 1.5px; box-shadow: none; flex: none; }
+.sv-top[hidden] { display: none; }
+.sv-top button { padding: 4px 9px; border-radius: 999px; font-size: .68rem; line-height: 1.2; }
+@media (max-width: 400px) { .sv-top button { padding: 4px 6px; font-size: .62rem; } .top .row { gap: 8px; } .top .meter { gap: 6px; } }
+@media (max-width: 370px) { .brand { gap: 6px; } .top .bell { width: 30px; } .top .meter { gap: 4px; } }
 .sv-tog.in-stage { position: absolute; right: 0; bottom: 0; z-index: 4; width: 72px; gap: 3px; padding: 4px; border-radius: 12px; }
 .sv-tog.in-stage .sv-tog-lab { display: none; }
 .sv-tog.in-stage button { padding: 5px 4px; font-size: .7rem; }
@@ -1460,6 +1465,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 <header class="top">
   <div class="row gutter">
     <a class="brand" href="#home" aria-label="Atlas Masterclass home"><i class="logo" aria-hidden="true"></i><span><b>ATLAS</b><small>Masterclass</small></span></a>
+    <div class="sv-tog sv-top" id="svTop" role="group" aria-label="Student or coach view" hidden><button type="button" data-sv="student">Student</button><button type="button" data-sv="coach">Coach</button></div>
     <div class="meter">
       <a class="coin-top" id="coinTop" href="#gear" aria-label="Your coins" hidden></a><a class="bell" id="bell" href="#news" aria-label="Announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><i id="bellDot" hidden></i></a>
       <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
@@ -1914,13 +1920,10 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   function svSync() {
     var real = !!window.__atlasRealCoach, on = real && !window.__atlasIsCoach;
     document.querySelectorAll('[data-sv]').forEach(function (b) { if (b.classList.contains('who-sv')) { b.hidden = !real; b.textContent = on ? 'Back to coach view' : 'Student view'; } });
-    var bar = document.getElementById('svBar'), v = pane.querySelector('.view') || pane.firstElementChild, stage = document.querySelector('#homeStage .stage-mid'), lh = pane.querySelector('.lhome');
-    if (bar) bar.remove(); var old = document.getElementById('svTog'); if (old) old.remove();
-    if (!real || !v) return;
-    // Home: a Student / Coach switch (rep Home bottom-right corner; leader Home at the top). Other pages: the gold bar in student view.
-    var tog = '<span class="sv-tog-lab">View</span><button type="button" data-sv="student" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">Student</button><button type="button" data-sv="coach" class="' + (on ? '' : 'on') + '" aria-pressed="' + !on + '">Coach</button>';
-    if (stage || lh) { var t = document.createElement('div'); t.id = 'svTog'; t.className = 'sv-tog' + (stage ? ' in-stage' : ''); t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Student or coach view'); t.innerHTML = tog; if (stage) stage.appendChild(t); else lh.insertBefore(t, lh.firstChild); return; }
-    if (on) { bar = document.createElement('button'); bar.type = 'button'; bar.id = 'svBar'; bar.className = 'sv-bar'; bar.setAttribute('data-sv', '1'); bar.innerHTML = '<span>Student view</span><b>Back to coach →</b>'; v.insertBefore(bar, v.firstChild); fitStage(); }
+    // Dec 4 (person's ask): one compact Student / Coach switch in the top bar, between ATLAS and the coins, on every page.
+    var top = document.getElementById('svTop'); if (!top) return;
+    top.hidden = !real;
+    top.querySelectorAll('button').forEach(function (b) { var isOn = (b.dataset.sv === 'student') === on; b.classList.toggle('on', isOn); b.setAttribute('aria-pressed', String(isOn)); });
   }
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-sv]'); if (!el || !window.__atlasRealCoach) return;
