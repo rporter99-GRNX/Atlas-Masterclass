@@ -130,11 +130,14 @@
       window.__atlasManagers = m; rc(); syncCoaches();
     }, function () {});
     db.collection('ownercheck').doc('me').get().then(function () {
+      var wasOwner = window.__atlasIsOwner === true;
       window.__atlasIsOwner = true;
       // mark myself as an owner so my row shows it
       db.collection('managers').doc(me.uid).set({ owner: true, name: me.displayName || me.email || '', at: Date.now() }, { merge: true }).catch(function () {});
       rc(); syncCoaches();
-      try { window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) {} // re-draw so owner-only views (Doorstep, all doors open) show right away
+      // Re-draw ONCE, the first time we learn this person is an owner. (Dec 5 fix: doing it every time looped,
+      // because drawing coach Home calls __atlasCoach again, which re-ran this check and re-drew forever.)
+      if (!wasOwner) { try { window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) {} }
     }).catch(function () { window.__atlasIsOwner = false; });
     // leaders' meeting tracking (outcomes, confirmation texts, reschedules)
     if (unsubMeet) unsubMeet();
