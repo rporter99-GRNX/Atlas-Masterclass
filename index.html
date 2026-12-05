@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-04-1945">
+<meta name="atlas-build" content="2026-12-05-0140">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -2911,9 +2911,9 @@ dailyBubbleHTML() +
   });
   function swagView() {
     var lead = !!window.__atlasIsCoach;
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Incentives</span><h1>What you can earn</h1><p>Recruiting rewards, training incentives, and the perks you get just for signing on.</p></div>' +
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Incentives</span><h1>What you can earn</h1><p>Trips, recruiting rewards, swag, and the perks you get just for signing on.</p></div>' +
       (lead ? '<form class="ann-new" id="swagForm"><label class="pick sm ann-file">＋ Add picture<input type="file" accept="image/*" id="swagFile" hidden></label><div id="swagPrev" class="ann-prev"></div>' +
-        '<b>Add an incentive</b><div class="cal-filter" id="swagCat">' + [['recruiting', 'Recruiting'], ['training', 'Training'], ['swag', 'Swag'], ['other', 'Other']].map(function (c) { return '<button type="button" class="pick sm' + (swagCat === c[0] ? ' on' : '') + '" data-swagcat="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>' +
+        '<b>Add an incentive</b><div class="cal-filter" id="swagCat">' + [['recruiting', 'Recruiting'], ['swag', 'Swag'], ['other', 'Other']].map(function (c) { return '<button type="button" class="pick sm' + (swagCat === c[0] ? ' on' : '') + '" data-swagcat="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>' +
         '<input type="text" id="swagName" maxlength="80" placeholder="Name, e.g. Atlas hoodie" aria-label="Incentive name">' +
         '<textarea id="swagHow" rows="2" maxlength="600" placeholder="How to win it, e.g. Finish onboarding in your first week" aria-label="How to win it"></textarea>' +
         '<div class="ann-row"><span class="hint">Only leaders see this box.</span><button type="submit" class="pick on">Add incentive</button></div><p class="coach-bad" id="swagMsg" hidden></p></form>' : '') +
@@ -3062,14 +3062,15 @@ dailyBubbleHTML() +
     var out = document.getElementById('swagOut'); if (!out) return;
     var list = (window.__atlasSwag || []).slice().sort(function (a, b) { return a.at - b.at; }), lead = !!window.__atlasIsCoach;
     if (window.__atlasSwag === null) { out.innerHTML = '<p class="hint">Loading…</p>'; return; }
-    var of = function (c) { return list.filter(function (x) { return (x.cat || 'other') === c; }); }, rec = of('recruiting'), trn = of('training'), oth = of('other'), swg = of('swag');
-    var F = [['all', 'All'], ['collection', 'Your collection'], ['trips', 'Trips'], ['recruiting', 'Recruiting'], ['training', 'Training'], ['perks', 'Greenix perks'], ['swag', 'Swag']].concat(oth.length ? [['other', 'Other']] : []);
+    // Dec 5 (person): Training filter removed; any item a coach tagged Training shows under Other.
+    var of = function (c) { return list.filter(function (x) { var k = x.cat || 'other'; return (k === 'training' ? 'other' : k) === c; }); }, rec = of('recruiting'), oth = of('other'), swg = of('swag');
+    if (incFilter === 'training') incFilter = 'all';
+    var F = [['all', 'All'], ['collection', 'Your collection'], ['trips', 'Trips'], ['recruiting', 'Recruiting'], ['perks', 'Greenix perks'], ['swag', 'Swag']].concat(oth.length ? [['other', 'Other']] : []);
     var h = '<div class="cal-filter inc-f">' + F.map(function (f) { return '<button type="button" class="pick sm' + (incFilter === f[0] ? ' on' : '') + '" data-incf="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>';
     if (incFilter === 'collection') { out.innerHTML = h + '<section class="inc-sec" id="inc-col"><p class="hint">Tap any charm to spin it and see how to earn it.</p>' + charmsHTML() + '</section>'; return; }
     var show = function (k) { return incFilter === 'all' || incFilter === k; };
     if (show('trips')) h += tripsHTML();
     if (show('recruiting')) h += rewardsHTML() + (rec.length ? itemsHTML(rec) : '');
-    if (show('training')) h += trainingIncHTML(trn);
     if (show('perks')) h += perksHTML();
     if (show('swag')) h += '<section class="inc-sec" id="inc-swag"><div class="rw-head"><h2>Swag</h2><p>Atlas gear. Tap any piece to spin it in 3D.</p></div>' + merchHTML() + (swg.length ? itemsHTML(swg) : '') + '</section>';
     if (oth.length && show('other')) h += '<section class="inc-sec" id="inc-other"><div class="rw-head"><span class="eyebrow">Other incentives</span><h2>More to earn</h2></div>' + itemsHTML(oth) + '</section>';
