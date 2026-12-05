@@ -285,11 +285,11 @@
     window.__atlasName = String(u.displayName || pendingName || '').trim().split(/\s+/)[0] || '';
     // Leader check: the database rules decide. Only leaders are allowed to read the whole team list,
     // so leader emails never have to appear in this public code.
-    window.__atlasIsCoach = false; window.__atlasRealCoach = false;
+    window.__atlasIsCoach = false; window.__atlasRealCoach = false; window.__atlasCoachChecked = false; window.__atlasStateLoaded = false;
     // If they confirmed their email since signing in, refresh so the database sees it (leaders must be verified).
     (u.emailVerified ? Promise.resolve() : u.reload().then(function () { return auth.currentUser && auth.currentUser.emailVerified ? auth.currentUser.getIdToken(true) : null; }).catch(function () {}))
       .then(function () { return db.collection('progress').limit(1).get(); })
-      .then(function () { window.__atlasRealCoach = true; var sv = false; try { sv = localStorage.getItem('atlas-student') === '1'; } catch (e) {} window.__atlasIsCoach = !sv; db.collection('board').doc(u.uid).delete().catch(function () {}); A.route(); }).catch(function () { setTimeout(writeBoard, 1500); });
+      .then(function () { window.__atlasCoachChecked = true; window.__atlasRealCoach = true; var sv = false; try { sv = localStorage.getItem('atlas-student') === '1'; } catch (e) {} window.__atlasIsCoach = !sv; db.collection('board').doc(u.uid).delete().catch(function () {}); A.route(); }).catch(function () { window.__atlasCoachChecked = true; A.route(); setTimeout(writeBoard, 1500); });
     window.__atlasUid = u.uid;
     window.__atlasPhotoURL = /^https:\/\//.test(u.photoURL || '') ? u.photoURL : '';
     unsubTabs.forEach(function (f) { f(); }); unsubTabs = [];
@@ -337,7 +337,7 @@
     note('Loading your progress…');
     ref.get().then(function (d) {
       if (d.exists) { var v = d.data(); A.set({ done: v.done, fields: v.fields }); lastSent = JSON.stringify([v.done || {}, v.fields || {}]); note('Progress saved to your account.'); }
-      else { A.route(); push(); }  // first sign-in: upload whatever this browser already had
+      else { window.__atlasStateLoaded = true; A.route(); push(); }  // first sign-in: upload whatever this browser already had
     }).catch(function () { note('Couldn’t load your progress. Check your connection.'); A.route(); });
     // live updates from another device
     ref.onSnapshot(function (d) {
