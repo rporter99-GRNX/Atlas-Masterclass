@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-05-2025">
+<meta name="atlas-build" content="2026-12-05-2030">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1539,8 +1539,8 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 <details><summary><span class="n">05</span><span class="t"><b>Close</b><small>Collect the details and get the account set up before you leave the porch.</small></span></summary><div class="lines"><p>You’re going to love it, I’ll take really good care of those <span class="blank" aria-label="blank">______</span> for you, what’s your last name?</p><p>My technicians will text and call before coming out, what’s your phone number?</p><p>I’ll get the information sent over to your email before coming out today, where can I send that to?</p><p>Does this address look correct? <span class="cue">(Confirm with homeowner)</span></p><p>Great, and I can get that set up with a credit card, do you have that on you, or do you need to go grab it?</p></div></details>
 </div></template>
 
-<script src="doorstep-data.js?v=1796460000"></script>
-<script src="doorstep.js?v=1796460000"></script>
+<script src="doorstep-data.js?v=1796470000"></script>
+<script src="doorstep.js?v=1796470000"></script>
 <script>
 (function () {
   var SLIDE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M12 17v3M8 20h8M10 8.5v5l4-2.5-4-2.5Z"/></svg>';
@@ -4082,7 +4082,7 @@ dailyBubbleHTML() +
   ];
   function questSave() { try { return JSON.parse(S.fields.quest || '{}') || {}; } catch (e) { return {}; } }
   function questStars() { var q = questSave(); return QUEST_HOUSES.reduce(function (a, h) { return a + (+q[h.id] || 0); }, 0); }
-  function questOpen(i) { if (i === 0) return true; return (+questSave()[QUEST_HOUSES[i - 1].id] || 0) > 0; }
+  function questOpen(i) { if (i === 0 || window.__atlasIsOwner) return true; return (+questSave()[QUEST_HOUSES[i - 1].id] || 0) > 0; }
   function introLines() { var all = pitchLines(), p0 = all.length ? all[0].part : ''; return { intro: all.filter(function (x) { return x.part === p0; }), rest: all.filter(function (x) { return x.part !== p0; }) }; }
   function houseSVG(h, state) {
     var lock = state === 'locked', big = h.boss;
@@ -4207,7 +4207,7 @@ dailyBubbleHTML() +
   function bumpMode(k) { var m = modeCounts(); m[k] = (+m[k] || 0) + 1; S.fields['mode-n'] = JSON.stringify(m); save(); }
   var ROUTE_MODE = { pitch: 'read', 'pitch-quiz': 'quiz', 'pitch-say': 'say', drill: 'drill' };
   // ---- Doorstep Campaign (Dec 4): owner-only while it's being built; everyone else sees a gray "Coming soon" bubble ----
-  function dsAllowed() { return !!window.__atlasIsOwner && /^(reinhardt|ryan)$/i.test(window.__atlasName || ''); }
+  function dsAllowed() { return !!window.__atlasIsOwner; } // Dec 5 (person): every owner can view everything
   function dsSave() { try { var o = JSON.parse(S.fields['doorstep'] || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
   function dsStore() { return { get: dsSave, set: function (o) { S.fields['doorstep'] = JSON.stringify(o); save(); }, confetti: confetti, script: function () { return pitchLines().map(function (x) { return x.t; }).join(' '); } }; }
   function dsPct() { var D = window.DOORSTEP_DATA, d = dsSave().doors || {}, n = 0, of = 0; if (!D) return 0; D.tiers.forEach(function (t) { if (!t.ready) return; for (var i = 1; i <= t.doors; i++) { of += 3; n += +(d[t.id + '-' + i] || {}).stars || 0; } }); return of ? Math.round(n / of * 100) : 0; }
@@ -4481,7 +4481,7 @@ dailyBubbleHTML() +
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796420000"></script>
+<script src="sync.js?v=1796470000"></script>
 <script>
 // Auto-update: the home screen app can keep an old copy for a while. When the app opens or comes back,
 // check the live page's build stamp (skipping every cache) and reload once if a newer one is out.

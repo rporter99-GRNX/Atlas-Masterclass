@@ -313,7 +313,7 @@
   window.__atlasDoorIcon = DOOR_IC;
   function starStr(n) { var s = ''; for (var i = 0; i < 3; i++) s += '<i class="' + (i < n ? 'on' : '') + '">★</i>'; return s; }
   function isOpen(ti, di) {
-    var T = tiers(); if (!T[ti] || !T[ti].ready) return false; if (ti === 0 && di === 0) return true;
+    var T = tiers(); if (!T[ti] || !T[ti].ready) return false; if ((ti === 0 && di === 0) || window.__atlasIsOwner) return true;
     var st = save().doors || {}, pti = di > 0 ? ti : ti - 1, pdi = di > 0 ? di - 1 : T[ti - 1].doors - 1;
     return !!(st[doorId(pti, pdi)] || {}).stars;
   }

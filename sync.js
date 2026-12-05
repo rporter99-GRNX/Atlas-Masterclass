@@ -134,6 +134,7 @@
       // mark myself as an owner so my row shows it
       db.collection('managers').doc(me.uid).set({ owner: true, name: me.displayName || me.email || '', at: Date.now() }, { merge: true }).catch(function () {});
       rc(); syncCoaches();
+      try { window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) {} // re-draw so owner-only views (Doorstep, all doors open) show right away
     }).catch(function () { window.__atlasIsOwner = false; });
     // leaders' meeting tracking (outcomes, confirmation texts, reschedules)
     if (unsubMeet) unsubMeet();
