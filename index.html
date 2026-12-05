@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-05-0140">
+<meta name="atlas-build" content="2026-12-05-0300">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1194,6 +1194,39 @@ body.has-play .view { padding-bottom: 110px; }
 .sw-miss { color: #C0392B; text-decoration: underline wavy rgba(192,57,43,.5); text-underline-offset: 3px; }
 .sw-b { color: var(--mauve); }
 /* objection roulette */
+.dr-top { display: flex; align-items: flex-start; gap: 8px; }
+.dr-top .cal-filter { flex: 1; }
+.dr-gear { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line, #E6D6DA); background: #fff; display: grid; place-items: center; cursor: pointer; color: var(--wine); }
+.dr-gear.on { background: var(--wine); color: #fff; }
+.dr-gear svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.dr-set { margin-top: 10px; display: grid; gap: 8px; padding: 14px; border-radius: 16px; background: #FBF3F4; border: 1.5px solid #EAD7DB; }
+.dr-set > b { font-size: .9rem; }
+.dr-how { display: grid; text-align: left; gap: 2px; padding: 10px 14px; border-radius: 12px; border: 2px solid #EAD7DB; background: #fff; font: inherit; cursor: pointer; color: inherit; }
+.dr-how span { font-weight: 800; }
+.dr-how small { color: var(--muted, #8A5F6B); font-size: .8rem; }
+.dr-how.on { border-color: var(--wine); box-shadow: inset 0 0 0 1px var(--wine); }
+.dr-ans { width: min(420px, 100%); }
+.dcard.dr-c { min-height: 150px; padding-top: 20px; }
+.dr-mc { display: grid; gap: 8px; }
+.dr-opt { text-align: left; padding: 12px 14px; border-radius: 14px; border: 2px solid #EAD7DB; background: #fff; font: inherit; font-weight: 600; line-height: 1.35; cursor: pointer; color: inherit; }
+.dr-opt:active { border-color: var(--wine); }
+.dr-type { display: grid; gap: 8px; }
+.dr-type textarea { width: 100%; box-sizing: border-box; border-radius: 14px; border: 2px solid #EAD7DB; padding: 10px 12px; font: inherit; font-size: 1rem; resize: vertical; }
+.dr-voice { display: grid; justify-items: center; gap: 8px; }
+.dr-voice small { color: var(--muted, #8A5F6B); }
+.dr-mic { width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--wine); color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 0 #22080D; }
+.dr-mic svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.dr-live { min-height: 48px; width: 100%; box-sizing: border-box; margin: 0; padding: 10px 14px; border-radius: 14px; background: #FBF3F4; font-style: italic; text-align: center; }
+.dr-fb { padding: 14px 16px; border-radius: 16px; background: #FFF4E5; border: 2px solid #E6AE3E; display: grid; gap: 6px; }
+.dr-fb.great { background: #EAF6EC; border-color: #3E8E57; }
+.dr-fb ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.dr-fb li { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.dr-fb li i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; color: #fff; background: #B8453E; }
+.dr-fb li.ok i { background: #3E8E57; }
+.dr-said { margin: 0; font-style: italic; color: var(--muted, #8A5F6B); }
+.dr-try { margin: 0; }
+.dr-try span { font-weight: 800; }
+.dr-note { text-align: center; }
 .drill { margin-top: 16px; display: grid; gap: 14px; justify-items: center; }
 .dcard { position: relative; width: min(420px, 100%); min-height: 230px; border-radius: 20px; padding: 26px 22px 70px; display: grid; align-content: center; justify-items: center; gap: 10px; text-align: center; background: linear-gradient(160deg, var(--wine), var(--wine-deep)); color: #fff; box-shadow: 0 8px 0 #22080D, 0 14px 30px rgba(0,0,0,.2); animation: deal .3s ease-out; }
 .dcard .eyebrow { color: var(--on-wine-soft); }
@@ -3921,30 +3954,89 @@ dailyBubbleHTML() +
     smoke: ['Not interested.', 'Too busy.', 'Do you have a card?', 'I don’t need lawn care.', 'No soliciting.', 'I don’t have any bugs.', 'I do it myself.', 'I’m renting.'], // Reinhardt's smoke screens (Dec 4)
     rac: [['Yeah, let me talk to the neighbors.'], ['Do you have a card?'], ['Give me some literature.'], ['Let me do some research.'], ['I want to look you guys up.'], ['I need to talk to my spouse.'], ['I need to talk to my husband.'], ['I need to talk to my wife.'], ['I just want to think about it.'], ['Come back tomorrow.'], ['I’m just renting.'], ['Sorry, that’s just too expensive.'], ['Not today.'], ['I don’t like contracts.']] // Reinhardt's real objections (Dec 4); tab says Objections
   };
-  var drill = { mode: 'smoke', card: null, show: false, end: 0, last: -1 };
+  var drill = { mode: 'smoke', card: null, show: false, end: 0, last: -1, set: false, res: null, opts: null, txt: '', on: false, rec: null, fin: '', tmp: '' };
+  // Dec 5 (person's ask): a settings button to pick how you answer: Voice, Typing or Multiple choice. Saved per rep in fields['roul-how'].
+  // Answers are checked with Ryan's method: acknowledge first, then ask one of his questions (lists live in doorstep-data.js).
+  var DR_HOW = [['voice', 'Voice', 'Say it out loud. The mic writes it down.'], ['type', 'Typing', 'Type what you would say.'], ['mc', 'Multiple choice', 'Pick the best answer.']];
+  var DR_BAD = ['Oh okay, no worries. Have a good one!', 'No problem, here’s my card. Call me if you change your mind.', 'Well, you really should get it treated. The bugs are bad this year.', 'Okay. So anyway, let me tell you about our prices.', 'Are you sure? Most people say that and regret it later.', 'Okay, can I come back another time?', 'That’s fine, I’ll just leave a flyer on the door.'];
+  function drHow() { var h = S.fields['roul-how']; return h === 'type' || h === 'mc' ? h : 'voice'; }
+  function drAcks() { var d = window.DOORSTEP_DATA || {}; return d.smokeAcknowledge || ['for sure', 'i understand', 'definitely', 'totally', 'makes sense', 'of course']; }
+  function drQs() { var d = window.DOORSTEP_DATA || {}; return d.smokeQuestions || [{ ask: 'Are you the homeowner?', say: ['the homeowner'] }, { ask: 'What was your name?', say: ['your name'] }, { ask: 'How long have you been in the home?', say: ['how long'] }]; }
+  function drPick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function drModel() { var ack = drPick(['For sure', 'I’m with ya', 'I understand', 'Totally', 'Makes sense', 'Of course', 'Definitely']), q = drPick(drQs()).ask.replace(/'/g, '’'); return ack + '. ' + q; }
+  function drNorm(t) { return ' ' + String(t || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9%' ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
+  function drGrade(text) {
+    var n = drNorm(text), has = function (ph) { return n.indexOf(' ' + drNorm(ph).trim() + ' ') >= 0; };
+    var ack = drAcks().some(has), q = drQs().some(function (x) { return (x.say || []).some(has); }) || /\?/.test(text || '') || / (are you|did anyone|did you|what|when|how|do you|have you|is this|is it|would you) /.test(n);
+    return { ack: ack, q: q, said: String(text || '').trim() };
+  }
+  function drStop() { drill.on = false; var r = drill.rec; drill.rec = null; if (r) { try { r.onend = null; r.stop(); } catch (x) {} } }
   function drillDeal() {
+    drStop();
     var pool = drill.mode === 'smoke' ? DRILL.smoke.map(function (t) { return [t]; }) : drill.mode === 'rac' ? DRILL.rac : DRILL.smoke.map(function (t) { return [t]; }).concat(DRILL.rac);
     var i; do { i = Math.floor(Math.random() * pool.length); } while (pool.length > 1 && i === drill.last);
-    drill.last = i; drill.card = pool[i]; drill.show = false; drill.end = Date.now() + 30000;
+    drill.last = i; drill.card = pool[i]; drill.show = false; drill.end = Date.now() + 30000; drill.res = null; drill.fin = ''; drill.tmp = '';
+    var good = drModel(), bad = DR_BAD.slice().sort(function () { return Math.random() - .5; }).slice(0, 2);
+    drill.opts = [{ t: good, ok: 1 }, { t: bad[0] }, { t: bad[1] }].sort(function () { return Math.random() - .5; });
+  }
+  function drFbHTML() {
+    var r = drill.res; if (!r) return '';
+    var row = function (ok, lab) { return '<li class="' + (ok ? 'ok' : 'no') + '"><i>' + (ok ? '✓' : '✗') + '</i>' + lab + '</li>'; };
+    var great = r.ack && r.q;
+    return '<div class="dr-fb' + (great ? ' great' : '') + '"><b>' + (great ? 'Nice. That’s the move.' : 'Almost. Acknowledge, then ask.') + '</b>' +
+      (r.said ? '<p class="dr-said">“' + esc(r.said) + '”</p>' : '') +
+      '<ul>' + row(r.ack, 'Acknowledged them') + row(r.q, 'Asked a question') + '</ul>' +
+      (great ? '' : '<p class="dr-try"><span>Try:</span> ' + esc(r.model || drModel()) + '</p>') + '</div>';
+  }
+  function drAnswerHTML() {
+    var how = drHow();
+    if (drill.res) return drFbHTML();
+    if (how === 'mc') return '<div class="dr-mc">' + drill.opts.map(function (o, k) { return '<button type="button" class="dr-opt" data-drill="pick" data-k="' + k + '">' + esc(o.t) + '</button>'; }).join('') + '</div>';
+    if (how === 'type') return '<div class="dr-type"><textarea id="drTxt" rows="3" placeholder="Type what you’d say at the door…"></textarea><button type="button" class="btn sm" data-drill="check">Check my answer</button></div>';
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return '<p class="hint dr-note">Voice isn’t available in this browser. Tap ⚙ and switch to Typing or Multiple choice.</p>';
+    if (drill.on) return '<div class="dr-voice"><p class="dr-live">' + esc((drill.fin + ' ' + drill.tmp).trim() || 'Listening…') + '</p><button type="button" class="btn sm" data-drill="done">Done</button></div>';
+    return '<div class="dr-voice"><button type="button" class="dr-mic" data-drill="mic" aria-label="Answer with your voice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><small>Tap the mic and answer</small></div>';
   }
   function drillHTML() {
-    var h = '<div class="cal-filter">' + [['smoke', 'Smoke screens'], ['rac', 'Objections'], ['mix', 'Mix']].map(function (m) { return '<button type="button" class="pick sm' + (drill.mode === m[0] ? ' on' : '') + '" data-drillm="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>';
-    if (!drill.card) return h + '<section class="drill"><div class="dcard back"><i class="logo" aria-hidden="true"></i><b>Ready?</b><small>The homeowner says something. You answer out loud before the timer runs out.</small></div><button type="button" class="btn" data-drill="deal">Deal a card</button></section>';
-    var left = Math.max(0, Math.ceil((drill.end - Date.now()) / 1000));
-    return h + '<section class="drill"><div class="dcard"><span class="eyebrow">The homeowner says</span><b>“' + esc(drill.card[0]) + '”</b>' +
+    var how = drHow();
+    var h = '<div class="dr-top"><div class="cal-filter">' + [['smoke', 'Smoke screens'], ['rac', 'Objections'], ['mix', 'Mix']].map(function (m) { return '<button type="button" class="pick sm' + (drill.mode === m[0] ? ' on' : '') + '" data-drillm="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>' +
+      '<button type="button" class="dr-gear' + (drill.set ? ' on' : '') + '" data-drill="set" aria-label="Answer settings" aria-expanded="' + drill.set + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-2.6-1.5L14 2.6h-4l-.5 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.6 7.6 0 0 0 2.6 1.5l.5 2.5h4l.5-2.5a7.6 7.6 0 0 0 2.6-1.5l2.3 1 2-3.4z"/></svg></button></div>';
+    if (drill.set) h += '<div class="dr-set"><b>How do you want to answer?</b>' + DR_HOW.map(function (o) { return '<button type="button" class="dr-how' + (how === o[0] ? ' on' : '') + '" data-drhow="' + o[0] + '"><span>' + o[1] + '</span><small>' + o[2] + '</small></button>'; }).join('') + '</div>';
+    if (!drill.card) return h + '<section class="drill"><div class="dcard back"><i class="logo" aria-hidden="true"></i><b>Ready?</b><small>The homeowner says something. You answer before the timer runs out.</small></div><button type="button" class="btn" data-drill="deal">Deal a card</button></section>';
+    var left = drill.res ? 0 : Math.max(0, Math.ceil((drill.end - Date.now()) / 1000));
+    return h + '<section class="drill"><div class="dcard dr-c"><span class="eyebrow">The homeowner says</span><b>“' + esc(drill.card[0]) + '”</b>' +
       (drill.card[1] ? (drill.show ? '<span class="dmove">Your move: ' + esc(drill.card[1]) + '</span>' : '<button type="button" class="linkbtn" data-drill="show">Show the move</button>') : '') +
-      '<span class="dtimer' + (left ? '' : ' up') + '" id="drillT" style="--t:' + (left / 30 * 100) + '%"><b>' + (left || 'Time') + '</b></span></div><button type="button" class="btn" data-drill="deal">Next card →</button></section>';
+      (drill.res ? '' : '<span class="dtimer' + (left ? '' : ' up') + '" id="drillT" style="--t:' + (left / 30 * 100) + '%"><b>' + (left || 'Time') + '</b></span>') + '</div>' +
+      '<div class="dr-ans" id="drAns">' + drAnswerHTML() + '</div><button type="button" class="btn' + (drill.res ? '' : ' ghost') + '" data-drill="deal">Next card →</button></section>';
   }
   function drillView() {
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Practice</span><h1>Objection roulette</h1><p>Do it with a partner or alone. Read the homeowner’s line, then answer out loud the way you would at the door.</p></div><div id="drillOut">' + drillHTML() + '</div></div>';
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Practice</span><h1>Objection roulette</h1><p>Do it with a partner or alone. Read the homeowner’s line, then answer the way you would at the door. Tap ⚙ to pick voice, typing or multiple choice.</p></div><div id="drillOut">' + drillHTML() + '</div></div>';
   }
-  setInterval(function () { var t = document.getElementById('drillT'); if (!t) return; var left = Math.max(0, Math.ceil((drill.end - Date.now()) / 1000)); t.style.setProperty('--t', (left / 30 * 100) + '%'); t.firstChild.textContent = left || 'Time'; t.classList.toggle('up', !left); }, 250);
+  setInterval(function () { var t = document.getElementById('drillT'); if (!t) { if (drill.on && !document.getElementById('drillOut')) drStop(); return; } var left = Math.max(0, Math.ceil((drill.end - Date.now()) / 1000)); t.style.setProperty('--t', (left / 30 * 100) + '%'); t.firstChild.textContent = left || 'Time'; t.classList.toggle('up', !left); }, 250);
+  function drMic() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return;
+    drStop(); drill.fin = ''; drill.tmp = ''; drill.on = true;
+    var rec = new SR(); drill.rec = rec; rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
+    rec.onresult = function (ev) { var tmp = ''; for (var i = ev.resultIndex; i < ev.results.length; i++) { if (ev.results[i].isFinal) drill.fin += ' ' + ev.results[i][0].transcript; else tmp += ev.results[i][0].transcript; } drill.tmp = tmp; var lv = document.querySelector('.dr-live'); if (lv) lv.textContent = (drill.fin + ' ' + drill.tmp).trim() || 'Listening…'; };
+    rec.onerror = function (ev) { if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') { drStop(); toast('Allow the microphone for this site, then tap the mic again.'); var o2 = document.getElementById('drillOut'); if (o2) o2.innerHTML = drillHTML(); } };
+    rec.onend = function () { if (drill.on && drill.rec === rec) { try { rec.start(); } catch (x) {} } };
+    try { rec.start(); } catch (x) {}
+  }
   pane.addEventListener('click', function (e) {
-    if (!e.target.closest) return; var m = e.target.closest('[data-drillm]'), d = e.target.closest('[data-drill]'), o = document.getElementById('drillOut'); if (!o || (!m && !d)) return;
-    if (m) { drill.mode = m.dataset.drillm; drill.card = null; }
-    if (d && d.dataset.drill === 'deal') drillDeal();
-    if (d && d.dataset.drill === 'show') drill.show = true;
+    if (!e.target.closest) return; var m = e.target.closest('[data-drillm]'), d = e.target.closest('[data-drill]'), hw = e.target.closest('[data-drhow]'), o = document.getElementById('drillOut'); if (!o || (!m && !d && !hw)) return;
+    if (m) { drStop(); drill.mode = m.dataset.drillm; drill.card = null; drill.res = null; }
+    if (hw) { drStop(); S.fields['roul-how'] = hw.dataset.drhow; save(); drill.set = false; drill.res = null; if (drill.card) drill.end = Date.now() + 30000; }
+    var k = d && d.dataset.drill;
+    if (k === 'set') drill.set = !drill.set;
+    if (k === 'deal') drillDeal();
+    if (k === 'show') drill.show = true;
+    if (k === 'mic') drMic();
+    if (k === 'done') { var said = (drill.fin + ' ' + drill.tmp).trim(); drStop(); drill.res = drGrade(said); drill.res.model = drModel(); if (!said) drill.res.said = '(Didn’t catch anything. Try again a little louder.)'; }
+    if (k === 'check') { var ta = document.getElementById('drTxt'), v = ta ? ta.value : ''; if (!v.trim()) { if (ta) ta.focus(); return; } drill.res = drGrade(v); drill.res.model = drModel(); }
+    if (k === 'pick') { var op = drill.opts[+d.dataset.k]; drill.res = op.ok ? { ack: true, q: true, said: op.t } : drGrade(op.t); if (!op.ok) { drill.res.ack = false; drill.res.q = drill.res.q && false; drill.res.model = drill.opts.filter(function (x) { return x.ok; })[0].t; } }
     o.innerHTML = drillHTML();
+    if (k === 'deal' && drHow() === 'type') { var t2 = document.getElementById('drTxt'); if (t2) t2.focus(); }
   });
 
   // ---- Pitch Quest (Dec 3): story mode. Chapter 1, Maple Street = the Intro. Each house adds the next lines;
