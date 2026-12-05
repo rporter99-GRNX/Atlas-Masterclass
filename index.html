@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-05-0300">
+<meta name="atlas-build" content="2026-12-05-0305">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1206,6 +1206,11 @@ body.has-play .view { padding-bottom: 110px; }
 .dr-how small { color: var(--muted, #8A5F6B); font-size: .8rem; }
 .dr-how.on { border-color: var(--wine); box-shadow: inset 0 0 0 1px var(--wine); }
 .dr-ans { width: min(420px, 100%); }
+.dr-hows { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.dr-hows > span { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted, #8A5F6B); margin-right: 2px; }
+.dr-chip { padding: 6px 11px; border-radius: 999px; border: 1.5px solid #EAD7DB; background: #fff; font: inherit; font-size: .85rem; font-weight: 700; color: inherit; cursor: pointer; }
+.dr-chip.on { background: #E6AE3E; border-color: #C9962B; color: #2A0A10; }
+
 .dcard.dr-c { min-height: 150px; padding-top: 20px; }
 .dr-mc { display: grid; gap: 8px; }
 .dr-opt { text-align: left; padding: 12px 14px; border-radius: 14px; border: 2px solid #EAD7DB; background: #fff; font: inherit; font-weight: 600; line-height: 1.35; cursor: pointer; color: inherit; }
@@ -3959,7 +3964,9 @@ dailyBubbleHTML() +
   // Answers are checked with Ryan's method: acknowledge first, then ask one of his questions (lists live in doorstep-data.js).
   var DR_HOW = [['voice', 'Voice', 'Say it out loud. The mic writes it down.'], ['type', 'Typing', 'Type what you would say.'], ['mc', 'Multiple choice', 'Pick the best answer.']];
   var DR_BAD = ['Oh okay, no worries. Have a good one!', 'No problem, here’s my card. Call me if you change your mind.', 'Well, you really should get it treated. The bugs are bad this year.', 'Okay. So anyway, let me tell you about our prices.', 'Are you sure? Most people say that and regret it later.', 'Okay, can I come back another time?', 'That’s fine, I’ll just leave a flyer on the door.'];
-  function drHow() { var h = S.fields['roul-how']; return h === 'type' || h === 'mc' ? h : 'voice'; }
+  // Dec 5 (person): no settings button. Chips right on the screen; turn on one or several. With several on, each card uses one of them at random.
+  function drHows() { var a = String(S.fields['roul-how'] || 'voice').split(',').filter(function (k) { return k === 'voice' || k === 'type' || k === 'mc'; }); return a.length ? a : ['voice']; }
+  function drHow() { var a = drHows(); return a.indexOf(drill.cur) >= 0 ? drill.cur : a[0]; }
   function drAcks() { var d = window.DOORSTEP_DATA || {}; return d.smokeAcknowledge || ['for sure', 'i understand', 'definitely', 'totally', 'makes sense', 'of course']; }
   function drQs() { var d = window.DOORSTEP_DATA || {}; return d.smokeQuestions || [{ ask: 'Are you the homeowner?', say: ['the homeowner'] }, { ask: 'What was your name?', say: ['your name'] }, { ask: 'How long have you been in the home?', say: ['how long'] }]; }
   function drPick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -3975,6 +3982,7 @@ dailyBubbleHTML() +
     drStop();
     var pool = drill.mode === 'smoke' ? DRILL.smoke.map(function (t) { return [t]; }) : drill.mode === 'rac' ? DRILL.rac : DRILL.smoke.map(function (t) { return [t]; }).concat(DRILL.rac);
     var i; do { i = Math.floor(Math.random() * pool.length); } while (pool.length > 1 && i === drill.last);
+    var hs = drHows(); drill.cur = hs[Math.floor(Math.random() * hs.length)];
     drill.last = i; drill.card = pool[i]; drill.show = false; drill.end = Date.now() + 30000; drill.res = null; drill.fin = ''; drill.tmp = '';
     var good = drModel(), bad = DR_BAD.slice().sort(function () { return Math.random() - .5; }).slice(0, 2);
     drill.opts = [{ t: good, ok: 1 }, { t: bad[0] }, { t: bad[1] }].sort(function () { return Math.random() - .5; });
@@ -3994,15 +4002,14 @@ dailyBubbleHTML() +
     if (how === 'mc') return '<div class="dr-mc">' + drill.opts.map(function (o, k) { return '<button type="button" class="dr-opt" data-drill="pick" data-k="' + k + '">' + esc(o.t) + '</button>'; }).join('') + '</div>';
     if (how === 'type') return '<div class="dr-type"><textarea id="drTxt" rows="3" placeholder="Type what you’d say at the door…"></textarea><button type="button" class="btn sm" data-drill="check">Check my answer</button></div>';
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) return '<p class="hint dr-note">Voice isn’t available in this browser. Tap ⚙ and switch to Typing or Multiple choice.</p>';
+    if (!SR) return '<p class="hint dr-note">Voice isn’t available in this browser. Turn on Typing or Multiple choice above.</p>';
     if (drill.on) return '<div class="dr-voice"><p class="dr-live">' + esc((drill.fin + ' ' + drill.tmp).trim() || 'Listening…') + '</p><button type="button" class="btn sm" data-drill="done">Done</button></div>';
     return '<div class="dr-voice"><button type="button" class="dr-mic" data-drill="mic" aria-label="Answer with your voice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><small>Tap the mic and answer</small></div>';
   }
   function drillHTML() {
     var how = drHow();
     var h = '<div class="dr-top"><div class="cal-filter">' + [['smoke', 'Smoke screens'], ['rac', 'Objections'], ['mix', 'Mix']].map(function (m) { return '<button type="button" class="pick sm' + (drill.mode === m[0] ? ' on' : '') + '" data-drillm="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>' +
-      '<button type="button" class="dr-gear' + (drill.set ? ' on' : '') + '" data-drill="set" aria-label="Answer settings" aria-expanded="' + drill.set + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-2.6-1.5L14 2.6h-4l-.5 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.6 7.6 0 0 0 2.6 1.5l.5 2.5h4l.5-2.5a7.6 7.6 0 0 0 2.6-1.5l2.3 1 2-3.4z"/></svg></button></div>';
-    if (drill.set) h += '<div class="dr-set"><b>How do you want to answer?</b>' + DR_HOW.map(function (o) { return '<button type="button" class="dr-how' + (how === o[0] ? ' on' : '') + '" data-drhow="' + o[0] + '"><span>' + o[1] + '</span><small>' + o[2] + '</small></button>'; }).join('') + '</div>';
+      '</div><div class="dr-hows" role="group" aria-label="How you answer">' + DR_HOW.map(function (o) { var on = drHows().indexOf(o[0]) >= 0; return '<button type="button" class="dr-chip' + (on ? ' on' : '') + '" data-drhow="' + o[0] + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + o[1] + '</button>'; }).join('') + '</div>';
     if (!drill.card) return h + '<section class="drill"><div class="dcard back"><i class="logo" aria-hidden="true"></i><b>Ready?</b><small>The homeowner says something. You answer before the timer runs out.</small></div><button type="button" class="btn" data-drill="deal">Deal a card</button></section>';
     var left = drill.res ? 0 : Math.max(0, Math.ceil((drill.end - Date.now()) / 1000));
     return h + '<section class="drill"><div class="dcard dr-c"><span class="eyebrow">The homeowner says</span><b>“' + esc(drill.card[0]) + '”</b>' +
@@ -4011,7 +4018,7 @@ dailyBubbleHTML() +
       '<div class="dr-ans" id="drAns">' + drAnswerHTML() + '</div><button type="button" class="btn' + (drill.res ? '' : ' ghost') + '" data-drill="deal">Next card →</button></section>';
   }
   function drillView() {
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Practice</span><h1>Objection roulette</h1><p>Do it with a partner or alone. Read the homeowner’s line, then answer the way you would at the door. Tap ⚙ to pick voice, typing or multiple choice.</p></div><div id="drillOut">' + drillHTML() + '</div></div>';
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Practice</span><h1>Objection roulette</h1><p>Do it with a partner or alone. Read the homeowner’s line, then answer the way you would at the door. Pick how you answer: voice, typing, multiple choice, or mix them.</p></div><div id="drillOut">' + drillHTML() + '</div></div>';
   }
   setInterval(function () { var t = document.getElementById('drillT'); if (!t) { if (drill.on && !document.getElementById('drillOut')) drStop(); return; } var left = Math.max(0, Math.ceil((drill.end - Date.now()) / 1000)); t.style.setProperty('--t', (left / 30 * 100) + '%'); t.firstChild.textContent = left || 'Time'; t.classList.toggle('up', !left); }, 250);
   function drMic() {
@@ -4026,9 +4033,8 @@ dailyBubbleHTML() +
   pane.addEventListener('click', function (e) {
     if (!e.target.closest) return; var m = e.target.closest('[data-drillm]'), d = e.target.closest('[data-drill]'), hw = e.target.closest('[data-drhow]'), o = document.getElementById('drillOut'); if (!o || (!m && !d && !hw)) return;
     if (m) { drStop(); drill.mode = m.dataset.drillm; drill.card = null; drill.res = null; }
-    if (hw) { drStop(); S.fields['roul-how'] = hw.dataset.drhow; save(); drill.set = false; drill.res = null; if (drill.card) drill.end = Date.now() + 30000; }
+    if (hw) { var cur = drHows(), k0 = hw.dataset.drhow, ix = cur.indexOf(k0); if (ix >= 0) { if (cur.length === 1) { toast('Keep at least one way to answer.'); return; } cur.splice(ix, 1); } else cur.push(k0); S.fields['roul-how'] = cur.join(','); save(); if (!drill.res && cur.indexOf(drill.cur) < 0) { drStop(); drill.cur = cur[Math.floor(Math.random() * cur.length)]; } }
     var k = d && d.dataset.drill;
-    if (k === 'set') drill.set = !drill.set;
     if (k === 'deal') drillDeal();
     if (k === 'show') drill.show = true;
     if (k === 'mic') drMic();
