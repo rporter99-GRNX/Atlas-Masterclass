@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-05-2110">
+<meta name="atlas-build" content="2026-12-05-2150">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -163,18 +163,18 @@ button { font: inherit; }
 .task input:checked + div > b { text-decoration: line-through; text-decoration-color: var(--mauve); color: var(--mauve); }
 .task small { color: var(--mauve); font-size: 0.92rem; display: block; }
 .task .s { color: var(--gold); }
-.task .field { margin-top: 10px; display: flex; gap: 8px; align-items: center; }
-.task .field input[type="text"], .task .field input[type="tel"] { text-align: left; appearance: auto; -webkit-appearance: auto; width: auto; height: auto; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); padding: 8px 10px; font: inherit; flex: 1 1 auto; min-width: 0; max-width: 260px; display: block; margin: 0; }
-.task .field input[type="text"]::after, .task .field input[type="tel"]::after { content: none; }
-.task .field.range { gap: 12px; }
-.task .field.range input[type="range"] { appearance: auto; -webkit-appearance: auto; flex: 1 1 auto; max-width: 320px; accent-color: var(--wine); height: auto; width: auto; margin: 0; border: 0; background: none; }
-.task .field.range input[type="range"]::after { content: none; }
-.task .field.range output { font-weight: 700; color: var(--wine-ink); min-width: 6.5em; font-variant-numeric: tabular-nums; }
+:is(.task, .ob-card) .field { margin-top: 10px; display: flex; gap: 8px; align-items: center; }
+:is(.task, .ob-card) .field input[type="text"], :is(.task, .ob-card) .field input[type="tel"] { text-align: left; appearance: auto; -webkit-appearance: auto; width: auto; height: auto; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); padding: 8px 10px; font: inherit; flex: 1 1 auto; min-width: 0; max-width: 260px; display: block; margin: 0; }
+:is(.task, .ob-card) .field input[type="text"]::after, :is(.task, .ob-card) .field input[type="tel"]::after { content: none; }
+:is(.task, .ob-card) .field.range { gap: 12px; }
+:is(.task, .ob-card) .field.range input[type="range"] { appearance: auto; -webkit-appearance: auto; flex: 1 1 auto; max-width: 320px; accent-color: var(--wine); height: auto; width: auto; margin: 0; border: 0; background: none; }
+:is(.task, .ob-card) .field.range input[type="range"]::after { content: none; }
+:is(.task, .ob-card) .field.range output { font-weight: 700; color: var(--wine-ink); min-width: 6.5em; font-variant-numeric: tabular-nums; }
 .range-ends { display: flex; justify-content: space-between; max-width: 320px; font-size: .8rem; color: var(--mauve); margin-top: 2px; }
-.task .field.choose { flex-wrap: wrap; }
+:is(.task, .ob-card) .field.choose { flex-wrap: wrap; }
 .pick { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
 .pick.sm { padding: 7px 12px; font-size: .9rem; }
-.task .field select#meetTime { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); appearance: auto; -webkit-appearance: auto; width: auto; height: auto; margin: 0; }
+:is(.task, .ob-card) .field select#meetTime { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); appearance: auto; -webkit-appearance: auto; width: auto; height: auto; margin: 0; }
 .meet-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--wine); color: #fff; font-weight: 600; font-size: .9rem; padding: 5px 6px 5px 12px; border-radius: 999px; }
 .meet-tag button { background: rgba(255,255,255,.2); color: #fff; border: 0; width: 22px; height: 22px; border-radius: 50%; font-size: 1rem; line-height: 1; cursor: pointer; padding: 0; }
 .meet-add-label { margin-top: 12px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--mauve); }
@@ -1507,6 +1507,32 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 @media (prefers-reduced-motion: reduce) { .play-btn, .daily.ready .daily-cal { animation: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 /* Dec 5 (person): light text must never sit on a light background. These boxes keep a light background in dark mode, so inside them the text colors switch back to the dark set. */
+/* ---- Step-by-step onboarding (Dec 5): reps see one step at a time until all 9 are done ---- */
+body.ob-gate .tabbar, body.ob-gate .back-btn, body.ob-gate #svTog { display: none !important; }
+.ob { max-width: 560px; margin: 0 auto; padding: 8px 0 40px; display: flex; flex-direction: column; gap: 18px; }
+.ob-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ob-count { font-weight: 800; font-size: .95rem; padding: 4px 12px; border-radius: 999px; background: var(--blush); color: var(--wine-ink); border: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.ob-bar { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
+.ob-bar i { height: 6px; border-radius: 4px; background: var(--rule); }
+.ob-bar i.done { background: var(--btn); }
+.ob-bar i.cur { background: var(--gold); }
+.ob-card { border: 1px solid var(--rule); border-radius: 14px; padding: 22px 20px; background: var(--bg); display: flex; flex-direction: column; gap: 14px; }
+.ob-card h1 { font-family: 'Spectral', Georgia, serif; font-size: 1.6rem; line-height: 1.2; margin: 0; }
+.ob-card p { margin: 0; color: var(--mauve); line-height: 1.5; }
+.ob-card .field { margin: 0; }
+.ob-card .field input[type="tel"] { max-width: none !important; padding: 12px 14px !important; font-size: 1.1rem !important; }
+.ob-card .field select#meetTime { padding: 10px 12px; }
+.ob-card .field.range output { font-size: 1.3rem; }
+.ob-card .range-ends, .ob-card .field.range input[type="range"] { max-width: none; }
+.ob-card .meet-add-label { margin-top: 4px; }
+.ob-card .ob-link { align-self: flex-start; font-weight: 700; color: var(--wine-ink); text-decoration: underline; text-underline-offset: 3px; }
+.ob-msg { color: #B3261E; font-weight: 600; min-height: 1.2em; margin: 0; }
+.ob-nav { display: flex; gap: 12px; justify-content: space-between; align-items: center; }
+.ob-nav .btn { justify-content: center; }
+.ob-nav .btn:not(.ghost) { flex: 1; }
+.ob-nav .btn[disabled] { opacity: .45; cursor: default; }
+.ob-done { text-align: center; align-items: center; }
+.ob-done .ob-ck { width: 64px; height: 64px; color: var(--done); }
 .rw-item.got, .slot.mine, .agenda li.rp, .av.ld-0, .av.ld-1, .av.ld-2, .gear-item.on, .q-bubble, .tp-rm.ask, .dr-fb, .daily-cal, .dl-day.got, .pc-home, .brp-drop, .lh-f .pick.on { --ink: #2B0D13; --mauve: #7A4B57; --wine-ink: #4E141E; --btn-ink: #9C3346; color: var(--ink); }
 .lh-f .pick.on { color: #4E141E; }
 </style>
@@ -1913,6 +1939,7 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   function celebSeen() { try { return JSON.parse(localStorage.getItem('atlas-celebrated') || '{}') || {}; } catch (e) { return {}; } }
   function checkCelebrate() {
     var now = snapWins(S), b = celebBase; celebBase = now;
+    if (document.body.classList.contains('ob-gate')) return; // step-by-step onboarding has its own finish screen
     var seen = celebSeen(), done = L.filter(function (l) { return now.d[l.id] && !b.d[l.id] && !seen['l:' + l.id]; }), star = now.s > b.s && !seen['s:' + now.s] ? now.s : 0;
     var ch = CHARMS.filter(function (q) { return now.c[q.id] && !(b.c || {})[q.id] && !seen['c:' + q.id]; });
     if (!done.length && !star && !ch.length) return;
@@ -4417,10 +4444,69 @@ dailyBubbleHTML() +
     pane.classList.remove('slide-l', 'slide-r'); void pane.offsetWidth; pane.classList.add(i > j ? 'slide-r' : 'slide-l');
   }
   pane.addEventListener('animationend', function (e) { if (e.target === pane) pane.classList.remove('slide-l', 'slide-r'); });
+  // ---- Step-by-step onboarding (Dec 5, person's order). Reps see one step per screen with a 1/9 counter;
+  // the rest of the app stays locked until all 9 are done. Coaches/owners (even in Student view) are never gated.
+  var OB = [
+    { id: 'goal-leader', t: 'Who is your direct manager?', d: 'The manager you’ll check in with and who tracks your progress.' },
+    { id: 'phone', t: 'Your mobile number', d: 'So your manager can text you reminders before training and a heads-up when something needs you. Only your managers can see it.' },
+    { id: 'goal-meeting', t: 'Pick your weekly training time', d: 'A 30 minute training with your manager, the same day and time every week. You can move one week from the Calendar tab if you need to.' },
+    { id: 'goal-revenue', t: 'Set your revenue goal', d: 'The number you are working toward this season. Slide to set it.' },
+    { id: 'ob-homescreen', t: 'Add Atlas to your home screen', d: 'So it opens like an app. On iPhone, open this site in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the ⋮ menu, then Add to Home screen.' },
+    { id: 'ob-enzy', t: 'Download Enzy', d: 'This is the leaderboards. See where you stand against the team.', link: 'https://apps.apple.com/app/id1554333386', linkText: 'Get Enzy on the App Store' },
+    { id: 'ob-rippling', t: 'Download Rippling', d: 'So we can pay you.', link: 'https://apps.apple.com/us/app/rippling-hr-it-finance/id1231325957', linkText: 'Get Rippling on the App Store' },
+    { id: 'ob-audible', t: 'Sign into Audible', d: 'For the books that go with your training.', link: 'https://apps.apple.com/us/app/audible-audiobooks-podcasts/id379693831', linkText: 'Get Audible on the App Store' },
+    { id: 'ob-lightspeed', t: 'Complete the 0 Star course on LightSpeed', d: 'Four videos in the GRNX Training Center.', link: 'https://vt.lightspeedvt.com/index.cfm', linkText: 'Open LightSpeed' }
+  ];
+  function obOk(id) {
+    if (id === 'goal-leader') return !!S.fields['goal-leader'];
+    if (id === 'phone') return String(S.fields.phone || '').replace(/\D/g, '').length >= 10;
+    if (id === 'goal-meeting') return meetingsOf(S.fields).length > 0;
+    return !!S.done[id];
+  }
+  function obAllDone() { return OB.every(function (x) { return obOk(x.id); }); }
+  var obIdx = -1, obFinish = false;
+  function obGate() {
+    if (window.__atlasRealCoach || window.__atlasIsCoach) return false;
+    if (!window.__atlasStateLoaded || !window.__atlasCoachChecked) return false; // wait until we know who this is and what they've done
+    return obFinish || !obAllDone();
+  }
+  function obView() {
+    if (obIdx < 0 || obIdx >= OB.length) { obIdx = 0; while (obIdx < OB.length - 1 && obOk(OB[obIdx].id)) obIdx++; }
+    if (obFinish) return '<div class="view ob"><div class="ob-card ob-done"><svg class="ob-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12.5 10.5 16 17 9"/></svg>' +
+      '<h1>You’re all set' + (window.__atlasName ? ', ' + esc(window.__atlasName) : '') + '.</h1><p>Onboarding is done. The whole app is open now.</p><button type="button" class="btn" data-ob="enter">Let’s go →</button></div></div>';
+    var x = OB[obIdx], ok = obOk(x.id), last = obIdx === OB.length - 1, ctl = '';
+    if (x.id === 'goal-leader') ctl = chooseHTML({ id: x.id, t: x.t, choose: ['Reinhardt', 'Qaiden', 'Simon'] });
+    else if (x.id === 'phone') ctl = '<div class="field"><input type="tel" inputmode="tel" autocomplete="tel" data-field="phone" maxlength="20" placeholder="(555) 555-5555" value="' + esc(S.fields.phone || '') + '" aria-label="Your mobile number"></div>';
+    else if (x.id === 'goal-meeting') ctl = meetingHTML(x);
+    else if (x.id === 'goal-revenue') ctl = rangeHTML({ id: x.id, t: x.t, range: [50000, 500000, 50000] });
+    else if (x.link) ctl = '<a class="ob-link" href="' + x.link + '" target="_blank" rel="noopener">' + esc(x.linkText) + ' ↗</a>';
+    var chk = /^ob-/.test(x.id), label = chk ? (ok ? 'Next →' : 'I did it →') : 'Next →';
+    if (last) label = ok || chk ? 'Finish →' : label;
+    var bar = OB.map(function (o, i) { return '<i class="' + (i === obIdx ? 'cur' : obOk(o.id) ? 'done' : '') + '"></i>'; }).join('');
+    return '<div class="view ob"><div class="ob-top"><span class="eyebrow">Onboarding</span><span class="ob-count">' + (obIdx + 1) + '/' + OB.length + '</span></div><div class="ob-bar" aria-hidden="true">' + bar + '</div>' +
+      '<div class="ob-card"><h1>' + esc(x.t) + '</h1><p>' + esc(x.d) + '</p>' + ctl + '</div><p class="ob-msg" id="obMsg"></p>' +
+      '<div class="ob-nav">' + (obIdx > 0 ? '<button type="button" class="btn ghost" data-ob="back">← Back</button>' : '') + '<button type="button" class="btn" data-ob="next"' + (chk || ok || x.id === 'phone' || x.id === 'goal-revenue' ? '' : ' disabled') + '>' + label + '</button></div></div>';
+  }
+  pane.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ob]'); if (!b) return;
+    e.preventDefault(); var a = b.dataset.ob, x = OB[obIdx];
+    if (a === 'enter') { obFinish = false; obIdx = -1; location.hash = '#home'; route(); confetti(); return; }
+    if (a === 'back') { obIdx = Math.max(0, obIdx - 1); route(); window.scrollTo(0, 0); return; }
+    if (!x) return;
+    if (x.id === 'phone' && !obOk('phone')) { var m = document.getElementById('obMsg'); if (m) m.textContent = 'Enter your full mobile number, area code first.'; return; }
+    if (x.id === 'goal-revenue' && !S.done['goal-revenue']) { var r = pane.querySelector('input[type=range][data-field="goal-revenue"]'); S.fields['goal-revenue'] = r ? r.value : '50000'; S.done['goal-revenue'] = true; }
+    if (/^ob-/.test(x.id)) S.done[x.id] = true;
+    S.fields['progress-at'] = Date.now(); save();
+    if (obIdx >= OB.length - 1 || obAllDone()) { if (obAllDone()) obFinish = true; else { obIdx = -1; } }
+    else obIdx++;
+    route(); window.scrollTo(0, 0);
+  });
   function route() {
     var h = (location.hash || '#home').slice(1);
     if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); closePhoto(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } if (lastRoute === 'doorstep' && window.__atlasDoorstepLeave) window.__atlasDoorstepLeave(); lastRoute = h; if (ROUTE_MODE[h] && !window.__atlasIsCoach) bumpMode(ROUTE_MODE[h]); }
     var l = L.filter(function (x) { return x.id === h; })[0];
+    var gated = obGate(); document.body.classList.toggle('ob-gate', gated);
+    if (gated) { pane.innerHTML = obView(); renderChrome('onboarding'); document.body.classList.remove('on-home'); svSync(); return; }
     if (h === 'news') newsView();
     else if (h === 'swag') swagView();
     else if (h === 'book') bookView();
@@ -4468,7 +4554,7 @@ dailyBubbleHTML() +
     .observe(document.body, { childList: true, subtree: true, characterData: true });
   window.__atlas = {
     get: function () { return S; },
-    set: function (st) { S = { done: st.done || {}, fields: st.fields || {} }; celebBase = snapWins(S); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} route(); },
+    set: function (st) { window.__atlasStateLoaded = true; S = { done: st.done || {}, fields: st.fields || {} }; celebBase = snapWins(S); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} route(); },
     summary: function () { return summarize(S); },
     charms: function () { var x = charmStats(); return CHARMS.filter(function (c) { return charmEarned(c, x); }).map(function (c) { return c.id; }); },
     route: route
@@ -4483,7 +4569,7 @@ dailyBubbleHTML() +
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796480000"></script>
+<script src="sync.js?v=1796490000"></script>
 <script>
 // Auto-update: the home screen app can keep an old copy for a while. When the app opens or comes back,
 // check the live page's build stamp (skipping every cache) and reload once if a newer one is out.
