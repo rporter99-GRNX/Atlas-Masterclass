@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-05-2040">
+<meta name="atlas-build" content="2026-12-05-2110">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1480,6 +1480,8 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 .gm-camp .gm-ic { background: #F6E6D9; } .gm-camp .gm-ic > svg { width: 82%; height: 82%; }
 .gm-read .gm-ic, .gm-say .gm-ic, .gm-drill .gm-ic { background: radial-gradient(circle at 35% 30%, #FFF7EC, #F3DCCB 75%); } .gm-read .gm-ic > svg, .gm-say .gm-ic > svg, .gm-drill .gm-ic > svg { width: 80%; height: 80%; }
 .gm-lab { font-size: .72rem; font-weight: 800; line-height: 1.1; text-align: center; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.gm-lab .gm-mq em { letter-spacing: .04em; margin-left: 3px; }
+.gm-lab .gm-mq s::after { height: 1.5px; }
 .gm-lab small { display: block; font-size: .66rem; font-weight: 700; color: #F5D27A; }
 .gm-start { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); background: #fff; color: #2E8B4F; font-weight: 900; font-size: .72rem; letter-spacing: .08em; padding: 4px 10px; border-radius: 10px; border: 2px solid #E2D6D9; animation: gmBob 1.6s ease-in-out infinite; white-space: nowrap; }
 .gm-start::after { content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #fff; }
@@ -4224,7 +4226,7 @@ dailyBubbleHTML() +
     var r = lv('read'), q = lv('quiz'), sy = lv('say'), d = lv('drill');
     var modes = [
       { k: 'camp', href: '#quest', name: 'Master the pitch', art: houseSVG(QUEST_HOUSES[0], 'open'), p: Math.round(qs / qmax * 100), tag: qs + '/' + qmax + '★', x: 0, y: -1, play: 1 },
-      { k: 'mq', href: '#climb', name: 'Masterquest', art: MTN_SVG, p: Math.round(trDone / Math.max(1, tr.length) * 100), tag: trDone + '/' + tr.length, x: .866, y: -.5 },
+      { k: 'mq', href: '#climb', name: 'Masterquest', nameHTML: '<span class="mq gm-mq">Master<s>class</s><em>quest</em></span>', art: MTN_SVG, p: Math.round(trDone / Math.max(1, tr.length) * 100), tag: trDone + '/' + tr.length, x: .866, y: -.5 },
       { k: 'drill', href: '#drill', name: 'Roulette', art: GM_ART.drill, p: d.p, tag: 'Lv ' + d.lv, x: .866, y: .5 },
       { k: 'say', href: '#pitch-say', name: 'Say it', art: GM_ART.say, p: sy.p, tag: 'Lv ' + sy.lv, x: 0, y: 1 },
       dsAllowed() ? { k: 'door', href: '#doorstep', name: 'Doorstep', art: window.__atlasDoorIcon || ic('quiz'), p: dsPct(), tag: 'Campaign', x: -.866, y: -.5 } : { k: 'door gm-soon', href: '#home', name: 'Doorstep', art: window.__atlasDoorIcon || ic('quiz'), p: 0, tag: 'Coming soon', x: -.866, y: -.5, soon: 1 },
@@ -4233,7 +4235,7 @@ dailyBubbleHTML() +
     return '<div class="ring" id="modeRing" aria-label="Game modes">' + modes.map(function (o) {
       return '<a class="gm gm-' + o.k + '" href="' + o.href + '"' + (o.soon ? ' data-dssoon="1" aria-disabled="true"' : '') + (o.play && nx >= 0 ? ' data-playnow="1"' : '') + ' style="--x:' + o.x + ';--y:' + o.y + ';--p:' + o.p + '" aria-label="' + esc(o.name + ', ' + o.tag) + '">' +
         (o.play && nx >= 0 ? '<span class="gm-start">START</span>' : '') +
-        '<span class="gm-btn"><span class="gm-ic">' + o.art + '</span></span><span class="gm-lab">' + esc(o.name) + '<small>' + esc(o.tag) + '</small></span></a>';
+        '<span class="gm-btn"><span class="gm-ic">' + o.art + '</span></span><span class="gm-lab">' + (o.nameHTML || esc(o.name)) + '<small>' + esc(o.tag) + '</small></span></a>';
     }).join('') +
       '<a class="stage-av" href="#gear" aria-label="Your character">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g }, 150) + '<span>Gear up</span></a></div>';
   }
