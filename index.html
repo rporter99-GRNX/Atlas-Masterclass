@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-0700">
+<meta name="atlas-build" content="2026-12-06-0730">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1454,7 +1454,7 @@ body.has-play .view { padding-bottom: 110px; }
 .todo-sub li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0 0; border-top: 1px solid var(--rule); }
 .todo-sub small { display: block; color: var(--mauve); font-size: .8rem; }
 /* ===== Home on one screen (Dec 3) ===== */
-body.on-home .pane { padding-top: 10px; padding-bottom: 0; }
+body.on-home #pane, .sg-home .pane { padding-top: 10px; padding-bottom: 0; }
 .home-hero { display: flex; flex-direction: column; gap: 10px; padding: 16px 12px 14px; min-height: 440px; overflow: hidden; }
 .home-hero .hh-main { gap: 8px; grid-template-columns: minmax(0, 1fr); }
 .home-hero .hero-status { grid-template-columns: minmax(0, 1fr); }
@@ -1521,13 +1521,16 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   html.on-home, html.on-home body { overflow: hidden; height: 100%; }
   html.on-home body { padding-bottom: 0; }
   html.on-home { padding-bottom: 0; }
-  body.on-home .shell { padding-left: 0; padding-right: 0; }
-  body.on-home .pane { padding: 0; }
-  body.on-home .view.home { max-width: none; gap: 0; }
-  body.on-home .home-hero { border-radius: 0; min-height: 0; padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+  body.on-home .shell:not(.sg-shell), .sg-home .shell { padding-left: 0; padding-right: 0; }
+  body.on-home #pane, .sg-home .pane { padding: 0; }
+  body.on-home .view.home, .sg-home .view.home { max-width: none; gap: 0; }
+  body.on-home .home-hero, .sg-home .home-hero { border-radius: 0; min-height: 0; padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
 }
 /* tab swipe that follows the finger */
 .pane.dragging { transition: none !important; will-change: transform; }
+.swipe-ghost { position: fixed; top: var(--top-h, 64px); left: 0; right: 0; bottom: 0; z-index: 4; overflow: hidden; background: var(--bg); pointer-events: none; will-change: transform; }
+.swipe-ghost .pane { animation: none !important; }
+@media (max-width: 880px) { body.on-home .swipe-ghost:not(.sg-home) .shell { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); } body.on-home .swipe-ghost:not(.sg-home) .pane { padding: clamp(24px, 4vw, 44px) 0 64px; } }
 @media (prefers-reduced-motion: reduce) { .play-btn, .daily.ready .daily-cal { animation: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 /* Dec 5 (person): light text must never sit on a light background. These boxes keep a light background in dark mode, so inside them the text colors switch back to the dark set. */
@@ -3053,26 +3056,49 @@ dailyBubbleHTML() +
   }
   // swipe left/right between the tabs, on the tab pages themselves
   // Dec 6 (person): the page follows your finger at your pace, then finishes the slide at the speed you let go.
-  var sw = null, swipeIn = null;
-  function swTabs() { return tabList(); }
+  // Dec 6 (person): the page follows your finger at your pace, the next tab's page slides in beside it (like a carousel),
+  // and on release it finishes at the speed you let go.
+  var sw = null, swipeIn = null, ghosts = {}, homeSnap = null;
+  function snapHome() { if (pane.querySelector('#homeStage')) homeSnap = { html: pane.innerHTML, coach: !!window.__atlasIsCoach }; }
+  function viewFor(t) { // draw a tab's page into the pane (same as route does for that tab)
+    if (t === 'me') meView(); else if (t === 'board') boardView(); else if (t === 'coach') coachView(); else if (t === 'videos') videosView();
+    else { pane.innerHTML = homeView(); if (window.__atlasIsCoach && lastRows.length) renderToday(lastRows); }
+  }
+  function makeGhost(t) { // a picture of tab t's page, drawn off to the side while you drag
+    var keep = document.createDocumentFragment(), html = '';
+    while (pane.firstChild) keep.appendChild(pane.firstChild);
+    // Home is laid out by size after it draws, so use how it last looked on screen when we have that
+    if (t === 'home' && homeSnap && homeSnap.coach === !!window.__atlasIsCoach) html = homeSnap.html;
+    else { try { viewFor(t); html = pane.innerHTML; } catch (er) {} }
+    pane.innerHTML = ''; pane.appendChild(keep);
+    var g = document.createElement('div'), home = t === 'home' && !window.__atlasIsCoach && window.innerWidth <= 880;
+    g.className = 'swipe-ghost' + (home ? ' sg-home' : ''); g.setAttribute('aria-hidden', 'true');
+    g.innerHTML = '<div class="shell gutter sg-shell"><div class="pane">' + html + '</div></div>';
+    var ids = g.querySelectorAll('[id]'); for (var k = 0; k < ids.length; k++) ids[k].removeAttribute('id');
+    if (home) { var tb = document.querySelector('.tabbar'), hd = document.querySelector('header.top'), hh = g.querySelector('.home-hero'); if (hh) hh.style.height = Math.max(300, window.innerHeight - (hd ? hd.offsetHeight : 0) - (tb ? tb.offsetHeight : 0)) + 'px'; }
+    document.body.appendChild(g); return g;
+  }
+  function dropGhosts() { for (var k in ghosts) if (ghosts[k] && ghosts[k].parentNode) ghosts[k].remove(); ghosts = {}; }
+  function placeGhosts(dx, W) { for (var k in ghosts) if (ghosts[k]) ghosts[k].style.transform = 'translateX(' + (dx + (+k) * W) + 'px)'; }
   pane.addEventListener('touchstart', function (e) {
     var h = (location.hash || '#home').slice(1) || 'home';
     if (tabList().indexOf(h) < 0 || e.touches.length !== 1 || pane.classList.contains('swiping-out') || (e.target.closest && e.target.closest('.car-track, .tbl-wrap, input, textarea, select, .tchips, .dpick, .map-scroll'))) { sw = null; return; }
     var t = e.touches[0];
-    sw = { x: t.clientX, y: t.clientY, h: h, lock: '', dx: 0, pts: [[t.clientX, Date.now()]] };
+    sw = { x: t.clientX, y: t.clientY, h: tabOf(h) || h, lock: '', dx: 0, pts: [[t.clientX, Date.now()]] };
   }, { passive: true });
   pane.addEventListener('touchmove', function (e) {
     if (!sw) return; var t = e.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
     if (!sw.lock) {
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
       sw.lock = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
-      if (sw.lock === 'x') { pane.classList.remove('slide-l', 'slide-r'); pane.classList.add('dragging'); sw.x = t.clientX; dx = 0; }
+      if (sw.lock === 'x') { pane.classList.remove('slide-l', 'slide-r'); pane.classList.add('dragging'); sw.x = t.clientX; dx = 0; dropGhosts(); }
     }
     if (sw.lock !== 'x') return;
     if (e.cancelable) e.preventDefault();
-    var list = tabList(), i = list.indexOf(sw.h), edge = (dx > 0 && i === 0) || (dx < 0 && i === list.length - 1);
+    var W = window.innerWidth, list = tabList(), i = list.indexOf(sw.h), dir = dx < 0 ? 1 : -1, j = i + dir, edge = dx !== 0 && (j < 0 || j >= list.length);
+    if (dx !== 0 && !edge && !ghosts[dir]) ghosts[dir] = makeGhost(list[j]);
     sw.dx = edge ? dx / 3 : dx; // rubbery at the ends
-    pane.style.transform = 'translateX(' + sw.dx + 'px)';
+    pane.style.transform = 'translateX(' + sw.dx + 'px)'; placeGhosts(sw.dx, W);
     sw.pts.push([t.clientX, Date.now()]); if (sw.pts.length > 6) sw.pts.shift();
   }, { passive: false });
   function swEnd() {
@@ -3080,21 +3106,18 @@ dailyBubbleHTML() +
     if (s0.lock !== 'x') return;
     var a = s0.pts[0], b = s0.pts[s0.pts.length - 1], v = b[1] > a[1] ? (b[0] - a[0]) / (b[1] - a[1]) : 0; // px per ms
     if (Date.now() - b[1] > 120) v = 0; // finger stopped before letting go
-    var W = pane.offsetWidth || window.innerWidth, list = tabList(), i = list.indexOf(s0.h), dir = s0.dx < 0 ? 1 : -1, j = i + dir;
+    var W = window.innerWidth, list = tabList(), i = list.indexOf(s0.h), dir = s0.dx < 0 ? 1 : -1, j = i + dir;
     var go = j >= 0 && j < list.length && (Math.abs(s0.dx) > W * 0.33 || (Math.abs(v) > 0.35 && (v < 0 ? 1 : -1) === dir));
     var speed = Math.max(Math.abs(v), 1.2); // px/ms, never slower than a quick slide
-    if (!go) {
-      pane.classList.remove('dragging'); pane.style.transition = 'transform .22s cubic-bezier(.2,.8,.2,1)'; pane.style.transform = '';
-      setTimeout(function () { pane.style.transition = ''; }, 240); return;
-    }
-    var left = W - Math.abs(s0.dx), ms = Math.round(Math.min(260, Math.max(90, left / speed)));
-    pane.classList.remove('dragging'); pane.classList.add('swiping-out');
-    pane.style.transition = 'transform ' + ms + 'ms cubic-bezier(.25,.6,.4,1)'; pane.style.transform = 'translateX(' + (-dir * W) + 'px)';
+    pane.classList.remove('dragging');
+    var anim = function (ms, ease, x) { pane.style.transition = 'transform ' + ms + 'ms ' + ease; pane.style.transform = x ? 'translateX(' + x + 'px)' : ''; for (var k in ghosts) if (ghosts[k]) { ghosts[k].style.transition = pane.style.transition; ghosts[k].style.transform = 'translateX(' + (x + (+k) * W) + 'px)'; } };
+    if (!go) { anim(220, 'cubic-bezier(.2,.8,.2,1)', 0); setTimeout(function () { pane.style.transition = ''; dropGhosts(); }, 240); return; }
+    var ms = Math.round(Math.min(280, Math.max(90, (W - Math.abs(s0.dx)) / speed)));
+    pane.classList.add('swiping-out'); anim(ms, 'cubic-bezier(.25,.6,.4,1)', -dir * W);
     setTimeout(function () {
       pane.classList.remove('swiping-out'); pane.style.transition = 'none';
-      swipeIn = { from: dir * W, ms: Math.round(Math.min(300, Math.max(140, W / speed))) };
-      location.hash = list[j];
-      setTimeout(function () { if (swipeIn) { swipeIn = null; pane.style.transform = ''; pane.style.transition = ''; } }, 400); // safety: never leave the page off screen
+      swipeIn = { done: true }; location.hash = list[j];
+      setTimeout(function () { if (swipeIn) { swipeIn = null; pane.style.transform = ''; pane.style.transition = ''; } dropGhosts(); }, 400); // safety: never leave the page off screen
     }, ms);
   }
   pane.addEventListener('touchend', swEnd, { passive: true });
@@ -4567,11 +4590,9 @@ dailyBubbleHTML() +
   var slideFrom = '';
   function slideTo(h) {
     var list = tabList(), t = tabOf(h), i = list.indexOf(t), j = slideFrom ? list.indexOf(tabOf(slideFrom)) : -1; slideFrom = h;
-    if (swipeIn) { // came from a finger swipe: the new page keeps the same speed, coming in from the edge
-      var si = swipeIn; swipeIn = null; pane.classList.remove('slide-l', 'slide-r');
-      pane.style.transition = 'none'; pane.style.transform = 'translateX(' + si.from + 'px)'; void pane.offsetWidth;
-      pane.style.transition = 'transform ' + si.ms + 'ms cubic-bezier(.2,.7,.25,1)'; pane.style.transform = '';
-      setTimeout(function () { pane.style.transition = ''; }, si.ms + 20); return;
+    if (swipeIn) { // came from a finger swipe: the next page already slid in beside your finger, so just swap it in place
+      swipeIn = null; pane.classList.remove('slide-l', 'slide-r'); pane.style.transition = 'none'; pane.style.transform = '';
+      requestAnimationFrame(function () { pane.style.transition = ''; dropGhosts(); }); return;
     }
     if (i < 0 || j < 0 || i === j) { pane.style.transform = ''; pane.style.transition = ''; return; }
     pane.classList.remove('slide-l', 'slide-r'); void pane.offsetWidth; pane.classList.add(i > j ? 'slide-r' : 'slide-l');
@@ -4664,6 +4685,7 @@ dailyBubbleHTML() +
     save(); route(); if (v > was) confetti();
   });
   function route() {
+    snapHome();
     var h = (location.hash || '#home').slice(1);
     if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); closePhoto(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } if (lastRoute === 'doorstep' && window.__atlasDoorstepLeave) window.__atlasDoorstepLeave(); lastRoute = h; if (ROUTE_MODE[h] && !window.__atlasIsCoach) bumpMode(ROUTE_MODE[h]); }
     var l = L.filter(function (x) { return x.id === h; })[0];
