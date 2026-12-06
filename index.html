@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-2215">
+<meta name="atlas-build" content="2026-12-06-2220">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1680,7 +1680,7 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
 .me-name { margin: 8px 0 0; font-family: var(--f-display); font-size: 1.6rem; line-height: 1.15; color: var(--ink); }
 .me-sub { margin: 0; color: var(--mauve); font-size: .95rem; }
 .me-st { color: var(--gold-ink); }
-.me-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.me-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .me-tile { display: grid; justify-items: center; gap: 8px; padding: 16px 2px; border: 1px solid var(--rule); border-radius: 14px; background: var(--bg); color: var(--ink); text-decoration: none; }
 .me-tile b { font-family: var(--f-display); font-size: .82rem; white-space: nowrap; }
 .me-ic { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: #F3E3D3; }
@@ -2556,7 +2556,7 @@ dailyBubbleHTML() +
       '<h2 class="me-name">' + esc(nm || 'Your profile') + '</h2>' +
       '<p class="me-sub">' + (ld ? esc(ld) + '’s team' : 'No team yet') + ' · <span class="me-st">★</span> ' + st + ' ' + (st === 1 ? 'star' : 'stars') + '</p></section>' +
       (S.fields.phone ? '' : '<a class="wt-note" href="#onboarding">Add your mobile number so your manager can text you →</a>') +
-      '<nav class="me-tiles" aria-label="Your stuff">' + tile('#book', 'training', 'Training') + tile('#swag', 'collection', 'Collection', ' data-inccol="collection"') + tile('#swag', 'trips', 'Trips', ' data-inccol="trips"') + tile('#swag', 'recruiting', 'Recruiting', ' data-inccol="recruiting"') + tile('#swag', 'perks', 'Perks', ' data-inccol="perks"') + tile('#swag', 'swag', 'Swag', ' data-inccol="swag"') + tile('#news', 'news', 'News' + (nn ? ' <i class="me-dot">' + nn + '</i>' : '')) + tile('#swag', 'incentives', 'All prizes', ' data-inccol="all"') + '</nav>' +
+      '<nav class="me-tiles" aria-label="Your stuff">' + tile('#book', 'training', 'Training') + tile('#swag', 'collection', 'Collection', ' data-inccol="collection"') + tile('#swag', 'trips', 'Trips', ' data-inccol="trips"') + tile('#swag', 'recruiting', 'Recruiting', ' data-inccol="recruiting"') + tile('#swag', 'perks', 'Perks', ' data-inccol="perks"') + tile('#swag', 'swag', 'Swag', ' data-inccol="swag"') + '</nav>' +
       '</div>';
   }
   var practice = false, pmode = 'read';  var practice = false, pmode = 'read';
