@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-2030">
+<meta name="atlas-build" content="2026-12-06-2130">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -648,7 +648,7 @@ html, body { overscroll-behavior-y: none; }
 .prof-top p { margin: 0; color: var(--mauve); font-size: .92rem; }
 .prof-photo { margin-top: 8px; cursor: pointer; }
 .prof-msg { font-size: .82rem; color: var(--mauve); min-height: 1em; }
-.prof-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 16px; }
+.prof-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 6px 0 16px; }
 .prof-stats div { border: 1px solid var(--rule); border-radius: 12px; padding: 10px 6px; text-align: center; display: grid; gap: 2px; }
 .prof-stats b { font-size: 1.25rem; color: var(--wine-ink); }
 .prof-stats .prof-st { font-size: .95rem; color: #C9962B; letter-spacing: 1px; }
@@ -657,7 +657,8 @@ html, body { overscroll-behavior-y: none; }
 .prof-sec h3 { margin: 0 0 10px; font-size: 1rem; display: flex; justify-content: space-between; align-items: baseline; }
 .prof-sec h3 small { color: var(--mauve); font-weight: 600; font-size: .82rem; }
 .prof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
-.prof-charm { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.prof-charm { display: grid; justify-items: center; gap: 6px; text-align: center; background: none; border: 0; padding: 4px 0; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s ease; }
+.prof-charm:active { transform: scale(.94); }
 .prof-charm svg { width: 72px; height: 72px; display: block; }
 .prof-charm.rare svg { filter: drop-shadow(0 0 4px rgba(230,174,62,.85)); }
 .prof-charm span { font-size: .78rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
@@ -2055,17 +2056,18 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
   }
   function charmBtn(c, x) { var on = charmEarned(c, x); return '<button type="button" class="charm-btn' + (on ? '' : ' locked') + (charmDyn(c).rare ? ' rare' : '') + '" data-charm="' + c.id + '" aria-label="' + esc(c.name + (on ? ', earned' : ', locked')) + '">' + charmSVG(c) + '<span>' + esc(c.name) + '</span></button>'; }
   // 3D viewer: a stack of thin slices makes the thickness; drag to spin it, it settles face-forward.
-  function openCharm(id) {
+  function openCharm(id, o) {
     var c = CHARMS.filter(function (q) { return q.id === id; })[0]; if (!c) return;
-    var on = charmEarned(c, charmStats()), old = document.getElementById('c3'); if (old) old.remove();
+    o = o || {}; var pv = o.vals; // profile charms: always earned, drawn with that person's numbers
+    var on = pv ? true : charmEarned(c, charmStats()), old = document.getElementById('c3'); if (old) old.remove();
     var TH = 20, N = 16, layers = '';
     if (c.icon) { TH = 26; N = 20; }
-    for (var i = 1; i < N; i++) layers += '<div class="c3-edge" style="transform:translateZ(' + (-TH / 2 + TH * i / N).toFixed(2) + 'px)' + (c.icon ? ';filter:brightness(' + (c.icon === 'vr' || c.icon === 'shoe' ? .62 : .5) + ')' : '') + '">' + charmSVG(c, c.icon ? 'back' : 'edge') + '</div>';
+    for (var i = 1; i < N; i++) layers += '<div class="c3-edge" style="transform:translateZ(' + (-TH / 2 + TH * i / N).toFixed(2) + 'px)' + (c.icon ? ';filter:brightness(' + (c.icon === 'vr' || c.icon === 'shoe' ? .62 : .5) + ')' : '') + '">' + charmSVG(c, c.icon ? 'back' : 'edge', pv) + '</div>';
     var d = document.createElement('div'); d.className = 'c3-back'; d.id = 'c3';
     d.innerHTML = '<button type="button" class="c3-x" aria-label="Close" data-c3x="1">×</button><div class="c3-stage" id="c3stage"><div class="c3" id="c3obj" style="' + (on ? '' : 'filter:grayscale(1) brightness(.75)') + '">' +
-      '<div style="transform:rotateY(180deg) translateZ(' + TH / 2 + 'px)">' + charmSVG(c, 'back') + '</div>' + layers +
-      '<div style="transform:translateZ(' + TH / 2 + 'px)">' + charmSVG(c) + '</div><div class="c3-shine" id="c3shine" style="transform:translateZ(' + (TH / 2 + .5) + 'px)"></div></div></div>' +
-      '<p class="c3-hint">Drag to spin</p><div class="c3-info"><b>' + esc(c.name) + '</b><p>' + (on ? 'Unlocked: ' : 'How to earn: ') + esc(c.how) + '</p><span class="c3-tag">' + (on ? '✓ In your collection' : 'Locked') + '</span></div>';
+      '<div style="transform:rotateY(180deg) translateZ(' + TH / 2 + 'px)">' + charmSVG(c, 'back', pv) + '</div>' + layers +
+      '<div style="transform:translateZ(' + TH / 2 + 'px)">' + charmSVG(c, '', pv) + '</div><div class="c3-shine" id="c3shine" style="transform:translateZ(' + (TH / 2 + .5) + 'px)"></div></div></div>' +
+      '<p class="c3-hint">Drag to spin</p><div class="c3-info"><b>' + esc(c.name) + '</b><p>' + (on ? 'Unlocked: ' : 'How to earn: ') + esc(c.how) + '</p><span class="c3-tag">' + (o.who ? '✓ Earned by ' + esc(o.who) : on ? '✓ In your collection' : 'Locked') + '</span></div>';
     document.body.appendChild(d);
     var obj = document.getElementById('c3obj'), shine = document.getElementById('c3shine'), stage = document.getElementById('c3stage');
     shine.innerHTML = '<svg viewBox="0 0 100 100"><defs><linearGradient id="c3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop id="c3s" offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g fill="url(#c3g)">' + (c.icon ? '' : charmShape(c.shape, 0)) + '</g></svg>';
@@ -3681,15 +3683,16 @@ dailyBubbleHTML() +
     var ids = (r.charms || []).filter(function (k) { return k !== 'roy'; }).concat(isRoy(uid) ? ['roy'] : []);
     var got = CHARMS.filter(function (c) { return ids.indexOf(c.id) >= 0; });
     var stars = ''; for (var i = 1; i <= 5; i++) stars += i <= (r.stars || 0) ? '★' : '<i>★</i>';
-    var grid = got.length ? '<div class="prof-grid">' + got.map(function (c) { var dc = charmDyn(c, v); return '<div class="prof-charm' + (dc.rare ? ' rare' : '') + '">' + charmSVG(c, '', v) + '<span>' + esc(c.name) + '</span></div>'; }).join('') + '</div>'
+    var grid = got.length ? '<div class="prof-grid">' + got.map(function (c) { var dc = charmDyn(c, v); return '<button type="button" class="prof-charm' + (dc.rare ? ' rare' : '') + '" data-pcharm="' + c.id + '" aria-label="' + esc(c.name) + ', tap to spin">' + charmSVG(c, '', v) + '<span>' + esc(c.name) + '</span></button>'; }).join('') + '</div>'
       : '<p class="prof-none">' + (mine ? 'No charms yet. Your first one comes with your first star.' : 'No charms yet.') + '</p>';
     var d = document.createElement('div'); d.id = 'prof'; d.className = 'prof-back';
     d.innerHTML = '<div class="prof" role="dialog" aria-modal="true" aria-label="' + esc(r.name || 'Rep') + '’s profile"><button type="button" class="prof-x" data-profx="1" aria-label="Close">×</button>' +
       '<div class="prof-top"><button type="button" class="av-zoom" data-avzoom="' + esc(uid) + '" aria-label="See ' + esc(r.name || 'Rep') + '’s picture bigger">' + avatarHTML(r, 'lg') + '</button>' + '<h2>' + esc(r.name || 'Rep') + '</h2><p>' + (r.leader ? esc(r.leader) + '’s team' : 'No team picked yet') + (boardRank[uid] ? ' · #' + boardRank[uid] + ' on the board' : '') + '</p>' +
       (mine ? '<label class="pick sm prof-photo">' + (myPhoto() ? 'Change photo' : 'Add a photo') + '<input type="file" accept="image/*" id="profFile" hidden></label><span class="prof-msg" id="profMsg"></span>' : '') + '</div>' +
       ((mine || r.av) ? '<div class="prof-av">' + avatarSVG(mine ? window.__atlasAvWear() : r.av, 120) + (mine ? '<a class="linkbtn" href="#gear">Change gear</a>' : '') + '</div>' : '') +
-      '<div class="prof-stats"><div><b>' + (r.pct || 0) + '%</b><span>Course</span></div><div><b class="prof-st">' + stars + '</b><span>Stars</span></div><div><b>' + (r.ok || 0) + '</b><span>Videos approved</span></div></div>' +
+      '<div class="prof-stats"><div><b>' + (r.pct || 0) + '%</b><span>Course</span></div><div><b class="prof-st">' + stars + '</b><span>Stars</span></div></div>' +
       '<div class="prof-sec"><h3>Charms <small>' + got.length + ' of ' + CHARMS.length + '</small></h3>' + grid + '</div></div>';
+    d.__pv = v; d.__pname = mine ? '' : (r.name || 'Rep');
     document.body.appendChild(d); document.body.classList.add('noscroll');
     var fi = document.getElementById('profFile'); if (fi) fi.addEventListener('change', function () { if (fi.files && fi.files[0]) setPhoto(fi.files[0], uid); });
   }
@@ -3749,6 +3752,7 @@ dailyBubbleHTML() +
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
     var az = e.target.closest('[data-avzoom]'); if (az) { openPhoto(az.dataset.avzoom); return; }
+    var pc = e.target.closest('[data-pcharm]'); if (pc) { var pd = document.getElementById('prof'); openCharm(pc.dataset.pcharm, { vals: pd && pd.__pv, who: pd && pd.__pname }); return; }
     if (e.target.closest('[data-pvx]') || e.target.id === 'pview') { closePhoto(); return; }
     if (document.getElementById('pview')) return;
     var p = e.target.closest('[data-prof]'); if (p) { openProfile(p.dataset.prof); return; }
