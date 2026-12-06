@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-2010">
+<meta name="atlas-build" content="2026-12-06-2020">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1542,6 +1542,20 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 @keyframes slideInL { from { transform: translateX(-38%); opacity: .2; } to { transform: none; opacity: 1; } }
 .shell { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .pane.slide-r, .pane.slide-l { animation: none; } }
+/* Me page on phones (Dec 6, person): fits one screen and never scrolls; tighter on short devices. */
+@media (max-width: 880px) {
+  html.on-me, html.on-me body { overflow: hidden; height: 100%; overscroll-behavior: none; }
+}
+@media (max-width: 880px) and (max-height: 780px) {
+  html.on-me .lhead h1 { font-size: 1.8rem; margin: 0; }
+  html.on-me .lhead { margin-bottom: 4px; }
+  html.on-me .view { gap: 10px; }
+  html.on-me .me-hero { padding: 10px; gap: 12px; }
+  html.on-me .me-av svg, html.on-me .me-av > * { width: 92px !important; height: 92px !important; }
+  html.on-me .me-side { gap: 6px; }
+  html.on-me .me-side .btn { padding-block: 8px; }
+  html.on-me .me-link { padding-block: 8px; }
+}
 /* Home on phones (Dec 6, person): the burgundy card fills everything between the top bar and the tab bar, and the page never scrolls. */
 @media (max-width: 880px) {
   html.on-home, html.on-home body { overflow: hidden; height: 100%; }
@@ -4805,7 +4819,7 @@ dailyBubbleHTML() +
     if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); closePhoto(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } if (lastRoute === 'doorstep' && window.__atlasDoorstepLeave) window.__atlasDoorstepLeave(); lastRoute = h; if (ROUTE_MODE[h] && !window.__atlasIsCoach) bumpMode(ROUTE_MODE[h]); }
     var l = L.filter(function (x) { return x.id === h; })[0];
     var gated = obGate(); document.body.classList.toggle('ob-gate', gated);
-    if (gated) { pane.innerHTML = obView(); renderChrome('onboarding'); document.body.classList.remove('on-home'); document.documentElement.classList.remove('on-home'); svSync(); return; }
+    if (gated) { pane.innerHTML = obView(); renderChrome('onboarding'); document.body.classList.remove('on-home'); document.documentElement.classList.remove('on-home', 'on-me'); svSync(); return; }
     if (h === 'news') newsView();
     else if (h === 'swag') swagView();
     else if (h === 'book') bookView();
@@ -4825,7 +4839,7 @@ dailyBubbleHTML() +
     else if (h.indexOf('pitch') === 0) pitchView(h);
     else if (l) pane.innerHTML = lessonView(l);
     else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { if (lastRows.length) renderToday(lastRows); if (window.__atlasCoach) window.__atlasCoach(); } }
-    renderChrome(h); renderTabs(h); document.body.classList.toggle('on-home', h === 'home' && !window.__atlasIsCoach); document.documentElement.classList.toggle('on-home', document.body.classList.contains('on-home')); if (document.body.classList.contains('on-home')) window.scrollTo(0, 0); fitStage();
+    renderChrome(h); renderTabs(h); document.body.classList.toggle('on-home', h === 'home' && !window.__atlasIsCoach); document.documentElement.classList.toggle('on-home', document.body.classList.contains('on-home')); document.documentElement.classList.toggle('on-me', h === 'me'); if (h === 'me') window.scrollTo(0, 0); if (document.body.classList.contains('on-home')) window.scrollTo(0, 0); fitStage();
     slideTo(h); addBack(h); svSync();
     setTimeout(function () { mapSnap(false); questSnap(); }, 0);
   }
