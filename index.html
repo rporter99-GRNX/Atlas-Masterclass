@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-1900">
+<meta name="atlas-build" content="2026-12-06-1950">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -460,6 +460,16 @@ html, body { overscroll-behavior-y: none; }
 .trip-req span { display: block; font-size: .78rem; color: var(--mauve); text-transform: uppercase; letter-spacing: .06em; }
 .trip-req b { font-size: 1.25rem; color: var(--wine-ink); }
 .trip-how { margin: 0; font-size: .9rem; }
+.trip.feat { padding: 0; overflow: hidden; border-color: #0E5E63; }
+.trip-hero { position: relative; min-height: 150px; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; background: #0B4F5C linear-gradient(170deg, #0FA3A8 0%, #0B6F7A 45%, #0A3D52 100%); }
+.trip-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: repeating-linear-gradient(175deg, rgba(255,255,255,.0) 0 9px, rgba(255,255,255,.07) 9px 11px); pointer-events: none; }
+.trip-hero.photo { background-size: cover; background-position: center; min-height: 220px; }
+.trip-hero.photo::after { height: 70%; background: linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.25) 60%, rgba(0,0,0,0)); }
+.trip-hero > * { position: relative; z-index: 1; }
+.trip-hero .trip-tag { align-self: flex-start; margin-bottom: auto; background: #FFD45C; color: #3A2A00; font-weight: 800; font-size: .78rem; padding: 4px 10px; border-radius: 999px; }
+.trip-hero h3 { margin: 18px 0 0; font-size: 2.1rem; letter-spacing: .02em; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.25); }
+.trip-hero p { margin: 2px 0 0; font-size: .92rem; color: #E6F7F6; }
+.trip.feat .trip-body { padding: 4px 16px 16px; }
 .inc-charms { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; color: var(--wine-ink); text-decoration: none; background: var(--bg); }
 .inc-row { display: flex; gap: 6px; }
 .inc-row svg { width: 40px; height: 40px; }
@@ -3282,14 +3292,16 @@ dailyBubbleHTML() +
     return '<section class="inc-sec" id="inc-perks"><div class="rw-head"><span class="eyebrow">Just for signing on</span><h2>Greenix perks</h2><p>Yours the day you sign on with Greenix.</p><p class="perk-book">To book or reserve, text <a href="sms:+13854527535">385-452-7535</a>.</p></div><div class="perk-grid">' +
       PERKS.map(function (k) { return '<div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true">' + PI[k[0]] + '</svg><div><b>' + esc(k[1]) + '</b>' + (k[2] ? '<small>' + esc(k[2]) + '</small>' : '') + (k[3] ? '<span class="perk-code">Code: <code>' + esc(k[3]) + '</code></span>' : '') + '</div></div>'; }).join('') + '</div></section>';
   }
-  // Sales trips (Reinhardt, Dec 2). Destinations not picked yet for this year.
+  // Sales trips (Reinhardt, Dec 2). Trip 1 = Xcaret, Mexico; Trip 2 = Croatia (Reinhardt, Dec 6, his photos).
   var TRIPS = [
-    { n: 1, rookie: '150K', vet: '200K', last: 'Thailand' },
-    { n: 2, rookie: '300K', vet: '400K', last: 'Spain' }
+    { n: 1, rookie: '150K', vet: '200K', last: 'Thailand', dest: 'Xcaret, Mexico', where: 'Riviera Maya, on Mexico\u2019s Caribbean coast', go: 'Mexico', img: 'img/trip-xcaret.jpg?v=1', pos: 'center 70%' },
+    { n: 2, rookie: '300K', vet: '400K', last: 'Spain', dest: 'Croatia', where: 'Old walled towns on the Adriatic coast', go: 'Croatia', img: 'img/trip-croatia.jpg?v=1', pos: 'center 55%' }
   ];
   function tripsHTML() {
     return '<section class="inc-sec" id="inc-trips"><div class="rw-head"><span class="eyebrow">Sales incentives</span><h2>Earn a trip</h2><p>Hit your sales number for the year and you earn the trip. Rookies are in their first year of pest control. Veterans have two or more years.</p></div><div class="trip-grid">' +
       TRIPS.map(function (t) {
+        if (t.dest) return '<article class="trip feat"><div class="trip-hero' + (t.img ? ' photo" style="background-image:url(' + t.img + ');background-position:' + (t.pos || 'center') + '' : '') + '"><span class="trip-tag">Trip ' + t.n + ' \u00b7 Destination set</span><h3>' + esc(t.dest) + '</h3><p>' + esc(t.where) + '</p></div><div class="trip-body">' +
+          '<div class="trip-req"><div><span>Rookie</span><b>$' + t.rookie + '</b></div><div><span>Veteran</span><b>$' + t.vet + '</b></div></div><p class="trip-how"><b>How to win:</b> Sell $' + t.rookie + ' as a rookie or $' + t.vet + ' as a veteran and you\u2019re going to ' + t.go + '.</p></div></article>';
         return '<article class="trip"><div class="trip-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-6-3-2-6 2-7-4-2 1 5 4-4 1-2-1-1 1z"/><path d="M3 21h18"/></svg><div><span class="rw-n">Trip ' + t.n + '</span><h3>Destination coming soon</h3><small>Last year: ' + t.last + '</small></div></div>' +
           '<div class="trip-req"><div><span>Rookie</span><b>$' + t.rookie + '</b></div><div><span>Veteran</span><b>$' + t.vet + '</b></div></div><p class="trip-how"><b>How to win:</b> Sell $' + t.rookie + ' as a rookie or $' + t.vet + ' as a veteran.</p></article>';
       }).join('') + '</div></section>';
