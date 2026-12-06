@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-1930">
+<meta name="atlas-build" content="2026-12-06-2000">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1551,11 +1551,10 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   html.on-me .lhead h1 { font-size: 1.8rem; margin: 0; }
   html.on-me .lhead { margin-bottom: 4px; }
   html.on-me .view { gap: 10px; }
-  html.on-me .me-hero { padding: 10px; gap: 12px; }
-  html.on-me .me-av svg, html.on-me .me-av > * { width: 92px !important; height: 92px !important; }
-  html.on-me .me-side { gap: 6px; }
-  html.on-me .me-side .btn { padding-block: 8px; }
-  html.on-me .me-link { padding-block: 8px; }
+  html.on-me .me-av { width: 128px; height: 128px; }
+  html.on-me .me-av svg { width: 118px !important; height: 118px !important; }
+  html.on-me .me-tile { padding-block: 12px; }
+  html.on-me .me-ic { width: 54px; height: 54px; }
 }
 /* Home on phones (Dec 6, person): the burgundy card fills everything between the top bar and the tab bar, and the page never scrolls. */
 @media (max-width: 880px) {
@@ -1660,6 +1659,25 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
 nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
 .me-link { border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: transparent; box-shadow: none; padding-left: 0; padding-right: 0; }
 .me-hero { border: 0; background: transparent; box-shadow: none; padding: 0; }
+/* Me page (Dec 6, person): avatar is the Gear up button, camera for photo, centered name, 2x2 icon tiles. Flat, hairline borders. */
+.me-view { gap: 14px; }
+#pane .me-hero { display: grid; grid-template-columns: none; justify-items: center; gap: 2px; text-align: center; padding: 4px 0 0; }
+.me-avw { position: relative; }
+.me-av { display: grid; place-items: end center; width: 164px; height: 164px; border-radius: 50%; overflow: hidden; background: #F3E3D3; }
+.me-av svg { display: block; width: 150px !important; height: 150px !important; }
+.me-cam { position: absolute; right: 2px; bottom: 6px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid #C9A9A0; padding: 0; cursor: pointer; }
+.me-cam svg { width: 22px; height: 22px; }
+.me-name { margin: 8px 0 0; font-family: var(--f-display); font-size: 1.6rem; line-height: 1.15; color: var(--ink); }
+.me-sub { margin: 0; color: var(--mauve); font-size: .95rem; }
+.me-st { color: var(--gold-ink); }
+.me-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.me-tile { display: grid; justify-items: center; gap: 8px; padding: 20px 8px; border: 1px solid var(--rule); border-radius: 14px; background: var(--bg); color: var(--ink); text-decoration: none; }
+.me-tile b { font-family: var(--f-display); font-size: 1rem; }
+.me-ic { width: 68px; height: 68px; display: grid; place-items: center; border-radius: 50%; background: #F3E3D3; }
+.me-ic svg { width: 78%; height: 78%; }
+.me-dot { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; margin-left: 4px; border-radius: 999px; background: var(--btn); color: var(--btn-fg); font-style: normal; font-size: .75rem; vertical-align: 2px; }
+.me-tile:active { background: var(--blush); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Home bubbles: one style */
 .sq-art svg > circle:first-of-type, .gm svg > circle:first-of-type { fill: #F3E3D3; }
 .sq, .sq-art, .gm-ic, .daily { filter: none; }
@@ -2506,12 +2524,25 @@ dailyBubbleHTML() +
     pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Practice</span><h1>Sharpen the pitch</h1></div>' + rpHTML() + '<div class="pr-games">' + questHomeHTML() + climbPromoHTML() + '</div>' + pcHomeHTML() + practiceHTML() + '</div>';
   }
   // ---- Me tab: your character, coins, charms, prizes ----
+  // Me tab (Dec 6, person): tap the character to gear up, camera for your photo, name centered, four icon tiles.
+  var ME_ART = {
+    training: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="22" ry="3" fill="rgba(0,0,0,.15)"/><rect x="9" y="12" width="46" height="42" rx="6" fill="#FFFDF7" stroke="#C9A9A0" stroke-width="1.4"/><path d="M9 18a6 6 0 0 1 6-6h34a6 6 0 0 1 6 6v6H9z" fill="#8E2A3A"/><rect x="18" y="6" width="5" height="12" rx="2.5" fill="#6B7280"/><rect x="41" y="6" width="5" height="12" rx="2.5" fill="#6B7280"/><g fill="#E9D9CF"><rect x="15" y="29" width="7" height="6" rx="1.5"/><rect x="25" y="29" width="7" height="6" rx="1.5"/><rect x="45" y="29" width="5" height="6" rx="1.5"/><rect x="15" y="39" width="7" height="6" rx="1.5"/><rect x="35" y="39" width="7" height="6" rx="1.5"/><rect x="45" y="39" width="5" height="6" rx="1.5"/></g><rect x="34" y="28" width="9" height="8" rx="2" fill="#F5C542" stroke="#8A6512" stroke-width="1"/><path d="M24 40.5l2.6 2.6 5-5.6" fill="none" stroke="#2E8B4F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    collection: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="24" ry="3" fill="rgba(0,0,0,.15)"/><path d="M8 30h48v22a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#8A4B2A"/><path d="M8 30h48v6H8z" fill="#6E3A1F"/><circle cx="22" cy="24" r="8" fill="#F5C542" stroke="#8A6512" stroke-width="1.4"/><path d="M22 19l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#FFF3C4"/><circle cx="40" cy="22" r="9" fill="#D9DCE1" stroke="#6B7280" stroke-width="1.4"/><circle cx="40" cy="22" r="5" fill="#8E2A3A"/><circle cx="32" cy="28" r="6" fill="#2F6B4F" stroke="#1F4A36" stroke-width="1.2"/><path d="M8 34l4-14h40l4 14z" fill="none"/><rect x="28" y="38" width="8" height="8" rx="1.5" fill="#F5C542" stroke="#8A6512" stroke-width="1.2"/><path d="M12 42h12M40 42h12" stroke="#5A2E17" stroke-width="2" stroke-linecap="round"/></svg>',
+    incentives: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="22" ry="3" fill="rgba(0,0,0,.15)"/><rect x="12" y="28" width="40" height="27" rx="3" fill="#8E2A3A"/><rect x="9" y="20" width="46" height="10" rx="3" fill="#A8394B"/><rect x="28" y="20" width="8" height="35" fill="#F5C542"/><path d="M28 20h8v10h-8z" fill="#E0A82E"/><path d="M32 20c-4-9-15-10-14-3c1 4 8 4 14 3zM32 20c4-9 15-10 14-3c-1 4-8 4-14 3z" fill="#F5C542" stroke="#8A6512" stroke-width="1.4" stroke-linejoin="round"/><path d="M16 34v14" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".35"/></svg>',
+    news: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="30" cy="58" rx="22" ry="3" fill="rgba(0,0,0,.15)"/><path d="M14 26h8l22-12v36L22 38h-8a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4z" fill="#D9DCE1" stroke="#6B7280" stroke-width="1.5" stroke-linejoin="round"/><path d="M44 14v36" stroke="#8E2A3A" stroke-width="6" stroke-linecap="round"/><path d="M18 38l4 14h7l-3-14z" fill="#8E2A3A"/><path d="M52 24q4 8 0 16M57 19q7 13 0 26" fill="none" stroke="#F5C542" stroke-width="2.6" stroke-linecap="round"/><rect x="14" y="27" width="6" height="10" rx="1" fill="#B8BDC6"/></svg>'
+  };
+  var CAM_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="#4E141E"/><circle cx="12" cy="13" r="3.6" fill="#fff"/><circle cx="12" cy="13" r="2" fill="#4E141E"/></svg>';
   function meView() {
-    var a = avState(), nm = window.__atlasName || '';
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Me</span><h1>' + esc(nm || 'Your profile') + '</h1></div>' +
-      '<section class="me-hero"><a class="me-av" href="#gear">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g }, 128) + '</a><div class="me-side">' + coinPill(coinsLeft()) + '<small>coins to spend on gear</small><a class="btn" href="#gear">Gear up →</a><button type="button" class="linkbtn" data-myprof="1">Your profile and photo</button></div></section>' +
+    var a = avState(), nm = window.__atlasName || '', sm = summarize(S), st = sm.stars || 0, ld = S.fields['goal-leader'] || '', nn = 0;
+    try { nn = typeof newsUnread === 'function' ? newsUnread() : 0; } catch (e) { nn = 0; }
+    var tile = function (href, k, label, extra) { return '<a class="me-tile" href="' + href + '"' + (extra || '') + '><span class="me-ic">' + ME_ART[k] + '</span><b>' + label + '</b></a>'; };
+    pane.innerHTML = '<div class="view me-view"><h1 class="sr-only">Me</h1>' +
+      '<section class="me-hero"><div class="me-avw"><a class="me-av" href="#gear" aria-label="Your character. Tap to gear up">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g }, 150) + '</a>' +
+      '<button type="button" class="me-cam" data-myprof="1" aria-label="Your profile and photo">' + CAM_IC + '</button></div>' +
+      '<h2 class="me-name">' + esc(nm || 'Your profile') + '</h2>' +
+      '<p class="me-sub">' + (ld ? esc(ld) + '’s team' : 'No team yet') + ' · <span class="me-st">★</span> ' + st + ' ' + (st === 1 ? 'star' : 'stars') + '</p></section>' +
       (S.fields.phone ? '' : '<a class="wt-note" href="#onboarding">Add your mobile number so your manager can text you →</a>') +
-      '<nav class="me-links"><a class="me-link" href="#book"><span><b>Your weekly training</b><small>Your time with your manager each week</small></span><i>→</i></a><a class="me-link" href="#swag" data-inccol="1"><span><b>Your collection</b><small>Every charm you’ve earned</small></span><i>→</i></a><a class="me-link" href="#swag"><span><b>Incentives</b><small>Trips, prizes and Greenix perks</small></span><i>→</i></a><a class="me-link" href="#news"><span><b>Announcements</b><small>Everything from your leaders</small></span><i>→</i></a></nav>' +
+      '<nav class="me-tiles" aria-label="Your stuff">' + tile('#book', 'training', 'Training') + tile('#swag', 'collection', 'Collection', ' data-inccol="1"') + tile('#swag', 'incentives', 'Incentives') + tile('#news', 'news', 'News' + (nn ? ' <i class="me-dot">' + nn + '</i>' : '')) + '</nav>' +
       '</div>';
   }
   var practice = false, pmode = 'read';  var practice = false, pmode = 'read';
