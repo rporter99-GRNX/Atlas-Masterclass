@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-2020">
+<meta name="atlas-build" content="2026-12-06-2030">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -2166,7 +2166,7 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
     if (bar) bar.remove(); var old = document.getElementById('svTog'); if (old) old.remove();
     if (!real) { document.body.classList.remove('has-sv'); return; }
     // Dec 4 (person's ask): the Student / Coach switch lives in the top bar, next to the coins, on every page.
-    var tog = '<button type="button" data-sv="student" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">Student</button><button type="button" data-sv="coach" class="' + (on ? '' : 'on') + '" aria-pressed="' + !on + '">Coach</button> +
+    var tog = '<button type="button" data-sv="student" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">Student</button><button type="button" data-sv="coach" class="' + (on ? '' : 'on') + '" aria-pressed="' + !on + '">Coach</button>' +
       // Dec 6 (person's ask): on narrow devices the two-button switch covered ATLAS, so it folds into one small pill: current mode + swap arrows, tap to flip.
       '<button type="button" data-sv="flip" class="sv-mini" aria-label="Switch to ' + (on ? 'coach' : 'student') + ' view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>' + (on ? 'Student' : 'Coach') + '</button>';
     var meter = document.querySelector('.top .meter'); document.body.classList.toggle('has-sv', real && !!meter);
