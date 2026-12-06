@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-05-2150">
+<meta name="atlas-build" content="2026-12-06-0240">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1533,13 +1533,26 @@ body.ob-gate .tabbar, body.ob-gate .back-btn, body.ob-gate #svTog { display: non
 .ob-nav .btn[disabled] { opacity: .45; cursor: default; }
 .ob-done { text-align: center; align-items: center; }
 .ob-done .ob-ck { width: 64px; height: 64px; color: var(--done); }
+/* ---- ☰ menu (Dec 5, person): the lesson list is a drop-down from a 3-line button on every device ---- */
+.menu-btn { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; margin-left: -6px; border: 0; border-radius: 10px; background: transparent; color: var(--on-wine); cursor: pointer; }
+.menu-btn:hover, .menu-btn[aria-expanded="true"] { background: rgba(255,255,255,.14); }
+.menu-btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.top .row { gap: 10px; }
+.shell { grid-template-columns: minmax(0, 1fr) !important; }
+.pane { padding-left: 0 !important; }
+.pane > .view { margin-inline: auto; }
+.side { display: none !important; position: fixed !important; z-index: 60; top: calc(env(safe-area-inset-top, 0px) + 64px) !important; left: max(8px, calc((100vw - 1240px) / 2)); width: min(330px, calc(100vw - 16px)); max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 76px) !important; overflow-y: auto; overscroll-behavior: contain; padding: 18px 12px 20px !important; background: var(--bg); border: 1px solid var(--rule) !important; border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.28); transform-origin: top left; }
+body.menu-open .side { display: block !important; animation: menuIn .16s ease-out; }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+.menu-back { position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,.25); }
+body.ob-gate .menu-btn { display: none; }
 .rw-item.got, .slot.mine, .agenda li.rp, .av.ld-0, .av.ld-1, .av.ld-2, .gear-item.on, .q-bubble, .tp-rm.ask, .dr-fb, .daily-cal, .dl-day.got, .pc-home, .brp-drop, .lh-f .pick.on { --ink: #2B0D13; --mauve: #7A4B57; --wine-ink: #4E141E; --btn-ink: #9C3346; color: var(--ink); }
 .lh-f .pick.on { color: #4E141E; }
 </style>
 
 <header class="top">
   <div class="row gutter">
-    <a class="brand" href="#home" aria-label="Atlas Masterclass home"><i class="logo" aria-hidden="true"></i><span><b>ATLAS</b><small>Masterclass</small></span></a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="sideMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="#home" aria-label="Atlas Masterclass home"><i class="logo" aria-hidden="true"></i><span><b>ATLAS</b><small>Masterclass</small></span></a>
     <div class="meter">
       <a class="coin-top" id="coinTop" href="#gear" aria-label="Your coins" hidden></a><a class="bell" id="bell" href="#news" aria-label="Announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><i id="bellDot" hidden></i></a>
       <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
@@ -1552,12 +1565,13 @@ body.ob-gate .tabbar, body.ob-gate .back-btn, body.ob-gate #svTog { display: non
 <div class="picker gutter"><label for="lessonSelect" class="eyebrow" style="display:block;margin-bottom:4px">Lesson</label><select id="lessonSelect"></select></div>
 
 <div class="shell gutter">
-  <aside class="side" aria-label="Course lessons">
+  <aside class="side" id="sideMenu" aria-label="Menu">
     <nav id="sideNav"></nav>
     <div class="reset" id="resetBox"></div>
   </aside>
   <main class="pane" id="pane"></main>
 </div>
+<div class="menu-back" id="menuBack" hidden></div>
 
 <template id="scriptTpl"><div class="script">
 <details open><summary><span class="n">01</span><span class="t"><b>Intro <a class="sum-link" href="https://app.enzy.co/library/page/579?fileId=6G5TSR723H" target="_blank" rel="noopener">Open example in Enzy ↗</a></b><small>Open with a smile, confirm the homeowner, and give them a reason to keep listening.</small></span></summary><div class="lines"><p>Hey, how’s it going? <span class="cue">(SMILE, pause and wait for response)</span></p><p><span class="cue">(Small ice breaker)</span> Are you the homeowner? <span class="cue">(Pause)</span></p><p>Cool, I’m <span class="blank" aria-label="blank">______</span>, with Greenix.</p><p>I’m sure you’ve seen the trucks in the neighborhood. <span class="cue">(Head nod)</span></p><p>I am taking care of the <span class="cue">(neighbors’ names)</span> <span class="blank" aria-label="blank">______</span>, <span class="blank" aria-label="blank">______</span>, <span class="blank" aria-label="blank">______</span>, and about 15 other neighbors.</p><p>It’s mostly been for the ants, spiders and mosquitos. Just the normal stuff everyone gets. <span class="cue">(Head nod)</span></p><p>While my trucks are here today we’re doing a group rate.</p><p>When was the last time you had your home treated? <span class="cue">(Pause and wait for response)</span></p></div></details>
@@ -4501,6 +4515,16 @@ dailyBubbleHTML() +
     else obIdx++;
     route(); window.scrollTo(0, 0);
   });
+  // ---- ☰ menu open/close ----
+  (function () {
+    var mb = document.getElementById('menuBtn'), back = document.getElementById('menuBack');
+    function setMenu(on) { document.body.classList.toggle('menu-open', on); mb.setAttribute('aria-expanded', on ? 'true' : 'false'); back.hidden = !on; if (on) { var c = document.querySelector('#sideNav [aria-current]'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'nearest' }); } }
+    mb.addEventListener('click', function () { setMenu(!document.body.classList.contains('menu-open')); });
+    back.addEventListener('click', function () { setMenu(false); });
+    document.getElementById('sideMenu').addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    window.addEventListener('hashchange', function () { setMenu(false); });
+  })();
   function route() {
     var h = (location.hash || '#home').slice(1);
     if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); closePhoto(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } if (lastRoute === 'doorstep' && window.__atlasDoorstepLeave) window.__atlasDoorstepLeave(); lastRoute = h; if (ROUTE_MODE[h] && !window.__atlasIsCoach) bumpMode(ROUTE_MODE[h]); }
