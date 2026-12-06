@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-0315">
+<meta name="atlas-build" content="2026-12-06-0345">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1628,7 +1628,7 @@ body.ob-gate .menu-btn { display: none; }
           { id: 'ob-audible', t: 'Sign into my Audible', d: 'For the books that go with your training.', link: 'https://apps.apple.com/us/app/audible-audiobooks-podcasts/id379693831', linkText: 'Get Audible on the App Store' },
           { id: 'ob-homescreen', t: 'Add Atlas to your home screen', d: 'So it opens like an app. On iPhone, open this site in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the ⋮ menu, then Add to Home screen.' } ] } ] },
     // Dec 5 (person): Trainings 1 and 2 merged into one. Training 2's deck is the second slides button; ids training-1/t1-* kept so progress carries over.
-    { id: 'training-1', n: 1, title: 'Straight line selling and the intro', short: 'Straight line + intro', slides: G + '1JAmo3w-NPG4TmIrlR58ezVRO6FR8ED6j0zC1uqrV19E/edit?usp=drivesdk', slides2: [G + '1YH1tGIxxyI4p-tVf8L42MxKMM71NV5b_84WfgbAR_vM/edit?usp=drivesdk', 'Intro with paraverbals slides'], star: 1,
+    { id: 'training-1', n: 1, title: 'Straight line selling and the intro', short: 'Straight line + intro', slides: G + '1YH1tGIxxyI4p-tVf8L42MxKMM71NV5b_84WfgbAR_vM/edit?usp=drivesdk', slidesLabel: 'Intro with paraverbals slides', star: 1,
       intro: 'Understanding the straight line theory and maximizing the 3 certainties. Then the intro: framing your emotional angle while being natural.',
       practice: ['pitch-intro', 'Practice the intro'],
       meeting: ['Go through the Training 1 slides together', 'The 3 Tens: getting to a 10 out of 10 on certainty in the product, in you, and in the company', 'The straight line: keeping every conversation moving toward the close', 'Paraverbals: tone, pace, volume and pauses, and how they change what the homeowner hears', 'Door presence: the smile, your stance and body language at the door'],
@@ -2191,7 +2191,7 @@ body.ob-gate .menu-btn { display: none; }
     var i = L.indexOf(l), next = L[i + 1], prev = i > 0 ? L[i - 1] : null, p = lessonProgress(l);
     var h = '<div class="view"><div class="lhead"><span class="eyebrow">' + (l.n ? 'Training ' + l.n + ' of ' + L.filter(function (x) { return x.n; }).length : l.kicker) + '</span><h1>' + esc(l.title) + (l.aside ? ' <span class="aside">' + esc(l.aside) + '</span>' : '') + '</h1><p>' + esc(l.intro) + '</p>';
     h += '</div>';
-    if (l.slides) h += '<a class="slides-card" href="' + l.slides + '" target="_blank" rel="noopener"><span class="ic">' + SLIDE_IC + '</span><span><b>Training ' + l.n + ' slides</b><small>Opens in Google Slides</small></span><span class="go">Open slides ↗</span></a>';
+    if (l.slides) h += '<a class="slides-card" href="' + l.slides + '" target="_blank" rel="noopener"><span class="ic">' + SLIDE_IC + '</span><span><b>' + esc(l.slidesLabel || 'Training ' + l.n + ' slides') + '</b><small>Opens in Google Slides</small></span><span class="go">Open slides ↗</span></a>';
     if (l.slides2) h += '<a class="slides-card" href="' + l.slides2[0] + '" target="_blank" rel="noopener"><span class="ic">' + SLIDE_IC + '</span><span><b>' + esc(l.slides2[1]) + '</b><small>Opens in Google Slides</small></span><span class="go">Open slides ↗</span></a>';
     if (l.groups) l.groups.forEach(function (g) { h += tasksBlock(g.name, g.tasks); });
     else if (l.meeting) h += tasksBlock(next ? 'Before Training ' + next.n : 'Before doors start', l.tasks);
