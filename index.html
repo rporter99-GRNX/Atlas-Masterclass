@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-0640">
+<meta name="atlas-build" content="2026-12-06-0700">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1516,6 +1516,18 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 @keyframes slideInL { from { transform: translateX(-38%); opacity: .2; } to { transform: none; opacity: 1; } }
 .shell { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .pane.slide-r, .pane.slide-l { animation: none; } }
+/* Home on phones (Dec 6, person): the burgundy card fills everything between the top bar and the tab bar, and the page never scrolls. */
+@media (max-width: 880px) {
+  html.on-home, html.on-home body { overflow: hidden; height: 100%; }
+  html.on-home body { padding-bottom: 0; }
+  html.on-home { padding-bottom: 0; }
+  body.on-home .shell { padding-left: 0; padding-right: 0; }
+  body.on-home .pane { padding: 0; }
+  body.on-home .view.home { max-width: none; gap: 0; }
+  body.on-home .home-hero { border-radius: 0; min-height: 0; padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+}
+/* tab swipe that follows the finger */
+.pane.dragging { transition: none !important; will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .play-btn, .daily.ready .daily-cal { animation: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 /* Dec 5 (person): light text must never sit on a light background. These boxes keep a light background in dark mode, so inside them the text colors switch back to the dark set. */
@@ -2317,7 +2329,8 @@ dailyBubbleHTML() +
   function fitStage() {
     var st = document.getElementById('homeStage'); if (!st) return;
     var top = st.getBoundingClientRect().top + window.scrollY, tb = document.querySelector('.tabbar'), tbh = tb && getComputedStyle(tb).display !== 'none' ? tb.offsetHeight : 0;
-    st.style.height = Math.max(440, window.innerHeight - top - tbh - 12) + 'px';
+    var edge = tbh > 0 && document.body.classList.contains('on-home');
+    st.style.height = (edge ? Math.max(300, window.innerHeight - top - tbh) : Math.max(440, window.innerHeight - top - tbh - 12)) + 'px';
     fitRing();
   }
   window.addEventListener('resize', fitStage);
@@ -3039,17 +3052,53 @@ dailyBubbleHTML() +
     }).join('');
   }
   // swipe left/right between the tabs, on the tab pages themselves
-  var sw = null;
+  // Dec 6 (person): the page follows your finger at your pace, then finishes the slide at the speed you let go.
+  var sw = null, swipeIn = null;
+  function swTabs() { return tabList(); }
   pane.addEventListener('touchstart', function (e) {
     var h = (location.hash || '#home').slice(1) || 'home';
-    if (tabList().indexOf(h) < 0 || e.touches.length !== 1 || (e.target.closest && e.target.closest('.car-track, .tbl-wrap, input, textarea, select, .tchips, .dpick'))) { sw = null; return; }
-    sw = { x: e.touches[0].clientX, y: e.touches[0].clientY, h: h };
+    if (tabList().indexOf(h) < 0 || e.touches.length !== 1 || pane.classList.contains('swiping-out') || (e.target.closest && e.target.closest('.car-track, .tbl-wrap, input, textarea, select, .tchips, .dpick, .map-scroll'))) { sw = null; return; }
+    var t = e.touches[0];
+    sw = { x: t.clientX, y: t.clientY, h: h, lock: '', dx: 0, pts: [[t.clientX, Date.now()]] };
   }, { passive: true });
-  pane.addEventListener('touchend', function (e) {
-    if (!sw) return; var t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y, list = tabList(), i = list.indexOf(sw.h); sw = null;
-    if (Math.abs(dx) < 70 || Math.abs(dx) < 2 * Math.abs(dy)) return;
-    var j = i + (dx < 0 ? 1 : -1); if (j >= 0 && j < list.length) location.hash = list[j];
-  }, { passive: true });
+  pane.addEventListener('touchmove', function (e) {
+    if (!sw) return; var t = e.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+    if (!sw.lock) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      sw.lock = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+      if (sw.lock === 'x') { pane.classList.remove('slide-l', 'slide-r'); pane.classList.add('dragging'); sw.x = t.clientX; dx = 0; }
+    }
+    if (sw.lock !== 'x') return;
+    if (e.cancelable) e.preventDefault();
+    var list = tabList(), i = list.indexOf(sw.h), edge = (dx > 0 && i === 0) || (dx < 0 && i === list.length - 1);
+    sw.dx = edge ? dx / 3 : dx; // rubbery at the ends
+    pane.style.transform = 'translateX(' + sw.dx + 'px)';
+    sw.pts.push([t.clientX, Date.now()]); if (sw.pts.length > 6) sw.pts.shift();
+  }, { passive: false });
+  function swEnd() {
+    if (!sw) return; var s0 = sw; sw = null;
+    if (s0.lock !== 'x') return;
+    var a = s0.pts[0], b = s0.pts[s0.pts.length - 1], v = b[1] > a[1] ? (b[0] - a[0]) / (b[1] - a[1]) : 0; // px per ms
+    if (Date.now() - b[1] > 120) v = 0; // finger stopped before letting go
+    var W = pane.offsetWidth || window.innerWidth, list = tabList(), i = list.indexOf(s0.h), dir = s0.dx < 0 ? 1 : -1, j = i + dir;
+    var go = j >= 0 && j < list.length && (Math.abs(s0.dx) > W * 0.33 || (Math.abs(v) > 0.35 && (v < 0 ? 1 : -1) === dir));
+    var speed = Math.max(Math.abs(v), 1.2); // px/ms, never slower than a quick slide
+    if (!go) {
+      pane.classList.remove('dragging'); pane.style.transition = 'transform .22s cubic-bezier(.2,.8,.2,1)'; pane.style.transform = '';
+      setTimeout(function () { pane.style.transition = ''; }, 240); return;
+    }
+    var left = W - Math.abs(s0.dx), ms = Math.round(Math.min(260, Math.max(90, left / speed)));
+    pane.classList.remove('dragging'); pane.classList.add('swiping-out');
+    pane.style.transition = 'transform ' + ms + 'ms cubic-bezier(.25,.6,.4,1)'; pane.style.transform = 'translateX(' + (-dir * W) + 'px)';
+    setTimeout(function () {
+      pane.classList.remove('swiping-out'); pane.style.transition = 'none';
+      swipeIn = { from: dir * W, ms: Math.round(Math.min(300, Math.max(140, W / speed))) };
+      location.hash = list[j];
+      setTimeout(function () { if (swipeIn) { swipeIn = null; pane.style.transform = ''; pane.style.transition = ''; } }, 400); // safety: never leave the page off screen
+    }, ms);
+  }
+  pane.addEventListener('touchend', swEnd, { passive: true });
+  pane.addEventListener('touchcancel', swEnd, { passive: true });
 
   function myLeaderName() { var n = window.__atlasName || ''; return LEADERS.indexOf(n) >= 0 ? n : ''; }
   function preview(name, fn) { if (!window[name]) window[name] = fn; }
@@ -4518,7 +4567,13 @@ dailyBubbleHTML() +
   var slideFrom = '';
   function slideTo(h) {
     var list = tabList(), t = tabOf(h), i = list.indexOf(t), j = slideFrom ? list.indexOf(tabOf(slideFrom)) : -1; slideFrom = h;
-    if (i < 0 || j < 0 || i === j) return;
+    if (swipeIn) { // came from a finger swipe: the new page keeps the same speed, coming in from the edge
+      var si = swipeIn; swipeIn = null; pane.classList.remove('slide-l', 'slide-r');
+      pane.style.transition = 'none'; pane.style.transform = 'translateX(' + si.from + 'px)'; void pane.offsetWidth;
+      pane.style.transition = 'transform ' + si.ms + 'ms cubic-bezier(.2,.7,.25,1)'; pane.style.transform = '';
+      setTimeout(function () { pane.style.transition = ''; }, si.ms + 20); return;
+    }
+    if (i < 0 || j < 0 || i === j) { pane.style.transform = ''; pane.style.transition = ''; return; }
     pane.classList.remove('slide-l', 'slide-r'); void pane.offsetWidth; pane.classList.add(i > j ? 'slide-r' : 'slide-l');
   }
   pane.addEventListener('animationend', function (e) { if (e.target === pane) pane.classList.remove('slide-l', 'slide-r'); });
@@ -4613,7 +4668,7 @@ dailyBubbleHTML() +
     if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); closePhoto(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } if (lastRoute === 'doorstep' && window.__atlasDoorstepLeave) window.__atlasDoorstepLeave(); lastRoute = h; if (ROUTE_MODE[h] && !window.__atlasIsCoach) bumpMode(ROUTE_MODE[h]); }
     var l = L.filter(function (x) { return x.id === h; })[0];
     var gated = obGate(); document.body.classList.toggle('ob-gate', gated);
-    if (gated) { pane.innerHTML = obView(); renderChrome('onboarding'); document.body.classList.remove('on-home'); svSync(); return; }
+    if (gated) { pane.innerHTML = obView(); renderChrome('onboarding'); document.body.classList.remove('on-home'); document.documentElement.classList.remove('on-home'); svSync(); return; }
     if (h === 'news') newsView();
     else if (h === 'swag') swagView();
     else if (h === 'book') bookView();
@@ -4633,7 +4688,7 @@ dailyBubbleHTML() +
     else if (h.indexOf('pitch') === 0) pitchView(h);
     else if (l) pane.innerHTML = lessonView(l);
     else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { if (lastRows.length) renderToday(lastRows); if (window.__atlasCoach) window.__atlasCoach(); } }
-    renderChrome(h); renderTabs(h); document.body.classList.toggle('on-home', h === 'home' && !window.__atlasIsCoach); fitStage();
+    renderChrome(h); renderTabs(h); document.body.classList.toggle('on-home', h === 'home' && !window.__atlasIsCoach); document.documentElement.classList.toggle('on-home', document.body.classList.contains('on-home')); if (document.body.classList.contains('on-home')) window.scrollTo(0, 0); fitStage();
     slideTo(h); addBack(h); svSync();
     setTimeout(function () { mapSnap(false); questSnap(); }, 0);
   }
