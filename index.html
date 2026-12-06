@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-2240">
+<meta name="atlas-build" content="2026-12-06-2245">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1563,8 +1563,10 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
   html.on-me .view { gap: 10px; }
   html.on-me .me-av { width: 128px; height: 128px; }
   html.on-me .me-av svg { width: 118px !important; height: 118px !important; }
-  html.on-me .me-tile { padding-block: 9px; }
-  html.on-me .me-ic { width: 46px; height: 46px; }
+  html.on-me .me-tile { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 10px; padding: 8px 10px; }
+  html.on-me .me-ic { width: 44px; height: 44px; }
+  html.on-me .me-tile b { font-size: .95rem; }
+  html.on-me .me-view { gap: 10px; }
 }
 /* Home on phones (Dec 6, person): the burgundy card fills everything between the top bar and the tab bar, and the page never scrolls. */
 @media (max-width: 880px) {
@@ -1680,7 +1682,7 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
 .me-name { margin: 8px 0 0; font-family: var(--f-display); font-size: 1.6rem; line-height: 1.15; color: var(--ink); }
 .me-sub { margin: 0; color: var(--mauve); font-size: .95rem; }
 .me-st { color: var(--gold-ink); }
-.me-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.me-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .me-tile { display: grid; justify-items: center; gap: 8px; padding: 16px 2px; border: 1px solid var(--rule); border-radius: 14px; background: var(--bg); color: var(--ink); text-decoration: none; }
 .me-tile b { font-family: var(--f-display); font-size: .82rem; white-space: nowrap; }
 .me-ic { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: #F3E3D3; }
