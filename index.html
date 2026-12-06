@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-0305">
+<meta name="atlas-build" content="2026-12-06-0315">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1627,59 +1627,55 @@ body.ob-gate .menu-btn { display: none; }
           { id: 'ob-lightspeed', t: 'Complete the 0 Star course on LightSpeed', d: 'Four videos in the GRNX Training Center.', ls: 1 },
           { id: 'ob-audible', t: 'Sign into my Audible', d: 'For the books that go with your training.', link: 'https://apps.apple.com/us/app/audible-audiobooks-podcasts/id379693831', linkText: 'Get Audible on the App Store' },
           { id: 'ob-homescreen', t: 'Add Atlas to your home screen', d: 'So it opens like an app. On iPhone, open this site in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the ⋮ menu, then Add to Home screen.' } ] } ] },
-    { id: 'training-1', n: 1, title: 'Straight line selling', short: 'Straight line selling', slides: G + '1JAmo3w-NPG4TmIrlR58ezVRO6FR8ED6j0zC1uqrV19E/edit?usp=drivesdk', star: 1,
-      intro: 'Understanding the straight line theory and maximizing the 3 certainties.',
+    // Dec 5 (person): Trainings 1 and 2 merged into one. Training 2's deck is the second slides button; ids training-1/t1-* kept so progress carries over.
+    { id: 'training-1', n: 1, title: 'Straight line selling and the intro', short: 'Straight line + intro', slides: G + '1JAmo3w-NPG4TmIrlR58ezVRO6FR8ED6j0zC1uqrV19E/edit?usp=drivesdk', slides2: [G + '1YH1tGIxxyI4p-tVf8L42MxKMM71NV5b_84WfgbAR_vM/edit?usp=drivesdk', 'Intro with paraverbals slides'], star: 1,
+      intro: 'Understanding the straight line theory and maximizing the 3 certainties. Then the intro: framing your emotional angle while being natural.',
       practice: ['pitch-intro', 'Practice the intro'],
-      meeting: ['Go through the Training 1 slides together', 'The 3 Tens: getting to a 10 out of 10 on certainty in the product, in you, and in the company', 'The straight line: keeping every conversation moving toward the close'],
-      tasks: [ { id: 't1-video', t: 'Record a video of the intro, memorized', d: 'The full intro, word for word, from memory with no notes.' }, { id: 't1-read', t: 'Read Way of the Wolf, chapters 1 to 3', d: 'By Jordan Belfort. Listen on Audible.' }, { id: 't1-star', t: 'Complete the 1 Star course on LightSpeed', d: 'Work through the 1 Star course in the GRNX Training Center.', star: 1, ls: 1 } ] },
-    { id: 'training-2', n: 2, title: 'The intro with paraverbals', short: 'Intro with paraverbals', slides: G + '1YH1tGIxxyI4p-tVf8L42MxKMM71NV5b_84WfgbAR_vM/edit?usp=drivesdk', star: 2,
-      intro: 'Understanding and framing your emotional angle while being natural.',
-      practice: ['pitch-intro', 'Practice the intro'],
-      meeting: ['Go through the Training 2 slides together', 'Paraverbals: tone, pace, volume and pauses, and how they change what the homeowner hears', 'Door presence: the smile, your stance and body language at the door', 'Run the intro live with paraverbals and get feedback'],
-      tasks: [ { id: 't2-video', t: 'Record a video of the intro with proper paraverbals and door presence', d: 'Memorized, in a roleplay at a practice door, the way you’d deliver it to a homeowner.' }, { id: 't2-read', t: 'Keep reading Way of the Wolf, chapters 4 to 6', d: 'Listen on Audible.' }, { id: 't2-star', t: 'Complete the 2 Star course on LightSpeed', d: 'Work through the 2 Star course in the GRNX Training Center.', star: 2, ls: 1 } ] },
-    { id: 'training-3', n: 3, title: 'Smoke screens', short: 'Smoke screens', slides: G + '1gi6dD5q-V55a4tJA49l35VOwY8fvRMuEYb-pabcmkWc/edit?usp=drivesdk', star: 3,
+      meeting: ['Go through the Training 1 slides together', 'The 3 Tens: getting to a 10 out of 10 on certainty in the product, in you, and in the company', 'The straight line: keeping every conversation moving toward the close', 'Paraverbals: tone, pace, volume and pauses, and how they change what the homeowner hears', 'Door presence: the smile, your stance and body language at the door'],
+      tasks: [ { id: 't1-video', t: 'Record a video of the intro, memorized, with paraverbals and door presence', d: 'The full intro, word for word, from memory with no notes, the way you\u2019d deliver it to a homeowner.' } ] },
+    { id: 'training-3', n: 2, title: 'Smoke screens', short: 'Smoke screens', slides: G + '1gi6dD5q-V55a4tJA49l35VOwY8fvRMuEYb-pabcmkWc/edit?usp=drivesdk', star: 3,
       intro: 'Understanding buyers are liars through the acknowledge and transition method to re-qualifying customers in the intro.',
       meeting: ['Go through the Training 3 slides together', 'The 7 smoke screens you\u2019ll hear in the intro (not interested, too busy, do you have a card, I don\u2019t need lawn care, no soliciting, I don\u2019t have any bugs, I do it myself), and why they\u2019re not a real \u201cno\u201d', 'Acknowledge (for sure, I\u2019m with ya, totally\u2026), resolve with a question (Are you the homeowner? When\u2019s the last time you had the home treated?\u2026), then go right back to where you left off in the pitch', 'Live drill: your trainer throws smoke screens, you answer'],
       tasks: [ { id: 't3-video', t: 'Record a video of the intro, then answering all 7 smoke screens', d: 'Have someone play the homeowner and throw each smoke screen at you.' }, { id: 't3-read', t: 'Keep reading Way of the Wolf, chapters 7 to 9', d: 'Listen on Audible.' }, { id: 't4-star', t: 'Complete the 3 Star course on LightSpeed', d: 'Work through the 3 Star course in the GRNX Training Center.', star: 3, ls: 1 } ] },
-    { id: 'training-4', n: 4, title: 'Service, PFB and the yard', short: 'Service / PFB / Yard', slides: G + '12eoK_EaJ_Zc2WjePIY9PEmewFmOvjUZSqGdEcB-SS38/edit?usp=sharing', star: 4,
+    { id: 'training-4', n: 3, title: 'Service, PFB and the yard', short: 'Service / PFB / Yard', slides: G + '12eoK_EaJ_Zc2WjePIY9PEmewFmOvjUZSqGdEcB-SS38/edit?usp=sharing', star: 4,
       intro: 'Learning to create and meet need through knowing the entire service inside and out.',
       practice: ['pitch-service', 'Practice the service'],
       meeting: ['Go through the Training 4 slides together', 'Preface, feature, benefit: how every part of the service is built', 'The three parts of the service: the yard, the base, and the eaves and peaks, with the pointing and gestures', 'Run the intro into the service live and get feedback'],
       tasks: [ { id: 't4-video', t: 'Record a video of the intro going straight into the full service', d: 'Memorized, with the pointing and gestures.' }, { id: 't4-read', t: 'Keep reading Way of the Wolf, chapters 10 to 12', d: 'Listen on Audible.' }, { id: 't4-star4', t: 'Complete the 4 Star course on LightSpeed', d: 'Work through the 4 Star course in the GRNX Training Center.', star: 4, ls: 1 } ] },
-    { id: 'training-5', n: 5, title: 'Packaging and pricing', short: 'Packaging / Pricing', slides: G + '1M95D3fyaZxkgvnysFnplFs-CLF5P42F1-PmpAPeg-Eo/edit', star: 5,
+    { id: 'training-5', n: 4, title: 'Packaging and pricing', short: 'Packaging / Pricing', slides: G + '1M95D3fyaZxkgvnysFnplFs-CLF5P42F1-PmpAPeg-Eo/edit', star: 5,
       intro: 'Understanding how to roll out pricing and tailor packaging.',
       practice: ['pitch-pricing', 'Practice frequency and pricing'],
       meeting: ['Go through the Training 5 slides together', 'Frequency: monthly for the yard in the warmer months, the home every quarter, all as one flat monthly rate', 'Pricing: sizing it to the home, the monthly price, the initial price, and why today is the day to start', 'Run intro, service, frequency and pricing live and get feedback'],
       tasks: [ { id: 't5-video', t: 'Record a video of the intro through pricing', d: 'Memorized, start to finish.' }, { id: 't5-read', t: 'Finish Way of the Wolf', d: 'Listen on Audible.' }, { id: 't5-star', t: 'Complete the 5 Star course on LightSpeed', d: 'Work through the 5 Star course in the GRNX Training Center.', star: 5, ls: 1 } ] },
-    { id: 'training-6', n: 6, title: 'Closing', short: 'Closing', slides: G + '1EBHsNTj9q52FXxk0KsNM4rk-jRog1kyMJv7iwUiyj6w/edit',
+    { id: 'training-6', n: 5, title: 'Closing', short: 'Closing', slides: G + '1EBHsNTj9q52FXxk0KsNM4rk-jRog1kyMJv7iwUiyj6w/edit',
       intro: 'Moving from "sounds good" to a signed account, collecting the details and getting the homeowner set up on the spot.',
       practice: ['pitch-close', 'Practice the close'],
       meeting: ['Go through the Training 6 slides together', 'Moving from “sounds good” to a signed account', 'Collecting the details: last name, phone, email, confirming the address, and payment', 'Run the full pitch, intro through close, live and get feedback'],
-      tasks: [ { id: 't6-video', t: 'Record a video of the intro through the close', d: 'Memorized, with proper paraverbals.' }, { id: 't6-read', t: 'Pick any book from the Atlas Audible library', d: 'Sales, self-development or mentality. Start listening.' }, { id: 't6-simon', t: 'Plan time to roleplay with Simon', d: 'Get it on both your calendars before Training 7.' } ] },
-    { id: 'training-7', n: 7, title: 'Negotiating: the garage', short: 'Negotiating: Garage', slides: G + '1New6nSEJMEhMlrI6Pm6fVlDVGu6deWSTpoFqC4qRGhM/edit?usp=sharing',
+      tasks: [ { id: 't6-video', t: 'Record a video of the intro through the close', d: 'Memorized, with proper paraverbals.' }, { id: 't6-read', t: 'Pick any book from the Atlas Audible library', d: 'Sales, self-development or mentality. Start listening.' }, { id: 't6-simon', t: 'Plan time to roleplay with Simon', d: 'Get it on both your calendars before Training 6.' } ] },
+    { id: 'training-7', n: 6, title: 'Negotiating: the garage', short: 'Negotiating: Garage', slides: G + '1New6nSEJMEhMlrI6Pm6fVlDVGu6deWSTpoFqC4qRGhM/edit?usp=sharing',
       intro: 'The first RAC, and this is where it gets fun. When the homeowner hesitates on price, the garage is where the negotiation starts.',
       meeting: ['Go through the Negotiating slides together', 'When to start negotiating, and why the garage comes first', 'The garage RAC, line by line', 'Live drill: the homeowner pushes back and you run the garage RAC'],
       tasks: [ { id: 't7-garage', t: 'Record a video of the garage RAC', d: 'Memorized, in a roleplay.' }, { id: 't7-read', t: 'Keep listening to your book', d: 'From the Atlas Audible library.' }, { id: 't7-stack', t: 'Record a video of the full pitch into the garage RAC', d: 'Intro through close, then the homeowner pushes back and you run the garage RAC.' } ] },
-    { id: 'training-8', n: 8, title: 'Negotiating: the deck and patio', short: 'Negotiating: Deck / Patio', slides: G + '1JWjTnajgJDgqj5iUyn4DJOfu01HiQZxsO6rfx1hUg_0/edit?usp=sharing',
+    { id: 'training-8', n: 7, title: 'Negotiating: the deck and patio', short: 'Negotiating: Deck / Patio', slides: G + '1JWjTnajgJDgqj5iUyn4DJOfu01HiQZxsO6rfx1hUg_0/edit?usp=sharing',
       intro: 'The second RAC, for when the garage isn\u2019t enough.',
       meeting: ['Go through the deck and patio part of the Negotiating slides', 'When to move from the garage to the deck and patio', 'The deck/patio RAC, line by line', 'Live drill: garage RAC, then deck/patio RAC'],
       tasks: [ { id: 't7-deck', t: 'Record a video of the deck/patio RAC', d: 'Memorized, in a roleplay.' }, { id: 't8-read', t: 'Keep listening to your book', d: 'From the Atlas Audible library.' }, { id: 't8-stack', t: 'Record a video of the garage RAC into the deck/patio RAC', d: 'Back to back, the way it happens at the door.' } ] },
-    { id: 'training-9', n: 9, title: 'Negotiating: the initial price drop', short: 'Negotiating: Initial price', slides: G + '14JmxnBGkh51Xh7vTTOMtU49_QmsvnHogLKC3wZRlMc8/edit?usp=sharing',
+    { id: 'training-9', n: 8, title: 'Negotiating: the initial price drop', short: 'Negotiating: Initial price', slides: G + '14JmxnBGkh51Xh7vTTOMtU49_QmsvnHogLKC3wZRlMc8/edit?usp=sharing',
       intro: 'The third RAC: bringing down the initial price.',
       meeting: ['Go through the initial price part of the Negotiating slides', 'When to drop the initial price, and how far', 'The initial price drop RAC, line by line', 'Live drill: garage, deck/patio, then the initial price drop'],
       tasks: [ { id: 't9-video', t: 'Record a video of the initial price drop RAC', d: 'Memorized, in a roleplay.' }, { id: 't9-read', t: 'Keep listening to your book', d: 'From the Atlas Audible library.' }, { id: 't9-stack', t: 'Record a video of the first three RACs back to back', d: 'Garage, deck/patio, then the initial price drop.' } ] },
-    { id: 'training-10', n: 10, title: 'Negotiating: the term length drop', short: 'Negotiating: Term length', slides: G + '1KrMbVnBnXOjMWu6f_LDvKEAJTJ14TjKeiQun0tyHryI/edit?usp=sharing',
+    { id: 'training-10', n: 9, title: 'Negotiating: the term length drop', short: 'Negotiating: Term length', slides: G + '1KrMbVnBnXOjMWu6f_LDvKEAJTJ14TjKeiQun0tyHryI/edit?usp=sharing',
       intro: 'The fourth RAC: shortening the contract term.',
       meeting: ['Go through the term length part of the Negotiating slides', 'When to drop the term length, and what to offer', 'The term length drop RAC, line by line', 'Live drill: the first three RACs, then the term length drop'],
       tasks: [ { id: 't10-video', t: 'Record a video of the term length drop RAC', d: 'Memorized, in a roleplay.' }, { id: 't10-read', t: 'Keep listening to your book', d: 'From the Atlas Audible library.' }, { id: 't10-stack', t: 'Record a video of the first four RACs back to back', d: 'Garage, deck/patio, initial price, then term length.' } ] },
-    { id: 'training-11', n: 11, title: 'Negotiating: the monthly price drop', short: 'Negotiating: Monthly price', slides: G + '15A0lvQS3Kdty_I5aKTuTPFf52GgXezU5hsknsgPGPls/edit?usp=sharing',
+    { id: 'training-11', n: 10, title: 'Negotiating: the monthly price drop', short: 'Negotiating: Monthly price', slides: G + '15A0lvQS3Kdty_I5aKTuTPFf52GgXezU5hsknsgPGPls/edit?usp=sharing',
       intro: 'The last RAC: bringing down the monthly price.',
       meeting: ['Go through the monthly price part of the Negotiating slides', 'When to drop the monthly price, and where to stop', 'The monthly price drop RAC, line by line', 'Live drill: the full negotiation, all five RACs in order'],
       tasks: [ { id: 't11-video', t: 'Record a video of the monthly price drop RAC', d: 'Memorized, in a roleplay.' }, { id: 't11-read', t: 'Keep listening to your book', d: 'From the Atlas Audible library.' }, { id: 't11-stack', t: 'Record a video of the full negotiation', d: 'All five RACs in order, garage through monthly price.' } ] },
-    { id: 'training-upselling', n: 12, title: 'Upselling', short: 'Upselling', slides: G + '1bsQCEm6SQDB7TcEbJZugitzuvGVLUzjirepn0DEr50c/edit?usp=sharing',
+    { id: 'training-upselling', n: 11, title: 'Upselling', short: 'Upselling', slides: G + '1bsQCEm6SQDB7TcEbJZugitzuvGVLUzjirepn0DEr50c/edit?usp=sharing',
       intro: 'Adding more to the service once the homeowner says yes.', meeting: [],
       tasks: [ { id: 'tup-video', t: 'Record a video of an upselling roleplay', d: 'Memorized, in a roleplay, right after the homeowner says yes.' } ] },
-    { id: 'training-12', n: 13, title: 'Switchover', short: 'Switchover', slides: G + '1-kIQen3Ke8PnWneBJoUfQ6qzsO0tLFm183ONjkdmRdE/edit?usp=drivesdk',
+    { id: 'training-12', n: 12, title: 'Switchover', short: 'Switchover', slides: G + '1-kIQen3Ke8PnWneBJoUfQ6qzsO0tLFm183ONjkdmRdE/edit?usp=drivesdk',
       intro: 'Winning homeowners who already have a pest control company, and making the switch easy for them.',
       meeting: ['Go through the Switchover slides together', 'Homeowners who already have a pest control company: finding out what they don\u2019t love about it', 'Making the switch easy: what changes for them, and what they don\u2019t have to deal with', 'Live drill: the homeowner says \u201cwe already have someone\u201d and you switch them over'],
       tasks: [ { id: 't12-video', t: 'Record a video of a switchover roleplay', d: 'The homeowner already has a pest control company.' }, { id: 't12-read', t: 'Keep listening to your book', d: 'From the Atlas Audible library.' }, { id: 't12-final', t: 'Record a video of the full pitch, intro through close', d: 'Your final run-through before doors start.' }, { id: 't12-simon', t: 'Plan a roleplay with Simon', d: 'Get it on both your calendars.' } ] }
@@ -1703,7 +1699,7 @@ body.ob-gate .menu-btn { display: none; }
     function rank(t) { return t.ls ? 0 : /-read$/.test(t.id) ? 1 : /^Record a video/.test(t.t) ? 2 : 3; }
     // Dec 5 (person): star courses moved to the Star program mini game; practice videos only on Trainings 1 and 6.
     // A training left with no video gets one "I went to Training N" step (WENT_ON) so progress still means something.
-    L.forEach(function (l) { if (l.n && l.tasks) { l.tasks = l.tasks.filter(function (t) { return !t.ls && (!/^Record a video/.test(t.t) || l.n === 1 || l.n === 6); });
+    L.forEach(function (l) { if (l.n && l.tasks) { l.tasks = l.tasks.filter(function (t) { return !t.ls && (!/^Record a video/.test(t.t) || l.id === 'training-1' || l.id === 'training-6'); });
       if (WENT_ON && !l.tasks.some(function (t) { return /^Record a video/.test(t.t); })) l.tasks.unshift({ id: 'went-' + l.id, t: 'I went to Training ' + l.n, d: 'Tick this after the meeting.' }); } });
     L.forEach(function (l) { if (l.n && l.tasks) l.all = l.tasks = l.tasks.filter(function (t) { return !/-read$/.test(t.id); }).map(function (t, i) { return [t, i]; }).sort(function (a, b) { return (rank(a[0]) - rank(b[0])) || (a[1] - b[1]); }).map(function (x) { return x[0]; }); });
   })();
@@ -1741,7 +1737,7 @@ body.ob-gate .menu-btn { display: none; }
   var CHARMS = [
     { id: 'roy', icon: 'door', rare: 1, ext: 1, name: 'Rookie of the Year', how: 'Be the furthest along in the course of anyone on the leaderboard. It moves to whoever takes the lead.', shape: 'shield', th: 'gold', t1: 'ROY', t2: 'ROOKIE OF THE YEAR' },
     { id: 'stars', name: 'Stars', how: 'Reach 1 Star to unlock it. The badge gains a star for every star you reach, up to 5.', shape: 'hex', th: 'cream', t1: '1', t2: 'STAR', stars: 1 },
-    { id: 'pitch', ext: 1, name: 'Pitch master', how: 'Get your full door pitch video approved by a manager (Training 6: intro through the close, word for word).', shape: 'square', th: 'wine', t1: 'PITCH', t2: 'MASTER' },
+    { id: 'pitch', ext: 1, name: 'Pitch master', how: 'Get your full door pitch video approved by a manager (Training 5: intro through the close, word for word).', shape: 'square', th: 'wine', t1: 'PITCH', t2: 'MASTER' },
     { id: 'racm', rare: 1, ext: 1, name: 'RAC master', how: 'Get all five RAC videos approved by a manager (Trainings 7 to 11).', shape: 'square', th: 'gold', t1: 'RAC', t2: 'MASTER' },
     { id: 'streak', ext: 1, awDep: 1, name: 'Meeting streak', how: 'Make your weekly meetings in a row with no misses or reschedules. The number is your current streak. Your leader marks each meeting.', shape: 'flame', th: 'fire', t1: '0', t2: 'IN A ROW' },
     { id: 'pc100', icon: 'medal', rare: 1, ext: 1, name: '$100 Pitch Challenge', how: 'After Training 1, start the 7-day countdown and send a video of the entire pitch, word for word, before time runs out. A coach passes it off and you win $100.' },
@@ -2196,6 +2192,7 @@ body.ob-gate .menu-btn { display: none; }
     var h = '<div class="view"><div class="lhead"><span class="eyebrow">' + (l.n ? 'Training ' + l.n + ' of ' + L.filter(function (x) { return x.n; }).length : l.kicker) + '</span><h1>' + esc(l.title) + (l.aside ? ' <span class="aside">' + esc(l.aside) + '</span>' : '') + '</h1><p>' + esc(l.intro) + '</p>';
     h += '</div>';
     if (l.slides) h += '<a class="slides-card" href="' + l.slides + '" target="_blank" rel="noopener"><span class="ic">' + SLIDE_IC + '</span><span><b>Training ' + l.n + ' slides</b><small>Opens in Google Slides</small></span><span class="go">Open slides ↗</span></a>';
+    if (l.slides2) h += '<a class="slides-card" href="' + l.slides2[0] + '" target="_blank" rel="noopener"><span class="ic">' + SLIDE_IC + '</span><span><b>' + esc(l.slides2[1]) + '</b><small>Opens in Google Slides</small></span><span class="go">Open slides ↗</span></a>';
     if (l.groups) l.groups.forEach(function (g) { h += tasksBlock(g.name, g.tasks); });
     else if (l.meeting) h += tasksBlock(next ? 'Before Training ' + next.n : 'Before doors start', l.tasks);
     else if (l.tasks) h += tasksBlock('Your tasks', l.tasks);
@@ -2365,7 +2362,7 @@ dailyBubbleHTML() +
     practice = pmode === 'practice';
     var tabs = [['read', 'Read'], ['practice', 'Hide lines'], ['quiz', 'Quiz'], ['say', 'Say it']];
     var hint = { read: 'Switch to Hide lines to test your memory.', practice: 'Say each line out loud, then tap it to check yourself.', quiz: 'Pick the line that comes next. Eight questions a round.', say: '' }[pmode];
-    var h = '<div class="view' + (practice ? ' practice' : '') + '" id="pitchView"><div class="lhead"><span class="eyebrow">Study</span><h1>The Atlas door pitch</h1><p>The exact pitch you memorize across Trainings 1 to 6. Lines in parentheses are what to do at the door, and blanks are where you fill in the pests, homes and streets you see that day.</p></div>' +
+    var h = '<div class="view' + (practice ? ' practice' : '') + '" id="pitchView"><div class="lhead"><span class="eyebrow">Study</span><h1>The Atlas door pitch</h1><p>The exact pitch you memorize across Trainings 1 to 5. Lines in parentheses are what to do at the door, and blanks are where you fill in the pests, homes and streets you see that day.</p></div>' +
       '<div class="modes" role="group" aria-label="Mode">' + tabs.map(function (t) { return '<button type="button" data-mode="' + t[0] + '" aria-pressed="' + (pmode === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
       (hint ? '<p class="hint">' + hint + '</p>' : '') +
       (pmode === 'quiz' ? '<div id="pmOut">' + quizHTML() + '</div>' : pmode === 'say' ? '<div id="pmOut">' + sayHTML() + '</div>' : document.getElementById('scriptTpl').innerHTML) + '</div>';
@@ -3746,9 +3743,9 @@ dailyBubbleHTML() +
   // ---- the path: Duolingo-style map that climbs upward ----
   var MAP_SECTIONS = [
     { name: 'Get set up', sub: 'Onboarding', ids: ['onboarding', 'setup'] },
-    { name: 'The pitch', sub: 'Trainings 1 to 6', from: 1, to: 6 },
-    { name: 'Negotiating: the five RACs', sub: 'Trainings 7 to 11', from: 7, to: 11 },
-    { name: 'Finish strong', sub: 'Trainings 12 and 13', from: 12, to: 13 }
+    { name: 'The pitch', sub: 'Trainings 1 to 5', from: 1, to: 5 },
+    { name: 'Negotiating: the five RACs', sub: 'Trainings 6 to 10', from: 6, to: 10 },
+    { name: 'Finish strong', sub: 'Trainings 11 and 12', from: 11, to: 12 }
   ];
   var MAP_IC = {
     check: '<path d="M5 12.5 10 17.5 19 7.5"/>',
