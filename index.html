@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-2235">
+<meta name="atlas-build" content="2026-12-06-2240">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -2078,7 +2078,7 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
   function charmsHTML() {
     var x = charmStats(), n = CHARMS.filter(function (c) { return charmEarned(c, x); }).length;
     function btn(c) { return charmBtn(c, x); }
-    return '<section class="charms" id="charmBox"><div class="charms-head"><div><span class="eyebrow">Collection</span><h2>Your charms</h2></div><small>' + n + ' of ' + CHARMS.length + ' earned</small></div><div class="charm-grid">' +
+    return '<section class="charms" id="charmBox"><div class="charms-head"><div><h2>Your badges</h2></div><small>' + n + ' of ' + CHARMS.length + ' earned</small></div><div class="charm-grid">' +
       CHARMS.filter(function (c) { return !awKey(c); }).map(btn).join('') + '</div><h3 class="charm-sub">Books</h3><div class="charm-grid">' + CHARMS.filter(function (c) { return c.bk; }).map(btn).join('') + '</div><h3 class="charm-sub">Recruit rewards <a href="#swag">See all incentives →</a></h3><div class="charm-grid">' + CHARMS.filter(function (c) { return c.rc; }).map(btn).join('') + '</div></section>';
   }
   function charmBtn(c, x) { var on = charmEarned(c, x); return '<button type="button" class="charm-btn' + (on ? '' : ' locked') + (charmDyn(c).rare ? ' rare' : '') + '" data-charm="' + c.id + '" aria-label="' + esc(c.name + (on ? ', earned' : ', locked')) + '">' + charmSVG(c) + '<span>' + esc(c.name) + '</span></button>'; }
@@ -2235,7 +2235,7 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
     sideNav.innerHTML = h;
     var o = '<option value="home">Course overview</option><option value="news">Announcements' + (nn ? ' (' + nn + ' new)' : '') + '</option><option value="swag">Incentives</option><option value="book">Calendar</option><option value="board">Leaderboard</option><option value="onboarding">Onboarding 1: Your goals</option><option value="setup">Onboarding 2: Get set up</option>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { o += '<option value="' + l.id + '">Training ' + l.n + ': ' + esc(l.short) + '</option>'; });
-    o += '<option value="pitch">The pitch</option><option value="quest">Pitch Quest</option><option value="gear">Your character</option><option value="drill">Objection roulette</option><option value="charms">Your charms</option>' + (window.__atlasIsCoach ? '<option value="coach">Coach: team progress</option><option value="meetings">Coach: meetings calendar</option><option value="videos">Coach: videos</option>' : '');
+    o += '<option value="pitch">The pitch</option><option value="quest">Pitch Quest</option><option value="gear">Your character</option><option value="drill">Objection roulette</option><option value="charms">Your badges</option>' + (window.__atlasIsCoach ? '<option value="coach">Coach: team progress</option><option value="meetings">Coach: meetings calendar</option><option value="videos">Coach: videos</option>' : '');
     sel.innerHTML = o; sel.value = cur.indexOf('pitch') === 0 ? 'pitch' : cur;
     var total = 0, done = 0; L.forEach(function (l) { var p = lessonProgress(l); total += p.of; done += p.n; });
     var pc = Math.round(done / total * 100);
@@ -3471,9 +3471,9 @@ dailyBubbleHTML() +
     // Dec 5 (person): Training filter removed; any item a coach tagged Training shows under Other.
     var of = function (c) { return list.filter(function (x) { var k = x.cat || 'other'; return (k === 'training' ? 'other' : k) === c; }); }, rec = of('recruiting'), oth = of('other'), swg = of('swag');
     if (incFilter === 'training') incFilter = 'all';
-    var F = [['all', 'All'], ['collection', 'Your collection'], ['trips', 'Trips'], ['recruiting', 'Recruiting'], ['perks', 'Greenix perks'], ['swag', 'Swag']].concat(oth.length ? [['other', 'Other']] : []);
+    var F = [['all', 'All'], ['collection', 'Badges'], ['trips', 'Trips'], ['recruiting', 'Recruiting'], ['perks', 'Greenix perks'], ['swag', 'Swag']].concat(oth.length ? [['other', 'Other']] : []);
     var h = '<div class="cal-filter inc-f">' + F.map(function (f) { return '<button type="button" class="pick sm' + (incFilter === f[0] ? ' on' : '') + '" data-incf="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>';
-    if (incFilter === 'collection') { out.innerHTML = h + '<section class="inc-sec" id="inc-col"><p class="hint">Tap any charm to spin it and see how to earn it.</p>' + charmsHTML() + '</section>'; return; }
+    if (incFilter === 'collection') { out.innerHTML = h + '<section class="inc-sec" id="inc-col"><p class="hint">Tap any badge to spin it and see how to earn it.</p>' + charmsHTML() + '</section>'; return; }
     var show = function (k) { return incFilter === 'all' || incFilter === k; };
     if (show('trips')) h += tripsHTML();
     if (show('recruiting')) h += rewardsHTML() + (rec.length ? itemsHTML(rec) : '');
@@ -4145,9 +4145,9 @@ dailyBubbleHTML() +
   function charmPeekHTML() {
     var x = charmStats(), got = CHARMS.filter(function (c) { return charmEarned(c, x); }), show = got.slice(-4);
     if (show.length < 4) show = show.concat(CHARMS.filter(function (c) { return !charmEarned(c, x) && !c.bk && !c.rc; }).slice(0, 4 - show.length));
-    return '<section class="charms peek" id="charmBox"><div class="charms-head"><div><span class="eyebrow">Collection</span><h2>Your charms</h2></div><a class="peek-all" href="#charms">' + got.length + ' of ' + CHARMS.length + ' · See all →</a></div><div class="charm-grid">' + show.map(function (c) { return charmBtn(c, x); }).join('') + '</div></section>';
+    return '<section class="charms peek" id="charmBox"><div class="charms-head"><div><h2>Your badges</h2></div><a class="peek-all" href="#charms">' + got.length + ' of ' + CHARMS.length + ' · See all →</a></div><div class="charm-grid">' + show.map(function (c) { return charmBtn(c, x); }).join('') + '</div></section>';
   }
-  function charmsView() { pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Collection</span><h1>Your charms</h1><p>Tap any charm to spin it and see how to earn it.</p></div>' + charmsHTML() + '</div>'; }
+  function charmsView() { pane.innerHTML = '<div class="view"><div class="lhead"><h1>Your badges</h1><p>Tap any badge to spin it and see how to earn it.</p></div>' + charmsHTML() + '</div>'; }
 
   // ---- leader Home ----
   function teamStats() {
