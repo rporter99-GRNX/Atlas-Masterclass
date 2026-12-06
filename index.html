@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-0730">
+<meta name="atlas-build" content="2026-12-06-1600">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -32,7 +32,7 @@
 <title>Atlas Masterclass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Spectral:wght@600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@75..100,500..900&family=Spectral:wght@800&display=swap">
 <style>
 /* Layout: the Atlas app as a course. Burgundy top bar with progress, lesson list on the left, one lesson at a time on the right. */
 :root {
@@ -51,8 +51,8 @@
   --btn-fg: #FFFFFF;
   --gold: #C98A12;
   --done: #2F7A4F;
-  --f-display: "Spectral", Georgia, "Times New Roman", serif;
-  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-display: "Archivo", -apple-system, system-ui, "Segoe UI", sans-serif; /* Dec 6 less-AI: bold sports headings */
+  --f-body: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; /* the device's own font */
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -446,7 +446,7 @@ html, body { overscroll-behavior-y: none; }
 .perk b { display: block; font-size: .98rem; }
 .perk small { color: var(--mauve); font-size: .85rem; }
 .perk-code { display: block; margin-top: 4px; font-size: .8rem; color: var(--mauve); }
-.perk-code code { font: 700 .82rem/1 'IBM Plex Sans', sans-serif; letter-spacing: .04em; color: var(--wine-ink); background: var(--blush); border-radius: 6px; padding: 3px 7px; user-select: all; }
+.perk-code code { font: 700 .82rem/1 var(--f-body); letter-spacing: .04em; color: var(--wine-ink); background: var(--blush); border-radius: 6px; padding: 3px 7px; user-select: all; }
 .rw-head .perk-book { margin: 6px 0 0; font-weight: 600; color: var(--ink); }
 .perk-book a { color: var(--wine-ink); }
 .trip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
@@ -1544,7 +1544,7 @@ body.ob-gate .tabbar, body.ob-gate .back-btn, body.ob-gate #svTog { display: non
 .ob-bar i.done { background: var(--btn); }
 .ob-bar i.cur { background: var(--gold); }
 .ob-card { border: 1px solid var(--rule); border-radius: 14px; padding: 22px 20px; background: var(--bg); display: flex; flex-direction: column; gap: 14px; }
-.ob-card h1 { font-family: 'Spectral', Georgia, serif; font-size: 1.6rem; line-height: 1.2; margin: 0; }
+.ob-card h1 { font-family: var(--f-display); font-size: 1.6rem; line-height: 1.2; margin: 0; }
 .ob-card p { margin: 0; color: var(--mauve); line-height: 1.5; }
 .ob-card .field { margin: 0; }
 .ob-card .field input[type="tel"] { max-width: none !important; padding: 12px 14px !important; font-size: 1.1rem !important; }
@@ -1597,6 +1597,37 @@ body.ob-gate .menu-btn { display: none; }
 .stg-row.cur .stg-stars { color: #D69A1E; }
 .stg-row.cur, .rw-item.got, .slot.mine, .agenda li.rp, .av.ld-0, .av.ld-1, .av.ld-2, .gear-item.on, .q-bubble, .tp-rm.ask, .dr-fb, .daily-cal, .dl-day.got, .pc-home, .brp-drop, .lh-f .pick.on { --ink: #2B0D13; --mauve: #7A4B57; --wine-ink: #4E141E; --btn-ink: #9C3346; color: var(--ink); }
 .lh-f .pick.on { color: #4E141E; }
+
+/* ---- Dec 6 (person chose "All the style fixes"): look less AI-made ----
+   Bold sports headings (Archivo) + the device's own font; ATLAS wordmark stays serif.
+   No tiny spaced-out capital labels or explainer lines under page titles. Flat: no shadows, glows, gradients, gold borders.
+   One look for every Home bubble: same cream disc, plain white labels. */
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
+.brand b { font-family: "Spectral", Georgia, serif; }
+.lhead .eyebrow, .lhead:not(.keep-p) > p { display: none; }
+.lhead h1 { font-size: 2rem; }
+.eyebrow, .side .group, .side button.group, .tasks h2, .meet-add-label, .ov .k, .meet h2, .occ-card h3, .wk-k, .pc-k, .prof-stats span, .car-head, .coach-sum span, .coach-tbl th, .coach-tbl td[data-l]::before, .charm-sub, .c3-info .c3-tag, .script .tag, .wt span, .msec span, .mlab small, .dr-secs span, .dr-hows > span, .trip-req span { text-transform: none; letter-spacing: normal; }
+.side .group, .side button.group { font-family: var(--f-display); font-weight: 800; font-size: 1rem; color: var(--ink); }
+.side .lesson-link .dot { display: none; }
+.side .lesson-link { grid-template-columns: minmax(0, 1fr); }
+/* flat */
+#pane .card, #pane .me-link, #pane .slides-card, #pane .tasks, #pane .ob-card, #pane .me-hero, #pane .btn, #pane .pick, #pane .stg-row, #pane .board li, #pane .coach-sum, #pane .hero { box-shadow: none; }
+#pane .hero, .stg-hero { background: var(--wine); background-image: none; }
+#pane .hero .logo.fig { display: none; }
+.board li { border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: transparent; box-shadow: none; }
+.board li.me { background: var(--blush); }
+.board .rk { color: var(--ink); }
+nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
+.me-link { border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: transparent; box-shadow: none; padding-left: 0; padding-right: 0; }
+.me-hero { border: 0; background: transparent; box-shadow: none; padding: 0; }
+/* Home bubbles: one style */
+.sq-art svg > circle:first-of-type, .gm svg > circle:first-of-type { fill: #F3E3D3; }
+.sq, .sq-art, .gm-ic, .daily { filter: none; }
+.sq-art, .gm-ic { box-shadow: none; outline: 0; border: 2px solid rgba(255,255,255,.85); }
+.sq-lab, .gm-lab, .gm-btn { background: none; border: 0; box-shadow: none; padding: 0; color: #fff; font-weight: 600; text-shadow: none; }
+.sq-lab, .gm-lab { display: block; margin-top: 6px; }
+.gm-start { background: #fff; color: #4E141E; border: 0; border-radius: 4px; box-shadow: none; font-family: var(--f-display); }
+.coin-top { background: #fff; color: #4E141E; border: 0; box-shadow: none; }
 </style>
 
 <header class="top">
@@ -1835,7 +1866,7 @@ body.ob-gate .menu-btn { display: none; }
     if (k === 'watch') return '<path d="M34 2 H66 L63 22 H37 Z" fill="#232327"/><path d="M37 78 H63 L66 98 H34 Z" fill="#232327"/><path d="M38 6 H62 M38 12 H62 M38 88 H62 M38 94 H62" stroke="#2e2e33" stroke-width="1"/>' +
       '<rect x="22" y="18" width="56" height="64" rx="15" fill="#3a3a40" stroke="#111" stroke-width="1.4"/><rect x="77" y="36" width="5" height="13" rx="2.5" fill="#55555c"/><rect x="77.5" y="54" width="3" height="10" rx="1.5" fill="#4a4a50"/>' +
       (back ? '<circle cx="50" cy="50" r="17" fill="#2b2b30" stroke="#444" stroke-width="1.5"/><circle cx="50" cy="50" r="9" fill="#1c1c20"/>' :
-        '<rect x="27" y="23" width="46" height="54" rx="11" fill="#000"/><text x="50" y="35" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="600" font-size="7" fill="#fff">10:09</text>' +
+        '<rect x="27" y="23" width="46" height="54" rx="11" fill="#000"/><text x="50" y="35" text-anchor="middle" font-family="-apple-system, system-ui, Arial, sans-serif" font-weight="600" font-size="7" fill="#fff">10:09</text>' +
         '<circle cx="50" cy="56" r="13" fill="none" stroke="#FF2D55" stroke-width="4"/><circle cx="50" cy="56" r="8.3" fill="none" stroke="#A6FF00" stroke-width="4"/><circle cx="50" cy="56" r="3.8" fill="none" stroke="#00E5FF" stroke-width="3.2"/>');
     if (k === 'vr') return '<path d="M12 44 Q12 16 50 14 Q88 16 88 44" fill="none" stroke="#d6d6dc" stroke-width="7" stroke-linecap="round"/>' +
       '<path d="M9 50 H3 M91 50 H97" stroke="#d6d6dc" stroke-width="7" stroke-linecap="round"/>' +
@@ -1870,7 +1901,7 @@ body.ob-gate .menu-btn { display: none; }
   function charmSVG(c, mode, vals) { // mode: '' face, 'back', 'edge'
     c = charmDyn(c, vals);
     var T = CH_TH[c.th], h = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
-    if (c.bk) return h + bookIcon(c.bk, mode === 'back' || mode === 'edge') + (mode ? '' : '<text x="48" y="85" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="600" font-size="5.2" letter-spacing=".8" fill="' + c.bk[2] + '" opacity=".85">' + esc(c.by.toUpperCase()) + '</text>') + '</svg>';
+    if (c.bk) return h + bookIcon(c.bk, mode === 'back' || mode === 'edge') + (mode ? '' : '<text x="48" y="85" text-anchor="middle" font-family="-apple-system, system-ui, Arial, sans-serif" font-weight="600" font-size="5.2" letter-spacing=".8" fill="' + c.bk[2] + '" opacity=".85">' + esc(c.by.toUpperCase()) + '</text>') + '</svg>';
     if (c.icon) return h + chIcon(c.icon, mode === 'back' || mode === 'edge') + '</svg>';
     if (mode === 'edge') return h + '<g fill="' + T[2] + '">' + charmShape(c.shape, 0) + '</g></svg>';
     h += '<g fill="' + T[0] + '">' + charmShape(c.shape, 0) + '</g>' + (c.shape === 'flame' ? '<path d="M50 58 C60 66 64 74 62 84 C59 92 41 92 38 84 C36 74 42 68 50 58 Z" fill="' + T[3] + '" opacity=".35"/>' : '<g fill="none" stroke="' + T[3] + '" stroke-width="2.2" opacity=".75">' + charmShape(c.shape, 6) + '</g>');
@@ -2228,7 +2259,7 @@ body.ob-gate .menu-btn { display: none; }
   }
   function lessonView(l) {
     var i = L.indexOf(l), next = L[i + 1], prev = i > 0 ? L[i - 1] : null, p = lessonProgress(l);
-    var h = '<div class="view"><div class="lhead"><span class="eyebrow">' + (l.n ? 'Training ' + l.n + ' of ' + L.filter(function (x) { return x.n; }).length : l.kicker) + '</span><h1>' + esc(l.title) + (l.aside ? ' <span class="aside">' + esc(l.aside) + '</span>' : '') + '</h1><p>' + esc(l.intro) + '</p>';
+    var h = '<div class="view"><div class="lhead keep-p"><span class="eyebrow">' + (l.n ? 'Training ' + l.n + ' of ' + L.filter(function (x) { return x.n; }).length : l.kicker) + '</span><h1>' + esc(l.title) + (l.aside ? ' <span class="aside">' + esc(l.aside) + '</span>' : '') + '</h1><p>' + esc(l.intro) + '</p>';
     h += '</div>';
     if (l.slides) h += '<a class="slides-card" href="' + l.slides + '" target="_blank" rel="noopener"><span class="ic">' + SLIDE_IC + '</span><span><b>' + esc(l.slidesLabel || 'Training ' + l.n + ' slides') + '</b><small>Opens in Google Slides</small></span><span class="go">Open slides ↗</span></a>';
     if (l.slides2) h += '<a class="slides-card" href="' + l.slides2[0] + '" target="_blank" rel="noopener"><span class="ic">' + SLIDE_IC + '</span><span><b>' + esc(l.slides2[1]) + '</b><small>Opens in Google Slides</small></span><span class="go">Open slides ↗</span></a>';
@@ -2402,7 +2433,7 @@ dailyBubbleHTML() +
     practice = pmode === 'practice';
     var tabs = [['read', 'Read'], ['practice', 'Hide lines'], ['quiz', 'Quiz'], ['say', 'Say it']];
     var hint = { read: 'Switch to Hide lines to test your memory.', practice: 'Say each line out loud, then tap it to check yourself.', quiz: 'Pick the line that comes next. Eight questions a round.', say: '' }[pmode];
-    var h = '<div class="view' + (practice ? ' practice' : '') + '" id="pitchView"><div class="lhead"><span class="eyebrow">Study</span><h1>The Atlas door pitch</h1><p>The exact pitch you memorize across Trainings 1 to 5. Lines in parentheses are what to do at the door, and blanks are where you fill in the pests, homes and streets you see that day.</p></div>' +
+    var h = '<div class="view' + (practice ? ' practice' : '') + '" id="pitchView"><div class="lhead keep-p"><span class="eyebrow">Study</span><h1>The Atlas door pitch</h1><p>The exact pitch you memorize across Trainings 1 to 5. Lines in parentheses are what to do at the door, and blanks are where you fill in the pests, homes and streets you see that day.</p></div>' +
       '<div class="modes" role="group" aria-label="Mode">' + tabs.map(function (t) { return '<button type="button" data-mode="' + t[0] + '" aria-pressed="' + (pmode === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
       (hint ? '<p class="hint">' + hint + '</p>' : '') +
       (pmode === 'quiz' ? '<div id="pmOut">' + quizHTML() + '</div>' : pmode === 'say' ? '<div id="pmOut">' + sayHTML() + '</div>' : document.getElementById('scriptTpl').innerHTML) + '</div>';
@@ -3391,7 +3422,7 @@ dailyBubbleHTML() +
   function bookView() {
     var lead = !!window.__atlasIsCoach;
     if (!bookFor) bookFor = myLeaderName() || LEADERS[0];
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Calendar</span><h1>' + (lead ? 'Your calendar' : 'Training and roleplays') + '</h1><p>' +
+    pane.innerHTML = '<div class="view"><div class="lhead keep-p"><span class="eyebrow">Calendar</span><h1>' + (lead ? 'Your calendar' : 'Training and roleplays') + '</h1><p>' +
       (lead ? 'Your reps’ weekly trainings, day by day. Roleplays book through your Calendly, so they land on your calendar there.' : 'Your weekly training is the same time every week. Book as many roleplays at the office as you want.') + '</p></div>' +
       '<div id="bookOut"></div></div>';
     renderBook();
@@ -3511,7 +3542,7 @@ dailyBubbleHTML() +
   window.__atlasBoard = window.__atlasBoard || null;
   var boardFilter = 'All';
   function boardView() {
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Leaderboard</span><h1>Who’s leading</h1><p>Ranked by course progress, then videos a coach approved, then stars. Updates live.</p></div><div class="cal-filter" id="boardFilter"></div><div id="boardOut"></div></div>';
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Leaderboard</span><h1>Leaderboard</h1><p>Ranked by course progress, then videos a coach approved, then stars. Updates live.</p></div><div class="cal-filter" id="boardFilter"></div><div id="boardOut"></div></div>';
     renderBoard();
   }
   var CH_BY_ID = {}; CHARMS.forEach(function (c) { CH_BY_ID[c.id] = c; });
@@ -4209,7 +4240,7 @@ dailyBubbleHTML() +
       '<div class="dr-ans" id="drAns">' + drAnswerHTML() + '</div><button type="button" class="btn' + (drill.res ? '' : ' ghost') + '" data-drill="deal">Next card →</button></section>';
   }
   function drillView() {
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Practice</span><h1>Objection roulette</h1><p>Do it with a partner or alone. Read the homeowner’s line, then answer the way you would at the door. Pick how you answer: voice, typing, multiple choice, or mix them.</p></div><div id="drillOut">' + drillHTML() + '</div></div>';
+    pane.innerHTML = '<div class="view"><div class="lhead keep-p"><span class="eyebrow">Practice</span><h1>Objection roulette</h1><p> Read the homeowner’s line, then answer the way you would at the door. Pick how you answer: voice, typing, multiple choice, or mix them.</p></div><div id="drillOut">' + drillHTML() + '</div></div>';
   }
   setInterval(function () { var t = document.getElementById('drillT'); if (!t) { if (drill.on && !document.getElementById('drillOut')) drStop(); return; } var left = Math.max(0, Math.ceil((drill.end - Date.now()) / 1000)); t.style.setProperty('--t', (left / drSecs() * 100) + '%'); t.firstChild.textContent = left || 'Time'; t.classList.toggle('up', !left); }, 250);
   function drMic() {
