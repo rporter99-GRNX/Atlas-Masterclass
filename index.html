@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-1950">
+<meta name="atlas-build" content="2026-12-06-2020">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1397,6 +1397,15 @@ body.has-play .view { padding-bottom: 110px; }
 .sv-tog.in-top button { border-radius: 999px; padding: 4px 9px; font-size: .72rem; line-height: 1.2; }
 .top .meter:has(.sv-tog.in-top) { flex: 1; justify-content: flex-end; }
 @media (max-width: 560px) { body.has-sv .top .bar, body.has-sv .top .pct { display: none; } body.has-sv .top .row { gap: 8px; } body.has-sv .top .meter { gap: 8px; } }
+.sv-tog .sv-mini { display: none; }
+@media (max-width: 480px) {
+  .sv-tog.in-top { padding: 2px; margin: 0 0 0 auto; }
+  .sv-tog.in-top button[data-sv="student"], .sv-tog.in-top button[data-sv="coach"] { display: none; }
+  .sv-tog.in-top .sv-mini { display: inline-flex; align-items: center; gap: 3px; background: #F5C542; color: #2B0D13; padding: 4px 8px 4px 6px; font-size: .7rem; }
+  .sv-mini svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  body.has-sv .brand span { min-width: 0; }
+}
+@media (max-width: 400px) { body.has-sv .top .row { gap: 6px; } body.has-sv .top .meter { gap: 4px; } body.has-sv .top .bell { width: 32px; } body.has-sv .brand b { font-size: .95rem; letter-spacing: .03em; } }
 @media (max-width: 420px) { body.has-sv .brand b { font-size: 1.05rem; letter-spacing: .04em; } body.has-sv .brand { gap: 6px; } .sv-tog.in-top button { padding: 4px 7px; font-size: .68rem; } }
 .back-btn { display: inline-flex; width: auto; justify-self: start; align-self: flex-start; align-items: center; gap: 4px; margin: 0 0 6px -6px; padding: 6px 12px 6px 6px; border: 0; border-radius: 999px; background: rgba(78,20,30,.07); color: var(--wine-ink); font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; }
 .back-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -1533,6 +1542,20 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 @keyframes slideInL { from { transform: translateX(-38%); opacity: .2; } to { transform: none; opacity: 1; } }
 .shell { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .pane.slide-r, .pane.slide-l { animation: none; } }
+/* Me page on phones (Dec 6, person): fits one screen and never scrolls; tighter on short devices. */
+@media (max-width: 880px) {
+  html.on-me, html.on-me body { overflow: hidden; height: 100%; overscroll-behavior: none; }
+}
+@media (max-width: 880px) and (max-height: 780px) {
+  html.on-me .lhead h1 { font-size: 1.8rem; margin: 0; }
+  html.on-me .lhead { margin-bottom: 4px; }
+  html.on-me .view { gap: 10px; }
+  html.on-me .me-hero { padding: 10px; gap: 12px; }
+  html.on-me .me-av svg, html.on-me .me-av > * { width: 92px !important; height: 92px !important; }
+  html.on-me .me-side { gap: 6px; }
+  html.on-me .me-side .btn { padding-block: 8px; }
+  html.on-me .me-link { padding-block: 8px; }
+}
 /* Home on phones (Dec 6, person): the burgundy card fills everything between the top bar and the tab bar, and the page never scrolls. */
 @media (max-width: 880px) {
   html.on-home, html.on-home body { overflow: hidden; height: 100%; }
@@ -2143,14 +2166,17 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
     if (bar) bar.remove(); var old = document.getElementById('svTog'); if (old) old.remove();
     if (!real) { document.body.classList.remove('has-sv'); return; }
     // Dec 4 (person's ask): the Student / Coach switch lives in the top bar, next to the coins, on every page.
-    var tog = '<button type="button" data-sv="student" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">Student</button><button type="button" data-sv="coach" class="' + (on ? '' : 'on') + '" aria-pressed="' + !on + '">Coach</button>';
+    var tog = '<button type="button" data-sv="student" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">Student</button><button type="button" data-sv="coach" class="' + (on ? '' : 'on') + '" aria-pressed="' + !on + '">Coach</button> +
+      // Dec 6 (person's ask): on narrow devices the two-button switch covered ATLAS, so it folds into one small pill: current mode + swap arrows, tap to flip.
+      '<button type="button" data-sv="flip" class="sv-mini" aria-label="Switch to ' + (on ? 'coach' : 'student') + ' view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>' + (on ? 'Student' : 'Coach') + '</button>';
     var meter = document.querySelector('.top .meter'); document.body.classList.toggle('has-sv', real && !!meter);
     if (meter) { var t = document.createElement('div'); t.id = 'svTog'; t.className = 'sv-tog in-top'; t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Student or coach view'); t.innerHTML = tog; meter.insertBefore(t, meter.firstChild); }
   }
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-sv]'); if (!el || !window.__atlasRealCoach) return;
     var on = !!window.__atlasIsCoach; // turning student view on?
-    if ((el.dataset.sv === 'student' && !on) || (el.dataset.sv === 'coach' && on)) return;
+    var want = el.dataset.sv === 'flip' ? (on ? 'student' : 'coach') : el.dataset.sv;
+    if ((want === 'student' && !on) || (want === 'coach' && on)) return;
     try { localStorage.setItem('atlas-student', on ? '1' : '0'); } catch (er) {}
     window.__atlasIsCoach = !on; var wm = document.getElementById('whoMenu'); if (wm) wm.hidden = true;
     if (!on && window.__atlasCoach) window.__atlasCoach();
@@ -2485,7 +2511,7 @@ dailyBubbleHTML() +
       '<section class="me-hero"><a class="me-av" href="#gear">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g }, 128) + '</a><div class="me-side">' + coinPill(coinsLeft()) + '<small>coins to spend on gear</small><a class="btn" href="#gear">Gear up →</a><button type="button" class="linkbtn" data-myprof="1">Your profile and photo</button></div></section>' +
       (S.fields.phone ? '' : '<a class="wt-note" href="#onboarding">Add your mobile number so your manager can text you →</a>') +
       '<nav class="me-links"><a class="me-link" href="#book"><span><b>Your weekly training</b><small>Your time with your manager each week</small></span><i>→</i></a><a class="me-link" href="#swag" data-inccol="1"><span><b>Your collection</b><small>Every charm you’ve earned</small></span><i>→</i></a><a class="me-link" href="#swag"><span><b>Incentives</b><small>Trips, prizes and Greenix perks</small></span><i>→</i></a><a class="me-link" href="#news"><span><b>Announcements</b><small>Everything from your leaders</small></span><i>→</i></a></nav>' +
-      '<button type="button" class="btn ghost me-out" data-signout="1">Sign out</button></div>';
+      '</div>';
   }
   var practice = false, pmode = 'read';  var practice = false, pmode = 'read';
   function pitchView(part) {
@@ -4793,7 +4819,7 @@ dailyBubbleHTML() +
     if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); closePhoto(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } if (lastRoute === 'doorstep' && window.__atlasDoorstepLeave) window.__atlasDoorstepLeave(); lastRoute = h; if (ROUTE_MODE[h] && !window.__atlasIsCoach) bumpMode(ROUTE_MODE[h]); }
     var l = L.filter(function (x) { return x.id === h; })[0];
     var gated = obGate(); document.body.classList.toggle('ob-gate', gated);
-    if (gated) { pane.innerHTML = obView(); renderChrome('onboarding'); document.body.classList.remove('on-home'); document.documentElement.classList.remove('on-home'); svSync(); return; }
+    if (gated) { pane.innerHTML = obView(); renderChrome('onboarding'); document.body.classList.remove('on-home'); document.documentElement.classList.remove('on-home', 'on-me'); svSync(); return; }
     if (h === 'news') newsView();
     else if (h === 'swag') swagView();
     else if (h === 'book') bookView();
@@ -4813,7 +4839,7 @@ dailyBubbleHTML() +
     else if (h.indexOf('pitch') === 0) pitchView(h);
     else if (l) pane.innerHTML = lessonView(l);
     else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { if (lastRows.length) renderToday(lastRows); if (window.__atlasCoach) window.__atlasCoach(); } }
-    renderChrome(h); renderTabs(h); document.body.classList.toggle('on-home', h === 'home' && !window.__atlasIsCoach); document.documentElement.classList.toggle('on-home', document.body.classList.contains('on-home')); if (document.body.classList.contains('on-home')) window.scrollTo(0, 0); fitStage();
+    renderChrome(h); renderTabs(h); document.body.classList.toggle('on-home', h === 'home' && !window.__atlasIsCoach); document.documentElement.classList.toggle('on-home', document.body.classList.contains('on-home')); document.documentElement.classList.toggle('on-me', h === 'me'); if (h === 'me') window.scrollTo(0, 0); if (document.body.classList.contains('on-home')) window.scrollTo(0, 0); fitStage();
     slideTo(h); addBack(h); svSync();
     setTimeout(function () { mapSnap(false); questSnap(); }, 0);
   }
