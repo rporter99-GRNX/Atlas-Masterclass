@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-0240">
+<meta name="atlas-build" content="2026-12-06-0245">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1480,7 +1480,8 @@ button.sq { background: none; border: 0; padding: 0; font: inherit; cursor: poin
 .gm-camp .gm-ic { background: #F6E6D9; } .gm-camp .gm-ic > svg { width: 82%; height: 82%; }
 .gm-read .gm-ic, .gm-say .gm-ic, .gm-drill .gm-ic { background: radial-gradient(circle at 35% 30%, #FFF7EC, #F3DCCB 75%); } .gm-read .gm-ic > svg, .gm-say .gm-ic > svg, .gm-drill .gm-ic > svg { width: 80%; height: 80%; }
 .gm-lab { font-size: .72rem; font-weight: 800; line-height: 1.1; text-align: center; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
-.gm-lab .gm-mq em { letter-spacing: .04em; margin-left: 3px; }
+.gm-lab .gm-mq em { letter-spacing: 0; margin-left: 2px; }
+.gm-lab:has(.gm-mq) { transform: translateX(-20px); }
 .gm-lab .gm-mq s::after { height: 1.5px; }
 .gm-lab small { display: block; font-size: .66rem; font-weight: 700; color: #F5D27A; }
 .gm-start { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); background: #fff; color: #2E8B4F; font-weight: 900; font-size: .72rem; letter-spacing: .08em; padding: 4px 10px; border-radius: 10px; border: 2px solid #E2D6D9; animation: gmBob 1.6s ease-in-out infinite; white-space: nowrap; }
@@ -1835,6 +1836,9 @@ body.ob-gate .menu-btn { display: none; }
   }
   var RAC_VIDS = ['t7-garage', 't7-deck', 't9-video', 't10-video', 't11-video'];
   function okVid(mr, k) { return !!(mr[k] && mr[k].checked); }
+  // $100 Pitch Challenge switch (Dec 5: person took it out for now, may bring it back). true = show it everywhere again.
+  var PC_ON = false;
+  if (!PC_ON) for (var pci = CHARMS.length - 1; pci >= 0; pci--) if (CHARMS[pci].id === 'pc100') CHARMS.splice(pci, 1);
   // ---- $100 Pitch Challenge: optional. Rep starts a 7-day countdown (fields pc-start) and sends a video of the entire pitch (task pc-video). A coach passes it off. ----
   var PC_MS = 7 * 864e5;
   function pcState(f, mr) {
@@ -1850,6 +1854,7 @@ body.ob-gate .menu-btn { display: none; }
       '<text x="20" y="20" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="11" fill="' + c[3] + '">100</text><text x="80" y="40" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="11" fill="' + c[3] + '">100</text></svg>';
   }
   function pcCardHTML() {
+    if (!PC_ON) return '';
     var x = pcState(S.fields, window.__atlasMyReviews || {}), h = '<section class="pc' + (x.won ? ' won' : x.over && !x.inTime ? ' over' : '') + '" id="pcCard">';
     if (!x.st) return h + '<div class="pc-top">' + billSVG('') + '<div><span class="pc-k">Optional bonus</span><h3>The $100 Pitch Challenge</h3></div></div>' +
       '<p>Memorize the <b>entire pitch</b> in 7 days. Send a video of it, word for word, before the countdown ends. A coach passes it off and you win <b>$100</b>.</p>' +
@@ -1864,6 +1869,7 @@ body.ob-gate .menu-btn { display: none; }
     return h + '</section>';
   }
   function pcHomeHTML() {
+    if (!PC_ON) return '';
     if (window.__atlasIsCoach) return '';
     var x = pcState(S.fields, window.__atlasMyReviews || {}); if (!x.st || x.won || x.inTime || x.over) return '';
     return '<a class="pc-home" href="#training-1">' + billSVG('') + '<span><b>$100 Pitch Challenge</b><small class="pc-clock" data-pcend="' + x.end + '">' + pcLeft(x.end - Date.now()) + ' left</small></span><span class="go">→</span></a>';
@@ -2109,7 +2115,7 @@ body.ob-gate .menu-btn { display: none; }
     S.done[id] = true; S.fields['progress-at'] = Date.now();
     save(); var y = window.scrollY; route(); window.scrollTo(0, y);
   }
-  VIDEO_TASKS.push({ id: 'pc-video', label: 'the entire pitch ($100 challenge)', lesson: 'Training 1', lid: 'training-1', n: 1, title: 'Straight line selling', pc: 1 });
+  if (PC_ON) VIDEO_TASKS.push({ id: 'pc-video', label: 'the entire pitch ($100 challenge)', lesson: 'Training 1', lid: 'training-1', n: 1, title: 'Straight line selling', pc: 1 });
   window.__atlasVideoTasks = VIDEO_TASKS;
   function money(v) { return '$' + Math.round(v / 1000) + 'K'; }
   function rangeHTML(t) {
@@ -2215,7 +2221,7 @@ body.ob-gate .menu-btn { display: none; }
     if (x.won) { pcLab = 'Won!'; pcCls = ' gold'; } else if (x.inTime) pcLab = 'Sent'; else if (x.over) { pcLab = 'Ended'; pcCls = ' dim'; } else if (x.st) { pcLab = '<span data-pcbub="' + x.end + '">' + pcShort(x.end - Date.now()) + '</span>'; pcCls = ' live'; } else pcLab = 'Start';
     function bub(href, art, lab, cls, name) { return '<a class="sq' + (cls || '') + '" href="' + href + '" aria-label="' + esc(name) + '"><span class="sq-art">' + art + '</span><span class="sq-lab">' + lab + '</span></a>'; }
     return '<div class="sq-col" aria-label="Side quests">' +
-      bub('#training-1', billSVG(x.won ? 'gold' : x.over && !x.inTime ? 'gray' : ''), pcLab, pcCls, '$100 Pitch Challenge') +
+      (PC_ON ? bub('#training-1', billSVG(x.won ? 'gold' : x.over && !x.inTime ? 'gray' : ''), pcLab, pcCls, '$100 Pitch Challenge') : '') +
 dailyBubbleHTML() +
 '</div>';
   }
