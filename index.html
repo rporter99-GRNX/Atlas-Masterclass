@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-0345">
+<meta name="atlas-build" content="2026-12-06-0600">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -3742,7 +3742,7 @@ dailyBubbleHTML() +
 
   // ---- the path: Duolingo-style map that climbs upward ----
   var MAP_SECTIONS = [
-    { name: 'Get set up', sub: 'Onboarding', ids: ['onboarding', 'setup'] },
+    // Dec 5 (person): onboarding left the path; the step-by-step onboarding gate handles it.
     { name: 'The pitch', sub: 'Trainings 1 to 5', from: 1, to: 5 },
     { name: 'Negotiating: the five RACs', sub: 'Trainings 6 to 10', from: 6, to: 10 },
     { name: 'Finish strong', sub: 'Trainings 11 and 12', from: 11, to: 12 }
@@ -3777,7 +3777,7 @@ dailyBubbleHTML() +
     return '<svg viewBox="0 0 80 64" class="isle" aria-hidden="true"><ellipse cx="40" cy="55" rx="38" ry="8" fill="#8FCBE3" opacity=".75"/><path d="M10 49q30 14 60 0l-4-6H14z" fill="#C9A66B"/><ellipse cx="40" cy="46" rx="30" ry="8.5" fill="#E9CF97"/><ellipse cx="40" cy="44" rx="25" ry="6.5" fill="#6DBA5E"/><path d="M18 46q4-3 7 0M57 45q3-3 6 0" stroke="#4E9A44" stroke-width="1.4" fill="none"/>' + p[1] + '</svg>';
   }
   function mapHTML() {
-    var cur = L.filter(function (l) { var p = lessonProgress(l); return p.n < p.of; })[0] || null;
+    var cur = L.filter(function (l) { var p = lessonProgress(l); return l.n && p.n < p.of; })[0] || null;
     var rows = [];
     MAP_SECTIONS.forEach(function (sec, si) {
       var ls = L.filter(function (l) { return sec.ids ? sec.ids.indexOf(l.id) >= 0 : l.n >= sec.from && l.n <= sec.to; });
