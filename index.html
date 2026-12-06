@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-0630">
+<meta name="atlas-build" content="2026-12-06-0640">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -108,6 +108,12 @@ html, body { overscroll-behavior-y: none; }
 .side nav { display: grid; gap: 2px; }
 .side .group { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mauve); padding: 16px 12px 6px; }
 .side .group:first-child { padding-top: 0; }
+.side button.group { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; margin: 0; padding: 12px; font: inherit; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wine-ink); font-weight: 600; cursor: pointer; text-align: left; }
+.side .grp:first-child button.group { padding-top: 2px; }
+.side button.group svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .18s; }
+.side .grp.open button.group svg { transform: rotate(180deg); }
+.side .grp-body { display: none; gap: 2px; padding: 6px 0 4px; }
+.side .grp.open .grp-body { display: grid; }
 .lesson-link { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: center; text-decoration: none; padding: 9px 12px; border-radius: 6px; color: var(--ink); }
 .lesson-link:hover { background: var(--blush); }
 .lesson-link[aria-current="page"] { background: var(--blush-2); }
@@ -2062,6 +2068,12 @@ body.ob-gate .menu-btn { display: none; }
     if (location.hash && location.hash !== '#home') location.hash = '#home'; else route();
     window.scrollTo(0, 0);
   });
+  var sideCur = null, sideOpen = {};
+  sideNav.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-grp]'); if (!b) return;
+    var g = b.parentNode, on = !g.classList.contains('open');
+    g.classList.toggle('open', on); b.setAttribute('aria-expanded', on); sideOpen[b.getAttribute('data-grp')] = on;
+  });
   function renderChrome(cur) {
     var nn = newsUnread();
     var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + link({ id: 'news' }, 'Announcements', nn ? nn + ' new' : '', cur) + link({ id: 'swag' }, 'Incentives', 'Rewards and perks', cur) + link({ id: 'book' }, 'Calendar', 'Book a meeting with a leader', cur) + link({ id: 'board' }, 'Leaderboard', 'Progress and stars', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
@@ -2069,6 +2081,13 @@ body.ob-gate .menu-btn { display: none; }
     L.filter(function (x) { return x.n; }).forEach(function (l) { h += link(l, l.short, '', cur); });
     h += '<div class="group">Study</div>' + link({ id: 'stars' }, 'Star program', 'LightSpeed stars', cur) + link({ id: 'pitch' }, 'The pitch', 'Read, quiz, say it', cur) + link({ id: 'quest' }, 'Pitch Quest', 'Story mode', cur) + link({ id: 'gear' }, 'Your character', 'Coins and gear', cur) + link({ id: 'drill' }, 'Objection roulette', 'Practice', cur) + link({ id: 'charms' }, 'Your charms', 'Collection', cur);
     if (window.__atlasIsCoach) h += '<div class="group">Coach</div>' + link({ id: 'coach' }, 'Team progress', 'Everyone, live', cur) + link({ id: 'meetings' }, 'Meetings calendar', 'Every rep\u2019s weekly meeting', cur) + link({ id: 'videos' }, 'Videos', 'Every video submitted', cur);
+    if (cur !== sideCur) { sideCur = cur; sideOpen = {}; }
+    h = h.split('<div class="group">').map(function (part, i) {
+      if (!i) return part;
+      var k = part.indexOf('</div>'), nm = part.slice(0, k), body = part.slice(k + 6);
+      var open = sideOpen[nm] != null ? sideOpen[nm] : body.indexOf('aria-current') > -1;
+      return '<div class="grp' + (open ? ' open' : '') + '"><button type="button" class="group" data-grp="' + esc(nm) + '" aria-expanded="' + open + '"><span>' + esc(nm) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="grp-body">' + body + '</div></div>';
+    }).join('');
     sideNav.innerHTML = h;
     var o = '<option value="home">Course overview</option><option value="news">Announcements' + (nn ? ' (' + nn + ' new)' : '') + '</option><option value="swag">Incentives</option><option value="book">Calendar</option><option value="board">Leaderboard</option><option value="onboarding">Onboarding 1: Your goals</option><option value="setup">Onboarding 2: Get set up</option>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { o += '<option value="' + l.id + '">Training ' + l.n + ': ' + esc(l.short) + '</option>'; });
