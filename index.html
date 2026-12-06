@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-0245">
+<meta name="atlas-build" content="2026-12-06-0305">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1547,7 +1547,29 @@ body.menu-open .side { display: block !important; animation: menuIn .16s ease-ou
 @keyframes menuIn { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
 .menu-back { position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,.25); }
 body.ob-gate .menu-btn { display: none; }
-.rw-item.got, .slot.mine, .agenda li.rp, .av.ld-0, .av.ld-1, .av.ld-2, .gear-item.on, .q-bubble, .tp-rm.ask, .dr-fb, .daily-cal, .dl-day.got, .pc-home, .brp-drop, .lh-f .pick.on { --ink: #2B0D13; --mauve: #7A4B57; --wine-ink: #4E141E; --btn-ink: #9C3346; color: var(--ink); }
+/* ---- Star program mini game ---- */
+.sq-st { color: #F5C542; margin-left: 1px; }
+.sq.gold .sq-st { color: #3A2606; }
+.stg { max-width: 560px; margin-inline: auto; gap: 18px; }
+.stg-hero { display: flex; gap: 18px; align-items: center; padding: 20px; border-radius: 18px; background: radial-gradient(circle at 20% 30%, #7A2E3A, #2B0D13); color: #fff; }
+.stg-hero h1 { color: #fff; font-size: 2.2rem; margin: 2px 0; }
+.stg-hero p { color: #F5D27A; margin: 0; font-weight: 600; }
+.stg-hero .eyebrow { color: #F5D27A; }
+.stg-big { position: relative; width: 96px; height: 96px; flex: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+.stg-big svg { width: 100%; height: 100%; }
+.stg-big b { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 8px; font-size: 1.7rem; font-weight: 900; color: #5A3B04; }
+.stg-go { justify-content: center; }
+.stg-help { margin: 0; color: var(--mauve); }
+.stg-ladder { display: grid; gap: 8px; }
+.stg-row { display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--rule); background: var(--bg); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.stg-row .stg-stars { color: var(--rule-ink); font-size: 1.15rem; letter-spacing: 2px; }
+.stg-row .stg-name { font-weight: 700; }
+.stg-row .stg-tag { font-size: .85rem; font-weight: 700; color: var(--mauve); }
+.stg-row.done .stg-stars { color: #D69A1E; }
+.stg-row.done .stg-tag { color: var(--done); }
+.stg-row.cur { border-color: #E0A82E; background: #FFF6DE; box-shadow: 0 4px 0 #E0A82E; }
+.stg-row.cur .stg-stars { color: #D69A1E; }
+.stg-row.cur, .rw-item.got, .slot.mine, .agenda li.rp, .av.ld-0, .av.ld-1, .av.ld-2, .gear-item.on, .q-bubble, .tp-rm.ask, .dr-fb, .daily-cal, .dl-day.got, .pc-home, .brp-drop, .lh-f .pick.on { --ink: #2B0D13; --mauve: #7A4B57; --wine-ink: #4E141E; --btn-ink: #9C3346; color: var(--ink); }
 .lh-f .pick.on { color: #4E141E; }
 </style>
 
@@ -1673,11 +1695,16 @@ body.ob-gate .menu-btn { display: none; }
   try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); S.done = p.done || {}; S.fields = p.fields || {}; } } catch (e) {}
   var storageOK = false;
   try { localStorage.setItem('atlas-probe', '1'); storageOK = localStorage.getItem('atlas-probe') === '1'; localStorage.removeItem('atlas-probe'); } catch (e) {}
+  var WENT_ON = true;
   // Progress code: every task as one bit, plus the LightSpeed level, so a rep can carry progress to any browser
   // Fixed order for progress codes. Append new task ids at the end; never reorder or remove, or old codes break.
   // Training task order (Reinhardt): LightSpeed star course, then videos, then anything else. Book reading removed (Nov 30).
   (function () {
     function rank(t) { return t.ls ? 0 : /-read$/.test(t.id) ? 1 : /^Record a video/.test(t.t) ? 2 : 3; }
+    // Dec 5 (person): star courses moved to the Star program mini game; practice videos only on Trainings 1 and 6.
+    // A training left with no video gets one "I went to Training N" step (WENT_ON) so progress still means something.
+    L.forEach(function (l) { if (l.n && l.tasks) { l.tasks = l.tasks.filter(function (t) { return !t.ls && (!/^Record a video/.test(t.t) || l.n === 1 || l.n === 6); });
+      if (WENT_ON && !l.tasks.some(function (t) { return /^Record a video/.test(t.t); })) l.tasks.unshift({ id: 'went-' + l.id, t: 'I went to Training ' + l.n, d: 'Tick this after the meeting.' }); } });
     L.forEach(function (l) { if (l.n && l.tasks) l.all = l.tasks = l.tasks.filter(function (t) { return !/-read$/.test(t.id); }).map(function (t, i) { return [t, i]; }).sort(function (a, b) { return (rank(a[0]) - rank(b[0])) || (a[1] - b[1]); }).map(function (x) { return x[0]; }); });
   })();
   var CODE_ORDER = ['goal-revenue', 'goal-meeting', 'goal-comfy', 'ob-clothing', 'ob-lightspeed', 'ob-rippling', 'ob-enzy', 'ob-audible', 'ob-weekly', 't1-slides', 't1-intro', 't1-star', 't2-slides', 't2-service', 't2-star', 't3-slides', 't3-smoke', 't4-slides', 't4-pitch', 't4-star', 't5-slides', 't6-slides', 't7-slides', 't7-garage', 't7-deck', 't7-initial', 't7-contract', 't7-monthly', 't8-slides', 't1-roleplay', 't1-read', 't1-video', 't2-video', 't2-read', 't3-video', 't3-read', 't4-video', 't4-read', 't4-star4', 't5-video', 't5-read', 't5-star', 't6-video', 't6-read', 't6-simon', 't7-read', 't7-stack', 't8-read', 't8-stack', 't9-video', 't9-read', 't9-stack', 't10-video', 't10-read', 't10-stack', 't11-video', 't11-read', 't11-stack', 't12-video', 't12-read', 't12-final', 't12-simon', 'goal-leader'];
@@ -1707,7 +1734,7 @@ body.ob-gate .menu-btn { display: none; }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (window.__atlasChanged) window.__atlasChanged(); checkCelebrate(); }
   function lessonProgress(l, st) { st = st || S; var n = l.all.filter(function (t) { return st.done[t.id]; }).length; return { n: n, of: l.all.length }; }
-  function starsEarned(st) { st = st || S; var s = 0; ['t1-star', 't2-star', 't4-star', 't4-star4', 't5-star'].forEach(function (k, i) { if (st.done[k]) s = i + 1; }); var m = parseInt(st.fields.lsLevel || '0', 10) || 0; return Math.max(s, m); }
+  function starsEarned(st) { st = st || S; if (st.fields['ls-set']) return Math.max(0, Math.min(5, parseInt(st.fields.lsLevel || '0', 10) || 0)); var s = 0; ['t1-star', 't2-star', 't4-star', 't4-star4', 't5-star'].forEach(function (k, i) { if (st.done[k]) s = i + 1; }); var m = parseInt(st.fields.lsLevel || '0', 10) || 0; return Math.max(s, m); }
   // ---- celebrations: confetti + a cheer when a rep finishes a training or earns a star ----
   // ---- Charms: collectible 3D badges reps earn ----
   var CH_TH = { wine: ['#4E141E', '#F4EBDD', '#2A0A10', '#E6AE3E'], cream: ['#EFE6D6', '#4E141E', '#BFB29C', '#4E141E'], gold: ['#D69A1E', '#2A0A10', '#8E6208', '#2A0A10'], black: ['#17110F', '#E6AE3E', '#000000', '#E6AE3E'], fire: ['#E2571C', '#FFF4E0', '#8E300A', '#FFC34D'], green: ['#1F5B3A', '#F4EBDD', '#0E3320', '#E6AE3E'] }; // face, ink, edge, ring
@@ -1835,6 +1862,7 @@ body.ob-gate .menu-btn { display: none; }
     return h + '</svg>';
   }
   var RAC_VIDS = ['t7-garage', 't7-deck', 't9-video', 't10-video', 't11-video'];
+  for (var rci = CHARMS.length - 1; rci >= 0; rci--) if (CHARMS[rci].id === 'racm') CHARMS.splice(rci, 1); // RAC videos removed Dec 5
   function okVid(mr, k) { return !!(mr[k] && mr[k].checked); }
   // $100 Pitch Challenge switch (Dec 5: person took it out for now, may bring it back). true = show it everywhere again.
   var PC_ON = false;
@@ -2038,7 +2066,7 @@ body.ob-gate .menu-btn { display: none; }
     var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + link({ id: 'news' }, 'Announcements', nn ? nn + ' new' : '', cur) + link({ id: 'swag' }, 'Incentives', 'Rewards and perks', cur) + link({ id: 'book' }, 'Calendar', 'Book a meeting with a leader', cur) + link({ id: 'board' }, 'Leaderboard', 'Progress and stars', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
     h += '<div class="group">Trainings</div>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { h += link(l, l.short, '', cur); });
-    h += '<div class="group">Study</div>' + link({ id: 'pitch' }, 'The pitch', 'Read, quiz, say it', cur) + link({ id: 'quest' }, 'Pitch Quest', 'Story mode', cur) + link({ id: 'gear' }, 'Your character', 'Coins and gear', cur) + link({ id: 'drill' }, 'Objection roulette', 'Practice', cur) + link({ id: 'charms' }, 'Your charms', 'Collection', cur);
+    h += '<div class="group">Study</div>' + link({ id: 'stars' }, 'Star program', 'LightSpeed stars', cur) + link({ id: 'pitch' }, 'The pitch', 'Read, quiz, say it', cur) + link({ id: 'quest' }, 'Pitch Quest', 'Story mode', cur) + link({ id: 'gear' }, 'Your character', 'Coins and gear', cur) + link({ id: 'drill' }, 'Objection roulette', 'Practice', cur) + link({ id: 'charms' }, 'Your charms', 'Collection', cur);
     if (window.__atlasIsCoach) h += '<div class="group">Coach</div>' + link({ id: 'coach' }, 'Team progress', 'Everyone, live', cur) + link({ id: 'meetings' }, 'Meetings calendar', 'Every rep\u2019s weekly meeting', cur) + link({ id: 'videos' }, 'Videos', 'Every video submitted', cur);
     sideNav.innerHTML = h;
     var o = '<option value="home">Course overview</option><option value="news">Announcements' + (nn ? ' (' + nn + ' new)' : '') + '</option><option value="swag">Incentives</option><option value="book">Calendar</option><option value="board">Leaderboard</option><option value="onboarding">Onboarding 1: Your goals</option><option value="setup">Onboarding 2: Get set up</option>';
@@ -2221,6 +2249,7 @@ body.ob-gate .menu-btn { display: none; }
     if (x.won) { pcLab = 'Won!'; pcCls = ' gold'; } else if (x.inTime) pcLab = 'Sent'; else if (x.over) { pcLab = 'Ended'; pcCls = ' dim'; } else if (x.st) { pcLab = '<span data-pcbub="' + x.end + '">' + pcShort(x.end - Date.now()) + '</span>'; pcCls = ' live'; } else pcLab = 'Start';
     function bub(href, art, lab, cls, name) { return '<a class="sq' + (cls || '') + '" href="' + href + '" aria-label="' + esc(name) + '"><span class="sq-art">' + art + '</span><span class="sq-lab">' + lab + '</span></a>'; }
     return '<div class="sq-col" aria-label="Side quests">' +
+      bub('#stars', STAR_ART, starsEarned() + '<span class="sq-st">\u2605</span>', starsEarned() >= 5 ? ' gold' : '', 'Star program') +
       (PC_ON ? bub('#training-1', billSVG(x.won ? 'gold' : x.over && !x.inTime ? 'gray' : ''), pcLab, pcCls, '$100 Pitch Challenge') : '') +
 dailyBubbleHTML() +
 '</div>';
@@ -4531,6 +4560,25 @@ dailyBubbleHTML() +
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
     window.addEventListener('hashchange', function () { setMenu(false); });
   })();
+  // ---- Star program mini game (Dec 5, person): pick the LightSpeed star you're on; link out to LightSpeed ----
+  var STAR_ART = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l5.6 11.9 13 1.6-9.6 9 2.5 12.9L24 34l-11.5 6.4L15 27.5l-9.6-9 13-1.6z" fill="#F5C542" stroke="#8E6208" stroke-width="2" stroke-linejoin="round"/><path d="M24 11l3.6 7.7 8.3 1" fill="none" stroke="#FFF3C4" stroke-width="2" stroke-linecap="round"/></svg>';
+  function starsView() {
+    var cur = starsEarned(), rows = '';
+    for (var i = 5; i >= 0; i--) {
+      var st = i < cur ? 'done' : i === cur ? 'cur' : 'next';
+      rows += '<button type="button" class="stg-row ' + st + '" data-stlv="' + i + '" aria-pressed="' + (i === cur) + '"><span class="stg-stars">' + (i ? '★'.repeat(i) : '☆') + '</span><span class="stg-name">' + i + ' Star' + '</span><span class="stg-tag">' + (i === cur ? 'You’re here' : i < cur ? 'Done' : '') + '</span></button>';
+    }
+    var nxt = cur < 5 ? 'Next up: the ' + (cur + 1) + ' Star course' : 'You reached 5 Stars. That’s the top.';
+    pane.innerHTML = '<div class="view stg"><div class="stg-hero"><div class="stg-big">' + STAR_ART + '<b>' + cur + '</b></div><div><span class="eyebrow">Star program</span><h1>' + cur + ' Star' + (cur === 1 ? '' : 's') + '</h1><p>' + esc(nxt) + '</p></div></div>' +
+      '<a class="btn stg-go" href="https://vt.lightspeedvt.com/index.cfm" target="_blank" rel="noopener">Open LightSpeed ↗</a>' +
+      '<p class="stg-help">Finished a star course on LightSpeed? Tap the star you’re on now.</p><div class="stg-ladder">' + rows + '</div></div>';
+  }
+  pane.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-stlv]'); if (!b) return;
+    var was = starsEarned(), v = +b.dataset.stlv;
+    S.fields.lsLevel = String(v); S.fields['ls-set'] = '1'; if (v > was) S.fields['progress-at'] = Date.now();
+    save(); route(); if (v > was) confetti();
+  });
   function route() {
     var h = (location.hash || '#home').slice(1);
     if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); closePhoto(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } if (lastRoute === 'doorstep' && window.__atlasDoorstepLeave) window.__atlasDoorstepLeave(); lastRoute = h; if (ROUTE_MODE[h] && !window.__atlasIsCoach) bumpMode(ROUTE_MODE[h]); }
@@ -4549,6 +4597,7 @@ dailyBubbleHTML() +
     else if (h === 'quest') questView();
     else if (h === 'doorstep' && dsAllowed() && window.__atlasDoorstep) window.__atlasDoorstep(pane, dsStore());
     else if (h === 'gear') gearView();
+    else if (h === 'stars') starsView();
     else if (h === 'practice') practiceView();
     else if (h === 'climb') pane.innerHTML = '<div class="view">' + mapHTML() + '</div>';
     else if (h === 'me') meView();
