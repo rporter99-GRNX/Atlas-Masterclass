@@ -445,6 +445,12 @@ html, body { overscroll-behavior-y: none; }
 .perk svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 10px; background: var(--blush); fill: none; stroke: var(--wine); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; box-sizing: content-box; }
 .perk b { display: block; font-size: .98rem; }
 .perk small { color: var(--mauve); font-size: .85rem; }
+.perk.ph { display: block; padding: 0; overflow: hidden; }
+.perk-img { position: relative; height: 140px; background: var(--blush) center/cover no-repeat; }
+.perk-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.35), rgba(0,0,0,0) 55%); }
+.perk-logo { position: absolute; left: 12px; bottom: -18px; z-index: 1; width: 48px; height: 48px; border-radius: 12px; background: #fff center/78% no-repeat; box-shadow: 0 2px 8px rgba(0,0,0,.18); border: 2px solid #fff; }
+.perk.ph .perk-txt { padding: 12px 14px 14px; }
+.perk.ph.lg .perk-txt { padding-top: 26px; }
 .perk-code { display: block; margin-top: 4px; font-size: .8rem; color: var(--mauve); }
 .perk-code code { font: 700 .82rem/1 var(--f-body); letter-spacing: .04em; color: var(--wine-ink); background: var(--blush); border-radius: 6px; padding: 3px 7px; user-select: all; }
 .rw-head .perk-book { margin: 6px 0 0; font-weight: 600; color: var(--ink); }
@@ -3348,7 +3354,10 @@ dailyBubbleHTML() +
   ];
   function perksHTML() {
     return '<section class="inc-sec" id="inc-perks"><div class="rw-head"><span class="eyebrow">Just for signing on</span><h2>Greenix perks</h2><p>Yours the day you sign on with Greenix.</p><p class="perk-book">To book or reserve, text <a href="sms:+13854527535">385-452-7535</a>.</p></div><div class="perk-grid">' +
-      PERKS.map(function (k) { return '<div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true">' + PI[k[0]] + '</svg><div><b>' + esc(k[1]) + '</b>' + (k[2] ? '<small>' + esc(k[2]) + '</small>' : '') + (k[3] ? '<span class="perk-code">Code: <code>' + esc(k[3]) + '</code></span>' : '') + '</div></div>'; }).join('') + '</div></section>';
+      PERKS.map(function (k) {
+        var o = k[4] || {}, txt = '<div class="perk-txt"><b>' + esc(k[1]) + '</b>' + (k[2] ? '<small>' + esc(k[2]) + '</small>' : '') + (k[3] ? '<span class="perk-code">Code: <code>' + esc(k[3]) + '</code></span>' : '') + '</div>';
+        if (o.img) return '<div class="perk ph' + (o.logo ? ' lg' : '') + '"><div class="perk-img" style="background-image:url(' + o.img + ');background-position:' + (o.pos || 'center') + '">' + (o.logo ? '<span class="perk-logo" role="img" aria-label="' + esc(k[1]) + ' logo" style="background-image:url(' + o.logo + ')"></span>' : '') + '</div>' + txt + '</div>';
+        return '<div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true">' + PI[k[0]] + '</svg><div><b>' + esc(k[1]) + '</b>' + (k[2] ? '<small>' + esc(k[2]) + '</small>' : '') + (k[3] ? '<span class="perk-code">Code: <code>' + esc(k[3]) + '</code></span>' : '') + '</div></div>'; }).join('') + '</div></section>';
   }
   // Sales trips (Reinhardt, Dec 2). Trip 1 = Xcaret, Mexico; Trip 2 = Croatia (Reinhardt, Dec 6, his photos).
   var TRIPS = [
