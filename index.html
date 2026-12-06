@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-2000">
+<meta name="atlas-build" content="2026-12-06-2200">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -440,15 +440,19 @@ html, body { overscroll-behavior-y: none; }
 .inc-f { margin-bottom: 6px; }
 .inc-sec { margin: 18px 0 26px; }
 .inc-sec .swag-grid { margin-top: 14px; }
-.perk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.perk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; }
 .perk { display: flex; align-items: center; gap: 12px; border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; background: var(--bg); }
 .perk svg { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 10px; background: var(--blush); fill: none; stroke: var(--wine); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; box-sizing: content-box; }
 .perk b { display: block; font-size: .98rem; }
 .perk small { color: var(--mauve); font-size: .85rem; }
+.perk.ph small { display: block; }
+.perk-more { margin-top: 10px; }
 .perk.ph { display: block; padding: 0; overflow: hidden; }
-.perk-img { position: relative; height: 140px; background: var(--blush) center/cover no-repeat; }
+.perk-img { position: relative; height: 118px; background: var(--blush) center/cover no-repeat; }
 .perk-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.35), rgba(0,0,0,0) 55%); }
 .perk-logo { position: absolute; left: 12px; bottom: -18px; z-index: 1; width: 48px; height: 48px; border-radius: 12px; background: #fff center/78% no-repeat; box-shadow: 0 2px 8px rgba(0,0,0,.18); border: 2px solid #fff; }
+.perk-img.fit { background-size: contain; background-origin: content-box; padding: 10px; }
+.perk-img.fit::after { display: none; }
 .perk.ph .perk-txt { padding: 12px 14px 14px; }
 .perk.ph.lg .perk-txt { padding-top: 26px; }
 .perk-code { display: block; margin-top: 4px; font-size: .8rem; color: var(--mauve); }
@@ -3331,34 +3335,40 @@ dailyBubbleHTML() +
     pad: '<path d="M7 7h10a5 5 0 0 1 4.6 7l-1.2 3a2.4 2.4 0 0 1-4 .6L14.5 16h-5l-1.9 1.6a2.4 2.4 0 0 1-4-.6l-1.2-3A5 5 0 0 1 7 7z"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="16" cy="11" r=".7"/><circle cx="17.8" cy="12.8" r=".7"/>',
     vr: '<path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-2.5h-2L9 17H5a2 2 0 0 1-2-2z"/><path d="M7 7V5h10v2"/>',
     couch: '<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 17v2M19 17v2"/>',
+    foos: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14M7.5 3v18M16.5 3v18"/><rect x="6.3" y="9" width="2.4" height="3" rx=".6"/><rect x="15.3" y="12" width="2.4" height="3" rx=".6"/><circle cx="12" cy="12" r="1"/>',
+    spike: '<ellipse cx="12" cy="15" rx="9" ry="3"/><path d="M4 16.5l-1 3.5M20 16.5l1 3.5M12 18v3"/><circle cx="14" cy="6" r="2.2"/>',
     tv: '<rect x="2.5" y="5" width="19" height="12.5" rx="1.5"/><path d="M8 21h8M12 17.5V21M9 2l3 3 3-3"/>'
   };
+  // Photos from Reinhardt (Dec 6). fit:'contain' = logo or product shot shown whole on its own background.
   var PERKS = [
-    ['ski', 'Sundance ski passes', 'Sundance Mountain Resort. Reserve a pass and hit the slopes.'],
-    ['golf', 'Back Nine golf', 'American Fork and Saratoga Springs.'],
-    ['sauna', 'Löyly sauna and cold plunge', 'Full access.'],
-    ['tag', 'Bucked Up', '20% off.', 'Greenix2024'],
-    ['tag', 'BLK FLAG', '20% off.', 'GREENIX'],
-    ['paddle', 'USA Pickleball', 'Pickleball courts.'],
-    ['pool', 'Pool table', 'Billiards.'],
+    ['ski', 'Sundance ski passes', 'Sundance Mountain Resort. Reserve a pass and hit the slopes.', '', { img: 'img/perk-sundance.jpg?v=1', pos: 'center 40%' }],
+    ['golf', 'Back Nine golf', 'American Fork and Saratoga Springs.', '', { img: 'img/perk-backnine.jpg?v=1', pos: 'center 35%' }],
+    ['sauna', 'L\u00f6yly sauna and cold plunge', 'Full access.', '', { img: 'img/perk-loyly.jpg?v=1', pos: 'center 45%' }],
+    ['tag', 'Bucked Up', '20% off.', 'Greenix2024', { img: 'img/perk-buckedup.jpg?v=1', fit: 'contain', bg: '#2A2B30' }],
+    ['tag', 'BLK FLAG', '20% off.', 'GREENIX', { img: 'img/perk-blkflag.jpg?v=1', fit: 'contain', bg: '#131313' }],
+    ['paddle', 'USA Pickleball', 'Pickleball courts.', '', { img: 'img/perk-pickleball.jpg?v=1', pos: 'center 55%' }],
+    ['pool', 'Pool table', 'Billiards.', '', { img: 'img/perk-pool.jpg?v=1', fit: 'contain', bg: '#F6F2EF' }],
     ['pong', 'Ping-pong', ''],
-    ['golf', 'Golf simulator', ''],
+    ['spike', 'Spikeball', '', '', { img: 'img/perk-spikeball.jpg?v=1', pos: 'center 60%' }],
+    ['foos', 'Foosball', ''],
+    ['golf', 'Golf simulator', '', '', { img: 'img/perk-golfsim.jpg?v=1', pos: 'center 40%' }],
     ['snack', 'Snacks', ''],
     ['drink', 'Drink fountain', ''],
-    ['ball', 'Indoor and outdoor basketball', ''],
-    ['handheld', 'Nintendo Switch', ''],
-    ['pad', 'Xbox', ''],
-    ['vr', 'Oculus headset', ''],
+    ['ball', 'Indoor and outdoor basketball', '', '', { img: 'img/perk-court.jpg?v=1', pos: 'center 60%' }],
+    ['handheld', 'Nintendo Switch', '', '', { img: 'img/perk-switch.jpg?v=1', fit: 'contain', bg: '#fff' }],
+    ['pad', 'Xbox', '', '', { img: 'img/perk-xbox.jpg?v=1', fit: 'contain', bg: '#fff' }],
+    ['vr', 'Oculus headset', '', '', { img: 'img/perk-quest.jpg?v=1', fit: 'contain', bg: '#FAFAFA' }],
     ['couch', 'Couch', ''],
     ['tv', 'TV', '']
   ];
   function perksHTML() {
     return '<section class="inc-sec" id="inc-perks"><div class="rw-head"><span class="eyebrow">Just for signing on</span><h2>Greenix perks</h2><p>Yours the day you sign on with Greenix.</p><p class="perk-book">To book or reserve, text <a href="sms:+13854527535">385-452-7535</a>.</p></div><div class="perk-grid">' +
-      PERKS.map(function (k) {
-        var o = k[4] || {}, txt = '<div class="perk-txt"><b>' + esc(k[1]) + '</b>' + (k[2] ? '<small>' + esc(k[2]) + '</small>' : '') + (k[3] ? '<span class="perk-code">Code: <code>' + esc(k[3]) + '</code></span>' : '') + '</div>';
-        if (o.img) return '<div class="perk ph' + (o.logo ? ' lg' : '') + '"><div class="perk-img" style="background-image:url(' + o.img + ');background-position:' + (o.pos || 'center') + '">' + (o.logo ? '<span class="perk-logo" role="img" aria-label="' + esc(k[1]) + ' logo" style="background-image:url(' + o.logo + ')"></span>' : '') + '</div>' + txt + '</div>';
-        return '<div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true">' + PI[k[0]] + '</svg><div><b>' + esc(k[1]) + '</b>' + (k[2] ? '<small>' + esc(k[2]) + '</small>' : '') + (k[3] ? '<span class="perk-code">Code: <code>' + esc(k[3]) + '</code></span>' : '') + '</div></div>'; }).join('') + '</div></section>';
+      [PERKS.filter(function (k) { return k[4] && k[4].img; }), PERKS.filter(function (k) { return !(k[4] && k[4].img); })].map(function (grp) { return grp.map(perkCard).join(''); }).join('</div><div class="perk-grid perk-more">') + '</div></section>';
   }
+  function perkCard(k) {
+        var o = k[4] || {}, txt = '<div class="perk-txt"><b>' + esc(k[1]) + '</b>' + (k[2] ? '<small>' + esc(k[2]) + '</small>' : '') + (k[3] ? '<span class="perk-code">Code: <code>' + esc(k[3]) + '</code></span>' : '') + '</div>';
+        if (o.img) return '<div class="perk ph' + (o.logo ? ' lg' : '') + '"><div class="perk-img' + (o.fit ? ' fit' : '') + '" style="background-image:url(' + o.img + ');background-position:' + (o.pos || 'center') + (o.bg ? ';background-color:' + o.bg : '') + '">' + (o.logo ? '<span class="perk-logo" role="img" aria-label="' + esc(k[1]) + ' logo" style="background-image:url(' + o.logo + ')"></span>' : '') + '</div>' + txt + '</div>';
+        return '<div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true">' + PI[k[0]] + '</svg><div><b>' + esc(k[1]) + '</b>' + (k[2] ? '<small>' + esc(k[2]) + '</small>' : '') + (k[3] ? '<span class="perk-code">Code: <code>' + esc(k[3]) + '</code></span>' : '') + '</div></div>'; }
   // Sales trips (Reinhardt, Dec 2). Trip 1 = Xcaret, Mexico; Trip 2 = Croatia (Reinhardt, Dec 6, his photos).
   var TRIPS = [
     { n: 1, rookie: '150K', vet: '200K', last: 'Thailand', dest: 'Xcaret, Mexico', where: 'Riviera Maya, on Mexico\u2019s Caribbean coast', go: 'Mexico', img: 'img/trip-xcaret.jpg?v=1', pos: 'center 70%' },
