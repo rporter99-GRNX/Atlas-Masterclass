@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-07-2050">
+<meta name="atlas-build" content="2026-12-07-2210">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1283,6 +1283,27 @@ body.has-play .view { padding-bottom: 110px; }
 .dr-chip.on { background: #E6AE3E; border-color: #C9962B; color: #2A0A10; }
 
 .dcard.dr-c { min-height: 150px; padding-top: 20px; }
+/* Dec 7 (person): Flashcards tab. Front = homeowner line (wine card), back = the answer (cream card, fixed dark text). */
+.fc-card { cursor: pointer; padding: 20px 20px 44px; min-height: 200px; -webkit-tap-highlight-color: transparent; }
+.fc-card.flip { animation: fcflip .28s ease-out; }
+@keyframes fcflip { from { transform: perspective(900px) rotateY(90deg); } to { transform: perspective(900px) rotateY(0); } }
+.fc-card .fc-tap { position: absolute; bottom: 16px; left: 0; right: 0; font-size: .8rem; font-weight: 700; letter-spacing: .04em; }
+.fc-card.fc-back { background: #FFF8EC; color: #2B0D13; box-shadow: 0 8px 0 #C9962B, 0 14px 30px rgba(0,0,0,.2); }
+.fc-card.fc-back .eyebrow { color: #8A5A12; }
+.fc-card.fc-back { min-height: 0; } .fc-card.fc-back b { font-size: 1.08rem; color: #2B0D13; }
+.fc-card.fc-back .fc-q { font-size: .9rem; color: #6B4A52; font-style: italic; }
+.fc-card.fc-back .fc-note { font-size: .85rem; color: #5A3A42; line-height: 1.4; }
+.fc-card.fc-back .fc-tap { color: #8A5A12; }
+.fc-card .fc-tap { color: var(--on-wine-soft); }
+.fc-sw { display: flex; gap: 6px; margin-top: 10px; }
+.fc-bar { width: min(420px, 100%); display: grid; gap: 6px; }
+.fc-bar span { font-size: .8rem; font-weight: 700; color: var(--mauve); display: flex; justify-content: space-between; }
+.fc-bar i { display: block; height: 8px; border-radius: 99px; background: var(--rule); overflow: hidden; }
+.fc-bar i em { display: block; height: 100%; background: #3E8E57; border-radius: 99px; }
+.fc-btns { width: min(420px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fc-btns button { padding: 14px; border-radius: 14px; font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; border: 2px solid; }
+.fc-miss { background: #FBE9E7; border-color: #B8453E !important; color: #7A1F18; }
+.fc-got { background: #EAF6EC; border-color: #3E8E57 !important; color: #1F5A33; }
 .dr-mc { display: grid; gap: 8px; }
 .dr-opt { text-align: left; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--rule); background: var(--bg); font: inherit; font-weight: 600; line-height: 1.35; cursor: pointer; color: var(--ink); }
 .dr-opt:active, .dr-opt:hover { border-color: var(--gold); }
@@ -4589,6 +4610,39 @@ dailyBubbleHTML() +
     smoke: ['Not interested.', 'Too busy.', 'Do you have a card?', 'I don’t need lawn care.', 'No soliciting.', 'I don’t have any bugs.', 'I do it myself.', 'I’m renting.'], // Reinhardt's smoke screens (Dec 4)
     rac: [['Yeah, let me talk to the neighbors.'], ['Do you have a card?'], ['Give me some literature.'], ['Let me do some research.'], ['I want to look you guys up.'], ['I need to talk to my spouse.'], ['I need to talk to my husband.'], ['I need to talk to my wife.'], ['I just want to think about it.'], ['Come back tomorrow.'], ['I’m just renting.'], ['Sorry, that’s just too expensive.'], ['Not today.'], ['I don’t like contracts.']] // Reinhardt's real objections (Dec 4); tab says Objections
   };
+  // Dec 7 (person): Flashcards tab. Front = what the homeowner says, back = the answer. Got it / Missed it, missed cards come back.
+  // Dec 7: smoke screen flashcards written by the person. Back = the line, then "(next question in line)":
+  // the rep goes straight to the next question in the pitch.
+  var FLASH = [
+    ['I’m not interested.', 'For sure.'],
+    ['I’m busy.', 'Totally, I’ll be quick.'],
+    ['Do you have a card?', 'Yeah sorry, no cards.'],
+    ['I don’t have bugs.', 'Yeah, it’s pretty early on in the season.'],
+    ['I do it myself.', 'Perfect! That’s exactly why I’m here.'],
+    ['I already have a lawn care company.', 'Great, I’m not a lawn care company.'],
+    ['You’re the 5th guy here.', 'Yeah, they send the ugly ones first.'],
+    ['I’m renting.', 'Perfect, we have a discount for that.'],
+    ['Yeah dude, I’m good.', '100%.'],
+    ['Did you see the sign?', 'I did, you’ll be glad I stopped by.'],
+    ['What are you selling?', 'Just the pest control.']
+  ];
+  var fc = null; // { deck:[cards], i, got, miss, flip }
+  function fcStart() {
+    var a = FLASH.map(function (f) { return { t: f[0], k: 'Smoke screen', a: f[1], nx: 1 }; });
+    a.sort(function () { return Math.random() - .5; });
+    fc = { deck: a, total: a.length, got: 0, miss: 0, flip: false, anim: false };
+  }
+  function fcHTML() {
+    if (!fc) fcStart();
+    var pct = Math.round(fc.got / fc.total * 100);
+    var bar = '<div class="fc-bar"><span><b>Got ' + fc.got + ' of ' + fc.total + '</b><b>' + (fc.deck.length ? fc.deck.length + ' left' : '') + '</b></span><i><em style="width:' + pct + '%"></em></i></div>';
+    if (!fc.deck.length) return '<section class="drill">' + bar + '<div class="dcard back"><i class="logo" aria-hidden="true"></i><b>Deck done!</b><small>You missed ' + fc.miss + (fc.miss === 1 ? ' time' : ' times') + ' on the way. Shuffle and go again.</small></div><button type="button" class="btn" data-fc="again">Shuffle again</button></section>';
+    var c = fc.deck[0], an = fc.anim ? ' flip' : ''; fc.anim = false;
+    var card = fc.flip
+      ? '<div class="dcard fc-card fc-back' + an + '" data-fc="flip" role="button" tabindex="0"><span class="eyebrow">You say</span><p class="fc-q">“' + esc(c.t) + '”</p><b>' + esc(c.a) + '</b>' + (c.nx ? '<p class="fc-note">(next question in line)</p>' : '') + '<span class="fc-tap">Tap to flip back</span></div>'
+      : '<div class="dcard fc-card' + an + '" data-fc="flip" role="button" tabindex="0"><span class="eyebrow">The homeowner says</span><b>“' + esc(c.t) + '”</b><small>Say your answer out loud first.</small><span class="fc-tap">Tap to flip</span></div>';
+    return '<section class="drill">' + bar + card + (fc.flip ? '<div class="fc-btns"><button type="button" class="fc-miss" data-fc="miss">✗ Missed it</button><button type="button" class="fc-got" data-fc="got">✓ Got it</button></div>' : '<button type="button" class="btn" data-fc="flip">Flip the card</button>') + '</section>';
+  }
   var drill = { mode: 'smoke', card: null, show: false, end: 0, last: -1, set: false, res: null, opts: null, txt: '', on: false, rec: null, fin: '', tmp: '' };
   // Dec 5 (person's ask): a settings button to pick how you answer: Voice, Typing or Multiple choice. Saved per rep in fields['roul-how'].
   // Answers are checked with Ryan's method: acknowledge first, then ask one of his questions (lists live in doorstep-data.js).
@@ -4641,7 +4695,11 @@ dailyBubbleHTML() +
   function drillHTML() {
     var how = drHow();
     var h = '<div class="dr-top"><div class="cal-filter">' + [['smoke', 'Smoke screens'], ['rac', 'Objections']].map(function (m) { return '<button type="button" class="pick sm' + (drill.mode === m[0] ? ' on' : '') + '" data-drillm="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>' +
-      '</div><div class="dr-hows" role="group" aria-label="How you answer">' + DR_HOW.map(function (o) { var on = drHows().indexOf(o[0]) >= 0; return '<button type="button" class="dr-chip' + (on ? ' on' : '') + '" data-drhow="' + o[0] + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + o[1] + '</button>'; }).join('') + '</div>' +
+      '</div>';
+    // Dec 7 (person): flashcards live inside Smoke screens so they don't get mixed up with objections.
+    if (drill.mode === 'smoke') h += '<div class="fc-sw" role="group" aria-label="Practice style">' + [[0, 'Roulette'], [1, 'Flashcards']].map(function (x) { return '<button type="button" class="dr-chip' + (!!drill.fcOn === !!x[0] ? ' on' : '') + '" data-fcsw="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+    if (drill.mode === 'smoke' && drill.fcOn) return h + fcHTML();
+    h += '<div class="dr-hows" role="group" aria-label="How you answer">' + DR_HOW.map(function (o) { var on = drHows().indexOf(o[0]) >= 0; return '<button type="button" class="dr-chip' + (on ? ' on' : '') + '" data-drhow="' + o[0] + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + o[1] + '</button>'; }).join('') + '</div>' +
       '<label class="dr-secs"><span>Timer</span><input type="range" min="1" max="10" step="1" value="' + drSecs() + '" id="drSecs" aria-label="Countdown seconds"><b id="drSecsV">' + drSecs() + 's</b></label>';
     if (!drill.card) return h + '<section class="drill"><div class="dcard back"><i class="logo" aria-hidden="true"></i><b>Ready?</b><small>The homeowner says something. You answer before the timer runs out.</small></div><button type="button" class="btn" data-drill="deal">Deal a card</button></section>';
     var left = drill.res ? 0 : Math.max(0, Math.ceil((drill.end - Date.now()) / 1000));
@@ -4651,7 +4709,7 @@ dailyBubbleHTML() +
       '<div class="dr-ans" id="drAns">' + drAnswerHTML() + '</div><button type="button" class="btn' + (drill.res ? '' : ' ghost') + '" data-drill="deal">Next card →</button></section>';
   }
   function drillView() {
-    pane.innerHTML = '<div class="view"><div class="lhead keep-p"><span class="eyebrow">Practice</span><h1>Objection roulette</h1><p> Read the homeowner’s line, then answer the way you would at the door. Pick how you answer: voice, typing, multiple choice, or mix them.</p></div><div id="drillOut">' + drillHTML() + '</div></div>';
+    pane.innerHTML = '<div class="view"><div class="lhead keep-p"><span class="eyebrow">Practice</span><h1>Objection roulette</h1><p> Read the homeowner’s line, then answer the way you would at the door. Pick how you answer: voice, typing, multiple choice, or mix them. Smoke screens also has flashcards.</p></div><div id="drillOut">' + drillHTML() + '</div></div>';
   }
   setInterval(function () { var t = document.getElementById('drillT'); if (!t) { if (drill.on && !document.getElementById('drillOut')) drStop(); return; } var left = Math.max(0, Math.ceil((drill.end - Date.now()) / 1000)); t.style.setProperty('--t', (left / drSecs() * 100) + '%'); t.firstChild.textContent = left || 'Time'; t.classList.toggle('up', !left); }, 250);
   function drMic() {
@@ -4669,7 +4727,9 @@ dailyBubbleHTML() +
   });
   pane.addEventListener('change', function (e) { if (e.target.id === 'drSecs') save(); });
   pane.addEventListener('click', function (e) {
-    if (!e.target.closest) return; var m = e.target.closest('[data-drillm]'), d = e.target.closest('[data-drill]'), hw = e.target.closest('[data-drhow]'), o = document.getElementById('drillOut'); if (!o || (!m && !d && !hw)) return;
+    if (!e.target.closest) return; var m = e.target.closest('[data-drillm]'), d = e.target.closest('[data-drill]'), hw = e.target.closest('[data-drhow]'), fb = e.target.closest('[data-fc]'), sw = e.target.closest('[data-fcsw]'), o = document.getElementById('drillOut'); if (!o || (!m && !d && !hw && !fb && !sw)) return;
+    if (sw) { drStop(); drill.fcOn = sw.dataset.fcsw === '1'; drill.card = null; drill.res = null; o.innerHTML = drillHTML(); return; }
+    if (fb) { var fk = fb.dataset.fc; if (fk === 'flip') { fc.flip = !fc.flip; fc.anim = true; } if (fk === 'got') { fc.deck.shift(); fc.got++; fc.flip = false; fc.anim = true; } if (fk === 'miss') { var mc = fc.deck.shift(); fc.deck.splice(Math.min(fc.deck.length, 3), 0, mc); fc.miss++; fc.flip = false; fc.anim = true; } if (fk === 'again') fcStart(); o.innerHTML = drillHTML(); return; }
     if (m) { drStop(); drill.mode = m.dataset.drillm; drill.card = null; drill.res = null; }
     if (hw) { var cur = drHows(), k0 = hw.dataset.drhow, ix = cur.indexOf(k0); if (ix >= 0) { if (cur.length === 1) { toast('Keep at least one way to answer.'); return; } cur.splice(ix, 1); } else cur.push(k0); S.fields['roul-how'] = cur.join(','); save(); if (!drill.res && cur.indexOf(drill.cur) < 0) { drStop(); drill.cur = cur[Math.floor(Math.random() * cur.length)]; } }
     var k = d && d.dataset.drill;
