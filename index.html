@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-07-2225">
+<meta name="atlas-build" content="2026-12-07-2300">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1847,6 +1847,61 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
 .tab-n { position: absolute; top: 5px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: #E0A82E; color: #2B0D13; font-style: normal; font-size: .66rem; font-weight: 800; display: grid; place-items: center; }
 .cset .brp { margin-bottom: 14px; }
 @media (max-width: 400px) { .tabbar .tab span { font-size: .62rem; } .ty-top h1 { font-size: 1.6rem; } .scope button { padding: 5px 9px; font-size: .78rem; } }
+/* ---- rep Home = Masterquest, "Clean sea" (Dec 7) ---- */
+.hv { gap: 10px; }
+.hv-mini { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 10px; position: relative; z-index: 2; color: #fff; }
+.hv-mini h1.mq { margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+.hv-mini .mq em { letter-spacing: .06em; margin-left: 3px; }
+.hv-mini .hv-days { font-size: .78rem; color: var(--on-wine-soft); font-weight: 600; white-space: nowrap; }
+.hv-mini .hv-days b { color: #FFD45C; font-size: .95rem; }
+.hv-thin { grid-column: 1 / -1; height: 4px; border-radius: 99px; background: rgba(255,255,255,.16); overflow: hidden; }
+.hv-thin i { display: block; height: 100%; min-width: 4px; background: #F5C542; }
+.hv .hv-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); position: relative; z-index: 1; }
+.hv-sea { position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; border-radius: 22px; background: linear-gradient(180deg, #CFEAF4, #9FD3E6); }
+.hv-sea::-webkit-scrollbar { display: none; }
+.hvt { position: relative; }
+.hvt-road { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hvt-road path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-width: 6; }
+.hvt-road .r0 { stroke: #fff; stroke-dasharray: 1 10; opacity: .9; }
+.hvt-road .r1 { stroke: #E6AE3E; }
+.hvt-node { position: absolute; transform: translate(-50%, -50%); z-index: 2; }
+.hvi { display: grid; justify-items: center; text-decoration: none; color: #2B0D13; -webkit-tap-highlight-color: transparent; }
+.hvi-art { position: relative; display: block; width: 78px; height: 62px; }
+.hvi-art .isle { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 2px rgba(43,13,19,.25)); }
+.hvi:active .hvi-art { transform: translateY(2px); }
+.hvi-n { position: absolute; left: 0; top: 0; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 99px; display: grid; place-items: center; background: var(--wine); color: #fff; font-size: .68rem; font-weight: 800; border: 2px solid #fff; }
+.hvi.st-done .hvi-n { background: #E6AE3E; color: #3A2606; }
+.hvi.st-lock .hvi-n { background: #9A8C90; }
+.hvi.st-lock .isle { filter: grayscale(.5) opacity(.8); }
+.hvi.st-cur .hvi-art::before { content: ""; position: absolute; inset: -8px -6px -2px; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,160,.95), rgba(255,236,160,0) 70%); z-index: -1; }
+.hvi-lab { position: absolute; top: 14px; width: 128px; display: grid; line-height: 1.15; }
+.hvt-node.r .hvi-lab { left: calc(100% + 4px); justify-items: start; text-align: left; }
+.hvt-node.l .hvi-lab { right: calc(100% + 4px); justify-items: end; text-align: right; }
+.hvi-lab b { font-size: .78rem; font-weight: 700; }
+.hvi-lab em { font-size: .66rem; color: #7A4E0E; font-weight: 600; }
+.hvi-go { margin-top: 4px; padding: 3px 10px; border-radius: 99px; background: var(--wine); color: #fff; font-size: .68rem; font-weight: 800; white-space: nowrap; }
+.hvt-sum { position: absolute; left: 50%; transform: translateX(-50%); display: grid; justify-items: center; text-decoration: none; color: #2B0D13; }
+.hvt-sum .logo { height: 40px; color: #7A2E3A; opacity: .55; }
+.hvt-sum b { font-family: var(--f-display); font-size: .9rem; }
+.hvm-rail { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); z-index: 4; display: grid; gap: 8px; padding: 8px; border-radius: 99px; background: rgba(255,255,255,.92); box-shadow: 0 4px 14px rgba(43,13,19,.18); }
+.hvm { display: grid; place-items: center; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.hvm-ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: #F3E3D3; }
+.hvm-ic svg { width: 80%; height: 80%; display: block; }
+.hvm-camp .hvm-ic svg { width: 86%; height: 86%; }
+.hvm.soon { opacity: .5; }
+.hvm:active .hvm-ic { transform: translateY(2px); }
+.hv-chips { position: absolute; right: 10px; top: 10px; z-index: 4; display: grid; gap: 6px; justify-items: end; }
+.hvchip { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px 0 4px; border-radius: 99px; background: rgba(255,255,255,.92); color: #2B0D13; font: inherit; font-size: .8rem; font-weight: 800; text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 2px 6px rgba(43,13,19,.15); position: relative; }
+.hvchip-ic { width: 26px; height: 26px; display: grid; place-items: center; }
+.hvchip-ic svg { width: 100%; height: 100%; }
+.hvchip.hot { background: #F5C542; color: #3A2606; }
+.hvchip.hot::after { content: ""; position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: #D93A3A; border: 2px solid #fff; }
+/* Me page with 8 tiles (News + Roleplay moved here from Home) */
+.me-tiles.t8 { gap: 8px; }
+.me-tiles.t8 .me-tile { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 10px; padding: 8px 10px; }
+.me-tiles.t8 .me-ic { width: 46px; height: 46px; }
+.me-tiles.t8 .me-tile b { font-size: .95rem; display: flex; align-items: center; gap: 6px; }
+.me-dot { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: #D93A3A; color: #fff; font-size: .66rem; font-weight: 800; display: inline-grid; place-items: center; font-family: var(--f-body, inherit); }
 </style>
 
 <header class="top">
@@ -2546,20 +2601,61 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
       (next ? '<a class="btn" href="#' + next.id + '">Next: ' + esc(next.n ? 'Training ' + next.n : next.title) + ' →</a>' : '<a class="btn" href="#pitch">Study the pitch →</a>') + '</div></div>';
     return h;
   }
+  // ---- rep Home = Masterquest (Dec 7, person picked "Clean sea"): the island map fills Home, game modes in an icon rail on the left,
+  // star program + daily check-in as two chips top right, "days to doors" as plain text top right. News + Roleplay live on the Me page.
+  function hvTr() { var tr = L.filter(function (l) { return l.n; }), cur = tr.filter(function (l) { var p = lessonProgress(l); return p.n < p.of; })[0] || null; return { tr: tr, cur: cur, done: tr.filter(function (l) { var p = lessonProgress(l); return p.n >= p.of; }).length }; }
+  function hvSt(l, cur) { var p = lessonProgress(l); return p.n >= p.of ? 'done' : l === cur ? 'cur' : 'lock'; }
+  function hvModesHTML() {
+    var m = modeCounts(), ds = dsAllowed();
+    function lv(k) { return 'Lv ' + (Math.floor((+m[k] || 0) / 3) + 1); }
+    var modes = [
+      { k: 'camp', href: '#quest', name: 'Master the pitch', art: houseSVG(QUEST_HOUSES[0], 'open'), tag: questStars() + '/' + questMax() + ' stars' },
+      { k: 'read', href: '#pitch', name: 'Read pitch', art: GM_ART.read, tag: lv('read') },
+      { k: 'say', href: '#pitch-say', name: 'Say it', art: GM_ART.say, tag: lv('say') },
+      { k: 'drill', href: '#drill', name: 'Roulette', art: GM_ART.drill, tag: lv('drill') },
+      { k: 'door', href: ds ? '#doorstep' : '#home', name: 'Doorstep', art: window.__atlasDoorIcon || '', tag: ds ? dsPct() + '%' : 'Coming soon', soon: !ds }
+    ];
+    return '<nav class="hvm-rail" aria-label="Game modes">' + modes.map(function (o) {
+      return '<a class="hvm hvm-' + o.k + (o.soon ? ' soon' : '') + '" href="' + o.href + '"' + (o.soon ? ' data-dssoon="1" aria-disabled="true"' : '') + ' aria-label="' + esc(o.name + ', ' + o.tag) + '" title="' + esc(o.name) + '"><span class="hvm-ic">' + o.art + '</span></a>';
+    }).join('') + '</nav>';
+  }
+  function hvIsleA(l, st) {
+    var p = lessonProgress(l);
+    return '<a class="hvi st-' + st + '" href="#' + l.id + '" aria-label="Training ' + l.n + ': ' + esc(l.title) + '"><span class="hvi-art">' + isleSVG(l.id) + '<span class="hvi-n">' + (st === 'done' ? '✓' : l.n) + '</span></span>' +
+      (st === 'cur' ? '<span class="hvi-lab"><b>' + esc(l.short || l.title) + '</b><em>' + esc((ISLES[l.id] || [''])[0]) + '</em><span class="hvi-go">' + (p.n ? 'Continue' : 'Start') + ' · ' + p.n + '/' + p.of + '</span></span>' : '') + '</a>';
+  }
+  // winding island trail, Training 1 at the bottom, doors at the top; it scrolls inside its box and opens on the rep's island
+  function hvTrail(t) {
+    var n = t.tr.length, amp = 18, rowH = 104, H = 110 + n * rowH + 40, pts = [], h = '';
+    t.tr.forEach(function (l, i) {
+      var y = H - 40 - i * rowH - rowH / 2, x = 50 + Math.sin(i * 1.15) * amp, st = hvSt(l, t.cur);
+      pts.push([x, y, st]);
+      h += '<div class="hvt-node ' + (x > 50 ? 'l' : 'r') + '" style="left:' + x.toFixed(1) + '%;top:' + y + 'px">' + hvIsleA(l, st) + '</div>';
+    });
+    pts.push([50, 62, t.cur ? 'lock' : 'done']);
+    h += '<a class="hvt-sum" href="#pitch" style="top:6px"><i class="logo" aria-hidden="true"></i><b>Doors open</b></a>';
+    var path = function (a, b) { var my = (a[1] + b[1]) / 2; return 'M' + a[0] + ' ' + a[1] + ' C' + a[0] + ' ' + my + ' ' + b[0] + ' ' + my + ' ' + b[0] + ' ' + b[1]; }, all = '', walk = '';
+    for (var i = 0; i + 1 < pts.length; i++) { var s = path(pts[i], pts[i + 1]) + ' '; all += s; if (pts[i][2] === 'done' && pts[i + 1][2] !== 'lock') walk += s; }
+    return '<div class="hv-sea" id="hvScroll"><div class="hvt" style="height:' + H + 'px"><svg class="hvt-road" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path class="r0" d="' + all + '"/><path class="r1" d="' + walk + '"/></svg>' + h + '</div></div>';
+  }
+  function hvSnap() { var b = document.getElementById('hvScroll'), n = b && b.querySelector('.hvi.st-cur'); if (b && n) { var r = n.getBoundingClientRect(), br = b.getBoundingClientRect(); b.scrollTop += r.top - br.top - b.clientHeight / 2 + r.height / 2; } else if (b) b.scrollTop = b.scrollHeight; }
+  function hvChips() {
+    var d = dailyState(), st = starsEarned();
+    return '<div class="hv-chips"><a class="hvchip" href="#stars" aria-label="Star program, ' + st + ' stars"><span class="hvchip-ic">' + STAR_ART + '</span>' + st + '</a>' +
+      '<button type="button" class="hvchip' + (d.claimed ? '' : ' hot') + '" data-daily="1" aria-label="Daily check-in"><span class="hvchip-ic">' + calSVG(d.claimed) + '</span>' + (d.claimed ? 'Day ' + d.streak : '+' + dailyCoins(d.next)) + '</button></div>';
+  }
+  function hvHead(t) {
+    var pc = Math.round(t.done / Math.max(1, t.tr.length) * 100);
+    return '<div class="hv-mini"><h1 class="mq">Master<s>class</s><em>quest</em></h1><span class="hv-days"><b>' + daysToDoors() + '</b> days to doors</span>' +
+      '<span class="hv-thin" role="progressbar" aria-label="' + t.done + ' of ' + t.tr.length + ' trainings done" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></span></div>';
+  }
+  function homeMQView() {
+    var t = hvTr();
+    return '<div class="view home"><section class="hero home-hero hv" id="homeStage"><i class="logo fig" aria-hidden="true"></i>' + hvHead(t) + '<div class="hv-body">' + hvTrail(t) + hvModesHTML() + hvChips() + '</div></section></div>';
+  }
   function homeView() {
     if (window.__atlasIsCoach) return leaderHomeView();
-    var firstOpen = L.filter(function (l) { var p = lessonProgress(l); return p.n < p.of; })[0];
-    var started = L.some(function (l) { return lessonProgress(l).n > 0; });
-    var nm = window.__atlasName || '', tot = 0, dn = 0; L.forEach(function (l) { var p = lessonProgress(l); tot += p.of; dn += p.n; });
-    var pc = Math.round(dn / tot * 100), status;
-    if (firstOpen) { var fp = lessonProgress(firstOpen); status = '<a class="hero-next" href="#' + firstOpen.id + '">Up next: <b>' + esc(firstOpen.n ? 'Training ' + firstOpen.n + ': ' + firstOpen.short : firstOpen.title) + '</b> · ' + fp.n + ' of ' + fp.of + ' steps →</a>'; }
-    else status = '<span><b>Course complete.</b> Keep the pitch sharp.</span>';
-    // Dec 3 (person): Home fits on one screen. Left bubbles = this week + mini games, right bubbles = side quests, the character in the middle.
-    var a = avState();
-    var h = '<div class="view home"><section class="hero home-hero" id="homeStage"><i class="logo fig" aria-hidden="true"></i><div class="hh-main"><h1>' + (started ? 'Welcome back' : 'Welcome') + (nm ? ', ' + esc(nm) : '') + '.</h1>' +
-      '<div class="hero-status"><div class="hero-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></div><p>' + status + '<span class="hero-pc">' + pc + '%</span></p></div></div>' +
-      '<div class="stage-mid">' + leftBubblesHTML() + sideQuestsHTML() + modeRingHTML(a) + '</div></section>';
-    return h + '</div>';
+    return homeMQView();
   }
   // Home: the trainings as a short list (the person didn't want them as a map): what's next, then the rest folded away
   function trainListHTML() {
@@ -2692,6 +2788,7 @@ dailyBubbleHTML() +
   // ---- Me tab: your character, coins, charms, prizes ----
   // Me tab (Dec 6, person): tap the character to gear up, camera for your photo, name centered, four icon tiles.
   var ME_ART = {
+    roleplay: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="22" ry="3" fill="rgba(0,0,0,.15)"/><path d="M8 12h28a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H21l-8 7v-7H8a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5z" fill="#8E2A3A"/><path d="M28 24h24a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-3v7l-8-7H28a5 5 0 0 1-5-5V29a5 5 0 0 1 5-5z" fill="#F5C542" stroke="#8A6512" stroke-width="1.4" stroke-linejoin="round"/><circle cx="33" cy="35" r="2.2" fill="#4E141E"/><circle cx="40" cy="35" r="2.2" fill="#4E141E"/><circle cx="47" cy="35" r="2.2" fill="#4E141E"/><path d="M10 20h20M10 26h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
     trips: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="20" ry="3" fill="rgba(0,0,0,.15)"/><path d="M24 16v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4" fill="none" stroke="#5A2E17" stroke-width="3"/><rect x="12" y="16" width="40" height="38" rx="6" fill="#2F6B4F"/><path d="M12 30h40" stroke="#1F4A36" stroke-width="2"/><rect x="18" y="16" width="5" height="38" fill="#F5C542"/><rect x="41" y="16" width="5" height="38" fill="#F5C542"/><circle cx="32" cy="41" r="7" fill="#FFF5DC"/><path d="M28 43c2-5 6-6 8-2M32 37v8" stroke="#E0A82E" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="18" cy="56" r="2.4" fill="#333"/><circle cx="46" cy="56" r="2.4" fill="#333"/></svg>',
     recruiting: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="24" ry="3" fill="rgba(0,0,0,.15)"/><circle cx="21" cy="20" r="8" fill="#F2C9A5"/><path d="M8 52a13 13 0 0 1 26 0z" fill="#8E2A3A"/><circle cx="43" cy="22" r="7.5" fill="#D9A27A"/><path d="M30 52a13 13 0 0 1 26 0z" fill="#2F6B4F"/><path d="M14 17a7 7 0 0 1 14 0c-3-2-9-3-14 0z" fill="#3B2618"/><path d="M36 19a7 7 0 0 1 14 0c-3-2-9-3-14 0z" fill="#1E1E1E"/><circle cx="52" cy="12" r="7" fill="#F5C542" stroke="#8A6512" stroke-width="1.2"/><path d="M52 8.5v7M48.5 12h7" stroke="#8A6512" stroke-width="2.2" stroke-linecap="round"/></svg>',
     perks: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="20" ry="3" fill="rgba(0,0,0,.15)"/><g transform="rotate(-30 30 30)"><rect x="20" y="8" width="20" height="26" rx="10" fill="#8E2A3A"/><rect x="27" y="33" width="6" height="18" rx="2.5" fill="#5A2E17"/><g fill="#F3E3D3"><circle cx="26" cy="16" r="1.6"/><circle cx="34" cy="16" r="1.6"/><circle cx="30" cy="22" r="1.6"/><circle cx="26" cy="27" r="1.6"/><circle cx="34" cy="27" r="1.6"/></g></g><circle cx="47" cy="44" r="7" fill="#E6E94A" stroke="#9FA22A" stroke-width="1.2"/><g fill="#9FA22A"><circle cx="45" cy="42" r="1"/><circle cx="49" cy="42" r="1"/><circle cx="47" cy="46" r="1"/></g></svg>',
@@ -2712,7 +2809,7 @@ dailyBubbleHTML() +
       '<h2 class="me-name">' + esc(nm || 'Your profile') + '</h2>' +
       '<p class="me-sub">' + (ld ? esc(ld) + '’s team' : 'No team yet') + ' · <span class="me-st">★</span> ' + st + ' ' + (st === 1 ? 'star' : 'stars') + '</p></section>' +
       (S.fields.phone ? '' : '<a class="wt-note" href="#onboarding">Add your mobile number so your manager can text you →</a>') +
-      '<nav class="me-tiles" aria-label="Your stuff">' + tile('#book', 'training', 'Training') + tile('#swag', 'collection', 'Badges', ' data-inccol="collection"') + tile('#swag', 'trips', 'Trips', ' data-inccol="trips"') + tile('#swag', 'recruiting', 'Recruiting', ' data-inccol="recruiting"') + tile('#swag', 'perks', 'Perks', ' data-inccol="perks"') + tile('#swag', 'swag', 'Swag', ' data-inccol="swag"') + '</nav>' +
+      '<nav class="me-tiles t8" aria-label="Your stuff">' + tile('#book', 'training', 'Training') + tile('#swag', 'collection', 'Badges', ' data-inccol="collection"') + tile('#swag', 'trips', 'Trips', ' data-inccol="trips"') + tile('#swag', 'recruiting', 'Recruiting', ' data-inccol="recruiting"') + tile('#swag', 'perks', 'Perks', ' data-inccol="perks"') + tile('#swag', 'swag', 'Swag', ' data-inccol="swag"') + (tile('#news', 'news', 'News' + (nn ? ' <span class="me-dot">' + (nn > 9 ? '9+' : nn) + '</span>' : '')) + tile('#practice', 'roleplay', 'Roleplay')) + '</nav>' +
       '</div>';
   }
   var practice = false, pmode = 'read';  var practice = false, pmode = 'read';
@@ -4939,7 +5036,7 @@ dailyBubbleHTML() +
   function dsStore() { return { get: dsSave, set: function (o) { S.fields['doorstep'] = JSON.stringify(o); save(); }, confetti: confetti, script: function () { return pitchLines().map(function (x) { return x.t; }).join(' '); } }; }
   function dsPct() { var D = window.DOORSTEP_DATA, d = dsSave().doors || {}, n = 0, of = 0; if (!D) return 0; D.tiers.forEach(function (t) { if (!t.ready) return; for (var i = 1; i <= t.doors; i++) { of += 3; n += +(d[t.id + '-' + i] || {}).stars || 0; } }); return of ? Math.round(n / of * 100) : 0; }
   var dsWas = null;
-  setInterval(function () { var a = dsAllowed(); if (a === dsWas) return; var first = dsWas === null; dsWas = a; if (!first && (location.hash || '#home') === '#home' && document.getElementById('modeRing')) route(); }, 1000);
+  setInterval(function () { var a = dsAllowed(); if (a === dsWas) return; var first = dsWas === null; dsWas = a; if (!first && (location.hash || '#home') === '#home' && document.getElementById('homeStage')) route(); }, 1000);
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-dssoon]'); if (!b) return; e.preventDefault(); toast('Doorstep Campaign is coming soon.'); });
   // illustrated bubble art (Dec 4, person: no line icons)
   var GM_ART = { read: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="56" rx="24" ry="3" fill="rgba(0,0,0,.15)"/><path d="M5 18c9-3 18-2 27 3c9-5 18-6 27-3v34c-9-3-18-2-27 3c-9-5-18-6-27-3z" fill="#4E141E"/><path d="M8 15c8-2 16-1 24 4v32c-8-5-16-6-24-4z" fill="#FFFDF7" stroke="#E2D0C4" stroke-width="1"/><path d="M56 15c-8-2-16-1-24 4v32c8-5 16-6 24-4z" fill="#FFF7EA" stroke="#E2D0C4" stroke-width="1"/><g stroke="#C9A9A0" stroke-width="1.6" stroke-linecap="round"><path d="M12 22c5-1 10 0 15 2M12 27c5-1 10 0 15 2M12 32c5-1 10 0 15 2M12 37c4-1 8 0 11 1"/><path d="M37 24c5-2 10-3 15-2M37 29c5-2 10-3 15-2M37 34c5-2 10-3 15-2"/></g><path d="M44 10v16l3-3 3 3V10z" fill="#F5C542" stroke="#8A6512" stroke-width="1"/><path d="M42 40l2 3 4-6" fill="none" stroke="#2E8B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', say: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="59" rx="14" ry="2.6" fill="rgba(0,0,0,.15)"/><path d="M12 18q-5 8 0 16M7 14q-8 12 0 24M52 18q5 8 0 16M57 14q8 12 0 24" fill="none" stroke="#F5C542" stroke-width="2.4" stroke-linecap="round"/><path d="M20 28v3a12 12 0 0 0 24 0v-3" fill="none" stroke="#8A6512" stroke-width="3" stroke-linecap="round"/><path d="M32 43v10M24 55h16" stroke="#4E141E" stroke-width="3.4" stroke-linecap="round"/><rect x="22" y="5" width="20" height="34" rx="10" fill="#D9DCE1" stroke="#6B7280" stroke-width="1.5"/><path d="M22 15a10 10 0 0 1 20 0v8H22z" fill="#B8BDC6"/><g fill="#6B7280"><circle cx="27" cy="11" r="1.1"/><circle cx="32" cy="9" r="1.1"/><circle cx="37" cy="11" r="1.1"/><circle cx="27" cy="16" r="1.1"/><circle cx="32" cy="15" r="1.1"/><circle cx="37" cy="16" r="1.1"/><circle cx="29.5" cy="20" r="1.1"/><circle cx="34.5" cy="20" r="1.1"/></g><rect x="22" y="23" width="20" height="4" fill="#8E2A3A"/><rect x="25" y="30" width="3" height="6" rx="1.5" fill="#fff" opacity=".6"/></svg>', drill: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="20" ry="3" fill="rgba(0,0,0,.15)"/><circle cx="32" cy="34" r="25" fill="#C9961E"/><circle cx="32" cy="34" r="23.5" fill="#4E141E"/><path d="M32 34L23.6 13.7A22 22 0 0 1 40.4 13.7Z" fill="#8E2A3A"/><path d="M32 34L40.4 13.7A22 22 0 0 1 52.3 25.6Z" fill="#2F6B4F"/><path d="M32 34L52.3 25.6A22 22 0 0 1 52.3 42.4Z" fill="#F5C542"/><path d="M32 34L52.3 42.4A22 22 0 0 1 40.4 54.3Z" fill="#2F6B4F"/><path d="M32 34L40.4 54.3A22 22 0 0 1 23.6 54.3Z" fill="#8E2A3A"/><path d="M32 34L23.6 54.3A22 22 0 0 1 11.7 42.4Z" fill="#2F6B4F"/><path d="M32 34L11.7 42.4A22 22 0 0 1 11.7 25.6Z" fill="#F5C542"/><path d="M32 34L11.7 25.6A22 22 0 0 1 23.6 13.7Z" fill="#2F6B4F"/><circle cx="32" cy="34" r="22" fill="none" stroke="#FFF5DC" stroke-width="1"/><circle cx="32" cy="34" r="7" fill="#F5C542" stroke="#8A6512" stroke-width="1.5"/><circle cx="32" cy="34" r="2.4" fill="#8A6512"/><circle cx="45" cy="25" r="2.6" fill="#fff" stroke="#bbb" stroke-width=".6"/><path d="M26 4h12l-6 10z" fill="#FFF5DC" stroke="#4E141E" stroke-width="2" stroke-linejoin="round"/></svg>' };
@@ -5282,7 +5379,7 @@ dailyBubbleHTML() +
     else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { coachData(); } }
     renderChrome(h); renderTabs(h); document.body.classList.toggle('on-home', h === 'home' && !window.__atlasIsCoach); document.documentElement.classList.toggle('on-home', document.body.classList.contains('on-home')); document.documentElement.classList.toggle('on-me', h === 'me'); if (h === 'me') window.scrollTo(0, 0); if (document.body.classList.contains('on-home')) window.scrollTo(0, 0); fitStage();
     slideTo(h); addBack(h); svSync();
-    setTimeout(function () { mapSnap(false); questSnap(); }, 0);
+    setTimeout(function () { mapSnap(false); questSnap(); hvSnap(); }, 0);
   }
   // ---- small Back button on every page that isn't a main tab ----
   var navInApp = false; window.addEventListener('hashchange', function () { navInApp = true; });
