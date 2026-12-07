@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-07-0200">
+<meta name="atlas-build" content="2026-12-07-0300">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1698,6 +1698,108 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
 .sq-lab, .gm-lab { display: block; margin-top: 6px; }
 .gm-start { background: #fff; color: #4E141E; border: 0; border-radius: 4px; box-shadow: none; font-family: var(--f-display); }
 .coin-top { background: #fff; color: #4E141E; border: 0; box-shadow: none; }
+
+/* ---- Dec 7 (person): simpler coach side. Home = Today, Team = one list, a page per rep, Review one at a time, Calendar tab. ---- */
+.ch-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 4px 0 14px; }
+.ch-head h1 { margin: 0; font-size: 2rem; }
+.scope { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--blush); border: 1px solid var(--rule); }
+.scope button { border: 0; background: transparent; color: var(--mauve); font: inherit; font-size: .82rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.scope button.on { background: var(--btn); color: var(--btn-fg); }
+.hero .scope { background: rgba(255,255,255,.14); border-color: transparent; }
+.hero .scope button { color: var(--on-wine-soft); }
+.hero .scope button.on { background: #fff; color: #4E141E; }
+.ty-hero { gap: 12px; padding: 18px 18px 14px; }
+.ty-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; position: relative; }
+.ty-top h1 { font-size: 1.9rem; margin: 0; white-space: nowrap; }
+.scope { white-space: nowrap; flex: none; }
+.ty-top .lh-line { margin: 2px 0 0; }
+.ty-stats { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; border-top: 1px solid rgba(255,255,255,.18); padding-top: 10px; }
+.ty-stats div { text-align: center; }
+.ty-stats div + div { border-left: 1px solid rgba(255,255,255,.18); }
+.ty-stats b { display: block; font-family: var(--f-display); font-size: 1.35rem; color: #fff; }
+.ty-stats span { font-size: .72rem; color: var(--on-wine-soft); }
+.ty-stats .bad b { color: #FFB4AA; }
+.ty-sec { margin-top: 14px; }
+.ty-sec h2, .rv-h { font-size: 1.1rem; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+.rv-h { margin-top: 20px; }
+.rv-h .btn { margin-left: auto; }
+.ct { font-style: normal; font-family: var(--f-body); font-size: .75rem; font-weight: 700; background: var(--btn); color: var(--btn-fg); border-radius: 999px; padding: 1px 8px; }
+.ty-list, .crl, .rp-vids { list-style: none; margin: 0; padding: 0; }
+.ty-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.ty-t { flex: 1; min-width: 0; }
+.ty-t b { display: block; font-size: .95rem; color: var(--ink); }
+.ty-t b a { color: inherit; text-decoration: none; }
+.ty-t small { display: block; color: var(--mauve); font-size: .8rem; }
+.view.lhome, .view.coach { grid-template-columns: minmax(0, 1fr); }
+.ty-ic { width: 34px; height: 34px; border-radius: 9px; background: var(--blush); display: grid; place-items: center; flex: none; }
+.ty-ic svg { width: 18px; height: 18px; fill: none; stroke: var(--wine-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ty-2 { display: flex; gap: 6px; flex: none; }
+.ty-row .btn.sm, .ty-row .pick.sm, .ty-row .txt-btn { flex: none; padding: 6px 11px; font-size: .82rem; text-decoration: none; }
+.ty-av { text-decoration: none; }
+.rav { position: relative; width: 36px; height: 36px; border-radius: 50%; background: var(--blush); color: var(--wine-ink); display: grid; place-items: center; font-weight: 800; font-size: .78rem; flex: none; }
+.rav .adot { position: absolute; right: -2px; bottom: -2px; margin: 0; width: 11px; height: 11px; }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 6px; }
+.seg button { border: 1.5px solid var(--rule); background: transparent; color: var(--mauve); font: inherit; font-size: .82rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.seg button.on { background: var(--btn); border-color: var(--btn); color: var(--btn-fg); }
+.crl-row { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.crl-row:active { background: var(--blush); }
+.crl-t { flex: 1; min-width: 0; }
+.crl-t b { display: block; font-size: .98rem; }
+.crl-t small { display: block; color: var(--mauve); font-size: .8rem; }
+.crl-n { flex: none; text-align: right; display: grid; gap: 1px; }
+.crl-n b { font-family: var(--f-display); font-size: 1rem; }
+.cst { color: var(--gold-ink); font-size: .72rem; letter-spacing: 1px; }
+.cst i { font-style: normal; color: var(--rule-ink); }
+.crl-key { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; font-size: .78rem; margin-top: 12px; }
+.crl-key .adot { margin: 0 2px 0 8px; } .crl-key .adot:first-child { margin-left: 0; }
+.rep-page .rpg-head { display: flex; align-items: center; gap: 14px; margin: 6px 0 10px; }
+.rep-page .rpg-head .rav { width: 58px; height: 58px; font-size: 1.1rem; }
+.rep-page .rpg-head h1 { font-size: 1.6rem; margin: 0; }
+.rep-page .rpg-head small { display: block; color: var(--mauve); font-size: .85rem; margin-top: 3px; }
+.rp-bar { height: 8px; border-radius: 6px; background: var(--blush); overflow: hidden; }
+.rp-bar i { display: block; height: 100%; background: var(--btn); }
+.rp-line { margin: 6px 0 0; color: var(--mauve); font-size: .85rem; }
+.rp-line b { color: var(--ink); }
+.rpg-acts { display: flex; gap: 8px; margin: 12px 0 6px; }
+.rpg-acts .txt-btn { flex: 1; justify-content: center; padding: 10px; font-size: .92rem; }
+.txt-btn.ghost { background: transparent; color: var(--btn-ink); border: 1.5px solid var(--btn-ink); }
+.kv { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: .9rem; }
+.kv > span { color: var(--mauve); }
+.kv > b { font-weight: 600; text-align: right; color: var(--ink); }
+.rp-vids li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: .88rem; }
+.rp-vids li > span:first-child { flex: 1; min-width: 0; }
+.rp-vids small { display: block; color: var(--mauve); font-size: .78rem; }
+.rp-vids a { color: var(--wine-ink); font-weight: 600; white-space: nowrap; }
+.rv-st { font-size: .75rem; font-weight: 700; border-radius: 999px; padding: 2px 8px; background: var(--blush); color: var(--mauve); white-space: nowrap; }
+.rv-st.ok { background: #2E7D4F; color: #fff; }
+.rv-st.needs { background: #B3402F; color: #fff; }
+.rep-page .aw-row > span { min-width: 108px; }
+.rep-set { margin-top: 22px; border-top: 1px solid var(--rule); padding-top: 4px; }
+.rep-set summary { cursor: pointer; padding: 10px 0; font-weight: 700; color: var(--ink); }
+.rep-set summary small { color: var(--mauve); font-weight: 500; margin-left: 6px; }
+.revq-inline { margin-bottom: 6px; }
+.revq-inline .revq-vid { height: min(38vh, 360px); }
+.revq-inline .revq-vid iframe, .revq-inline .revq-vid video { height: 100%; }
+.crl-t .rp-sc { font-size: inherit; display: inline; }
+.revq-inline .revq { position: static; max-width: none; width: auto; max-height: none; padding: 0; background: transparent; border: 0; box-shadow: none; border-radius: 0; animation: none; }
+.revq-inline .cel-x, .revq-inline .revq-done .btn { display: none; }
+.revq-inline .revq-done { padding: 18px 0 4px; text-align: left; }
+.revq-inline .revq-done .cel-ic { display: none; }
+.revq-inline .revq-done h2 { font-size: 1.1rem; }
+.revq-inline .revq-done h2::before { content: '✓ '; color: #2E7D4F; }
+.rv-rp { border-bottom: 1px solid var(--rule); padding: 8px 0; }
+.rv-who { font-weight: 700; color: var(--ink); text-decoration: none; }
+.all-vids { margin-top: 22px; border-top: 1px solid var(--rule); }
+.all-vids > summary { cursor: pointer; padding: 12px 0; font-family: var(--f-display); font-weight: 800; font-size: 1.1rem; color: var(--ink); }
+.av-sum { margin: 0 0 8px; }
+.todo.all-clear .todo-col { display: none; }
+.todo .cal-clear { display: none; margin: 0; }
+.todo.all-clear .cal-clear { display: block; }
+.todo .todo-col.empty { display: none; }
+.tab { position: relative; }
+.tab-n { position: absolute; top: 5px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: #E0A82E; color: #2B0D13; font-style: normal; font-size: .66rem; font-weight: 800; display: grid; place-items: center; }
+.cset .brp { margin-bottom: 14px; }
+@media (max-width: 400px) { .tabbar .tab span { font-size: .62rem; } .ty-top h1 { font-size: 1.6rem; } .scope button { padding: 5px 9px; font-size: .78rem; } }
 </style>
 
 <header class="top">
@@ -1707,7 +1809,7 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
       <a class="coin-top" id="coinTop" href="#gear" aria-label="Your coins" hidden></a><a class="bell" id="bell" href="#news" aria-label="Announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><i id="bellDot" hidden></i></a>
       <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
       <span class="pct" id="pct">0% complete</span>
-      <div class="who-chip" id="whoChip" hidden><button type="button" class="who-btn" id="whoBtn" aria-label="Account" aria-expanded="false" aria-controls="whoMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div class="who-menu" id="whoMenu" hidden><span>Signed in as</span><b id="whoName"></b><button type="button" class="who-prof" data-myprof="1">Your profile</button><a class="who-prof" href="#swag" data-whox="1">Incentives</a><button type="button" class="who-prof who-sv" data-sv="1" hidden>Student view</button><button type="button" id="signOut">Sign out</button></div></div>
+      <div class="who-chip" id="whoChip" hidden><button type="button" class="who-btn" id="whoBtn" aria-label="Account" aria-expanded="false" aria-controls="whoMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div class="who-menu" id="whoMenu" hidden><span>Signed in as</span><b id="whoName"></b><button type="button" class="who-prof" data-myprof="1">Your profile</button><a class="who-prof" href="#swag" data-whox="1">Incentives</a><a class="who-prof who-cs" href="#csettings" data-whox="1" hidden>Coach settings</a><button type="button" class="who-prof who-sv" data-sv="1" hidden>Student view</button><button type="button" id="signOut">Sign out</button></div></div>
     </div>
   </div>
 </header>
@@ -2192,6 +2294,7 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
   // ---- Student view (Dec 4, person's ask): any coach can flip to see the app exactly as a rep does, and back ----
   function svSync() {
     var real = !!window.__atlasRealCoach, on = real && !window.__atlasIsCoach;
+    document.querySelectorAll('.who-cs').forEach(function (b) { b.hidden = !window.__atlasIsCoach; });
     document.querySelectorAll('[data-sv]').forEach(function (b) { if (b.classList.contains('who-sv')) { b.hidden = !real; b.textContent = on ? 'Back to coach view' : 'Student view'; } });
     var bar = document.getElementById('svBar'), v = pane.querySelector('.view') || pane.firstElementChild, stage = document.querySelector('#homeStage .stage-mid'), lh = pane.querySelector('.lhome');
     if (bar) bar.remove(); var old = document.getElementById('svTog'); if (old) old.remove();
@@ -2226,7 +2329,7 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
     h += '<div class="group">Trainings</div>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { h += link(l, l.short, '', cur); });
     h += '<div class="group">Study</div>' + link({ id: 'stars' }, 'Star program', 'LightSpeed stars', cur) + link({ id: 'pitch' }, 'The pitch', 'Read, quiz, say it', cur) + link({ id: 'quest' }, 'Pitch Quest', 'Story mode', cur) + link({ id: 'gear' }, 'Your character', 'Coins and gear', cur) + link({ id: 'drill' }, 'Objection roulette', 'Practice', cur) + link({ id: 'charms' }, 'Your charms', 'Collection', cur);
-    if (window.__atlasIsCoach) h += '<div class="group">Coach</div>' + link({ id: 'coach' }, 'Team progress', 'Everyone, live', cur) + link({ id: 'meetings' }, 'Meetings calendar', 'Every rep\u2019s weekly meeting', cur) + link({ id: 'videos' }, 'Videos', 'Every video submitted', cur);
+    if (window.__atlasIsCoach) h += '<div class="group">Coach</div>' + link({ id: 'home' }, 'Today', 'What needs you', cur) + link({ id: 'coach' }, 'Team', 'Every rep', cur) + link({ id: 'meetings' }, 'Calendar', 'Weekly trainings', cur) + link({ id: 'videos' }, 'Review', 'Videos and roleplays', cur) + link({ id: 'csettings' }, 'Coach settings', 'Your number, coach numbers', cur);
     if (cur !== sideCur) { sideCur = cur; sideOpen = {}; }
     h = h.split('<div class="group">').map(function (part, i) {
       if (!i) return part;
@@ -2237,7 +2340,7 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
     sideNav.innerHTML = h;
     var o = '<option value="home">Course overview</option><option value="news">Announcements' + (nn ? ' (' + nn + ' new)' : '') + '</option><option value="swag">Incentives</option><option value="book">Calendar</option><option value="board">Leaderboard</option><option value="onboarding">Onboarding 1: Your goals</option><option value="setup">Onboarding 2: Get set up</option>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { o += '<option value="' + l.id + '">Training ' + l.n + ': ' + esc(l.short) + '</option>'; });
-    o += '<option value="pitch">The pitch</option><option value="quest">Pitch Quest</option><option value="gear">Your character</option><option value="drill">Objection roulette</option><option value="charms">Your badges</option>' + (window.__atlasIsCoach ? '<option value="coach">Coach: team progress</option><option value="meetings">Coach: meetings calendar</option><option value="videos">Coach: videos</option>' : '');
+    o += '<option value="pitch">The pitch</option><option value="quest">Pitch Quest</option><option value="gear">Your character</option><option value="drill">Objection roulette</option><option value="charms">Your badges</option>' + (window.__atlasIsCoach ? '<option value="coach">Coach: team</option><option value="meetings">Coach: calendar</option><option value="videos">Coach: review</option><option value="csettings">Coach settings</option>' : '');
     sel.innerHTML = o; sel.value = cur.indexOf('pitch') === 0 ? 'pitch' : cur;
     var total = 0, done = 0; L.forEach(function (l) { var p = lessonProgress(l); total += p.of; done += p.n; });
     var pc = Math.round(done / total * 100);
@@ -2657,8 +2760,8 @@ dailyBubbleHTML() +
 
   // ---- coach view: live from the database ----
   function coachView() {
-    pane.innerHTML = '<div class="view coach"><div class="lhead"><span class="eyebrow">Coach</span><h1>Team progress</h1><p>Every rep who has signed in, updating live as they tick off tasks.</p></div><div class="cal-filter" id="calFilter"></div><div id="coachOut"><p class="hint">Loading the team…</p></div><div id="cphOut"></div></div>';
-    renderCalFilter(); renderCoachPhones();
+    pane.innerHTML = '<div class="view coach"><div class="ch-head"><h1>Team</h1><div id="calFilter"></div></div><div id="coachOut"><p class="hint">Loading the team…</p></div></div>';
+    renderCalFilter();
     coachData();
   }
   // ---- activity dot: green < 36 hr since last progress, yellow 36 hr to 3 days, red over 3 days ----
@@ -2685,15 +2788,32 @@ dailyBubbleHTML() +
   function slotOf(tm) { var m = /^(\d+)(?::(\d+))?\s*(AM|PM)$/.exec(tm || ''); if (!m) return -1; var h = (+m[1] % 12) + (m[3] === 'PM' ? 12 : 0); return (h - 9) * 2 + (m[2] === '30' ? 1 : 0); }
   function slotLabel(i) { var h = 9 + Math.floor(i / 2), half = i % 2; return (h % 12 || 12) + (half ? ':30' : '') + ' ' + (h < 12 ? 'AM' : 'PM'); }
   function meetingsView() {
-    pane.innerHTML = '<div class="view coach"><div class="lhead"><span class="eyebrow">Coach</span><h1>Meetings calendar</h1><p>Every rep\u2019s meetings, colored by leader. Mark what happened, check off your confirmation texts, and reschedule any missed meeting.</p></div>' +
-      '<div class="cal-filter" id="calFilter"></div><div id="calOut"><p class="hint">Loading the team…</p></div></div>';
+    pane.innerHTML = '<div class="view coach"><div class="ch-head"><h1>Calendar</h1><div id="calFilter"></div></div><div id="calOut"><p class="hint">Loading the team…</p></div></div>';
     renderCalFilter();
     coachData();
   }
-  function renderCalFilter() {
-    var el = document.getElementById('calFilter'); if (!el) return;
-    el.innerHTML = ['All'].concat(LEADERS).map(function (n) { return '<button type="button" class="pick sm' + (calFilter === n ? ' on' : '') + '" data-cal="' + n + '">' + (n === 'All' ? 'Everyone' : '<i class="sw ' + leaderClass(n) + '"></i>' + n + '\u2019s team') + '</button>'; }).join('');
+  // Dec 7 (person, simpler coach side): one "My team / Everyone" switch, the same on every coach page and remembered.
+  // Owners (Reinhardt, Qaiden, Simon) start on their own team; a manager without a team of their own always sees everyone.
+  function myLeader() { var me = window.__atlasName || ''; return LEADERS.indexOf(me) >= 0 ? me : ''; }
+  function scopeMine() { if (!myLeader()) return false; try { return localStorage.getItem('atlas-scope') !== 'all'; } catch (e) { return true; } }
+  function syncScope() { calFilter = scopeMine() ? myLeader() : 'All'; todayMine = scopeMine(); }
+  function scopeHTML() {
+    if (!myLeader()) return '';
+    var m = scopeMine();
+    return '<div class="scope" role="group" aria-label="Whose reps to show"><button type="button" data-scope="mine" class="' + (m ? 'on' : '') + '" aria-pressed="' + m + '">My team</button><button type="button" data-scope="all" class="' + (m ? '' : 'on') + '" aria-pressed="' + !m + '">Everyone</button></div>';
   }
+  function renderCalFilter() {
+    syncScope();
+    [].forEach.call(document.querySelectorAll('#calFilter, .scope-slot'), function (el) { el.innerHTML = scopeHTML(); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-scope]'); if (!b) return;
+    try { localStorage.setItem('atlas-scope', b.dataset.scope); } catch (er) {}
+    renderCalFilter();
+    if (revQ && revQ.inline) startInlineQ();
+    window.__atlasRenderCoach(lastRows);
+    renderTabs((location.hash || '#home').slice(1));
+  });
   // ---- meeting tracking: real dates, outcomes, follow-up texts, reschedules ----
   // Leaders write docs in the 'meetings' collection, one per meeting occurrence:
   //   id = <repUid>_<YYYY-MM-DD>_<time>  (or mk_<repUid>_<ts> for a rescheduled makeup meeting)
@@ -2755,16 +2875,16 @@ dailyBubbleHTML() +
     resched.forEach(function (o) { occIndex[o.id] = o; });
     function when(o) { return (o.date === todayK ? 'Today' : o.date === tomK ? 'Tomorrow' : fmtDay(o.date)) + ' · ' + o.time; }
     function item(o, actions) { return '<li><span class="td-who">' + dotHTML(o.rep.act) + '<b>' + esc(o.rep.name) + '</b><small>' + when(o) + (o.rep.leader ? ' · ' + esc(o.rep.leader) : '') + '</small></span><span class="td-act">' + actions + '</span></li>'; }
-    var h = '<div class="todo"><div class="todo-col"><h3>Text to confirm <span>' + texts.length + '</span></h3>' + (texts.length ? '<ul>' + texts.map(function (o) {
+    var h = '<div class="todo' + (texts.length || outcome.length || resched.length ? '' : ' all-clear') + '"><div class="todo-col' + (texts.length ? '' : ' empty') + '"><h3>Text to confirm <span>' + texts.length + '</span></h3>' + (texts.length ? '<ul>' + texts.map(function (o) {
         var f = o.date === tomK ? 'confDay' : 'confMorning';
         return item(o, '<a class="txt-btn" href="' + esc(smsHref(o.rep.f.phone, remindText(o.rep.name, o.time, f === 'confDay' ? 'tomorrow' : 'today'))) + '" data-quick="' + esc(o.id) + '" data-set="' + f + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Text ' + esc(firstName(o.rep.name)) + '</a><button type="button" class="pick sm" data-quick="' + esc(o.id) + '" data-set="' + f + '">✓ Already texted</button>');
       }).join('') + '</ul>' : '<p class="hint">All caught up.</p>') + '</div>' +
-      '<div class="todo-col"><h3>Did it happen? <span>' + outcome.length + '</span></h3>' + (outcome.length ? '<ul>' + outcome.map(function (o) {
+      '<div class="todo-col' + (outcome.length ? '' : ' empty') + '"><h3>Did it happen? <span>' + outcome.length + '</span></h3>' + (outcome.length ? '<ul>' + outcome.map(function (o) {
         return item(o, '<button type="button" class="pick sm yes" data-quick="' + esc(o.id) + '" data-set="held">✓ Happened</button><button type="button" class="pick sm no" data-quick="' + esc(o.id) + '" data-set="missed">✕ Missed</button>');
       }).join('') + '</ul>' : '<p class="hint">Nothing to mark.</p>') + '</div>' +
-      '<div class="todo-col"><h3>Missed, needs a new time <span class="' + (resched.length ? 'bad' : '') + '">' + resched.length + '</span></h3>' + (resched.length ? '<ul>' + resched.map(function (o) {
+      '<div class="todo-col' + (resched.length ? '' : ' empty') + '"><h3>Missed, needs a new time <span class="' + (resched.length ? 'bad' : '') + '">' + resched.length + '</span></h3>' + (resched.length ? '<ul>' + resched.map(function (o) {
         return item(o, '<button type="button" class="pick sm on" data-occ="' + esc(o.id) + '">Reschedule</button>');
-      }).join('') + '</ul>' : '<p class="hint">No open missed meetings.</p>') + '</div></div>';
+      }).join('') + '</ul>' : '<p class="hint">No open missed meetings.</p>') + '</div><p class="today-clear cal-clear">✓ No texts to send or meetings to mark.</p></div>';
 
     // ---- week ----
     var mon = mondayOf(calWeek), sat = addDays(mon, 5), week = occurrences(reps, mon, sat), grid = {}, count = 0;
@@ -2772,7 +2892,7 @@ dailyBubbleHTML() +
     var held = week.filter(function (o) { return o.doc.status === 'held'; }).length, missed = week.filter(function (o) { return o.doc.status === 'missed'; }).length;
     h += '<div class="week-nav"><button type="button" class="pick sm" data-week="-1" aria-label="Previous week">‹</button><b>' + (calWeek === 0 ? 'This week' : calWeek === 1 ? 'Next week' : calWeek === -1 ? 'Last week' : 'Week of') + ' · ' + MON[mon.getMonth()] + ' ' + mon.getDate() + ' – ' + MON[sat.getMonth()] + ' ' + sat.getDate() + '</b><button type="button" class="pick sm" data-week="1" aria-label="Next week">›</button>' + (calWeek ? '<button type="button" class="linkbtn" data-week="0">Back to this week</button>' : '') +
       '<span class="cal-count">' + count + ' meeting' + (count === 1 ? '' : 's') + ' · ' + held + ' happened · ' + missed + ' missed</span></div>';
-    h += '<div class="cal-legend">' + LEADERS.map(function (n) { return '<span><i class="sw ' + leaderClass(n) + '"></i>' + n + '</span>'; }).join('') + '<span><b class="ms ok">✓</b> Happened</span><span><b class="ms no">✕</b> Missed</span><span><b class="ms q">?</b> Not marked</span><span class="dash">Dashed = rescheduled</span></div>';
+    h += '<div class="cal-legend">' + (calFilter === 'All' ? LEADERS.map(function (n) { return '<span><i class="sw ' + leaderClass(n) + '"></i>' + n + '</span>'; }).join('') : '') + '<span><b class="ms ok">✓</b> Happened</span><span><b class="ms no">✕</b> Missed</span><span><b class="ms q">?</b> Not marked</span><span class="dash">Dashed = rescheduled</span></div>';
     var todayIdx = calWeek === 0 ? (now.getDay() + 6) % 7 : -1;
     h += '<div class="cal-grid" role="table" aria-label="Weekly meetings"><div class="cal-h cal-corner"></div>';
     WD.forEach(function (d, i) { var dd = addDays(mon, i); h += '<div class="cal-h' + (i === todayIdx ? ' today' : '') + '" role="columnheader">' + d + ' <small>' + dd.getDate() + '</small></div>'; });
@@ -2781,11 +2901,14 @@ dailyBubbleHTML() +
       for (var d = 0; d < 6; d++) { var c = grid[d + '-' + sl]; h += '<div class="cal-c' + (sl % 2 ? ' half' : '') + (d === todayIdx ? ' today' : '') + '">' + (c ? c.map(chipFor).join('') : '') + '</div>'; }
     }
     h += '</div><div class="cal-list">';
+    var anyDay = false;
     WD.forEach(function (d, i) {
       var items = []; for (var sl = 0; sl <= 24; sl++) (grid[i + '-' + sl] || []).forEach(function (o) { items.push('<li><b>' + slotLabel(sl) + '</b>' + chipFor(o) + (o.rep.leader ? '<small>' + esc(o.rep.leader) + '</small>' : '') + '</li>'); });
       var dd = addDays(mon, i);
+      if (!items.length && i !== todayIdx) return; anyDay = true;
       h += '<section class="cal-day' + (i === todayIdx ? ' today' : '') + '"><h3>' + WFULL[i] + ' <small>' + MON[dd.getMonth()] + ' ' + dd.getDate() + '</small>' + (i === todayIdx ? ' <em>Today</em>' : '') + '</h3>' + (items.length ? '<ul>' + items.join('') + '</ul>' : '<p class="hint">No meetings</p>') + '</section>';
     });
+    if (!anyDay) h += '<p class="hint">No trainings this week.</p>';
     h += '</div>';
     var unset = reps.filter(function (r) { return !r.list.length; });
     if (unset.length) h += '<div class="cal-unset"><h3>No meeting time picked yet</h3><p>' + unset.map(function (r) { return '<span class="mchip ' + leaderClass(r.leader) + '">' + dotHTML(r.act) + esc(r.name) + '</span>' + (r.text ? ' <small>(' + esc(r.text) + ')</small>' : ''); }).join(' ') + '</p></div>';
@@ -2857,9 +2980,12 @@ dailyBubbleHTML() +
 
   setInterval(function () { if (lastRows.length && (document.getElementById('calOut') || document.getElementById('coachOut') || document.getElementById('vidOut'))) window.__atlasRenderCoach(lastRows); }, 10 * 60000); // keep dots fresh
   function videosView() {
-    pane.innerHTML = '<div class="view coach"><div class="lhead"><span class="eyebrow">Coach</span><h1>Videos</h1><p>Every practice video your reps have submitted, newest first, updating live.</p></div>' +
-      '<div class="cal-filter" id="calFilter"></div><div id="vidOut"><p class="hint">Loading the team…</p></div></div>';
+    // Dec 7 (person): Review = one thing at a time. Videos first (watch, score, approve), then roleplays to score, then every video folded away.
+    pane.innerHTML = '<div class="view coach rev-page"><div class="ch-head"><h1>Review</h1><div id="calFilter"></div></div>' +
+      '<div id="revq" class="revq-inline"></div><div id="rpOut"></div>' +
+      '<details class="all-vids"' + (allVidsOpen ? ' open' : '') + '><summary>All videos</summary><div id="vidOut"><p class="hint">Loading the team…</p></div></details></div>';
     renderCalFilter();
+    startInlineQ();
     coachData();
   }
   function isUploaded(u) { return /firebasestorage\.googleapis\.com|\.firebasestorage\.app/.test(u || ''); }
@@ -2929,8 +3055,7 @@ dailyBubbleHTML() +
     if (!reps.length) { out.innerHTML = '<p class="hint">' + (calFilter === 'All' ? 'No reps have signed in yet.' : 'No reps have picked ' + esc(calFilter) + ' as their leader yet.') + '</p>'; return; }
     var todoN = reps.reduce(function (a, r) { return a + r.vids.filter(function (x) { return !seenReview(r.uid, x); }).length; }, 0);
     var total = reps.reduce(function (a, r) { return a + r.vids.length; }, 0), week = reps.reduce(function (a, r) { return a + r.vids.filter(function (x) { return Date.now() - x.at < 7 * 864e5; }).length; }, 0);
-    var h = '<div class="coach-sum"><div><b>' + total + '</b><span>Videos submitted</span></div><div><b>' + week + '</b><span>In the last 7 days</span></div><div><b>' + todoN + '</b><span>To review</span></div><div><b>' + reps.filter(function (r) { return !r.vids.length; }).length + '</b><span>Reps with none yet</span></div></div>';
-    if (todoN) h += '<button type="button" class="btn rev-next" data-revq="1">Review next (' + todoN + ') →</button>';
+    var h = '<p class="hint av-sum">' + total + ' video' + (total === 1 ? '' : 's') + ' · ' + week + ' this week · ' + reps.filter(function (r) { return !r.vids.length; }).length + ' rep' + (reps.filter(function (r) { return !r.vids.length; }).length === 1 ? '' : 's') + ' with none yet</p>';
     h += '<div class="cal-filter vmode"><button type="button" class="pick sm' + (vidMode === 'training' ? ' on' : '') + '" data-vmode="training">By training</button><button type="button" class="pick sm' + (vidMode === 'rep' ? ' on' : '') + '" data-vmode="rep">By rep</button></div>';
     if (vidMode === 'training') { out.innerHTML = h + videosByTraining(reps); return; }
     reps.forEach(function (r) {
@@ -3031,33 +3156,87 @@ dailyBubbleHTML() +
   window.__atlasRenderCoach = function (rows) {
     renderCoachPhones();
     syncStreaks();
+    syncScope();
     lastRows = rows;
-    try { var ch = (location.hash || '#home').slice(1) || 'home'; renderChrome(ch); } catch (e) {}
+    try { var ch = (location.hash || '#home').slice(1) || 'home'; renderChrome(ch); var rc = reviewCount(); if (rc !== lastRevCount) { lastRevCount = rc; renderTabs(ch); } } catch (e) {}
     if (document.getElementById('bookOut')) return renderBook();
     if (document.getElementById('todayOut')) return renderToday(rows);
     if (document.getElementById('calOut')) return renderCalendar(rows);
-    if (document.getElementById('vidOut')) return renderVideos(rows);
+    if (document.getElementById('repOut')) return renderRep(rows);
+    if (document.getElementById('vidOut')) { renderVideos(rows); renderRpScore(rows); if (revQ && revQ.inline && !revQ.items.length && !revQ.done) startInlineQ(); return; }
     var out = document.getElementById('coachOut'); if (!out) return;
+    // Dec 7 (person, simpler coach side): Team is one clean list, one row per rep. Tap a name for that rep's page.
     var good = rows.filter(function (r) { return calFilter === 'All' || (r.fields || {})['goal-leader'] === calFilter; }).map(function (r) { var st = { done: r.done || {}, fields: r.fields || {} }; return { uid: r.uid || '', name: r.name || 'Rep', st: st, sum: summarize(st), updated: r.updatedAt || 0, act: lastProgress(r) }; });
-    good.sort(function (a, b) { return tpSort === 'nudge' ? (a.act - b.act) || (a.sum.pct - b.sum.pct) : (b.sum.pct - a.sum.pct) || (b.sum.stars - a.sum.stars); });
-    if (!good.length) { out.innerHTML = '<p class="hint">' + (calFilter === 'All' ? 'No reps have signed in yet. Send them the link.' : 'No reps have picked ' + esc(calFilter) + ' as their leader yet.') + '</p>'; return; }
-    var avg = Math.round(good.reduce(function (a, r) { return a + r.sum.pct; }, 0) / good.length);
-    var h = '<div class="coach-sum"><div><b>' + good.length + '</b><span>Reps</span></div><div><b>' + avg + '%</b><span>Average complete</span></div><div><b>' + good.filter(function (r) { return r.sum.stars >= 3; }).length + '</b><span>At 3 stars or more</span></div><div><b>' + good.filter(function (r) { return r.sum.current === 'Finished'; }).length + '</b><span>Finished</span></div></div>';
-    h += DOT_LEGEND + '<div class="cal-filter tp-sort"><span>Sort:</span><button type="button" class="pick sm' + (tpSort === 'nudge' ? ' on' : '') + '" data-tpsort="nudge">Needs a nudge</button><button type="button" class="pick sm' + (tpSort === 'far' ? ' on' : '') + '" data-tpsort="far">Furthest along</button></div><div class="tp-list">';
+    good.sort(function (a, b) { return tpSort === 'nudge' ? (a.act - b.act) || (a.sum.pct - b.sum.pct) : tpSort === 'az' ? a.name.localeCompare(b.name) : (b.sum.pct - a.sum.pct) || (b.sum.stars - a.sum.stars); });
+    if (!good.length) { out.innerHTML = '<p class="hint">' + (calFilter === 'All' ? 'No reps have signed in yet. Send them the link.' : 'No reps have picked ' + esc(calFilter) + ' as their manager yet.') + '</p>'; return; }
+    var h = '<div class="seg tp-sort"><button type="button" class="' + (tpSort === 'nudge' ? 'on' : '') + '" data-tpsort="nudge">Needs a nudge</button><button type="button" class="' + (tpSort === 'far' ? 'on' : '') + '" data-tpsort="far">Furthest along</button><button type="button" class="' + (tpSort === 'az' ? 'on' : '') + '" data-tpsort="az">A–Z</button></div><ul class="crl">';
     good.forEach(function (r) {
-      var f = r.st.fields, stars = ''; for (var i = 1; i <= 5; i++) stars += i <= r.sum.stars ? '★' : '<i>★</i>';
-      var mg = (window.__atlasManagers || {})[r.uid] || null, role = mg ? (mg.owner ? 'Owner' : 'Manager') : 'Rep', cur = r.sum.current.replace(/^Onboarding: /, '');
-      h += '<details class="tp" data-tp="' + esc(r.uid) + '"' + (tpOpen[r.uid] ? ' open' : '') + '><summary><span class="tp-who">' + dotHTML(r.act) + '<b>' + esc(r.name) + '</b>' + (role !== 'Rep' ? ' <span class="role role-' + role.toLowerCase() + '">' + role + '</span>' : '') +
-        '<small>' + (f['goal-leader'] ? esc(f['goal-leader']) + '’s team · ' : '') + 'Now on ' + esc(cur) + ' · ' + esc(activity(r.act).w.replace('Last progress ', 'last active ')) + missedNote(r.uid) + rpNote(f) + (rpUnscored(r.uid, f) ? ' · <b class="rp-sc">' + rpUnscored(r.uid, f) + ' to score</b>' : '') + '</small></span>' +
-        '<span class="tp-num"><b>' + r.sum.pct + '%</b><span class="pb"><i style="width:' + r.sum.pct + '%"></i></span><span class="st">' + stars + '</span></span></summary>' +
-        '<div class="tp-body"><div class="tp-row"><span>Weekly training</span><b>' + esc(f['goal-meeting'] || meetingsOf(f).map(meetText).join(', ') || 'Not picked yet') + '</b></div>' +
-        '<div class="tp-row"><span>Lessons done</span><b>' + r.sum.lessons + ' of ' + r.sum.of + '</b></div>' +
-        '<div class="tp-row"><span>Mobile</span><b>' + (f.phone ? esc(f.phone) : 'Not added yet') + '</b></div>' +
-        '<div class="tp-acts">' + textBtn(r.name, f, nudgeText(r.name, r.sum.current), 'Text ' + firstName(r.name)) + (window.__atlasIsOwner && r.uid ? '<span class="tp-acc">Coach access ' + accessToggle(r, mg) + '</span>' : '') + '</div>' +
-        awRow(r.uid, r.name) + rpScoreRow(r.uid, f) + rmRow(r, mg) + '</div></details>';
+      var f = r.st.fields, mg = (window.__atlasManagers || {})[r.uid] || null, role = mg ? (mg.owner ? 'Owner' : 'Manager') : '';
+      var miss = missedCount(r.uid), sc = rpUnscored(r.uid, f);
+      var sub = [shortCur(r.sum.current), quietText(r.act)];
+      if (calFilter === 'All' && f['goal-leader']) sub.unshift(esc(f['goal-leader']) + '’s team');
+      if (miss) sub.push('<span class="missed-note">' + miss + ' missed</span>');
+      if (sc) sub.push('<b class="rp-sc">' + sc + ' to score</b>');
+      h += '<li><a class="crl-row" href="#rep-' + esc(r.uid) + '">' + repAv(r.name, r.act) + '<span class="crl-t"><b>' + esc(r.name) + (role ? ' <span class="role role-' + role.toLowerCase() + '">' + role + '</span>' : '') + '</b><small>' + sub.join(' · ') + '</small></span>' +
+        '<span class="crl-n"><b>' + r.sum.pct + '%</b>' + starsHTML(r.sum.stars) + '</span></a></li>';
     });
-    out.innerHTML = h + '</div>';
+    out.innerHTML = h + '</ul><p class="hint crl-key"><i class="adot green"></i>Active in 36 hr <i class="adot yellow"></i>3 days <i class="adot red"></i>Longer</p>';
   };
+  var lastRevCount = -1;
+  function starsHTML(n) { var s = ''; for (var i = 1; i <= 5; i++) s += i <= n ? '★' : '<i>★</i>'; return '<span class="cst" aria-label="' + n + ' of 5 stars">' + s + '</span>'; }
+  function repAv(name, act) { return '<span class="rav" aria-hidden="true">' + esc(initials(name)) + dotHTML(act) + '</span>'; }
+  function shortCur(c) { c = String(c || '').replace(/^Onboarding: .*/, 'Onboarding'); var m = /^Training (\d+)/.exec(c); return m ? 'Training ' + m[1] : esc(c); }
+  function quietText(t) {
+    if (!t) return 'not started';
+    var hrs = (Date.now() - t) / 36e5; if (hrs < 24) return 'active today'; if (hrs < 48) return 'active yesterday';
+    var d = Math.round(hrs / 24); return activity(t).c === 'red' ? 'quiet ' + d + ' days' : d + ' days ago';
+  }
+  function missedCount(uid) { var M = window.__atlasMeet || {}, n = 0; Object.keys(M).forEach(function (id) { var x = M[id]; if (x.repUid === uid && x.status === 'missed' && !x.newId) n++; }); return n; }
+
+  // ---- one rep's page (Dec 7, person): everything about one rep together; owner-only settings at the bottom ----
+  var repSetOpen = false;
+  function repView(uid) {
+    pane.innerHTML = '<div class="view coach rep-page"><div id="repOut" data-uid="' + esc(uid) + '"><p class="hint">Loading…</p></div></div>';
+    repSetOpen = rmAsk === uid;
+    coachData();
+  }
+  pane.addEventListener('toggle', function (e) { var d = e.target; if (d.classList && d.classList.contains('rep-set')) repSetOpen = d.open; if (d.classList && d.classList.contains('all-vids')) allVidsOpen = d.open; }, true);
+  function renderRep(rows) {
+    var out = document.getElementById('repOut'); if (!out) return;
+    var uid = out.dataset.uid, r = rows.filter(function (x) { return x.uid === uid; })[0];
+    if (!r) { out.innerHTML = '<p class="hint">This rep isn’t on the team anymore.</p><a class="btn" href="#coach">Back to Team</a>'; return; }
+    var f = r.fields || {}, st = { done: r.done || {}, fields: f }, sum = summarize(st), act = lastProgress(r), name = r.name || 'Rep';
+    var mg = (window.__atlasManagers || {})[uid] || null, aw = (window.__atlasAwards || {})[uid] || {};
+    var ph = String(f.phone || '').replace(/[^\d+]/g, '');
+    // meetings
+    var M = window.__atlasMeet || {}, past = Object.keys(M).map(function (id) { return M[id]; }).filter(function (x) { return x.repUid === uid && (x.status === 'held' || x.status === 'missed'); })
+      .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : tmin(b.time) - tmin(a.time); });
+    var last = past[0], miss = missedCount(uid), streak = +aw.st || 0;
+    // videos
+    var vids = [];
+    VIDEO_TASKS.forEach(function (v) { var url = f['vid-' + v.id]; if (!url) return; var x = { v: v, at: +f['vidat-' + v.id] || 0 }, rv = reviewOf(uid, x), fresh = rv && (rv.vidAt || 0) >= x.at; vids.push({ v: v, url: url, at: x.at, st: fresh && rv.checked ? 'ok' : fresh && rv.needs ? 'needs' : 'wait', score: fresh && rv.score }); });
+    vids.sort(function (a, b) { return b.at - a.at; });
+    var okN = vids.filter(function (x) { return x.st === 'ok'; }).length, waitN = vids.filter(function (x) { return x.st === 'wait'; }).length;
+    var w = weekStartMs(), rpWeek = rpList(f).filter(function (x) { return x.at >= w; }).length;
+    function kv(k, v) { return '<div class="kv"><span>' + k + '</span><b>' + v + '</b></div>'; }
+    var h = '<div class="rpg-head">' + repAv(name, act) + '<div><h1>' + esc(name) + (mg ? ' <span class="role role-' + (mg.owner ? 'owner' : 'manager') + '">' + (mg.owner ? 'Owner' : 'Manager') + '</span>' : '') + '</h1>' +
+      '<small>' + (f['goal-leader'] ? esc(f['goal-leader']) + '’s team · ' : '') + shortCur(sum.current) + ' · ' + quietText(act) + '</small></div></div>' +
+      '<div class="pb rp-bar"><i style="width:' + sum.pct + '%"></i></div><p class="rp-line"><b>' + sum.pct + '% done</b> · ' + starsHTML(sum.stars) + (streak ? ' · ' + streak + '-week meeting streak' : '') + '</p>' +
+      '<div class="rpg-acts">' + textBtn(name, f, nudgeText(name, sum.current), 'Text ' + firstName(name)) + (ph ? '<a class="txt-btn ghost" href="tel:' + esc(ph) + '">Call</a>' : '') + '</div>' +
+      '<div class="kvs">' + kv('Weekly training', esc(f['goal-meeting'] || meetingsOf(f).map(meetText).join(', ') || 'Not picked yet')) +
+      kv('Last meeting', last ? fmtDay(last.date) + ' · ' + (last.status === 'held' ? 'held ✓' : '<span class="missed-note">missed</span>') : 'None marked yet') +
+      (miss ? kv('Missed, no new time', '<span class="missed-note">' + miss + '</span> <a class="linkbtn" href="#meetings">Pick a time</a>') : '') +
+      kv('Videos', vids.length ? okN + ' approved' + (waitN ? ' · ' + waitN + ' waiting' : '') : 'None yet') +
+      kv('Roleplays this week', rpWeek) + kv('Lessons done', sum.lessons + ' of ' + sum.of) +
+      (f['goal-revenue'] ? kv('Revenue goal', esc(f['goal-revenue'])) : '') + kv('Mobile', f.phone ? esc(fmtPhone(f.phone)) : 'Not added yet') + '</div>';
+    if (vids.length) h += '<h2 class="rv-h">Videos' + (waitN ? ' <a class="btn sm" href="#videos">Review</a>' : '') + '</h2><ul class="rp-vids">' + vids.map(function (x) {
+      return '<li><span><b>' + esc(x.v.lesson) + '</b> · ' + esc(x.v.label) + '<small>' + agoShort(x.at) + '</small></span><span class="rv-st ' + x.st + '">' + (x.st === 'ok' ? 'Approved' + (x.score ? ' · ' + x.score + '/10' : '') : x.st === 'needs' ? 'Sent back' : 'Waiting') + '</span><a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open ↗</a></li>'; }).join('') + '</ul>';
+    var rps = rpScoreRow(uid, f); if (rps) h += '<h2 class="rv-h">Roleplays</h2>' + rps;
+    h += '<h2 class="rv-h">Check off</h2>' + awRow(uid, name);
+    if (window.__atlasIsOwner && uid !== window.__atlasUid) h += '<details class="rep-set"' + (repSetOpen || rmAsk === uid ? ' open' : '') + '><summary>Owner settings <small>Coach access, remove</small></summary>' +
+      '<div class="kv"><span>Coach access</span><b>' + accessToggle({ uid: uid, name: name }, mg) + '</b></div>' + rmRow({ uid: uid, name: name }, mg) + '</details>';
+    out.innerHTML = h;
+  }
 
   // ---- announcements (leaders post, everyone reads; saved in Firestore /announcements) ----
   window.__atlasNews = window.__atlasNews || null; // null = still loading
@@ -3192,13 +3371,18 @@ dailyBubbleHTML() +
     videos: '<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-3v10l-4-3"/>',
     practice: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
     me: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
+    meetings: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/>',
     coach: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="17" cy="9.5" r="2.6"/><path d="M15.5 14.2a5 5 0 0 1 6 5.3"/>'
   };
-  var TAB_NAME = { swag: 'Incentives', book: 'Calendar', home: 'Home', board: 'Leaderboard', videos: 'Videos', practice: 'Practice', me: 'Me', coach: 'Team' };
+  var TAB_NAME = { swag: 'Incentives', book: 'Calendar', home: 'Home', board: 'Leaderboard', videos: 'Review', practice: 'Practice', me: 'Me', coach: 'Team', meetings: 'Calendar' };
   // Dec 3: no Calendar or Practice tab. Reps get Me · Home · Leaderboard (the practice games live in the Home ring); leaders get Team · Home · Videos · Leaderboard. #book stays reachable from Me and leader Home.
-  function tabList() { return window.__atlasIsCoach ? ['coach', 'home', 'videos', 'board'] : ['me', 'home', 'board']; }
+  // Dec 7 (person, simpler coach side): coaches get Team · Calendar · Home · Review · Leaderboard.
+  function tabList() { return window.__atlasIsCoach ? ['coach', 'meetings', 'home', 'videos', 'board'] : ['me', 'home', 'board']; }
   function tabOf(h) {
-    if (h === 'book' || h === 'meetings') return window.__atlasIsCoach ? 'home' : 'me';
+    if (window.__atlasIsCoach && (h === 'book' || h === 'meetings')) return 'meetings';
+    if (window.__atlasIsCoach && h.indexOf('rep-') === 0) return 'coach';
+    if (window.__atlasIsCoach && h === 'csettings') return '';
+    if (h === 'book' || h === 'meetings') return 'me';
     if (h === 'board') return 'board';
     if (window.__atlasIsCoach) return h === 'coach' || h === 'videos' ? h : h === 'swag' || h === 'news' ? '' : 'home';
     if (h === 'practice' || h === 'quest' || h === 'drill' || h === 'doorstep' || h.indexOf('pitch') === 0) return 'home';
@@ -3230,7 +3414,7 @@ dailyBubbleHTML() +
     document.body.classList.toggle('on-tab', t !== 'home' && t !== '');
     tabBar.style.gridTemplateColumns = list.map(function (k) { return k === 'home' ? '1.35fr' : '1fr'; }).join(' ');
     tabBar.innerHTML = list.map(function (k) {
-      return '<a href="#' + k + '" class="tab tab-' + k + (t === k ? ' on' : '') + '"' + (t === k ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + TAB_IC[k] + '</svg><span>' + TAB_NAME[k] + '</span></a>';
+      return '<a href="#' + k + '" class="tab tab-' + k + (t === k ? ' on' : '') + '"' + (t === k ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + TAB_IC[k] + '</svg><span>' + TAB_NAME[k] + '</span>' + (k === 'videos' && window.__atlasIsCoach && reviewCount() ? '<em class="tab-n">' + reviewCount() + '</em>' : '') + '</a>';
     }).join('');
   }
   // swipe left/right between the tabs, on the tab pages themselves
@@ -3240,7 +3424,7 @@ dailyBubbleHTML() +
   var sw = null, swipeIn = null, ghosts = {}, homeSnap = null;
   function snapHome() { if (pane.querySelector('#homeStage')) homeSnap = { html: pane.innerHTML, coach: !!window.__atlasIsCoach }; }
   function viewFor(t) { // draw a tab's page into the pane (same as route does for that tab)
-    if (t === 'me') meView(); else if (t === 'board') boardView(); else if (t === 'coach') coachView(); else if (t === 'videos') videosView();
+    if (t === 'me') meView(); else if (t === 'board') boardView(); else if (t === 'coach') coachView(); else if (t === 'videos') videosView(); else if (t === 'meetings') meetingsView();
     else { pane.innerHTML = homeView(); if (window.__atlasIsCoach && lastRows.length) renderToday(lastRows); }
   }
   function makeGhost(t) { // a picture of tab t's page, drawn off to the side while you drag
@@ -3834,6 +4018,7 @@ dailyBubbleHTML() +
   var todayMine = true;
   function renderToday(rows) {
     var out = document.getElementById('todayOut'); if (!out) return;
+    syncScope();
     var me = window.__atlasName || '', isLd = LEADERS.indexOf(me) >= 0, mine = isLd && todayMine, M = window.__atlasManagers || {}, uid = window.__atlasUid;
     var team = rows.filter(function (r) { return !mine || (r.fields || {})['goal-leader'] === me; });
     var now = new Date(), todayK = ymd(now), tomK = ymd(addDays(now, 1));
@@ -3853,22 +4038,35 @@ dailyBubbleHTML() +
     var todays = [];
     reps.forEach(function (r) { if (mine && r.leader !== me) return; trainingsOf(r.f, now, now).forEach(function (o) { if (occStart(o.date, o.time) > now) todays.push({ r: r, o: o }); }); });
     todays.sort(function (a, b) { return occStart(a.o.date, a.o.time) - occStart(b.o.date, b.o.time); });
-    // Dec 3 cleanup: Home is one to-do list. Each row has one button and goes away when it's done.
-    function row(n, label, sub, btn, more) { return '<li class="todo-row"><span class="todo-n">' + n + '</span><span class="todo-t"><b>' + label + '</b><small>' + sub + '</small></span>' + btn + (more || '') + '</li>'; }
-    var rows = '';
-    if (vids) rows += row(vids, 'Video' + (vids === 1 ? '' : 's') + ' to review', 'One at a time: approve or send back', '<button type="button" class="btn sm" data-revq="1">Review</button>');
-    if (texts + marks) rows += row(texts + marks, 'Meeting' + (texts + marks === 1 ? '' : 's') + ' to confirm or mark', [texts ? texts + ' text' + (texts === 1 ? '' : 's') + ' to send' : '', marks ? marks + ' to mark held or missed' : ''].filter(Boolean).join(' · '), '<a class="btn sm" href="#meetings" data-today="1">Open</a>');
-    if (resched) rows += row(resched, 'Missed, needs a new time', 'Pick a makeup time', '<a class="btn sm" href="#meetings" data-today="1">Pick</a>');
-    if (rpN) rows += row(rpN, 'Roleplay' + (rpN === 1 ? '' : 's') + ' to score', 'Score out of 10 = the rep’s coins', '<a class="btn sm" href="#coach" data-today="1">Score</a>');
-    if (todays.length) rows += row(todays.length, 'Training' + (todays.length === 1 ? '' : 's') + ' later today', 'Send a reminder text', '', '<ul class="todo-sub">' + todays.map(function (x) {
-      return '<li><span class="lh-who"><b class="lh-t">' + esc(x.o.time) + '</b> ' + esc(x.r.name) + (x.r.leader && !mine ? ' <small>with ' + esc(x.r.leader) + '</small>' : '') + '</span>' + textBtn(x.r.name, x.r.f, remindText(x.r.name, x.o.time, 'today'), 'Remind') + '</li>'; }).join('') + '</ul>');
-    if (red.length) rows += row(red.length, 'Rep' + (red.length === 1 ? '' : 's') + ' to nudge', 'No progress in 3+ days', '', '<ul class="todo-sub">' + red.slice(0, 8).map(function (r) { var f = r.fields || {}, sm = summarize({ done: r.done || {}, fields: f });
-      return '<li><span class="lh-who">' + dotHTML(lastProgress(r)) + esc(r.name || 'Rep') + '<small>' + esc(activity(lastProgress(r)).w.replace('Last progress ', 'Last active ')) + ' · ' + esc(sm.current.replace(/^Onboarding: /, '')) + '</small></span>' + textBtn(r.name, f, nudgeText(r.name, sm.current), 'Nudge') + '</li>'; }).join('') + (red.length > 8 ? '<li class="more"><a href="#coach" data-today="1">+' + (red.length - 8) + ' more on Team →</a></li>' : '') + '</ul>');
-    if (books.length) rows += row(books.length, 'Calendar booking' + (books.length === 1 ? '' : 's'), 'Booked in the app', '<a class="btn sm" href="#book">See</a>');
-    var h = '<section class="hero lh-hero"><i class="logo fig" aria-hidden="true"></i><span class="eyebrow">' + (mine ? me + '’s team' : 'Everyone') + '</span><h1>' + (me ? 'Hey ' + esc(me) + '.' : 'Your team') + '</h1>' +
-      '<p class="lh-line">' + ts.n + ' rep' + (ts.n === 1 ? '' : 's') + ' · ' + ts.avg + '% average · ' + ts.red + ' on red</p>' +
-      (isLd ? '<div class="cal-filter lh-f"><button type="button" class="pick sm' + (mine ? ' on' : '') + '" data-todayf="mine">My team</button><button type="button" class="pick sm' + (mine ? '' : ' on') + '" data-todayf="all">Everyone</button></div>' : '') + '</section>';
-    h += '<section class="card todo"><div class="sec-head"><div><span class="eyebrow">Today</span><h2>Your to-do</h2></div></div>' + (rows ? '<ul class="todo-list">' + rows + '</ul>' : '<p class="today-clear">✓ All caught up.</p>') + '</section>';
+    // Dec 7 (person, simpler coach side): Home = Today. One screen: the team in four numbers, what needs you, today's trainings.
+    // Every row is one tap and goes away once it's done.
+    var outcome = recent.filter(function (o) { return o.date >= TRACK_START && !o.doc.status && occStart(o.date, o.time) < now; }).sort(function (a, b) { return occStart(a.date, a.time) - occStart(b.date, b.time); });
+    var confirm = recent.filter(function (o) { return (o.date === tomK && !o.doc.confDay) || (o.date === todayK && !o.doc.confMorning && occStart(o.date, o.time) > now); }).sort(function (a, b) { return occStart(a.date, a.time) - occStart(b.date, b.time); });
+    function names(list) { var seen = {}, out = []; list.forEach(function (n) { n = firstName(n); if (!seen[n]) { seen[n] = 1; out.push(n); } }); return esc(out.slice(0, 3).join(', ') + (out.length > 3 ? ' +' + (out.length - 3) : '')); }
+    function ic(k) { return '<span class="ty-ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + ({ vid: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>', star: '<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1 6-5.2-2.8-5.2 2.8 1-6-4.4-4.2 6-.8z"/>', cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', ph: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>', msg: '<path d="M4 5h16v11H9l-5 4z"/>' })[k] + '</svg></span>'; }
+    function li(left, title, sub, right, cls) { return '<li class="ty-row' + (cls ? ' ' + cls : '') + '">' + left + '<span class="ty-t"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + (right || '') + '</li>'; }
+    var vidNames = [], rpNames = [];
+    team.forEach(function (r) { var f = r.fields || {}; VIDEO_TASKS.forEach(function (v) { if (f['vid-' + v.id] && !seenReview(r.uid, { v: v, at: +f['vidat-' + v.id] || 0 })) vidNames.push(r.name || 'Rep'); }); if (!M[r.uid] && r.uid !== uid && rpUnscored(r.uid, f)) rpNames.push(r.name || 'Rep'); });
+    var rows = '', n = 0;
+    if (!S.fields.phone) { n++; rows += li(ic('ph'), 'Add your mobile number', 'So reps can text you to book a roleplay', '<a class="btn sm" href="#csettings">Add</a>'); }
+    if (vids) { n += vids; rows += li(ic('vid'), vids + ' video' + (vids === 1 ? '' : 's') + ' to review', names(vidNames), '<a class="btn sm" href="#videos">Review</a>'); }
+    if (rpN) { n += rpN; rows += li(ic('star'), rpN + ' roleplay' + (rpN === 1 ? '' : 's') + ' to score', names(rpNames), '<a class="btn sm" href="#videos">Score</a>'); }
+    outcome.slice(0, 4).forEach(function (o) { n++; rows += li(repAv(o.rep.name, o.rep.act), esc(o.rep.name), 'Did training happen? ' + (o.date === todayK ? 'Today' : fmtDay(o.date)) + ', ' + esc(o.time), '<span class="ty-2"><button type="button" class="pick sm yes" data-quick="' + esc(o.id) + '" data-set="held">Held</button><button type="button" class="pick sm no" data-quick="' + esc(o.id) + '" data-set="missed">Missed</button></span>'); });
+    if (outcome.length > 4) { n += outcome.length - 4; rows += li(ic('cal'), (outcome.length - 4) + ' more to mark', 'Older meetings', '<a class="btn sm ghost" href="#meetings">Open</a>'); }
+    confirm.slice(0, 4).forEach(function (o) { var fl = o.date === tomK ? 'confDay' : 'confMorning'; n++;
+      rows += li(repAv(o.rep.name, o.rep.act), esc(o.rep.name), 'Confirm training ' + (fl === 'confDay' ? 'tomorrow' : 'today') + ', ' + esc(o.time), '<span class="ty-2"><a class="pick sm" href="' + esc(smsHref(o.rep.f.phone, remindText(o.rep.name, o.time, fl === 'confDay' ? 'tomorrow' : 'today'))) + '" data-quick="' + esc(o.id) + '" data-set="' + fl + '">Text</a><button type="button" class="pick sm ghost" data-quick="' + esc(o.id) + '" data-set="' + fl + '" aria-label="Already texted">✓</button></span>'); });
+    if (resched) { n += resched; rows += li(ic('cal'), resched + ' missed, needs a new time', 'Pick a makeup time', '<a class="btn sm" href="#meetings">Pick</a>'); }
+    red.slice(0, 4).forEach(function (r) { var f = r.fields || {}, sm = summarize({ done: r.done || {}, fields: f }); n++;
+      rows += li('<a href="#rep-' + esc(r.uid) + '" class="ty-av">' + repAv(r.name, lastProgress(r)) + '</a>', '<a href="#rep-' + esc(r.uid) + '">' + esc(r.name || 'Rep') + '</a>', quietText(lastProgress(r)) + ' · ' + shortCur(sm.current), textBtn(r.name, f, nudgeText(r.name, sm.current), 'Text')); });
+    if (red.length > 4) { n += red.length - 4; rows += li(ic('msg'), (red.length - 4) + ' more quiet reps', 'See them on Team', '<a class="btn sm ghost" href="#coach">Team</a>'); }
+    if (books.length) { n += books.length; rows += li(ic('cal'), books.length + ' calendar booking' + (books.length === 1 ? '' : 's'), 'Booked in the app', '<a class="btn sm ghost" href="#book">See</a>'); }
+    var rpWk = 0, wk = weekStartMs(); ts.reps.forEach(function (r) { rpWk += rpList(r.fields || {}).filter(function (x) { return x.at >= wk; }).length; });
+    var dname = now.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
+    var h = '<section class="hero lh-hero ty-hero"><i class="logo fig" aria-hidden="true"></i><div class="ty-top"><div><h1>' + (me ? 'Hey ' + esc(me) + '.' : 'Your team') + '</h1><p class="lh-line">' + esc(dname) + '</p></div><div class="scope-slot">' + scopeHTML() + '</div></div>' +
+      '<div class="ty-stats"><div><b>' + ts.n + '</b><span>Reps</span></div><div><b>' + ts.avg + '%</b><span>Avg done</span></div><div class="' + (ts.red ? 'bad' : '') + '"><b>' + ts.red + '</b><span>On red</span></div><div><b>' + rpWk + '</b><span>Roleplays/wk</span></div></div></section>';
+    h += '<section class="ty-sec"><h2>Needs you' + (n ? ' <em class="ct">' + n + '</em>' : '') + '</h2>' + (rows ? '<ul class="ty-list">' + rows + '</ul>' : '<p class="today-clear">✓ All caught up.</p>') + '</section>';
+    if (todays.length) h += '<section class="ty-sec"><h2>Later today</h2><ul class="ty-list">' + todays.map(function (x) {
+      return li(repAv(x.r.name, x.r.act), esc(x.o.time) + ' · ' + esc(x.r.name), x.r.leader && !mine ? 'with ' + esc(x.r.leader) : 'Weekly training', textBtn(x.r.name, x.r.f, remindText(x.r.name, x.o.time, 'today'), 'Remind')); }).join('') + '</ul></section>';
     out.innerHTML = h;
   }
   pane.addEventListener('click', function (e) {
@@ -4167,9 +4365,15 @@ dailyBubbleHTML() +
     var red = reps.filter(function (r) { return activity(lastProgress(r)).c === 'red'; }).length;
     return { reps: reps, n: reps.length, avg: reps.length ? Math.round(sums.reduce(function (a, s) { return a + s.pct; }, 0) / reps.length) : 0, red: red, mine: mine };
   }
+  // Coach settings (Dec 7, person): setup that used to sit on Home and Team lives here now.
+  function settingsView() {
+    pane.innerHTML = '<div class="view coach cset"><div class="ch-head"><h1>Coach settings</h1></div>' + coachPhoneHTML() + '<div id="cphOut"></div></div>';
+    cphOpen = true; renderCoachPhones();
+    coachData();
+  }
   function leaderHomeView() {
     var slides = newsSorted();
-    return '<div class="view lhome">' + coachPhoneHTML() + '<div id="todayOut"><p class="hint">Loading your team…</p></div>' + newsBarHTML() + '</div>';
+    return '<div class="view lhome"><div id="todayOut"><p class="hint">Loading your team…</p></div>' + newsBarHTML() + '</div>';
   }
 
   // ---- fast video review: one video at a time, approve or send back, then the next ----
@@ -4178,7 +4382,8 @@ dailyBubbleHTML() +
   function seenReview(uid, x) { var r = reviewOf(uid, x); return !!(r && (r.vidAt || 0) >= (x.at || 0) && (r.checked || r.needs)); }
   function reviewQueue() {
     var me = window.__atlasName || '', mineFirst = LEADERS.indexOf(me) >= 0, items = [];
-    (lastRows || []).forEach(function (r) { var f = r.fields || {};
+    syncScope();
+    (lastRows || []).forEach(function (r) { var f = r.fields || {}; if (calFilter !== 'All' && f['goal-leader'] !== calFilter) return;
       VIDEO_TASKS.forEach(function (v) { var url = f['vid-' + v.id], at = +f['vidat-' + v.id] || 0; if (!url) return; var x = { v: v, at: at };
         if (!seenReview(r.uid, x)) items.push({ uid: r.uid, name: r.name || 'Rep', f: f, v: v, url: url, at: at, mine: f['goal-leader'] === me }); }); });
     items.sort(function (a, b) { return ((mineFirst && b.mine ? 1 : 0) - (mineFirst && a.mine ? 1 : 0)) || a.at - b.at; });
@@ -4193,7 +4398,18 @@ dailyBubbleHTML() +
     return '';
   }
   function openReviewQ() { revQ = { items: reviewQueue(), i: 0, chips: {}, done: 0 }; drawReview(); }
-  function closeReviewQ() { revQ = null; var d = document.getElementById('revq'); if (d) d.remove(); document.body.classList.remove('noscroll'); if (window.__atlasRenderCoach) window.__atlasRenderCoach(lastRows); }
+  // Review tab: the same one-at-a-time review, drawn right on the page instead of a pop-up
+  var allVidsOpen = false;
+  function startInlineQ() { if (!document.querySelector('#revq.revq-inline')) return; revQ = { items: reviewQueue(), i: 0, chips: {}, done: 0, inline: true }; drawReview(); }
+  function rpWaiting() { syncScope(); var M = window.__atlasManagers || {}, n = 0; (lastRows || []).forEach(function (r) { var f = r.fields || {}; if (M[r.uid] || r.uid === window.__atlasUid) return; if (calFilter !== 'All' && f['goal-leader'] !== calFilter) return; n += rpUnscored(r.uid, f); }); return n; }
+  function reviewCount() { return (lastRows && lastRows.length) ? reviewQueue().length + rpWaiting() : 0; }
+  function renderRpScore(rows) {
+    var o = document.getElementById('rpOut'); if (!o) return;
+    var M = window.__atlasManagers || {}, list = rows.filter(function (r) { var f = r.fields || {}; return !M[r.uid] && r.uid !== window.__atlasUid && (calFilter === 'All' || f['goal-leader'] === calFilter) && rpUnscored(r.uid, f); });
+    o.innerHTML = '<h2 class="rv-h">Roleplays to score' + (list.length ? ' <em class="ct">' + list.reduce(function (a, r) { return a + rpUnscored(r.uid, r.fields || {}); }, 0) + '</em>' : '') + '</h2>' +
+      (list.length ? list.map(function (r) { return '<div class="rv-rp"><a class="rv-who" href="#rep-' + esc(r.uid) + '">' + dotHTML(lastProgress(r)) + esc(r.name || 'Rep') + '</a>' + rpScoreRow(r.uid, r.fields || {}) + '</div>'; }).join('') : '<p class="hint">✓ No roleplays waiting for a score.</p>');
+  }
+  function closeReviewQ() { if (revQ && revQ.inline) { startInlineQ(); return; } revQ = null; var d = document.getElementById('revq'); if (d) d.remove(); document.body.classList.remove('noscroll'); if (window.__atlasRenderCoach) window.__atlasRenderCoach(lastRows); }
   function drawReview() {
     var d = document.getElementById('revq'); if (!d) { d = document.createElement('div'); d.id = 'revq'; d.className = 'revq-back'; document.body.appendChild(d); document.body.classList.add('noscroll'); }
     var it = revQ.items[revQ.i];
@@ -4211,11 +4427,11 @@ dailyBubbleHTML() +
   }
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
-    if (e.target.closest('[data-revq]')) { e.preventDefault(); openReviewQ(); return; }
+    if (e.target.closest('[data-revq]')) { e.preventDefault(); if (window.__atlasIsCoach) { if (location.hash === '#videos') startInlineQ(); else location.hash = '#videos'; } else openReviewQ(); return; }
     if (!revQ) return;
     var rs = e.target.closest('[data-rqscore]'); if (rs) { var nv = +rs.dataset.rqscore.split('|')[1]; revQ.score = revQ.score === nv ? 0 : nv; var all = document.querySelectorAll('[data-rqscore]'); for (var si = 0; si < all.length; si++) all[si].classList.toggle('on', +all[si].dataset.rqscore.split('|')[1] === revQ.score); return; }
     var ch = e.target.closest('[data-rqchip]'); if (ch) { var c = ch.dataset.rqchip; revQ.chips[c] = !revQ.chips[c]; ch.classList.toggle('on', !!revQ.chips[c]); return; }
-    var b = e.target.closest('[data-rq]'); if (!b) { if (e.target.id === 'revq') closeReviewQ(); return; }
+    var b = e.target.closest('[data-rq]'); if (!b) { if (e.target.id === 'revq' && !revQ.inline) closeReviewQ(); return; }
     var a = b.dataset.rq, it = revQ.items[revQ.i];
     if (a === 'close') { closeReviewQ(); return; }
     if (a === 'skip') { revQ.i++; revQ.chips = {}; revQ.score = 0; drawReview(); return; }
@@ -4914,6 +5130,8 @@ dailyBubbleHTML() +
     else if (h === 'coach') coachView();
     else if (h === 'meetings') meetingsView();
     else if (h === 'videos') videosView();
+    else if (h.indexOf('rep-') === 0 && window.__atlasIsCoach) repView(h.slice(4));
+    else if (h === 'csettings' && window.__atlasIsCoach) settingsView();
     else if (h === 'charms') charmsView();
     else if (h === 'drill') drillView();
     else if (h === 'quest') questView();
