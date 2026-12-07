@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-07-2200">
+<meta name="atlas-build" content="2026-12-07-2210">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1295,6 +1295,7 @@ body.has-play .view { padding-bottom: 110px; }
 .fc-card.fc-back .fc-note { font-size: .85rem; color: #5A3A42; line-height: 1.4; }
 .fc-card.fc-back .fc-tap { color: #8A5A12; }
 .fc-card .fc-tap { color: var(--on-wine-soft); }
+.fc-sw { display: flex; gap: 6px; margin-top: 10px; }
 .fc-bar { width: min(420px, 100%); display: grid; gap: 6px; }
 .fc-bar span { font-size: .8rem; font-weight: 700; color: var(--mauve); display: flex; justify-content: space-between; }
 .fc-bar i { display: block; height: 8px; border-radius: 99px; background: var(--rule); overflow: hidden; }
@@ -4610,8 +4611,6 @@ dailyBubbleHTML() +
     rac: [['Yeah, let me talk to the neighbors.'], ['Do you have a card?'], ['Give me some literature.'], ['Let me do some research.'], ['I want to look you guys up.'], ['I need to talk to my spouse.'], ['I need to talk to my husband.'], ['I need to talk to my wife.'], ['I just want to think about it.'], ['Come back tomorrow.'], ['I’m just renting.'], ['Sorry, that’s just too expensive.'], ['Not today.'], ['I don’t like contracts.']] // Reinhardt's real objections (Dec 4); tab says Objections
   };
   // Dec 7 (person): Flashcards tab. Front = what the homeowner says, back = the answer. Got it / Missed it, missed cards come back.
-  // Smoke screens follow Ryan's method (acknowledge + one question + right back to the pitch).
-  // Objection answers come from the 2023 sales manual where it has one (src 'manual'); the rest are drafts for Ryan to edit.
   // Dec 7: smoke screen flashcards written by the person. Back = the line, then "(next question in line)":
   // the rep goes straight to the next question in the pitch.
   var FLASH = [
@@ -4627,26 +4626,9 @@ dailyBubbleHTML() +
     ['Did you see the sign?', 'I did, you’ll be glad I stopped by.'],
     ['What are you selling?', 'Just the pest control.']
   ];
-  var FLASH_OBJ = {
-    'Yeah, let me talk to the neighbors.': ['Totally. That’s exactly why I’m here, I’ve been with your neighbors all day and they’re getting it done while the trucks are here. Let’s get you on the same route.', 'draft'],
-    'Do you have a card?': ['I’d be happy to if I thought it would help you, but I bet you’ve got a stack of 100 cards at home. Let’s make a decision now so you don’t have to get back to it later.', 'manual'],
-    'Give me some literature.': ['I’d be happy to if I thought it would help you, but I bet you’ve got a stack of papers at home already. Let’s make a decision now so you don’t have to get back to it later.', 'manual'],
-    'Let me do some research.': ['Of course. I’m the same way. I like doing business with people I trust. That’s why I’m out here building a name for myself and meeting you in person.', 'manual'],
-    'I want to look you guys up.': ['I’m the same way. Let me show you our website and ratings. I know we’re small, but that means we care even more.', 'manual'],
-    'I need to talk to my spouse.': ['If your spouse were here right now and said, “Honey, I support you in whatever you decide,” would you do it? Awesome. Let’s get this done.', 'manual'],
-    'I need to talk to my husband.': ['I understand. If you and your husband are like me and mine, you trust each other to make these decisions. Let’s get this done so you don’t have to worry about it anymore.', 'manual'],
-    'I need to talk to my wife.': ['I know how you feel. If your wife is like mine, she doesn’t tell you no when you want something. I can tell you want it, so I’m sure she’d be happy that you’re happy.', 'manual'],
-    'I just want to think about it.': ['Of course. Most people want time to think. On a scale from 1 to 10, 10 being ready to go, where are you right now? What would make it a 10?', 'manual'],
-    'Come back tomorrow.': ['I wish I could. The trucks are only in the neighborhood today, that’s how we get the group rate. Let’s get you set up while I’m here.', 'draft'],
-    'I’m just renting.': ['For sure. Does the landlord let you make decisions on the house? And are you planning on being here at least a year?', 'manual'],
-    'Sorry, that’s just too expensive.': ['I hear you. It comes out to about $3 a day. You get rid of the bugs and it’s off your to-do list. Is that worth $3 a day?', 'manual'],
-    'Not today.': ['I hear you. In my experience people say that for one of two reasons: they feel bad saying no, or there’s a concern I haven’t answered. Which one is it for you?', 'manual'],
-    'I don’t like contracts.': ['That’s actually the best part. It makes us completely obligated to you. If you ever see anything between visits, we come back absolutely free.', 'manual']
-  };
   var fc = null; // { deck:[cards], i, got, miss, flip }
   function fcStart() {
-    var a = FLASH.map(function (f) { return { t: f[0], k: 'Smoke screen', a: f[1], nx: 1 }; })
-      .concat(DRILL.rac.map(function (r) { var f = FLASH_OBJ[r[0]] || [drModel()]; return { t: r[0], k: 'Objection', a: f[0] }; }));
+    var a = FLASH.map(function (f) { return { t: f[0], k: 'Smoke screen', a: f[1], nx: 1 }; });
     a.sort(function () { return Math.random() - .5; });
     fc = { deck: a, total: a.length, got: 0, miss: 0, flip: false, anim: false };
   }
@@ -4658,7 +4640,7 @@ dailyBubbleHTML() +
     var c = fc.deck[0], an = fc.anim ? ' flip' : ''; fc.anim = false;
     var card = fc.flip
       ? '<div class="dcard fc-card fc-back' + an + '" data-fc="flip" role="button" tabindex="0"><span class="eyebrow">You say</span><p class="fc-q">“' + esc(c.t) + '”</p><b>' + esc(c.a) + '</b>' + (c.nx ? '<p class="fc-note">(next question in line)</p>' : '') + '<span class="fc-tap">Tap to flip back</span></div>'
-      : '<div class="dcard fc-card' + an + '" data-fc="flip" role="button" tabindex="0"><span class="eyebrow">' + c.k + ' · The homeowner says</span><b>“' + esc(c.t) + '”</b><small>Say your answer out loud first.</small><span class="fc-tap">Tap to flip</span></div>';
+      : '<div class="dcard fc-card' + an + '" data-fc="flip" role="button" tabindex="0"><span class="eyebrow">The homeowner says</span><b>“' + esc(c.t) + '”</b><small>Say your answer out loud first.</small><span class="fc-tap">Tap to flip</span></div>';
     return '<section class="drill">' + bar + card + (fc.flip ? '<div class="fc-btns"><button type="button" class="fc-miss" data-fc="miss">✗ Missed it</button><button type="button" class="fc-got" data-fc="got">✓ Got it</button></div>' : '<button type="button" class="btn" data-fc="flip">Flip the card</button>') + '</section>';
   }
   var drill = { mode: 'smoke', card: null, show: false, end: 0, last: -1, set: false, res: null, opts: null, txt: '', on: false, rec: null, fin: '', tmp: '' };
@@ -4712,9 +4694,11 @@ dailyBubbleHTML() +
   }
   function drillHTML() {
     var how = drHow();
-    var h = '<div class="dr-top"><div class="cal-filter">' + [['smoke', 'Smoke screens'], ['rac', 'Objections'], ['flash', 'Flashcards']].map(function (m) { return '<button type="button" class="pick sm' + (drill.mode === m[0] ? ' on' : '') + '" data-drillm="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>' +
+    var h = '<div class="dr-top"><div class="cal-filter">' + [['smoke', 'Smoke screens'], ['rac', 'Objections']].map(function (m) { return '<button type="button" class="pick sm' + (drill.mode === m[0] ? ' on' : '') + '" data-drillm="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>' +
       '</div>';
-    if (drill.mode === 'flash') return h + fcHTML();
+    // Dec 7 (person): flashcards live inside Smoke screens so they don't get mixed up with objections.
+    if (drill.mode === 'smoke') h += '<div class="fc-sw" role="group" aria-label="Practice style">' + [[0, 'Roulette'], [1, 'Flashcards']].map(function (x) { return '<button type="button" class="dr-chip' + (!!drill.fcOn === !!x[0] ? ' on' : '') + '" data-fcsw="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+    if (drill.mode === 'smoke' && drill.fcOn) return h + fcHTML();
     h += '<div class="dr-hows" role="group" aria-label="How you answer">' + DR_HOW.map(function (o) { var on = drHows().indexOf(o[0]) >= 0; return '<button type="button" class="dr-chip' + (on ? ' on' : '') + '" data-drhow="' + o[0] + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + o[1] + '</button>'; }).join('') + '</div>' +
       '<label class="dr-secs"><span>Timer</span><input type="range" min="1" max="10" step="1" value="' + drSecs() + '" id="drSecs" aria-label="Countdown seconds"><b id="drSecsV">' + drSecs() + 's</b></label>';
     if (!drill.card) return h + '<section class="drill"><div class="dcard back"><i class="logo" aria-hidden="true"></i><b>Ready?</b><small>The homeowner says something. You answer before the timer runs out.</small></div><button type="button" class="btn" data-drill="deal">Deal a card</button></section>';
@@ -4725,7 +4709,7 @@ dailyBubbleHTML() +
       '<div class="dr-ans" id="drAns">' + drAnswerHTML() + '</div><button type="button" class="btn' + (drill.res ? '' : ' ghost') + '" data-drill="deal">Next card →</button></section>';
   }
   function drillView() {
-    pane.innerHTML = '<div class="view"><div class="lhead keep-p"><span class="eyebrow">Practice</span><h1>Objection roulette</h1><p> Read the homeowner’s line, then answer the way you would at the door. Pick how you answer: voice, typing, multiple choice, or mix them. Or study with flashcards.</p></div><div id="drillOut">' + drillHTML() + '</div></div>';
+    pane.innerHTML = '<div class="view"><div class="lhead keep-p"><span class="eyebrow">Practice</span><h1>Objection roulette</h1><p> Read the homeowner’s line, then answer the way you would at the door. Pick how you answer: voice, typing, multiple choice, or mix them. Smoke screens also has flashcards.</p></div><div id="drillOut">' + drillHTML() + '</div></div>';
   }
   setInterval(function () { var t = document.getElementById('drillT'); if (!t) { if (drill.on && !document.getElementById('drillOut')) drStop(); return; } var left = Math.max(0, Math.ceil((drill.end - Date.now()) / 1000)); t.style.setProperty('--t', (left / drSecs() * 100) + '%'); t.firstChild.textContent = left || 'Time'; t.classList.toggle('up', !left); }, 250);
   function drMic() {
@@ -4743,7 +4727,8 @@ dailyBubbleHTML() +
   });
   pane.addEventListener('change', function (e) { if (e.target.id === 'drSecs') save(); });
   pane.addEventListener('click', function (e) {
-    if (!e.target.closest) return; var m = e.target.closest('[data-drillm]'), d = e.target.closest('[data-drill]'), hw = e.target.closest('[data-drhow]'), fb = e.target.closest('[data-fc]'), o = document.getElementById('drillOut'); if (!o || (!m && !d && !hw && !fb)) return;
+    if (!e.target.closest) return; var m = e.target.closest('[data-drillm]'), d = e.target.closest('[data-drill]'), hw = e.target.closest('[data-drhow]'), fb = e.target.closest('[data-fc]'), sw = e.target.closest('[data-fcsw]'), o = document.getElementById('drillOut'); if (!o || (!m && !d && !hw && !fb && !sw)) return;
+    if (sw) { drStop(); drill.fcOn = sw.dataset.fcsw === '1'; drill.card = null; drill.res = null; o.innerHTML = drillHTML(); return; }
     if (fb) { var fk = fb.dataset.fc; if (fk === 'flip') { fc.flip = !fc.flip; fc.anim = true; } if (fk === 'got') { fc.deck.shift(); fc.got++; fc.flip = false; fc.anim = true; } if (fk === 'miss') { var mc = fc.deck.shift(); fc.deck.splice(Math.min(fc.deck.length, 3), 0, mc); fc.miss++; fc.flip = false; fc.anim = true; } if (fk === 'again') fcStart(); o.innerHTML = drillHTML(); return; }
     if (m) { drStop(); drill.mode = m.dataset.drillm; drill.card = null; drill.res = null; }
     if (hw) { var cur = drHows(), k0 = hw.dataset.drhow, ix = cur.indexOf(k0); if (ix >= 0) { if (cur.length === 1) { toast('Keep at least one way to answer.'); return; } cur.splice(ix, 1); } else cur.push(k0); S.fields['roul-how'] = cur.join(','); save(); if (!drill.res && cur.indexOf(drill.cur) < 0) { drStop(); drill.cur = cur[Math.floor(Math.random() * cur.length)]; } }
