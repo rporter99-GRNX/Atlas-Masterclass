@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-07-1945">
+<meta name="atlas-build" content="2026-12-07-2050">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -870,7 +870,7 @@ body.has-play .view { padding-bottom: 110px; }
 .q-total { margin-top: 6px; font-size: .95rem; color: #9A7420; font-weight: 700; }
 .q-total b { font-size: 1.3rem; }
 .q-clear { color: #2E7D4F; }
-.q-street { list-style: none; margin: 0; padding: 18px 0; display: grid; gap: 4px; position: relative; background: linear-gradient(90deg, transparent calc(50% - 26px), #E9DFD6 calc(50% - 26px), #E9DFD6 calc(50% + 26px), transparent calc(50% + 26px)); border-radius: 12px; }
+.q-street { list-style: none; margin: 0; padding: 18px 0; display: grid; gap: 4px; position: relative; background: linear-gradient(90deg, transparent calc(50% - 26px), var(--q-road, #E9DFD6) calc(50% - 26px), var(--q-road, #E9DFD6) calc(50% + 26px), transparent calc(50% + 26px)); border-radius: 12px; }
 .q-street::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 0; border-left: 3px dashed #fff; transform: translateX(-50%); }
 .q-house { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; position: relative; z-index: 1; }
 .q-house.q-r .q-hbtn { order: 2; } .q-house.q-r .q-lab { order: 1; text-align: right; justify-items: end; }
@@ -907,6 +907,32 @@ body.has-play .view { padding-bottom: 110px; }
 .q-bubble.smoke { border-color: #D2453A; background: #FDF1F0; } .q-bubble.smoke::before { border-bottom-color: #D2453A; }
 .q-card { border: 1px solid var(--rule); border-radius: 14px; padding: 16px; background: var(--bg); display: grid; gap: 10px; position: relative; }
 .q-card h3 { margin: 0; font-size: 1.1rem; }
+#questOut { min-width: 0; max-width: 100%; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --q-road: #33222A; } }
+:root[data-theme="dark"] { --q-road: #33222A; }
+.q-chs { width: 100%; contain: inline-size; display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 6px; scroll-snap-type: x mandatory; }
+.q-chb { flex: 0 0 auto; min-width: 138px; scroll-snap-align: start; display: grid; gap: 2px; text-align: left; font: inherit; padding: 10px 12px; border-radius: 14px; border: 2px solid transparent; cursor: pointer; color: #fff; background: linear-gradient(135deg, var(--wz), #1E1215); }
+.q-chb .eyebrow { color: #F5D27A; }
+.q-chb b { font-family: var(--f-display); font-size: 1.02rem; line-height: 1.15; }
+.q-chb small { color: rgba(255,255,255,.85); display: flex; align-items: center; gap: 4px; }
+.q-chb small svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.q-chb.on { border-color: #F5D27A; box-shadow: 0 0 0 2px rgba(245,210,122,.35); }
+.q-chb.locked { filter: saturate(.35) brightness(.8); }
+.q-chb.perfect small::after { content: ' · Perfect'; color: #F5D27A; font-weight: 700; }
+.q-gate { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 26px 16px; border: 2px dashed var(--rule); border-radius: 16px; color: var(--mauve); }
+.q-gate svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.q-gate b { color: var(--ink); font-size: 1.05rem; }
+.q-perf { margin: 0; font-weight: 700; color: var(--gold-ink); }
+.q-said { max-width: 460px; margin: 4px auto 14px; padding: 10px 14px; border: 1px dashed var(--rule); border-radius: 12px; color: var(--mauve); text-align: center; font-style: italic; line-height: 1.4; }
+.q-said small { display: block; font-style: normal; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 2px; }
+.q-build { min-height: 52px; padding: 10px 12px; border: 2px solid var(--rule); border-radius: 12px; line-height: 1.5; font-weight: 600; color: var(--ink); }
+.q-build em { color: var(--mauve); font-weight: 400; }
+.q-build.done { border-color: #2E7D4F; }
+.q-tiles { display: flex; flex-wrap: wrap; gap: 6px; }
+.q-tile { font: inherit; font-weight: 600; padding: 8px 11px; border-radius: 10px; border: 2px solid var(--rule); background: var(--bg); color: var(--ink); box-shadow: 0 3px 0 var(--rule); cursor: pointer; }
+.q-tile.used { display: none; }
+.q-tile.bad { border-color: #C0392B; background: #FBEAE8; color: #5E1B14; box-shadow: 0 3px 0 #C0392B; animation: qshake .3s; }
+@keyframes qshake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 .q-lines { margin: 0; padding-left: 22px; display: grid; gap: 6px; color: var(--mauve); }
 .q-lines li.new { color: var(--ink); font-weight: 600; }
 .q-lines li.new::marker { color: #C9962B; }
@@ -1970,6 +1996,8 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
     // Memorized badges (Reinhardt, Dec 6): a coach approves the video AND scores it 10/10.
     { id: 'introm', icon: 'bell', ext: 1, name: 'Intro memorized', how: 'Send your intro video on Training 1. A coach approves it with a perfect 10/10 score.' },
     { id: 'pitchm', icon: 'brain', rare: 1, ext: 1, name: 'Pitch memorized', how: 'Send your full pitch video on Training 5 (intro through the close). A coach approves it with a perfect 10/10 score.' },
+    // Perfect street (Dec 7, person): 15/15 stars on any Master the pitch chapter. The number = chapters perfected, up to 5.
+    { id: 'qperf', name: 'Perfect street', how: 'Get all 15 stars on any chapter of Master the pitch. The number on the badge is how many chapters you’ve perfected, up to 5.', shape: 'shield', th: 'wine', t1: '1', t2: 'PERFECT' },
     { id: 'racm', rare: 1, ext: 1, name: 'RAC master', how: 'Get all five RAC videos approved by a manager (Trainings 7 to 11).', shape: 'square', th: 'gold', t1: 'RAC', t2: 'MASTER' },
     { id: 'streak', ext: 1, awDep: 1, name: 'Meeting streak', how: 'Make your weekly meetings in a row with no misses or reschedules. The number is your current streak. Your leader marks each meeting.', shape: 'flame', th: 'fire', t1: '0', t2: 'IN A ROW' },
     { id: 'pc100', icon: 'medal', rare: 1, ext: 1, name: '$100 Pitch Challenge', how: 'After Training 1, start the 7-day countdown and send a video of the entire pitch, word for word, before time runs out. A coach passes it off and you win $100.' },
@@ -2088,11 +2116,13 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
     var s2 = 1 - k / 50; return '<path transform="translate(50 50) scale(' + s2 + ') translate(-50 -50)" d="M50 3 L91 15 V47 C91 73 73 90 50 97 C27 90 9 73 9 47 V15 Z"/>';
   }
   function starPath(cx, cy, r) { var pts = []; for (var i = 0; i < 10; i++) { var t = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * .45 : r; pts.push((cx + rr * Math.cos(t)).toFixed(1) + ',' + (cy + rr * Math.sin(t)).toFixed(1)); } return '<polygon points="' + pts.join(' ') + '"/>'; }
-  function myVals() { return { stars: starsEarned(), streak: +((window.__atlasMyAwards || {}).st) || 0 }; }
+  function myVals() { return { stars: starsEarned(), streak: +((window.__atlasMyAwards || {}).st) || 0, qperf: questPerfect() }; }
+  function qpFrom(ids) { var m = (ids || []).filter(function (k) { return /^qp-\d$/.test(k); })[0]; return m ? +m.slice(3) : 1; }
   function charmDyn(c, v) {
-    if (c.id !== 'stars' && c.id !== 'streak') return c;
+    if (c.id !== 'stars' && c.id !== 'streak' && c.id !== 'qperf') return c;
     v = v || myVals(); var o = Object.assign({}, c);
     if (c.id === 'stars') { var n = Math.max(1, Math.min(5, +v.stars || 0)); o.stars = n; o.t1 = String(n); o.t2 = n === 1 ? 'STAR' : 'STARS'; o.th = n >= 5 ? 'gold' : n >= 3 ? 'wine' : 'cream'; o.rare = n >= 5; }
+    else if (c.id === 'qperf') { var pq = Math.max(1, Math.min(5, +v.qperf || 1)); o.t1 = String(pq); o.th = pq >= 5 ? 'gold' : 'wine'; o.rare = pq >= 5; }
     else { var k = Math.max(0, +v.streak || 0); o.t1 = String(k); o.rare = k >= 8; }
     return o;
   }
@@ -2173,11 +2203,11 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
     var mr = window.__atlasMyReviews || {}, aw = window.__atlasMyAwards || {};
     return { onb: doneL(L[0]) && doneL(L[1]), vid: Object.keys(f).some(function (k) { return /^vid-/.test(k) && f[k]; }), rev: Object.keys(mr).some(function (k) { return mr[k] && mr[k].checked; }),
       aw: aw, stars: starsEarned(st), trn: tr.filter(doneL).length, all: tr.every(doneL), rp: rp,
-      pitch: okVid(mr, 't6-video'), introm: okVid(mr, 't1-video') && +mr['t1-video'].score === 10, pitchm: okVid(mr, 't6-video') && +mr['t6-video'].score === 10, racm: RAC_VIDS.every(function (k) { return okVid(mr, k); }), books: ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].filter(function (k) { return aw[k]; }).length, roy: isRoy(window.__atlasUid), pc: pcState(f, mr).won };
+      pitch: okVid(mr, 't6-video'), introm: okVid(mr, 't1-video') && +mr['t1-video'].score === 10, pitchm: okVid(mr, 't6-video') && +mr['t6-video'].score === 10, racm: RAC_VIDS.every(function (k) { return okVid(mr, k); }), books: ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].filter(function (k) { return aw[k]; }).length, roy: isRoy(window.__atlasUid), pc: pcState(f, mr).won, qperf: st === S ? questPerfect() : 0 };
   }
   function charmEarned(c, x) {
     if (awKey(c)) return !!x.aw[awKey(c)];
-    return { roy: x.roy, stars: x.stars >= 1, pitch: x.pitch, introm: x.introm, pitchm: x.pitchm, racm: x.racm, streak: (+x.aw.st || 0) >= 1, bookworm: x.books >= 6, pc100: x.pc }[c.id];
+    return { roy: x.roy, stars: x.stars >= 1, pitch: x.pitch, introm: x.introm, pitchm: x.pitchm, racm: x.racm, streak: (+x.aw.st || 0) >= 1, bookworm: x.books >= 6, pc100: x.pc, qperf: x.qperf >= 1 }[c.id];
   }
   function charmsHTML() {
     var x = charmStats(), n = CHARMS.filter(function (c) { return charmEarned(c, x); }).length;
@@ -3904,7 +3934,7 @@ dailyBubbleHTML() +
     out.innerHTML = '<ol class="board">' + list.map(function (r, i) {
       var key = (r.pct || 0) + '|' + (r.ok || 0) + '|' + (r.stars || 0); if (key !== prev) { rank = i + 1; prev = key; }
       boardRank[r.uid] = rank;
-      return '<li class="' + (rank <= 3 ? 'pod pod' + rank : '') + (r.uid === me ? ' me' : '') + '" data-prof="' + esc(r.uid) + '" tabindex="0" role="button" aria-label="See ' + esc(r.name || 'Rep') + '’s profile"><span class="rk">' + rank + '</span><span class="who"><span class="who-top">' + avatarHTML(r, 'sm') + '<b>' + esc(r.name || 'Rep') + (r.uid === me ? ' <small class="you">You</small>' : '') + '</b></span><small>' + (r.leader ? esc(r.leader) + '’s team' : '') + (r.ok ? ' · ' + r.ok + ' video' + (r.ok === 1 ? '' : 's') + ' approved' : '') + '</small>' + boardCharms((r.charms || []).filter(function (k) { return k !== 'roy'; }).concat(roy.indexOf(r.uid) >= 0 ? ['roy'] : []), { stars: r.stars || 0, streak: r.streak || 0 }) + '</span>' +
+      return '<li class="' + (rank <= 3 ? 'pod pod' + rank : '') + (r.uid === me ? ' me' : '') + '" data-prof="' + esc(r.uid) + '" tabindex="0" role="button" aria-label="See ' + esc(r.name || 'Rep') + '’s profile"><span class="rk">' + rank + '</span><span class="who"><span class="who-top">' + avatarHTML(r, 'sm') + '<b>' + esc(r.name || 'Rep') + (r.uid === me ? ' <small class="you">You</small>' : '') + '</b></span><small>' + (r.leader ? esc(r.leader) + '’s team' : '') + (r.ok ? ' · ' + r.ok + ' video' + (r.ok === 1 ? '' : 's') + ' approved' : '') + '</small>' + boardCharms((r.charms || []).filter(function (k) { return k !== 'roy'; }).concat(roy.indexOf(r.uid) >= 0 ? ['roy'] : []), { stars: r.stars || 0, streak: r.streak || 0, qperf: qpFrom(r.charms) }) + '</span>' +
         '<span class="bst">' + '★'.repeat(r.stars || 0) + '<i>' + '★'.repeat(5 - (r.stars || 0)) + '</i></span><span class="bpc"><b>' + (r.pct || 0) + '%</b><span class="pb"><i style="width:' + (r.pct || 0) + '%"></i></span></span></li>';
     }).join('') + '</ol>';
   }
@@ -3926,7 +3956,7 @@ dailyBubbleHTML() +
   function openProfile(uid) {
     var r = boardRowFor(uid); if (!r) return;
     var old = document.getElementById('prof'); if (old) old.remove();
-    var mine = uid === myUid(), v = { stars: r.stars || 0, streak: r.streak || 0 };
+    var mine = uid === myUid(), v = { stars: r.stars || 0, streak: r.streak || 0, qperf: qpFrom(r.charms) };
     var ids = (r.charms || []).filter(function (k) { return k !== 'roy'; }).concat(isRoy(uid) ? ['roy'] : []);
     var got = CHARMS.filter(function (c) { return ids.indexOf(c.id) >= 0; });
     var stars = ''; for (var i = 1; i <= 5; i++) stars += i <= (r.stars || 0) ? '★' : '<i>★</i>';
@@ -4653,28 +4683,48 @@ dailyBubbleHTML() +
     if (k === 'deal' && drHow() === 'type') { var t2 = document.getElementById('drTxt'); if (t2) t2.focus(); }
   });
 
-  // ---- Pitch Quest (Dec 3): story mode. Chapter 1, Maple Street = the Intro. Each house adds the next lines;
-  // you say them in order by picking the right line at the door. Smoke-screen homeowners make you answer out loud.
-  // Stars per house: no misses 3, one miss 2, two misses 1, three misses and the door closes. Saved in fields['quest'].
-  var QUEST_HOUSES = [
-    { id: 'h1', name: 'The Parkers', upto: 2, who: 'Mrs. Parker', roof: '#7A2E3A', door: '#2F5D50' },
-    { id: 'h2', name: 'The Nguyens', upto: 4, who: 'Mr. Nguyen', roof: '#3E5C76', door: '#B07A4F' },
-    { id: 'h3', name: 'The Hendersons', upto: 6, who: 'Mr. Henderson', roof: '#5B7F3A', door: '#7A2E3A', smoke: ['Too busy.'] },
-    { id: 'h4', name: 'The Ramirezes', upto: 8, who: 'Mrs. Ramirez', roof: '#B07A4F', door: '#3E5C76', smoke: ['Not interested.'] },
-    { id: 'boss', name: 'The Corner House', upto: 8, who: 'The Gatekeeper', roof: '#2B0D13', door: '#C9962B', boss: 1, timer: 8, smoke: ['Give me a card.', 'I don’t have any bugs.'] }
+  // Dec 7 (person): five chapters, one per part of the pitch, same flow in each. A chapter opens with total stars:
+  // Service 10, Frequency 20, Pricing 30, Closing 40 (owners can open everything). 5 doors x 3 stars = 15 per chapter.
+  // Every regular door adds new lines; the boss door is the whole part, built word by word. Intro keeps its old ids (h1..boss) so saved stars stay.
+  var QUEST_CH = [
+    { id: 'intro', s: 0, part: 'The Intro', name: 'Doorbell Drive', need: 0, c: '#7A2E3A', houses: [
+      { id: 'h1', name: 'Polly Parker', roof: '#7A2E3A', door: '#2F5D50' }, { id: 'h2', name: 'Ned Nguyen', roof: '#3E5C76', door: '#B07A4F' },
+      { id: 'h3', name: 'Hank Henderson', roof: '#5B7F3A', door: '#7A2E3A' }, { id: 'h4', name: 'Rosa Ramirez', roof: '#B07A4F', door: '#3E5C76' },
+      { id: 'boss', name: 'Grumpy Gatekeeper', roof: '#2B0D13', door: '#C9962B', boss: 1 }] },
+    { id: 'service', s: 1, part: 'The Service', name: 'Spiderweb Springs', need: 10, c: '#3E5C76', houses: [
+      { id: 's1', name: 'Bella Barker', roof: '#3E5C76', door: '#C9962B' }, { id: 's2', name: 'Wes Webster', roof: '#5B7F3A', door: '#3E5C76' },
+      { id: 's3', name: 'Gail Granger', roof: '#7A2E3A', door: '#5B7F3A' }, { id: 's4', name: 'Sid Sutton', roof: '#B07A4F', door: '#2F5D50' },
+      { id: 'sboss', name: 'Mosquito Mansion', roof: '#1F3346', door: '#C9962B', boss: 1 }] },
+    { id: 'freq', s: 2, part: 'Frequency', name: 'Flat-Rate Falls', need: 20, c: '#2F6B4F', houses: [
+      { id: 'f1', name: 'Molly Monroe', roof: '#2F6B4F', door: '#B07A4F' }, { id: 'f2', name: 'Quinn Quigley', roof: '#3E5C76', door: '#7A2E3A' },
+      { id: 'f3', name: 'Sadie Summers', roof: '#C9962B', door: '#2F5D50' }, { id: 'f4', name: 'Wendy Winters', roof: '#5B6B7A', door: '#C9962B' },
+      { id: 'fboss', name: 'Warranty Warden', roof: '#183A2B', door: '#C9962B', boss: 1 }] },
+    { id: 'price', s: 3, part: 'Pricing', name: 'Price Point Plaza', need: 30, c: '#B07A4F', houses: [
+      { id: 'p1', name: 'Penny Pierce', roof: '#B07A4F', door: '#3E5C76' }, { id: 'p2', name: 'Doug Dalton', roof: '#7A2E3A', door: '#2F5D50' },
+      { id: 'p3', name: 'Sam Sterling', roof: '#3E5C76', door: '#B07A4F' }, { id: 'p4', name: 'Bucky Bundy', roof: '#5B7F3A', door: '#7A2E3A' },
+      { id: 'pboss', name: 'Penny-Pincher Palace', roof: '#4A2E14', door: '#C9962B', boss: 1 }] },
+    { id: 'close', s: 4, part: 'The Close', name: 'Credit Card Canyon', need: 40, c: '#4E141E', houses: [
+      { id: 'c1', name: 'Carl Carter', roof: '#4E141E', door: '#C9962B' }, { id: 'c2', name: 'Lily Lawson', roof: '#3E5C76', door: '#7A2E3A' },
+      { id: 'c3', name: 'Tina Tate', roof: '#2F6B4F', door: '#B07A4F' }, { id: 'c4', name: 'Ellie Evans', roof: '#B07A4F', door: '#2F5D50' },
+      { id: 'cboss', name: 'Closer’s Castle', roof: '#2B0D13', door: '#C9962B', boss: 1 }] }
   ];
-  var QUEST_REPLY = ['Hey… can I help you?', 'Yeah, that’s me.', 'Oh, okay.', 'Yeah, I’ve seen them around.', 'Huh. The neighbors, really?', 'We get some ants, sure.', 'A group rate?', 'Hmm, it’s been a while.'];
-  var qg = null; // the game in progress
-  var QUEST_WORLD = [
-    { n: 2, part: 'The Service', name: 'Service Hill', c: '#3E5C76' },
-    { n: 3, part: 'Frequency', name: 'Frequency Falls', c: '#2F6B4F' },
-    { n: 4, part: 'Pricing', name: 'Price Point Plaza', c: '#B07A4F' },
-    { n: 5, part: 'The Close', name: 'Closing Summit', c: '#4E141E' }
-  ];
+  var QUEST_HOUSES = QUEST_CH[0].houses; // Home art uses the first house
+  QUEST_CH.forEach(function (c) { c.houses.forEach(function (h) { h.who = h.name; }); });
+  var qg = null, qch = -1; // the game in progress, the chapter shown on the map
   function questSave() { try { return JSON.parse(S.fields.quest || '{}') || {}; } catch (e) { return {}; } }
-  function questStars() { var q = questSave(); return QUEST_HOUSES.reduce(function (a, h) { return a + (+q[h.id] || 0); }, 0); }
-  function questOpen(i) { if (i === 0 || window.__atlasIsOwner) return true; return (+questSave()[QUEST_HOUSES[i - 1].id] || 0) > 0; }
-  function introLines() { var all = pitchLines(), p0 = all.length ? all[0].part : ''; return { intro: all.filter(function (x) { return x.part === p0; }), rest: all.filter(function (x) { return x.part !== p0; }) }; }
+  function chStars(c, q) { q = q || questSave(); return c.houses.reduce(function (a, h) { return a + (+q[h.id] || 0); }, 0); }
+  function questStars() { if (!QUEST_CH) return 0; var q = questSave(); return QUEST_CH.reduce(function (a, c) { return a + chStars(c, q); }, 0); }
+  function questMax() { return QUEST_CH.length * 15; }
+  function questPerfect() { if (!QUEST_CH) return 0; var q = questSave(); return QUEST_CH.filter(function (c) { return chStars(c, q) >= 15; }).length; }
+  function chOpen(c) { return !!window.__atlasIsOwner || questStars() >= c.need; }
+  function houseOpen(c, i) { if (!chOpen(c)) return false; if (i === 0 || window.__atlasIsOwner) return true; return (+questSave()[c.houses[i - 1].id] || 0) > 0; }
+  // the lines of one part; a part with only a few long lines (Frequency) is split into sentences so it has enough steps
+  function chLines(c) {
+    var ls = pitchLines().filter(function (x) { return x.s === c.s; }).map(function (x) { return x.t; });
+    if (ls.length && ls.length < 4) ls = [].concat.apply([], ls.map(function (t) { return t.replace(/([.?!])\s+(?=[A-Z])/g, '$1\n').split('\n'); }));
+    return ls;
+  }
+  function houseUpto(c, i, n) { return c.houses[i].boss ? n : Math.max(1, Math.ceil(n * (i + 1) / 4)); }
   function houseSVG(h, state) {
     var lock = state === 'locked', big = h.boss;
     return '<svg viewBox="0 0 120 110" aria-hidden="true" class="qh-svg">' +
@@ -4688,111 +4738,134 @@ dailyBubbleHTML() +
       '</svg>';
   }
   function starRow(n) { var s = ''; for (var i = 1; i <= 3; i++) s += '<i class="' + (i <= n ? 'on' : '') + '">★</i>'; return '<span class="q-stars">' + s + '</span>'; }
+  // the next door to play: first open chapter with an unplayed door
+  function questNext() {
+    var q = questSave();
+    for (var k = 0; k < QUEST_CH.length; k++) { var c = QUEST_CH[k]; if (!chOpen(c)) continue; for (var i = 0; i < c.houses.length; i++) if (!q[c.houses[i].id] && houseOpen(c, i)) return { c: k, i: i }; }
+    return null;
+  }
+  function questChNow() { if (qch >= 0) return qch; var n = questNext(); if (n) return n.c; var k = 0; QUEST_CH.forEach(function (c, j) { if (chOpen(c)) k = j; }); return k; }
   function questMapHTML() {
-    var q = questSave(), cur = -1;
-    QUEST_HOUSES.forEach(function (h, i) { if (cur < 0 && questOpen(i) && !q[h.id]) cur = i; });
-    var total = questStars(), max = QUEST_HOUSES.length * 3, done = QUEST_HOUSES.every(function (h) { return q[h.id]; });
-    // the world: later chapters sit above Maple Street, locked until they're built and unlocked
-    var h = '<div class="qworld">' + QUEST_WORLD.slice().reverse().map(function (c, k) {
-      return '<div class="w-zone" style="--wz:' + c.c + '"><span class="w-lock">' + mapIcon('lock') + '</span><span><span class="eyebrow">Chapter ' + c.n + ' · ' + esc(c.part) + '</span><b>' + esc(c.name) + '</b><small>' + (c.n === 2 && !done ? 'Clear Maple Street to unlock' : 'Coming soon') + '</small></span></div><i class="w-road" aria-hidden="true"></i>';
+    var q = questSave(), total = questStars(), ci = questChNow(), c = QUEST_CH[ci], cur = -1, cs = chStars(c, q);
+    c.houses.forEach(function (h, i) { if (cur < 0 && houseOpen(c, i) && !q[h.id]) cur = i; });
+    var h = '<div class="q-chs" role="tablist" aria-label="Chapters">' + QUEST_CH.map(function (x, k) {
+      var open = chOpen(x), st = chStars(x, q);
+      return '<button type="button" role="tab" class="q-chb' + (k === ci ? ' on' : '') + (open ? '' : ' locked') + (st >= 15 ? ' perfect' : '') + '" style="--wz:' + x.c + '" data-qch="' + k + '" aria-selected="' + (k === ci) + '">' +
+        '<span class="eyebrow">Chapter ' + (k + 1) + '</span><b>' + esc(x.name) + '</b><small>' + (open ? st + '/15 ★' : mapIcon('lock') + ' ' + x.need + ' ★ to open') + '</small></button>';
     }).join('') + '</div>';
-    h += '<div class="qmap"><div class="q-ch"><span class="eyebrow">Chapter 1 · The Intro</span><h2>Maple Street</h2><p>Every house adds the next lines of your intro. Say them in order to get the homeowner to the next step.</p>' +
-      '<div class="q-total"><b>' + total + '</b>/' + max + ' ★ · ' + coinPill(coinsLeft()) + (done ? ' · <span class="q-clear">Street cleared!</span>' : '') + '</div></div><ol class="q-street">';
-    QUEST_HOUSES.slice().reverse().forEach(function (hs) {
-      var i = QUEST_HOUSES.indexOf(hs), open = questOpen(i), st = +q[hs.id] || 0, state = !open ? 'locked' : i === cur ? 'cur' : st ? 'done' : 'open';
+    var n = chLines(c).length, nm = c.houses.length;
+    h += '<div class="qmap"><div class="q-ch"><span class="eyebrow">Chapter ' + (ci + 1) + ' · ' + esc(c.part) + '</span><h2>' + esc(c.name) + '</h2>' +
+      '<p>Every door adds new lines of ' + esc(c.part.replace(/^The /, 'the ')) + '. Same question at every door: what’s your next line?</p>' +
+      '<div class="q-total"><b>' + cs + '</b>/15 ★ · ' + total + ' total · ' + coinPill(coinsLeft()) + (cs >= 15 ? ' · <span class="q-clear">Perfect!</span>' : '') + '</div></div>';
+    if (!chOpen(c)) return h + '<div class="q-gate">' + mapIcon('lock') + '<b>' + esc(c.name) + ' opens at ' + c.need + ' ★</b><small>You have ' + total + ' ★. Earn ' + (c.need - total) + ' more in the chapters you’ve opened.</small></div></div>';
+    h += '<ol class="q-street">';
+    c.houses.slice().reverse().forEach(function (hs) {
+      var i = c.houses.indexOf(hs), open = houseOpen(c, i), st = +q[hs.id] || 0, state = !open ? 'locked' : i === cur ? 'cur' : st ? 'done' : 'open', up = houseUpto(c, i, n), lo = i && !hs.boss ? houseUpto(c, i - 1, n) + 1 : 1;
       h += '<li class="q-house q-' + state + (hs.boss ? ' q-boss' : '') + (i % 2 ? ' q-r' : ' q-l') + '">' +
         '<button type="button" class="q-hbtn" data-qhouse="' + i + '"' + (open ? '' : ' disabled') + ' aria-label="' + esc(hs.name + (open ? '' : ', locked')) + '">' + houseSVG(hs, state) + (state === 'cur' ? '<span class="q-go">' + (hs.boss ? 'Boss door' : 'Knock') + '</span>' : '') + '</button>' +
-        '<div class="q-lab">' + (hs.boss ? '<span class="q-bosstag">BOSS</span>' : '') + '<b>' + esc(hs.name) + '</b><small>' + (hs.boss ? 'The whole intro, against the clock' : 'Lines 1 to ' + hs.upto + (hs.smoke ? ' + a smoke screen' : '')) + ' · ' + (QUEST_COINS[hs.id] || 1) + ' ' + coinIcon() + '</small>' + (open ? starRow(st) : '') + '</div></li>';
+        '<div class="q-lab">' + (hs.boss ? '<span class="q-bosstag">BOSS</span>' : '') + '<b>' + esc(hs.name) + '</b><small>' + (hs.boss ? 'The whole part, word by word' : 'Lines 1 to ' + up + (lo > up ? ' (review)' : '')) + ' · ' + (QUEST_COINS[hs.id] || 1) + ' ' + coinIcon() + '</small>' + (open ? starRow(st) : '') + '</div></li>';
     });
-    h += '</ol><div class="q-start">Start of the trail</div></div>';
+    h += '</ol><div class="q-start">Start of ' + esc(c.name) + '</div></div>';
     return h;
   }
   function questStart(i) {
-    var hs = QUEST_HOUSES[i], L0 = introLines(), lines = L0.intro.slice(0, hs.upto), steps = [];
-    lines.forEach(function (ln, k) { steps.push({ k: 'line', i: k }); if (hs.smoke && k === Math.floor(lines.length / 2) - 1) steps.push({ k: 'smoke', t: hs.smoke[0] }); });
-    if (hs.smoke && hs.smoke[1]) steps.splice(steps.length - 1, 0, { k: 'smoke', t: hs.smoke[1] });
-    qg = { house: i, lines: lines, decoys: L0.rest.concat(L0.intro.slice(hs.upto)), steps: steps, s: 0, miss: 0, picked: -1, opts: null, phase: 'learn', end: 0, said: false };
+    var ci = questChNow(), c = QUEST_CH[ci], all = chLines(c), up = houseUpto(c, i, all.length), lines = all.slice(0, up);
+    var others = pitchLines().filter(function (x) { return x.s !== c.s; }).map(function (x) { return x.t; });
+    var before = ci > 0 ? chLines(QUEST_CH[ci - 1]) : [];
+    qg = { ch: ci, house: i, lines: lines, near: all, decoys: others, before: before.length ? before[before.length - 1] : '', prev: i && !c.houses[i].boss ? houseUpto(c, i - 1, all.length) : 0,
+      steps: lines.map(function (ln, k) { return { k: 'line', i: k }; }), s: 0, miss: 0, picked: -1, opts: null, phase: 'learn', end: 0 };
+  }
+  // Boss door: same question, you build the line by tapping its words in order. Long lines come in short word groups so there are never too many tiles.
+  function questTiles() {
+    var w = qg.lines[qg.steps[qg.s].i].split(' ').filter(Boolean), sz = Math.max(1, Math.ceil(w.length / 12)), ch = [];
+    for (var a = 0; a < w.length; a += sz) ch.push(w.slice(a, a + sz).join(' '));
+    var ix = ch.map(function (x, k) { return k; });
+    for (var k = ix.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = ix[k]; ix[k] = ix[j]; ix[j] = t; }
+    qg.words = ch; qg.tiles = ix; qg.used = []; qg.bad = -1; qg.lineMiss = false;
   }
   function questOpts() {
-    // wrong answers come from the intro first (closest to the real line), then the rest of the pitch
-    var rnd = function () { return Math.random() - .5; }, correct = qg.lines[qg.steps[qg.s].i].t;
-    var near = introLines().intro.map(function (x) { return x.t; }).filter(function (t) { return t !== correct; }).sort(rnd);
-    var pool = near.slice(0, 3).concat(qg.decoys.map(function (x) { return x.t; }).sort(rnd)).slice(0, 4).sort(rnd);
+    // wrong answers come from the same part first (closest to the real line), then the rest of the pitch
+    var rnd = function () { return Math.random() - .5; }, correct = qg.lines[qg.steps[qg.s].i];
+    var near = qg.near.filter(function (t) { return t !== correct; }).sort(rnd);
+    var pool = near.concat(qg.decoys.slice().sort(rnd));
     var wrong = []; pool.forEach(function (t) { if (wrong.length < 2 && wrong.indexOf(t) < 0 && t !== correct) wrong.push(t); });
-    qg.opts = [correct].concat(wrong).sort(function () { return Math.random() - .5; }); qg.correct = correct;
-    var hs = QUEST_HOUSES[qg.house]; qg.end = hs.timer ? Date.now() + hs.timer * 1000 : 0;
+    qg.opts = [correct].concat(wrong).sort(rnd); qg.correct = correct; qg.end = 0;
   }
   function hearts() { var h = ''; for (var i = 0; i < 3; i++) h += '<i class="' + (i < 3 - qg.miss ? 'on' : '') + '">♥</i>'; return '<span class="q-hearts" aria-label="' + (3 - qg.miss) + ' tries left">' + h + '</span>'; }
   function questPlayHTML() {
-    var hs = QUEST_HOUSES[qg.house];
+    var c = QUEST_CH[qg.ch], hs = c.houses[qg.house];
     var top = '<div class="q-top"><button type="button" class="linkbtn" data-qback="1">← Street</button><b>' + esc(hs.name) + '</b>' + hearts() + '</div>';
     if (qg.phase === 'learn') {
-      var prev = hs.upto - (qg.house > 0 && !hs.boss ? 2 : hs.upto);
-      return top + '<section class="q-card q-learn"><span class="eyebrow">' + (hs.boss ? 'Boss door' : 'New at this door') + '</span><h3>' + (hs.boss ? 'The whole intro. ' + hs.timer + ' seconds a line. Two smoke screens.' : 'Learn ' + (prev > 0 ? 'lines ' + (prev + 1) + ' and ' + hs.upto : 'your first two lines') + ', then knock.') + '</h3>' +
-        '<ol class="q-lines" start="1">' + qg.lines.map(function (x, k) { return '<li class="' + (k >= prev && !hs.boss ? 'new' : '') + '">' + esc(x.t) + '</li>'; }).join('') + '</ol>' +
-        (hs.smoke ? '<p class="hint">Watch out: ' + esc(hs.who) + ' will throw ' + (hs.smoke.length > 1 ? 'smoke screens' : 'a smoke screen') + '. You’ll answer out loud.</p>' : '') +
+      var prev = hs.boss ? qg.lines.length : qg.prev, nw = qg.lines.length - prev;
+      return top + '<section class="q-card q-learn"><span class="eyebrow">' + (hs.boss ? 'Boss door' : 'New at this door') + '</span><h3>' + (hs.boss ? 'All of ' + esc(c.part.replace(/^The /, 'the ')) + ', word for word. For each line, tap the words in order.' : nw <= 0 ? 'Review all ' + qg.lines.length + ' lines, then knock.' : 'Learn ' + (nw === 1 ? 'line ' + qg.lines.length : 'lines ' + (prev + 1) + ' to ' + qg.lines.length) + ', then knock.') + '</h3>' +
+        '<ol class="q-lines" start="1">' + qg.lines.map(function (x, k) { return '<li class="' + (k >= prev && !hs.boss ? 'new' : '') + '">' + esc(x) + '</li>'; }).join('') + '</ol>' +
+        '<p class="hint">At the door you’ll see the line you just said, then pick your next line.</p>' +
         '<button type="button" class="btn" data-qplay="1">Knock on the door →</button></section>';
     }
     if (qg.phase === 'won' || qg.phase === 'lost') {
-      var st = qg.phase === 'won' ? Math.max(1, 3 - qg.miss) : 0, best = +questSave()[hs.id] || 0, nxt = QUEST_HOUSES[qg.house + 1];
-      return top + '<section class="q-card q-end ' + qg.phase + '">' + (qg.phase === 'won' ? '<div class="q-bigstars">' + starRow(st) + '</div><h3>' + (hs.boss ? 'You beat the boss door!' : esc(hs.who) + ' is in.') + '</h3><p>' + (st === 3 ? 'Perfect door. Word for word.' : 'Go again for 3 stars.') + (best > st ? ' Your best here is ' + best + ' ★.' : '') + '</p>' + (qg.coins ? '<p class="q-coins">+' + qg.coins + ' ' + coinIcon() + ' coin' + (qg.coins === 1 ? '' : 's') + ' · <a href="#gear">Spend them</a></p>' : '') +
+      var st = qg.phase === 'won' ? Math.max(1, 3 - qg.miss) : 0, best = +questSave()[hs.id] || 0, nxt = c.houses[qg.house + 1];
+      return top + '<section class="q-card q-end ' + qg.phase + '">' + (qg.phase === 'won' ? '<div class="q-bigstars">' + starRow(st) + '</div><h3>' + (hs.boss ? 'You beat ' + esc(hs.name) + '!' : esc(hs.who) + ' is in.') + '</h3><p>' + (st === 3 ? 'Perfect door. Word for word.' : 'Go again for 3 stars.') + (best > st ? ' Your best here is ' + best + ' ★.' : '') + '</p>' + (qg.coins ? '<p class="q-coins">+' + qg.coins + ' ' + coinIcon() + ' coin' + (qg.coins === 1 ? '' : 's') + ' · <a href="#gear">Spend them</a></p>' : '') +
+        (qg.perfect ? '<p class="q-perf">15/15 on ' + esc(c.name) + '! Your Perfect street badge now shows ' + qg.perfect + '. <a href="#charms">See it</a></p>' : '') +
+        (qg.opened ? '<p class="q-perf">You hit ' + qg.opened.need + ' ★. ' + esc(qg.opened.name) + ' is open!</p>' : '') +
         '<div class="q-endbtns">' + (nxt ? '<button type="button" class="btn" data-qhouse="' + (qg.house + 1) + '">Next door →</button>' : '<button type="button" class="btn" data-qback="1">Back to the street</button>') + '<button type="button" class="pick sm" data-qhouse="' + qg.house + '">Try again</button></div>'
         : '<div class="q-slam">🚪</div><h3>The door closed.</h3><p>Three misses. Read the lines once more and knock again.</p><div class="q-endbtns"><button type="button" class="btn" data-qhouse="' + qg.house + '">Try again</button><button type="button" class="pick sm" data-qback="1">Back to the street</button></div>') + '</section>';
     }
-    var step = qg.steps[qg.s], prog = '<div class="q-prog">' + qg.steps.map(function (x, k) { return '<i class="' + (k < qg.s ? 'on' : k === qg.s ? 'cur' : '') + (x.k === 'smoke' ? ' sm' : '') + '"></i>'; }).join('') + '</div>';
-    var scene = '<div class="q-scene">' + houseSVG(hs, 'open') + '<span class="q-ho" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="13" r="8" fill="#2B0D13"/><path d="M5 40 a15 15 0 0 1 30 0z" fill="#2B0D13"/></svg></span></div>';
-    if (step.k === 'smoke') {
-      var left = qg.end ? Math.max(0, Math.ceil((qg.end - Date.now()) / 1000)) : 0;
-      return top + prog + scene + '<div class="q-bubble smoke"><small>' + esc(hs.who) + '</small>“' + esc(step.t) + '”</div>' +
-        '<section class="q-card"><span class="eyebrow">Smoke screen</span><h3>Answer out loud, the way you would at the door.</h3>' +
-        (qg.end ? '<span class="dtimer' + (left ? '' : ' up') + '" id="qT" style="--t:' + (left / 10 * 100) + '%"><b>' + (left || 'Time') + '</b></span>' : '<button type="button" class="btn" data-qsmoke="go">I’m ready: start 10 seconds</button>') +
-        (qg.end ? '<div class="q-endbtns"><button type="button" class="btn" data-qsmoke="ok">I handled it</button><button type="button" class="pick sm" data-qsmoke="froze">I froze</button></div>' : '') + '</section>';
+    var step = qg.steps[qg.s], prog = '<div class="q-prog">' + qg.steps.map(function (x, k) { return '<i class="' + (k < qg.s ? 'on' : k === qg.s ? 'cur' : '') + '"></i>'; }).join('') + '</div>';
+    // one question on every screen: the line you just said, then "What's your next line?"
+    var last = step.i ? qg.lines[step.i - 1] : qg.before;
+    var said = '<div class="q-said"><small>' + (last ? 'You just said' : 'The door opens') + '</small>' + (last ? '“' + esc(last) + '”' : 'Start of your pitch') + '</div>';
+    var head = top + prog + said + '<section class="q-card"><span class="eyebrow">Line ' + (step.i + 1) + ' of ' + qg.lines.length + '</span><h3>What’s your next line?</h3>';
+    if (hs.boss) {
+      if (!qg.words) questTiles();
+      var full = qg.used.length === qg.words.length;
+      return head + '<div class="q-build' + (full ? ' done' : '') + '">' + (qg.used.length ? qg.used.map(function (k) { return '<span>' + esc(qg.words[k]) + '</span>'; }).join(' ') : '<em>Tap the words in order</em>') + '</div>' +
+        (full ? '<button type="button" class="btn" data-qnext="1">Keep going →</button>' :
+        '<div class="q-tiles">' + qg.tiles.map(function (k) { var u = qg.used.indexOf(k) >= 0; return '<button type="button" class="q-tile' + (u ? ' used' : '') + (qg.bad === k ? ' bad' : '') + '" data-qtile="' + k + '"' + (u ? ' disabled' : '') + '>' + esc(qg.words[k]) + '</button>'; }).join('') + '</div>' +
+        (qg.lineMiss ? '<p class="hint">Not that one. Find the next word.</p>' : '')) + '</section>';
     }
     if (!qg.opts) questOpts();
-    var ask = step.i === 0 ? '(The door opens.)' : QUEST_REPLY[Math.min(step.i, QUEST_REPLY.length - 1)];
-    var tl = qg.end ? Math.max(0, Math.ceil((qg.end - Date.now()) / 1000)) : 0;
-    return top + prog + scene + '<div class="q-bubble"><small>' + esc(hs.who) + '</small>' + esc(ask) + '</div>' +
-      '<section class="q-card"><span class="eyebrow">Line ' + (step.i + 1) + ' of ' + qg.lines.length + '</span><h3>What do you say?</h3>' + (qg.end && qg.picked < 0 ? '<span class="q-clock" id="qC">' + tl + 's</span>' : '') +
+    return head +
       '<div class="qz-opts">' + qg.opts.map(function (t, k) { var cls = qg.picked < 0 ? '' : t === qg.correct ? ' right' : k === qg.picked ? ' wrong' : ' dim'; return '<button type="button" class="qz-opt' + cls + '" data-qpick="' + k + '"' + (qg.picked >= 0 ? ' disabled' : '') + '>' + esc(t) + '</button>'; }).join('') + '</div>' +
       (qg.picked >= 0 ? '<button type="button" class="btn" data-qnext="1">Keep going →</button>' : '') + '</section>';
   }
   window.__atlasQuestCorrect = function () { return qg && qg.correct; }; // used by the preview tests
+  window.__atlasQuestWant = function () { return qg && qg.words && qg.words[qg.used.length]; };
   function questView() {
-    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Pitch Quest</span><h1>World map</h1></div><div id="questOut">' + (qg ? questPlayHTML() : questMapHTML()) + '</div></div>';
+    pane.innerHTML = '<div class="view"><div class="lhead"><span class="eyebrow">Master the pitch</span><h1>World map</h1></div><div id="questOut">' + (qg ? questPlayHTML() : questMapHTML()) + '</div></div>';
   }
   function questSnap() { var c = document.querySelector('.q-house.q-cur'); if (c && !qg) { var r = c.getBoundingClientRect(); window.scrollTo(0, Math.max(0, window.scrollY + r.top - window.innerHeight / 2 + r.height / 2)); } }
   function questDraw() { var o = document.getElementById('questOut'); if (o) o.innerHTML = qg ? questPlayHTML() : questMapHTML(); }
   function questMiss() { qg.miss++; if (qg.miss >= 3) qg.phase = 'lost'; }
   function questAdvance() {
-    qg.s++; qg.picked = -1; qg.opts = null; qg.end = 0;
+    qg.s++; qg.picked = -1; qg.opts = null; qg.end = 0; qg.words = null;
     if (qg.s >= qg.steps.length) {
-      qg.phase = 'won'; var st = Math.max(1, 3 - qg.miss), q = questSave(), hs = QUEST_HOUSES[qg.house]; qg.coins = +q[hs.id] ? 0 : (QUEST_COINS[hs.id] || 1);
+      var c = QUEST_CH[qg.ch], hs = c.houses[qg.house], st = Math.max(1, 3 - qg.miss), q = questSave(), p0 = questPerfect(), t0 = questStars();
+      qg.phase = 'won'; qg.coins = +q[hs.id] ? 0 : (QUEST_COINS[hs.id] || 1);
       if (st > (+q[hs.id] || 0)) { q[hs.id] = st; S.fields.quest = JSON.stringify(q); save(); }
-      confetti(hs.boss ? 160 : st === 3 ? 90 : 40);
+      var p1 = questPerfect(), t1 = questStars(); qg.perfect = p1 > p0 ? p1 : 0;
+      qg.opened = QUEST_CH.filter(function (x) { return x.need > t0 && x.need <= t1; })[0] || null;
+      confetti(qg.perfect || hs.boss ? 160 : st === 3 ? 90 : 40);
     }
   }
   pane.addEventListener('click', function (e) {
     if (!e.target.closest || !document.getElementById('questOut')) return;
-    var t = e.target.closest('[data-qhouse],[data-qback],[data-qplay],[data-qpick],[data-qnext],[data-qsmoke]'); if (!t) return;
+    var t = e.target.closest('[data-qhouse],[data-qback],[data-qplay],[data-qpick],[data-qnext],[data-qtile],[data-qch]'); if (!t) return;
     var d = t.dataset;
-    if (d.qhouse != null) { var i = +d.qhouse; if (!questOpen(i)) return; questStart(i); }
+    if (d.qch != null) { qch = +d.qch; qg = null; questDraw(); questSnap(); return; }
+    if (d.qhouse != null) { var i = +d.qhouse; if (!houseOpen(QUEST_CH[questChNow()], i)) return; questStart(i); }
     else if (d.qback) { qg = null; questDraw(); questSnap(); return; }
     else if (d.qplay) qg.phase = 'play';
-    else if (d.qpick != null && qg.picked < 0) { qg.picked = +d.qpick; if (qg.opts[qg.picked] !== qg.correct) questMiss(); qg.end = 0; }
+    else if (d.qpick != null && qg.picked < 0) { qg.picked = +d.qpick; if (qg.opts[qg.picked] !== qg.correct) questMiss(); }
     else if (d.qnext) { if (qg.phase !== 'lost') questAdvance(); }
-    else if (d.qsmoke === 'go') qg.end = Date.now() + 10000;
-    else if (d.qsmoke === 'ok' || d.qsmoke === 'froze') { if (d.qsmoke === 'froze') questMiss(); if (qg.phase !== 'lost') questAdvance(); }
+    else if (d.qtile != null && qg.words) {
+      // a tile is right if it matches the next piece of the line (repeated words count either way)
+      var k2 = +d.qtile, want = qg.words[qg.used.length];
+      if (qg.words[k2] === want) { qg.used.push(k2); qg.bad = -1; }
+      else { qg.bad = k2; if (!qg.lineMiss) { qg.lineMiss = true; questMiss(); } }
+    }
     questDraw(); var o = document.getElementById('questOut'); if (o && (d.qhouse != null || d.qback)) o.scrollIntoView({ block: 'start' });
   });
-  // timers: a boss line runs out = a miss; a smoke-screen countdown just shows "Time"
-  setInterval(function () {
-    if (!qg || qg.phase !== 'play' || !qg.end) return;
-    var c = document.getElementById('qC'), tt = document.getElementById('qT'), left = Math.max(0, Math.ceil((qg.end - Date.now()) / 1000));
-    if (tt) { tt.style.setProperty('--t', (left / 10 * 100) + '%'); tt.firstChild.textContent = left || 'Time'; tt.classList.toggle('up', !left); }
-    if (c) { c.textContent = left + 's'; c.classList.toggle('low', left <= 3); if (!left && qg.picked < 0) { qg.picked = 99; questMiss(); qg.end = 0; questDraw(); } }
-  }, 250);
-  // PLAY (Dec 3 cleanup): one big green button in the Home hero. It opens the Pitch Quest world map, right on the rep's next door.
-  function questNext() { var q = questSave(); for (var i = 0; i < QUEST_HOUSES.length; i++) if (!q[QUEST_HOUSES[i].id]) return i; return -1; }
+  // PLAY (Dec 3 cleanup): one big green button in the Home hero. It opens the world map, right on the rep's next door.
   // ---- Home game modes (Dec 3, person's design): six paths in a ring around your character ----
   function modeCounts() { try { var m = JSON.parse(S.fields['mode-n'] || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } }
   function bumpMode(k) { var m = modeCounts(); m[k] = (+m[k] || 0) + 1; S.fields['mode-n'] = JSON.stringify(m); save(); }
@@ -4808,7 +4881,7 @@ dailyBubbleHTML() +
   // illustrated bubble art (Dec 4, person: no line icons)
   var GM_ART = { read: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="56" rx="24" ry="3" fill="rgba(0,0,0,.15)"/><path d="M5 18c9-3 18-2 27 3c9-5 18-6 27-3v34c-9-3-18-2-27 3c-9-5-18-6-27-3z" fill="#4E141E"/><path d="M8 15c8-2 16-1 24 4v32c-8-5-16-6-24-4z" fill="#FFFDF7" stroke="#E2D0C4" stroke-width="1"/><path d="M56 15c-8-2-16-1-24 4v32c8-5 16-6 24-4z" fill="#FFF7EA" stroke="#E2D0C4" stroke-width="1"/><g stroke="#C9A9A0" stroke-width="1.6" stroke-linecap="round"><path d="M12 22c5-1 10 0 15 2M12 27c5-1 10 0 15 2M12 32c5-1 10 0 15 2M12 37c4-1 8 0 11 1"/><path d="M37 24c5-2 10-3 15-2M37 29c5-2 10-3 15-2M37 34c5-2 10-3 15-2"/></g><path d="M44 10v16l3-3 3 3V10z" fill="#F5C542" stroke="#8A6512" stroke-width="1"/><path d="M42 40l2 3 4-6" fill="none" stroke="#2E8B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', say: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="59" rx="14" ry="2.6" fill="rgba(0,0,0,.15)"/><path d="M12 18q-5 8 0 16M7 14q-8 12 0 24M52 18q5 8 0 16M57 14q8 12 0 24" fill="none" stroke="#F5C542" stroke-width="2.4" stroke-linecap="round"/><path d="M20 28v3a12 12 0 0 0 24 0v-3" fill="none" stroke="#8A6512" stroke-width="3" stroke-linecap="round"/><path d="M32 43v10M24 55h16" stroke="#4E141E" stroke-width="3.4" stroke-linecap="round"/><rect x="22" y="5" width="20" height="34" rx="10" fill="#D9DCE1" stroke="#6B7280" stroke-width="1.5"/><path d="M22 15a10 10 0 0 1 20 0v8H22z" fill="#B8BDC6"/><g fill="#6B7280"><circle cx="27" cy="11" r="1.1"/><circle cx="32" cy="9" r="1.1"/><circle cx="37" cy="11" r="1.1"/><circle cx="27" cy="16" r="1.1"/><circle cx="32" cy="15" r="1.1"/><circle cx="37" cy="16" r="1.1"/><circle cx="29.5" cy="20" r="1.1"/><circle cx="34.5" cy="20" r="1.1"/></g><rect x="22" y="23" width="20" height="4" fill="#8E2A3A"/><rect x="25" y="30" width="3" height="6" rx="1.5" fill="#fff" opacity=".6"/></svg>', drill: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="20" ry="3" fill="rgba(0,0,0,.15)"/><circle cx="32" cy="34" r="25" fill="#C9961E"/><circle cx="32" cy="34" r="23.5" fill="#4E141E"/><path d="M32 34L23.6 13.7A22 22 0 0 1 40.4 13.7Z" fill="#8E2A3A"/><path d="M32 34L40.4 13.7A22 22 0 0 1 52.3 25.6Z" fill="#2F6B4F"/><path d="M32 34L52.3 25.6A22 22 0 0 1 52.3 42.4Z" fill="#F5C542"/><path d="M32 34L52.3 42.4A22 22 0 0 1 40.4 54.3Z" fill="#2F6B4F"/><path d="M32 34L40.4 54.3A22 22 0 0 1 23.6 54.3Z" fill="#8E2A3A"/><path d="M32 34L23.6 54.3A22 22 0 0 1 11.7 42.4Z" fill="#2F6B4F"/><path d="M32 34L11.7 42.4A22 22 0 0 1 11.7 25.6Z" fill="#F5C542"/><path d="M32 34L11.7 25.6A22 22 0 0 1 23.6 13.7Z" fill="#2F6B4F"/><circle cx="32" cy="34" r="22" fill="none" stroke="#FFF5DC" stroke-width="1"/><circle cx="32" cy="34" r="7" fill="#F5C542" stroke="#8A6512" stroke-width="1.5"/><circle cx="32" cy="34" r="2.4" fill="#8A6512"/><circle cx="45" cy="25" r="2.6" fill="#fff" stroke="#bbb" stroke-width=".6"/><path d="M26 4h12l-6 10z" fill="#FFF5DC" stroke="#4E141E" stroke-width="2" stroke-linejoin="round"/></svg>' };
   function modeRingHTML(a) {
-    var m = modeCounts(), qs = questStars(), qmax = QUEST_HOUSES.length * 3, nx = questNext();
+    var m = modeCounts(), qs = questStars(), qmax = questMax(), nx = questNext();
     var tr = L.filter(function (l) { return l.n; }), trDone = tr.filter(function (l) { var p = lessonProgress(l); return p.n >= p.of; }).length;
     function lv(k) { var n = +m[k] || 0; return { lv: Math.floor(n / 3) + 1, p: Math.round(n % 3 / 3 * 100) }; }
     function ic(k) { return '<svg viewBox="0 0 24 24" class="gm-line" aria-hidden="true">' + PR_IC[k] + '</svg>'; }
@@ -4853,12 +4926,12 @@ dailyBubbleHTML() +
     var av = ring.querySelector('.stage-av .avsvg'); if (av) av.style.width = Math.min(150, Math.round(best.R * .8)) + 'px';
   }
   function playHTML() {
-    var n = questNext(), hs = QUEST_HOUSES[n];
-    return '<a class="play-btn" href="#quest" data-playnow="1"><b>PLAY</b><small>' + (hs ? 'Level ' + (n + 1) + ' · ' + esc(hs.name) : 'Maple Street cleared · Replay') + '</small></a>';
+    var n = questNext(), hs = n && QUEST_CH[n.c].houses[n.i];
+    return '<a class="play-btn" href="#quest" data-playnow="1"><b>PLAY</b><small>' + (hs ? esc(QUEST_CH[n.c].name) + ' · ' + esc(hs.name) : 'All open doors cleared · Replay') + '</small></a>';
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-playnow]'); if (!b) return;
-    e.preventDefault(); qg = null;
+    e.preventDefault(); qg = null; qch = -1;
     if (location.hash === '#quest') { questView(); questSnap(); } else location.hash = '#quest';
   });
   function climbPromoHTML() {
@@ -4866,14 +4939,14 @@ dailyBubbleHTML() +
     return '<a class="q-promo climb-promo" href="#climb"><span class="q-promo-art">' + MTN_SVG + '</span><span class="q-promo-txt"><span class="eyebrow mq">Master<s>class</s><em>quest</em></span><small>' + d + ' days until doors open</small></span><span class="q-promo-go">Climb →</span></a>';
   }
   function questHomeHTML() {
-    var n = questStars(), max = QUEST_HOUSES.length * 3, q = questSave(), cur = QUEST_HOUSES.filter(function (h, i) { return questOpen(i) && !q[h.id]; })[0];
-    return '<a class="q-promo" href="#quest"><span class="q-promo-art">' + houseSVG(QUEST_HOUSES[0], 'open') + '</span><span class="q-promo-txt"><span class="eyebrow">Master the pitch</span><small>' + (cur ? (n ? 'Next: ' + esc(cur.name) : 'Knock your first door on Maple Street') : 'Maple Street cleared!') + ' · ' + n + '/' + max + ' ★</small></span><span class="q-promo-go">Play →</span></a>';
+    var n = questStars(), max = questMax(), nx = questNext(), cur = nx && QUEST_CH[nx.c].houses[nx.i];
+    return '<a class="q-promo" href="#quest"><span class="q-promo-art">' + houseSVG(QUEST_HOUSES[0], 'open') + '</span><span class="q-promo-txt"><span class="eyebrow">Master the pitch</span><small>' + (cur ? (n ? 'Next: ' + esc(cur.name) : 'Knock your first door on Doorbell Drive') : 'Every open door cleared!') + ' · ' + n + '/' + max + ' ★</small></span><span class="q-promo-go">Play →</span></a>';
   }
 
   // ---- Coins + your character (Dec 3, person's design) ----
   // Earn: Pitch Quest doors pay 1-3 coins the first time you clear them; every roleplay a coach scores pays its score (1-10).
   // Spend: Greenix-style gear for your character. Coins are for looks only; real prizes stay separate.
-  var QUEST_COINS = { h1: 1, h2: 1, h3: 2, h4: 2, boss: 3 };
+  var QUEST_COINS = {}; QUEST_CH.forEach(function (c) { c.houses.forEach(function (h, i) { QUEST_COINS[h.id] = [1, 1, 2, 2, 3][i]; }); });
   var SKINS = ['#F6D3B3', '#E3B08A', '#B97E56', '#7A4A2C'];
   var GEAR = [
     { id: 'tee', slot: 't', name: 'Plain tee', price: 0, c: '#FFFFFF', c2: '#E5DDD8' },
@@ -5175,7 +5248,7 @@ dailyBubbleHTML() +
     get: function () { return S; },
     set: function (st) { window.__atlasStateLoaded = true; S = { done: st.done || {}, fields: st.fields || {} }; celebBase = snapWins(S); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} route(); },
     summary: function () { return summarize(S); },
-    charms: function () { var x = charmStats(); return CHARMS.filter(function (c) { return charmEarned(c, x); }).map(function (c) { return c.id; }); },
+    charms: function () { var x = charmStats(); return CHARMS.filter(function (c) { return charmEarned(c, x); }).map(function (c) { return c.id; }).concat(x.qperf ? ['qp-' + x.qperf] : []); },
     route: route
   };
   var last = '';
