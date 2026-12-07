@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-07-2130">
+<meta name="atlas-build" content="2026-12-07-2200">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -4612,16 +4612,21 @@ dailyBubbleHTML() +
   // Dec 7 (person): Flashcards tab. Front = what the homeowner says, back = the answer. Got it / Missed it, missed cards come back.
   // Smoke screens follow Ryan's method (acknowledge + one question + right back to the pitch).
   // Objection answers come from the 2023 sales manual where it has one (src 'manual'); the rest are drafts for Ryan to edit.
-  var FLASH = {
-    'Not interested.': ['For sure. Are you the homeowner?', 'Right away or anytime in the intro.'],
-    'Too busy.': ['Totally. Did anyone mention I’d be stopping by?', 'Right away or anytime in the intro.'],
-    'Do you have a card?': ['Of course. What was your name?', 'Right away or anytime in the intro.'],
-    'I don’t need lawn care.': ['Makes sense. When’s the last time you had the home treated?', 'After the neighbors line. They hear Greenix and think lawn.'],
-    'No soliciting.': ['Totally. Are you the homeowner?', 'Instantly, and only from tougher homeowners.'],
-    'I don’t have any bugs.': ['That’s exactly why I’m here. Do you have a company or not yet?', 'Right after bugs come up.'],
-    'I do it myself.': ['I’m with ya. How long have you been in the home?', 'At the close of the intro.'],
-    'I’m renting.': ['For sure. Does the landlord let you make decisions on the house?', 'Anytime in the intro.']
-  };
+  // Dec 7: smoke screen flashcards written by the person. Back = the line, then "(next question in line)":
+  // the rep goes straight to the next question in the pitch.
+  var FLASH = [
+    ['I’m not interested.', 'For sure.'],
+    ['I’m busy.', 'Totally, I’ll be quick.'],
+    ['Do you have a card?', 'Yeah sorry, no cards.'],
+    ['I don’t have bugs.', 'Yeah, it’s pretty early on in the season.'],
+    ['I do it myself.', 'Perfect! That’s exactly why I’m here.'],
+    ['I already have a lawn care company.', 'Great, I’m not a lawn care company.'],
+    ['You’re the 5th guy here.', 'Yeah, they send the ugly ones first.'],
+    ['I’m renting.', 'Perfect, we have a discount for that.'],
+    ['Yeah dude, I’m good.', '100%.'],
+    ['Did you see the sign?', 'I did, you’ll be glad I stopped by.'],
+    ['What are you selling?', 'Just the pest control.']
+  ];
   var FLASH_OBJ = {
     'Yeah, let me talk to the neighbors.': ['Totally. That’s exactly why I’m here, I’ve been with your neighbors all day and they’re getting it done while the trucks are here. Let’s get you on the same route.', 'draft'],
     'Do you have a card?': ['I’d be happy to if I thought it would help you, but I bet you’ve got a stack of 100 cards at home. Let’s make a decision now so you don’t have to get back to it later.', 'manual'],
@@ -4640,7 +4645,7 @@ dailyBubbleHTML() +
   };
   var fc = null; // { deck:[cards], i, got, miss, flip }
   function fcStart() {
-    var a = DRILL.smoke.map(function (t) { return { t: t, k: 'Smoke screen', a: (FLASH[t] || [drModel()])[0], w: (FLASH[t] || [])[1] }; })
+    var a = FLASH.map(function (f) { return { t: f[0], k: 'Smoke screen', a: f[1], nx: 1 }; })
       .concat(DRILL.rac.map(function (r) { var f = FLASH_OBJ[r[0]] || [drModel()]; return { t: r[0], k: 'Objection', a: f[0] }; }));
     a.sort(function () { return Math.random() - .5; });
     fc = { deck: a, total: a.length, got: 0, miss: 0, flip: false, anim: false };
@@ -4652,7 +4657,7 @@ dailyBubbleHTML() +
     if (!fc.deck.length) return '<section class="drill">' + bar + '<div class="dcard back"><i class="logo" aria-hidden="true"></i><b>Deck done!</b><small>You missed ' + fc.miss + (fc.miss === 1 ? ' time' : ' times') + ' on the way. Shuffle and go again.</small></div><button type="button" class="btn" data-fc="again">Shuffle again</button></section>';
     var c = fc.deck[0], an = fc.anim ? ' flip' : ''; fc.anim = false;
     var card = fc.flip
-      ? '<div class="dcard fc-card fc-back' + an + '" data-fc="flip" role="button" tabindex="0"><span class="eyebrow">You say</span><p class="fc-q">“' + esc(c.t) + '”</p><b>' + esc(c.a) + '</b>' + (c.w ? '<p class="fc-note"><strong>When:</strong> ' + esc(c.w) + ' Then right back to where you left off.</p>' : '') + '<span class="fc-tap">Tap to flip back</span></div>'
+      ? '<div class="dcard fc-card fc-back' + an + '" data-fc="flip" role="button" tabindex="0"><span class="eyebrow">You say</span><p class="fc-q">“' + esc(c.t) + '”</p><b>' + esc(c.a) + '</b>' + (c.nx ? '<p class="fc-note">(next question in line)</p>' : '') + '<span class="fc-tap">Tap to flip back</span></div>'
       : '<div class="dcard fc-card' + an + '" data-fc="flip" role="button" tabindex="0"><span class="eyebrow">' + c.k + ' · The homeowner says</span><b>“' + esc(c.t) + '”</b><small>Say your answer out loud first.</small><span class="fc-tap">Tap to flip</span></div>';
     return '<section class="drill">' + bar + card + (fc.flip ? '<div class="fc-btns"><button type="button" class="fc-miss" data-fc="miss">✗ Missed it</button><button type="button" class="fc-got" data-fc="got">✓ Got it</button></div>' : '<button type="button" class="btn" data-fc="flip">Flip the card</button>') + '</section>';
   }
