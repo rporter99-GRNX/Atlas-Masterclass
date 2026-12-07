@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-07-2210">
+<meta name="atlas-build" content="2026-12-07-2225">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -4626,6 +4626,9 @@ dailyBubbleHTML() +
     ['Did you see the sign?', 'I did, you’ll be glad I stopped by.'],
     ['What are you selling?', 'Just the pest control.']
   ];
+  // Dec 7 (person): the bottom line on the back does NOT shuffle. It rotates through these in this order, one per card, whatever card comes up.
+  var FLASH_NEXT = ['Are you the homeowner?', 'Did any of the neighbors mention I’d be stopping by?', 'How long have you been in the home for?', 'What was your name?'];
+  var fcTurn = 0;
   var fc = null; // { deck:[cards], i, got, miss, flip }
   function fcStart() {
     var a = FLASH.map(function (f) { return { t: f[0], k: 'Smoke screen', a: f[1], nx: 1 }; });
@@ -4639,7 +4642,7 @@ dailyBubbleHTML() +
     if (!fc.deck.length) return '<section class="drill">' + bar + '<div class="dcard back"><i class="logo" aria-hidden="true"></i><b>Deck done!</b><small>You missed ' + fc.miss + (fc.miss === 1 ? ' time' : ' times') + ' on the way. Shuffle and go again.</small></div><button type="button" class="btn" data-fc="again">Shuffle again</button></section>';
     var c = fc.deck[0], an = fc.anim ? ' flip' : ''; fc.anim = false;
     var card = fc.flip
-      ? '<div class="dcard fc-card fc-back' + an + '" data-fc="flip" role="button" tabindex="0"><span class="eyebrow">You say</span><p class="fc-q">“' + esc(c.t) + '”</p><b>' + esc(c.a) + '</b>' + (c.nx ? '<p class="fc-note">(next question in line)</p>' : '') + '<span class="fc-tap">Tap to flip back</span></div>'
+      ? '<div class="dcard fc-card fc-back' + an + '" data-fc="flip" role="button" tabindex="0"><span class="eyebrow">You say</span><p class="fc-q">“' + esc(c.t) + '”</p><b>' + esc(c.a) + '</b>' + (c.nx ? '<p class="fc-note">' + esc(FLASH_NEXT[fcTurn % FLASH_NEXT.length]) + '</p>' : '') + '<span class="fc-tap">Tap to flip back</span></div>'
       : '<div class="dcard fc-card' + an + '" data-fc="flip" role="button" tabindex="0"><span class="eyebrow">The homeowner says</span><b>“' + esc(c.t) + '”</b><small>Say your answer out loud first.</small><span class="fc-tap">Tap to flip</span></div>';
     return '<section class="drill">' + bar + card + (fc.flip ? '<div class="fc-btns"><button type="button" class="fc-miss" data-fc="miss">✗ Missed it</button><button type="button" class="fc-got" data-fc="got">✓ Got it</button></div>' : '<button type="button" class="btn" data-fc="flip">Flip the card</button>') + '</section>';
   }
@@ -4729,7 +4732,7 @@ dailyBubbleHTML() +
   pane.addEventListener('click', function (e) {
     if (!e.target.closest) return; var m = e.target.closest('[data-drillm]'), d = e.target.closest('[data-drill]'), hw = e.target.closest('[data-drhow]'), fb = e.target.closest('[data-fc]'), sw = e.target.closest('[data-fcsw]'), o = document.getElementById('drillOut'); if (!o || (!m && !d && !hw && !fb && !sw)) return;
     if (sw) { drStop(); drill.fcOn = sw.dataset.fcsw === '1'; drill.card = null; drill.res = null; o.innerHTML = drillHTML(); return; }
-    if (fb) { var fk = fb.dataset.fc; if (fk === 'flip') { fc.flip = !fc.flip; fc.anim = true; } if (fk === 'got') { fc.deck.shift(); fc.got++; fc.flip = false; fc.anim = true; } if (fk === 'miss') { var mc = fc.deck.shift(); fc.deck.splice(Math.min(fc.deck.length, 3), 0, mc); fc.miss++; fc.flip = false; fc.anim = true; } if (fk === 'again') fcStart(); o.innerHTML = drillHTML(); return; }
+    if (fb) { var fk = fb.dataset.fc; if (fk === 'flip') { fc.flip = !fc.flip; fc.anim = true; } if (fk === 'got' || fk === 'miss') fcTurn++; if (fk === 'got') { fc.deck.shift(); fc.got++; fc.flip = false; fc.anim = true; } if (fk === 'miss') { var mc = fc.deck.shift(); fc.deck.splice(Math.min(fc.deck.length, 3), 0, mc); fc.miss++; fc.flip = false; fc.anim = true; } if (fk === 'again') fcStart(); o.innerHTML = drillHTML(); return; }
     if (m) { drStop(); drill.mode = m.dataset.drillm; drill.card = null; drill.res = null; }
     if (hw) { var cur = drHows(), k0 = hw.dataset.drhow, ix = cur.indexOf(k0); if (ix >= 0) { if (cur.length === 1) { toast('Keep at least one way to answer.'); return; } cur.splice(ix, 1); } else cur.push(k0); S.fields['roul-how'] = cur.join(','); save(); if (!drill.res && cur.indexOf(drill.cur) < 0) { drStop(); drill.cur = cur[Math.floor(Math.random() * cur.length)]; } }
     var k = d && d.dataset.drill;
