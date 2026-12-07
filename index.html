@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-07-2050">
+<meta name="atlas-build" content="2026-12-07-1700">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -4325,7 +4325,7 @@ dailyBubbleHTML() +
         pts.push([x, cy, st]);
         var face = isleSVG(l.id) + (done ? '<span class="isl-badge ok">' + mapIcon('check') + '</span>' : l.n ? '<span class="isl-badge">' + l.n + '</span>' : '');
         var side = x > 50 ? 'l' : 'r', stars = '';
-        if (l.star) { var sd = l.all.some(function (t) { return t.star && S.done[t.id]; }); stars = '<i class="mstar' + (sd ? ' on' : '') + '">' + '★'.repeat(l.star) + '</i>'; }
+        // Dec 7 (person): the old LightSpeed star rows under each training are gone (star courses live in the Star program now).
         h += '<a class="mnode st-' + st + '" href="#' + l.id + '" style="left:' + x.toFixed(1) + '%;top:' + cy + 'px" aria-label="' + esc((l.n ? 'Training ' + l.n + ': ' : '') + l.title + (done ? ', done' : isCur ? ', up next' : '')) + '">' +
           (isCur ? '<span class="mbub">' + (p.n ? 'Continue' : 'Start') + '</span>' : '') +
           '<span class="mring" style="--p:' + (isCur ? Math.round(p.n / p.of * 100) : 0) + '%"><span class="mbtn">' + face + '</span></span>' +
