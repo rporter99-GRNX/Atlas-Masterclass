@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-06-2245">
+<meta name="atlas-build" content="2026-12-07-0200">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -2659,7 +2659,7 @@ dailyBubbleHTML() +
   function coachView() {
     pane.innerHTML = '<div class="view coach"><div class="lhead"><span class="eyebrow">Coach</span><h1>Team progress</h1><p>Every rep who has signed in, updating live as they tick off tasks.</p></div><div class="cal-filter" id="calFilter"></div><div id="coachOut"><p class="hint">Loading the team…</p></div><div id="cphOut"></div></div>';
     renderCalFilter(); renderCoachPhones();
-    if (window.__atlasCoach) window.__atlasCoach();
+    coachData();
   }
   // ---- activity dot: green < 36 hr since last progress, yellow 36 hr to 3 days, red over 3 days ----
   function lastProgress(r) { var f = r.fields || (r.st && r.st.fields) || {}; return +f['progress-at'] || r.updatedAt || r.updated || 0; }
@@ -2673,6 +2673,14 @@ dailyBubbleHTML() +
 
   // ---- meetings calendar (leaders only) ----
   var LEADERS = ['Reinhardt', 'Qaiden', 'Simon'], calFilter = 'All', lastRows = [];
+  // Dec 7 (person: smoother coach slides). The team listeners stay live once started, so a coach page draws
+  // straight from the rows we already have (no "Loading the team…" flash, no re-subscribing on every page).
+  // While a swipe is drawing the next page off to the side (ghosting) it never starts listeners.
+  var ghosting = false;
+  function coachData() {
+    if (lastRows.length) { window.__atlasRenderCoach(lastRows); return; }
+    if (!ghosting && window.__atlasCoach) window.__atlasCoach();
+  }
   function leaderClass(n) { var i = LEADERS.indexOf(n); return i < 0 ? 'ld-none' : 'ld-' + i; }
   function slotOf(tm) { var m = /^(\d+)(?::(\d+))?\s*(AM|PM)$/.exec(tm || ''); if (!m) return -1; var h = (+m[1] % 12) + (m[3] === 'PM' ? 12 : 0); return (h - 9) * 2 + (m[2] === '30' ? 1 : 0); }
   function slotLabel(i) { var h = 9 + Math.floor(i / 2), half = i % 2; return (h % 12 || 12) + (half ? ':30' : '') + ' ' + (h < 12 ? 'AM' : 'PM'); }
@@ -2680,7 +2688,7 @@ dailyBubbleHTML() +
     pane.innerHTML = '<div class="view coach"><div class="lhead"><span class="eyebrow">Coach</span><h1>Meetings calendar</h1><p>Every rep\u2019s meetings, colored by leader. Mark what happened, check off your confirmation texts, and reschedule any missed meeting.</p></div>' +
       '<div class="cal-filter" id="calFilter"></div><div id="calOut"><p class="hint">Loading the team…</p></div></div>';
     renderCalFilter();
-    if (window.__atlasCoach) window.__atlasCoach();
+    coachData();
   }
   function renderCalFilter() {
     var el = document.getElementById('calFilter'); if (!el) return;
@@ -2852,7 +2860,7 @@ dailyBubbleHTML() +
     pane.innerHTML = '<div class="view coach"><div class="lhead"><span class="eyebrow">Coach</span><h1>Videos</h1><p>Every practice video your reps have submitted, newest first, updating live.</p></div>' +
       '<div class="cal-filter" id="calFilter"></div><div id="vidOut"><p class="hint">Loading the team…</p></div></div>';
     renderCalFilter();
-    if (window.__atlasCoach) window.__atlasCoach();
+    coachData();
   }
   function isUploaded(u) { return /firebasestorage\.googleapis\.com|\.firebasestorage\.app/.test(u || ''); }
   var vidMode = 'training', vidOpen = {}, fbOpen = '';
@@ -3240,7 +3248,7 @@ dailyBubbleHTML() +
     while (pane.firstChild) keep.appendChild(pane.firstChild);
     // Home is laid out by size after it draws, so use how it last looked on screen when we have that
     if (t === 'home' && homeSnap && homeSnap.coach === !!window.__atlasIsCoach) html = homeSnap.html;
-    else { try { viewFor(t); html = pane.innerHTML; } catch (er) {} }
+    else { ghosting = true; try { viewFor(t); html = pane.innerHTML; } catch (er) {} ghosting = false; }
     pane.innerHTML = ''; pane.appendChild(keep);
     var g = document.createElement('div'), home = t === 'home' && !window.__atlasIsCoach && window.innerWidth <= 880;
     g.className = 'swipe-ghost' + (home ? ' sg-home' : ''); g.setAttribute('aria-hidden', 'true');
@@ -3262,7 +3270,7 @@ dailyBubbleHTML() +
     if (!sw.lock) {
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
       sw.lock = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
-      if (sw.lock === 'x') { pane.classList.remove('slide-l', 'slide-r'); pane.classList.add('dragging'); sw.x = t.clientX; dx = 0; dropGhosts(); }
+      if (sw.lock === 'x') { dropTapGhost(); pane.classList.remove('slide-l', 'slide-r'); pane.classList.add('dragging'); sw.x = t.clientX; dx = 0; dropGhosts(); }
     }
     if (sw.lock !== 'x') return;
     if (e.cancelable) e.preventDefault();
@@ -4775,14 +4783,34 @@ dailyBubbleHTML() +
 
   var lastRoute = '';
   // Swipe feel (Dec 3, person's ask): moving between bottom tabs slides the new page in from the side the tab sits on.
-  var slideFrom = '';
+  var slideFrom = '', prevPage = null, tapGhost = null, tapTimer = 0;
+  function dropTapGhost() { clearTimeout(tapTimer); if (tapGhost && tapGhost.parentNode) tapGhost.remove(); tapGhost = null; }
+  // Dec 7 (person): coach tabs slide like a carousel when tapped too. The page you were on slides out
+  // while the new one slides in beside it, both on one smooth curve (same feel as the finger swipe).
+  function pushSlide(dir) {
+    dropTapGhost();
+    var W = window.innerWidth, g = document.createElement('div');
+    g.className = 'swipe-ghost'; g.setAttribute('aria-hidden', 'true');
+    g.innerHTML = '<div class="shell gutter sg-shell"><div class="pane" style="transform:translateY(' + (-prevPage.y) + 'px)">' + prevPage.html + '</div></div>';
+    var ids = g.querySelectorAll('[id]'); for (var k = 0; k < ids.length; k++) ids[k].removeAttribute('id');
+    document.body.appendChild(g); tapGhost = g;
+    pane.classList.remove('slide-l', 'slide-r');
+    pane.style.transition = 'none'; pane.style.transform = 'translateX(' + (dir * W) + 'px)'; void pane.offsetWidth;
+    var ease = 'transform 360ms cubic-bezier(.22,.75,.25,1)';
+    requestAnimationFrame(function () {
+      pane.style.transition = ease; pane.style.transform = '';
+      g.style.transition = ease; g.style.transform = 'translateX(' + (-dir * W) + 'px)';
+    });
+    tapTimer = setTimeout(function () { pane.style.transition = ''; pane.style.transform = ''; dropTapGhost(); }, 400);
+  }
   function slideTo(h) {
     var list = tabList(), t = tabOf(h), i = list.indexOf(t), j = slideFrom ? list.indexOf(tabOf(slideFrom)) : -1; slideFrom = h;
     if (swipeIn) { // came from a finger swipe: the next page already slid in beside your finger, so just swap it in place
       swipeIn = null; pane.classList.remove('slide-l', 'slide-r'); pane.style.transition = 'none'; pane.style.transform = '';
       requestAnimationFrame(function () { pane.style.transition = ''; dropGhosts(); }); return;
     }
-    if (i < 0 || j < 0 || i === j) { pane.style.transform = ''; pane.style.transition = ''; return; }
+    if (i < 0 || j < 0 || i === j) { dropTapGhost(); pane.style.transform = ''; pane.style.transition = ''; return; }
+    if (window.__atlasIsCoach && prevPage && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { pushSlide(i > j ? 1 : -1); return; }
     pane.classList.remove('slide-l', 'slide-r'); void pane.offsetWidth; pane.classList.add(i > j ? 'slide-r' : 'slide-l');
   }
   pane.addEventListener('animationend', function (e) { if (e.target === pane) pane.classList.remove('slide-l', 'slide-r'); });
@@ -4873,7 +4901,7 @@ dailyBubbleHTML() +
     save(); route(); if (v > was) confetti();
   });
   function route() {
-    snapHome();
+    snapHome(); prevPage = { html: pane.innerHTML, y: window.scrollY };
     var h = (location.hash || '#home').slice(1);
     if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); closePhoto(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } if (lastRoute === 'doorstep' && window.__atlasDoorstepLeave) window.__atlasDoorstepLeave(); lastRoute = h; if (ROUTE_MODE[h] && !window.__atlasIsCoach) bumpMode(ROUTE_MODE[h]); }
     var l = L.filter(function (x) { return x.id === h; })[0];
@@ -4897,7 +4925,7 @@ dailyBubbleHTML() +
     else if (h === 'me') meView();
     else if (h.indexOf('pitch') === 0) pitchView(h);
     else if (l) pane.innerHTML = lessonView(l);
-    else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { if (lastRows.length) renderToday(lastRows); if (window.__atlasCoach) window.__atlasCoach(); } }
+    else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { coachData(); } }
     renderChrome(h); renderTabs(h); document.body.classList.toggle('on-home', h === 'home' && !window.__atlasIsCoach); document.documentElement.classList.toggle('on-home', document.body.classList.contains('on-home')); document.documentElement.classList.toggle('on-me', h === 'me'); if (h === 'me') window.scrollTo(0, 0); if (document.body.classList.contains('on-home')) window.scrollTo(0, 0); fitStage();
     slideTo(h); addBack(h); svSync();
     setTimeout(function () { mapSnap(false); questSnap(); }, 0);
