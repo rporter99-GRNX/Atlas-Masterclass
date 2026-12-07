@@ -122,7 +122,7 @@
   function speak(t, then) { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} say(t, G ? G.voice : homeownerVoice('x'), then); }
   function feedbackText() {
     var miss = [];
-    (G.smokes || []).forEach(function (r) { var m = []; if (!r.ack) m.push('the acknowledge'); if (!r.q || r.noAck) m.push('a resolve question'); if (r.back === false) m.push('getting back to the pitch'); if (m.length) miss.push('on ' + r.line.replace(/[.?!]+$/, '') + ', you missed ' + m.join(' and ')); });
+    (G.smokes || []).forEach(function (r) { if (r.sw) { var sm = r.steps.filter(function (x) { return !x.ok; }).map(function (x) { return x.name.replace(/ \(.*\)/, ''); }); if (sm.length) miss.push('on the switchover, you missed ' + sm.join(' and ')); return; } var m = []; if (!r.ack) m.push('the acknowledge'); if (!r.q || r.noAck) m.push('a resolve question'); if (r.back === false) m.push('getting back to the pitch'); if (m.length) miss.push('on ' + r.line.replace(/[.?!]+$/, '') + ', you missed ' + m.join(' and ')); });
     if (G.pitch && G.pitch.pct < G.t.pitchPass) miss.push('the pitch only hit ' + G.pitch.pct + ' percent of the key points');
     G.objs.forEach(function (o) { var m = o.slots.filter(function (x) { return !x.ok; }).map(function (x) { return x.name; }); if (m.length) miss.push('on ' + o.line.replace(/[.?!]+$/, '') + ', you missed ' + m.join(' and ')); });
     if (G.fillers > G.t.maxFillers / 2) miss.push('you used ' + G.fillers + ' filler words');
@@ -151,11 +151,14 @@
     return (D().objections || []).filter(function (o) { var i = ids.indexOf(o.tier); return i >= 0 && i <= ti; });
   }
   function startDoor(ti, di) {
-    var t = tiers()[ti], interest = rollInterest(t), pool = shuffle(objPool(ti));
+    var t = tiers()[ti], interest = rollInterest(t), sw = !!(t.switchover && D().switchover && Math.random() < t.switchover), all = shuffle(objPool(ti));
+    // switchover doors (Dec 7, sales manual): one switchover objection comes first; other doors never get those
+    var pool = all.filter(function (o) { return !o.switchover; }), swo = all.filter(function (o) { return o.switchover; });
+    if (sw && swo.length) pool.unshift(swo[0]);
     var nObj = Math.max(1, (t.objections || 1) + (interest <= 4 ? 1 : 0) - (interest >= 9 ? 1 : 0));
     G = { ti: ti, di: di, t: t, name: pick(D().names) || 'Homeowner', interest: interest, start: interest, phase: 'pitch',
       voice: null, queue: pool.slice(0, nObj), spare: pool.slice(nObj), cur: null, log: [], pitch: null, objs: [], fillers: 0, pauses: 0, fails: 0, rec: null, on: false, fin: '', tmp: '', heard: 0 };
-    G.voice = homeownerVoice(G.name); G.plan = planSmoke(t, interest); G.smokes = []; G.pitchText = ''; G.resume = null;
+    G.sw = sw; G.voice = homeownerVoice(G.name); G.plan = planSmoke(t, interest, sw); G.smokes = []; G.pitchText = ''; G.resume = null;
     var O = D().openers || {}, line = interest <= 2 ? pick(O.slam) : interest <= 5 ? pick(O.low) : interest <= 8 ? pick(O.mid) : pick(O.high);
     ho(line);
     if (interest <= 2) { G.phase = 'slam'; draw(); speak(line); return; }
@@ -164,8 +167,10 @@
   }
   // ---- smoke screens (Ryan's method): fake objections thrown at set moments in the intro ----
   var MOMENTS = ['start', 'intro', 'neighbors', 'bugs', 'introClose'];
-  function planSmoke(t, interest) {
+  function planSmoke(t, interest, sw) {
     var n = t.smoke || 0, used = {}, out = [];
+    if (sw) used.introClose = 1; // that moment is saved for "We already have a company."
+
     shuffle((D().smokeScreens || []).filter(function (x) { return !x.toughOnly || interest <= 5; })).forEach(function (x) {
       if (out.length >= n) return;
       var ms = shuffle((x.when || ['intro']).filter(function (m) { return !used[m]; })); if (!ms.length) return;
@@ -173,7 +178,19 @@
       if (ms[0] === 'intro') trig = [pick(trig)];
       out.push({ id: x.id, line: x.line, moment: ms[0], trig: trig });
     });
+    if (sw) out.push({ id: 'switchover', line: pick(D().switchover.line), moment: 'introClose', trig: ((D().moments || {}).introClose || []).slice(), sw: true });
     return out.sort(function (a, b) { return MOMENTS.indexOf(a.moment) - MOMENTS.indexOf(b.moment); });
+  }
+  // ---- switchover (Dec 7, 2023 sales manual): validate, who comes out, better service or more value, benchmark ----
+  function answerSwitch(said) {
+    var ws = words(said), S = D().switchover || {}, steps = (S.steps || []).map(function (st) { var m = findAny(ws, st.say, 0); return { name: st.name, ok: !!m, said: m && m.p }; });
+    var hit = steps.filter(function (x) { return x.ok; }).length, r = { sw: 1, line: G.curSmoke.line, steps: steps, back: null };
+    G.smokes.push(r); G.phase = 'pitch'; G.resume = null;
+    var L = D().lines || {};
+    if (hit === steps.length) { G.interest = Math.min(10, G.interest + 1); var ans = pick(S.answer) || 'Okay.'; ho(ans); draw(); speak(ans); return; }
+    G.fails++; G.interest -= hit >= 2 ? 1 : 2;
+    if (G.interest <= 2) { lose(pick(L.walkAway), 'Didn’t handle “' + G.curSmoke.line + '” like a switchover.'); return; }
+    var mid = hit >= 2 ? 'Yeah... we\'re pretty happy with them.' : 'Yeah, so we\'re good.'; ho(mid); draw(); speak(mid);
   }
   function scriptWords() { try { return words(store.script ? store.script() : ''); } catch (e) { return []; } }
   function cutPos(text) { // where in the word-for-word pitch the rep had got to
@@ -192,7 +209,13 @@
   }
   function smokeHit() { // during the pitch: has the rep reached the next smoke screen's moment?
     if (!G || G.phase !== 'pitch' || !G.plan || !G.plan.length || G.cutTimer) return false;
-    var ws = words(G.fin + ' ' + G.tmp); return !!findAny(ws, G.plan[0].trig, 0);
+    return planHit(words(G.fin + ' ' + G.tmp));
+  }
+  // first planned smoke screen (or switchover) whose moment the rep reached; ones they talked past are skipped,
+  // so a missed "intro" word never cancels the switchover at the end of the intro (Dec 7)
+  function planHit(ws) {
+    for (var i = 0; i < G.plan.length; i++) if (findAny(ws, G.plan[i].trig, 0)) { if (i) G.plan.splice(0, i); return true; }
+    return false;
   }
   function throwSmoke() {
     if (!G) return; G.cutTimer = 0; if (G.phase !== 'pitch') return;
@@ -205,6 +228,7 @@
     if (G.resume) { G.resume.back = backOk(said, G.resume.cut); if (!G.resume.back) G.fails++; G.resume = null; }
   }
   function answerSmoke(said) {
+    if (G.curSmoke && G.curSmoke.sw) { answerSwitch(said); return; }
     var ws = words(said), ack = findAny(ws, D().smokeAcknowledge, 0), qm = null, qq = null;
     (D().smokeQuestions || []).forEach(function (q) { var m = findAny(ws, q.say, ack ? ack.s : 0); if (m && (!qm || m.s < qm.s)) { qm = m; qq = q; } });
     var r = { line: G.curSmoke.line, ack: !!ack, ackSaid: ack && ack.p, q: !!(qm && ack && qm.s >= ack.s), qSaid: qq && qq.ask, back: null, cut: G.cut || 0 };
@@ -272,7 +296,7 @@
     if (G.phase === 'smoke') { answerSmoke(said); return; }
     if (G.phase === 'pitch') {
       pitchSeg(said);
-      if (G.plan && G.plan.length && findAny(words(said), G.plan[0].trig, 0)) { G.cut = cutPos(G.pitchText); var sm = G.plan.shift(); G.curSmoke = sm; G.phase = 'smoke'; ho(sm.line); draw(); speak(sm.line); return; }
+      if (G.plan && G.plan.length && planHit(words(said))) { G.cut = cutPos(G.pitchText); var sm = G.plan.shift(); G.curSmoke = sm; G.phase = 'smoke'; ho(sm.line); draw(); speak(sm.line); return; }
       G.plan = [];
       G.pitch = gradePitch(G.pitchText);
       if (G.pitch.pct >= G.t.pitchPass) { G.interest = Math.min(10, G.interest + 1); nextObjection(''); }
@@ -327,7 +351,7 @@
     T.forEach(function (t, ti) {
       if (!t.ready) { h += '<section class="ds-tier ds-soon"><div class="ds-tier-h"><span class="ds-tname">' + esc(t.name) + '</span><small>' + t.doors + ' doors · Coming soon</small></div></section>'; return; }
       h += '<section class="ds-tier' + (t.ready ? '' : ' ds-soon') + '"><div class="ds-tier-h"><span class="ds-tname">' + esc(t.name) + '</span>' +
-        (t.ready ? '<small>' + t.objections + ' objection' + (t.objections > 1 ? 's' : '') + ' · ' + t.pauseSeconds + 's pause · ' + t.maxFillers + ' fillers max</small>' : '<small>Coming soon</small>') + '</div><div class="ds-path">';
+        (t.ready ? '<small>' + t.objections + ' objection' + (t.objections > 1 ? 's' : '') + ' · ' + t.pauseSeconds + 's pause · ' + t.maxFillers + ' fillers max' + (t.switchover ? ' · switchovers' : '') + '</small>' : '<small>Coming soon</small>') + '</div><div class="ds-path">';
       for (var di = 0; di < t.doors; di++) {
         var d = doors[doorId(ti, di)] || {}, open = isOpen(ti, di), now = cur && cur[0] === ti && cur[1] === di, x = [0, 1, 0, -1][di % 4];
         h += '<button type="button" class="ds-node' + (d.stars ? ' done' : '') + (open ? '' : ' locked') + (now ? ' now' : '') + '" style="--x:' + x + '"' + (open ? ' data-dsgo="' + ti + ',' + di + '"' : ' disabled') + ' aria-label="' + esc(t.name + ' door ' + (di + 1)) + '">' +
@@ -348,7 +372,7 @@
       '<div class="ds-log">' + G.log.map(function (l) { return '<p class="ds-' + l.who + '">' + esc(l.t) + '</p>'; }).join('') + '</div>';
     if (G.phase === 'slam') return h + '<div class="ds-end"><h3>Door slammed</h3><p>That was a 1 or 2. Nobody closes those, and it doesn’t count against you. Knock again.</p><button class="btn" data-ds="again">Knock again</button></div>';
     if (G.phase === 'won' || G.phase === 'lost') return h + resultHTML();
-    var ask = G.phase === 'smoke' ? 'Smoke screen! Acknowledge, ask a resolve question, then go right back to the pitch.' : G.phase === 'pitch' ? (G.resume ? 'Pick the pitch back up right where you left off.' : G.pitchText ? 'Keep going with the pitch.' : 'Your turn: give the pitch, out loud.') : 'Answer it: Acknowledge, Resolve, Ace, Price, Business reason, Close.';
+    var ask = G.phase === 'smoke' && G.curSmoke && G.curSmoke.sw ? 'Switchover! Validate, ask who comes out, ask better service or more value, then benchmark: how long, did they hire them, last time they came, about how much a quarter.' : G.phase === 'smoke' ? 'Smoke screen! Acknowledge, ask a resolve question, then go right back to the pitch.' : G.phase === 'pitch' ? (G.resume ? 'Pick the pitch back up right where you left off.' : G.pitchText ? 'Keep going with the pitch.' : 'Your turn: give the pitch, out loud.') : 'Answer it: Acknowledge, Resolve, Ace, Price, Business reason, Close.';
     h += '<p class="hint ds-ask">' + ask + '</p>';
     if (G.micErr) h += '<p class="coach-bad">Allow the microphone for this site, then tap the mic again.</p>';
     if (G.on) h += '<p class="ds-live" id="dsLive">' + esc((G.fin + ' ' + G.tmp).trim() || '…') + '</p><div class="ds-pause" id="dsPause"><i></i><span>Silence <b></b></span></div>';
@@ -363,6 +387,7 @@
     else h += '<p>' + esc(G.why || '') + '</p>';
     h += '<div class="ds-res">';
     (G.smokes || []).forEach(function (r) {
+      if (r.sw) { h += '<h4>Switchover: “' + esc(r.line) + '”</h4><ul class="ds-chk">' + r.steps.map(function (x) { return '<li class="' + (x.ok ? 'ok' : 'no') + '">' + esc(x.name) + (x.said ? ' <small>“' + esc(x.said) + '”</small>' : '') + '</li>'; }).join('') + '</ul>'; return; }
       h += '<h4>Smoke screen: “' + esc(r.line) + '”</h4><ul class="ds-chk"><li class="' + (r.ack ? 'ok' : 'no') + '">Acknowledge' + (r.ackSaid ? ' <small>“' + esc(r.ackSaid) + '”</small>' : '') + '</li>' +
         '<li class="' + (r.q && !r.noAck ? 'ok' : 'no') + '">Resolve question' + (r.qSaid ? ' <small>' + esc(r.qSaid) + '</small>' : '') + '</li>' +
         (r.back == null ? '' : '<li class="' + (r.back ? 'ok' : 'no') + '">Back to the pitch where you left off</li>') + '</ul>';
