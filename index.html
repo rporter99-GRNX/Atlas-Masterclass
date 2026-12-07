@@ -1847,6 +1847,152 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
 .tab-n { position: absolute; top: 5px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: #E0A82E; color: #2B0D13; font-style: normal; font-size: .66rem; font-weight: 800; display: grid; place-items: center; }
 .cset .brp { margin-bottom: 14px; }
 @media (max-width: 400px) { .tabbar .tab span { font-size: .62rem; } .ty-top h1 { font-size: 1.6rem; } .scope button { padding: 5px 9px; font-size: .78rem; } }
+/* ---- Home = Masterquest previews (Dec 7) ---- */
+.hv { gap: 8px; }
+.hv .hv-head { display: grid; gap: 8px; position: relative; z-index: 2; }
+.hv .hv-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.hv .hv-top h1 { margin: 0; font-size: clamp(1.15rem, 5vw, 2rem); line-height: 1.1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hv .hv-days { flex: none; font-size: .8rem; font-weight: 600; color: var(--on-wine-soft); white-space: nowrap; }
+.hv .hv-days b { color: #FFD45C; font-size: 1rem; margin-right: 2px; }
+.hv .hv-prog { display: flex; align-items: center; gap: 10px; font-size: .95rem; font-weight: 700; color: #fff; }
+.hv .hv-prog .mq { flex: none; }
+.hv .hv-prog .mq em { letter-spacing: .06em; margin-left: 3px; }
+.hv .hv-bar { flex: 1; height: 8px; border-radius: 99px; background: rgba(255,255,255,.18); overflow: hidden; }
+.hv .hv-bar i { display: block; height: 100%; min-width: 8px; background: #F5C542; border-radius: inherit; }
+.hv .hv-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 62px minmax(0, 1fr) 62px; gap: 8px; position: relative; z-index: 1; }
+.hv .hv-right { display: grid; align-content: start; }
+.hv .hv-right .sq-col { position: static; width: 62px; transform: none; gap: 10px; }
+.hv .hv-right .sq { width: 62px; }
+/* game modes, left side */
+.hvm-col { display: grid; align-content: start; justify-items: center; gap: clamp(4px, 1.2vh, 12px); min-height: 0; }
+.hvm { display: grid; justify-items: center; gap: 3px; text-decoration: none; color: #fff; width: 62px; -webkit-tap-highlight-color: transparent; }
+.hvm-ic { width: clamp(36px, 6vh, 48px); height: clamp(36px, 6vh, 48px); border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: #F3E3D3; border: 2px solid rgba(255,255,255,.85); }
+.hvm-ic svg { width: 80%; height: 80%; display: block; }
+.hvm-camp .hvm-ic svg { width: 86%; height: 86%; }
+.hvm-lab { font-size: .64rem; font-weight: 700; line-height: 1.1; text-align: center; }
+.hvm-lab small { display: block; color: #F5D27A; font-size: .62rem; }
+.hvm.soon { opacity: .5; }
+.hvm:active .hvm-ic { transform: translateY(2px); }
+.hvm-panel { background: rgba(0,0,0,.18); border-radius: 16px; padding: 8px 0; align-self: start; }
+.hvm-h { font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--on-wine-soft); }
+.hvm-dock { position: absolute; left: 0; top: 8px; z-index: 4; width: 58px; padding: 8px 0; border-radius: 0 18px 18px 0; background: rgba(43,13,19,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.hvm-dock .hvm { width: 58px; }
+.hvm-dock .hvm-ic { width: 40px; height: 40px; }
+.hvm-dock .hvm-lab small { display: none; }
+.hvm-dock .hvm-lab { font-size: .58rem; }
+.hvm-tile { gap: 8px; }
+.hvm-tile .hvm { width: 62px; background: rgba(255,255,255,.1); border-radius: 14px; padding: 7px 2px 6px; }
+.hvm-tile .hvm-ic { border-radius: 12px; width: 44px; height: 44px; }
+/* island trail */
+.hv-sea { position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; border-radius: 18px; background: linear-gradient(180deg, #CFEAF4, #9FD3E6); box-shadow: inset 0 0 0 2px rgba(255,255,255,.5); }
+.hv-sea::-webkit-scrollbar { display: none; }
+.hvt { position: relative; }
+.hvt-road { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hvt-road path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-width: 6; }
+.hvt-road .r0 { stroke: #fff; stroke-dasharray: 1 10; opacity: .9; }
+.hvt-road .r1 { stroke: #E6AE3E; }
+.hvt-node { position: absolute; transform: translate(-50%, -50%); z-index: 2; }
+.hvi { display: grid; justify-items: center; text-decoration: none; color: #2B0D13; -webkit-tap-highlight-color: transparent; }
+.hvi-art { position: relative; display: block; width: 78px; height: 62px; }
+.hvi-art .isle { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 2px rgba(43,13,19,.25)); }
+.hvi-n { position: absolute; left: 0; top: 0; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 99px; display: grid; place-items: center; background: var(--wine); color: #fff; font-size: .68rem; font-weight: 800; border: 2px solid #fff; }
+.hvi.st-done .hvi-n { background: #E6AE3E; color: #3A2606; }
+.hvi.st-lock .hvi-n { background: #9A8C90; }
+.hvi.st-lock .isle { filter: grayscale(.5) opacity(.8); }
+.hvi.st-cur .hvi-art::before { content: ""; position: absolute; inset: -8px -6px -2px; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,160,.95), rgba(255,236,160,0) 70%); z-index: -1; }
+.hvi-lab { display: grid; justify-items: center; text-align: center; line-height: 1.15; width: 120px; }
+.hvi-lab b { font-size: .74rem; font-weight: 700; }
+.hvi-lab em { font-size: .64rem; color: #7A4E0E; font-weight: 600; }
+.hvi.st-lock .hvi-lab b { color: #5E4A50; font-weight: 600; }
+.hvi-go { margin-top: 3px; padding: 3px 10px; border-radius: 99px; background: var(--wine); color: #fff; font-size: .66rem; font-weight: 800; white-space: nowrap; }
+.hvt-node.hvside .hvi { grid-template-columns: auto; }
+.hvt-node.hvside .hvi-lab { position: absolute; top: 18px; width: 128px; }
+.hvt-node.hvside.r .hvi-lab { left: calc(100% + 4px); justify-items: start; text-align: left; }
+.hvt-node.hvside.l .hvi-lab { right: calc(100% + 4px); justify-items: end; text-align: right; }
+.hvt-sum { position: absolute; left: 50%; transform: translateX(-50%); display: grid; justify-items: center; text-decoration: none; color: #2B0D13; }
+.hvt-sum .logo { height: 54px; color: #7A2E3A; opacity: .55; }
+.hvt-sum b { font-family: var(--f-display); font-size: .9rem; }
+.hv-4 .hv-body { grid-template-columns: minmax(0, 1fr); }
+.hv-4 .hv-sea { grid-column: 1; grid-row: 1; padding-left: 50px; }
+.hv-4 .hv-right { position: absolute; right: 6px; top: 6px; z-index: 4; }
+.hv-4 .hv-right .sq-col { width: 54px; gap: 6px; }
+.hv-4 .hv-right .sq { width: 54px; }
+.hv-4 .hv-right .sq-art { width: 40px; height: 40px; }
+.hv-4 .hv-right .sq-lab { color: #2B0D13; }
+/* spotlight */
+.hv-spot { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; min-height: 0; padding-bottom: 20px; }
+.hvs-isle { --p: 0%; display: grid; place-items: center; width: min(190px, 100%); aspect-ratio: 1; border-radius: 50%; padding: 7px; background: conic-gradient(#F5C542 var(--p), rgba(255,255,255,.16) 0); text-decoration: none; }
+.hvs-ring { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #DDF1F8, #8FCBE3); }
+.hvs-ring .isle { width: 88%; height: auto; }
+.hvs-k { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--on-wine-soft); font-weight: 700; margin-top: 4px; }
+.hv-spot h2 { margin: 0; font-family: var(--f-display); font-size: 1.25rem; line-height: 1.15; color: #fff; }
+.hvs-isl { font-size: .8rem; color: #F5D27A; font-weight: 600; }
+.hvs-go { display: inline-block; margin-top: 6px; padding: 10px 16px; border-radius: 14px; background: #F5C542; color: #3A2606; font-weight: 800; font-size: .86rem; text-decoration: none; box-shadow: 0 4px 0 #A8740C; }
+.hvs-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 14px; width: 100%; }
+.hvd { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 800; text-decoration: none; background: rgba(255,255,255,.12); color: #fff; }
+.hvd.st-done { background: #E6AE3E; color: #3A2606; }
+.hvd.st-cur { background: #fff; color: #4E141E; box-shadow: 0 0 0 3px #F5C542; }
+.hvs-map { margin-top: 8px; font-size: .78rem; color: var(--on-wine-soft); }
+/* mountain */
+.hv-mid { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.hv-mtn { position: relative; flex: 1; min-height: 0; }
+.hvc-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hvc { position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: .76rem; font-weight: 800; text-decoration: none; background: #5E4A50; color: #fff; border: 2px solid rgba(255,255,255,.7); z-index: 2; }
+.hvc.st-done { background: #E6AE3E; color: #3A2606; border-color: #fff; }
+.hvc.st-cur { background: #fff; color: #4E141E; border-color: #F5C542; box-shadow: 0 0 0 4px rgba(245,197,66,.45); width: 34px; height: 34px; }
+.hvc-av { position: absolute; bottom: calc(100% - 4px); left: 50%; transform: translateX(-50%); pointer-events: none; }
+.hvc-av svg { display: block; }
+.hvc-tip { position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); white-space: nowrap; background: #fff; color: #4E141E; font-size: .7rem; font-weight: 800; padding: 3px 8px; border-radius: 8px; }
+.hvc-top { position: absolute; left: 50%; top: 0; transform: translate(-50%, -110%); color: #fff; font-family: var(--f-display); font-size: .85rem; text-decoration: none; white-space: nowrap; }
+.hv-3 .hv-mtn { margin-top: 24px; }
+.hv-cta { align-self: center; }
+/* sections */
+.hv-secs { display: grid; align-content: start; gap: 10px; min-height: 0; }
+.hvsec-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.hvsl { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 4px 6px 4px 2px; border-radius: 10px; text-decoration: none; color: #2B0D13; }
+.hvsl.st-cur { background: #F7E2B4; }
+.hvsl-t { display: grid; line-height: 1.15; min-width: 0; }
+.hvsl-t b { font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hvsl-t em { font-size: .64rem; color: #7A4E0E; font-weight: 600; }
+.hvsl.st-lock .hvsl-t b { color: #5E4A50; font-weight: 600; }
+.hvsl-go { font-size: .68rem; font-weight: 800; background: var(--wine); color: #fff; padding: 4px 8px; border-radius: 8px; }
+.hvsec { background: #FBF3EE; color: #2B0D13; border-radius: 14px; padding: 10px 8px; display: grid; gap: 8px; }
+.hvsec.here { box-shadow: 0 0 0 3px #F5C542; }
+.hvsec.fin { background: #F7E2B4; }
+.hvsec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.hvsec-h b { font-family: var(--f-display); font-size: .82rem; line-height: 1.15; }
+.hvsec-h span { font-size: .7rem; font-weight: 700; color: #7A4E58; }
+.hvsec-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+.hvsi { position: relative; display: block; aspect-ratio: 80 / 64; }
+.hvsi .isle { width: 100%; height: 100%; display: block; }
+.hvsi.st-lock .isle { filter: grayscale(.6) opacity(.7); }
+.hvsi i { position: absolute; left: -2px; top: -4px; min-width: 16px; height: 16px; border-radius: 99px; display: grid; place-items: center; font-style: normal; font-size: .58rem; font-weight: 800; background: #9A8C90; color: #fff; border: 1.5px solid #fff; }
+.hvsi.st-done i { background: #E6AE3E; color: #3A2606; }
+.hvsi.st-cur i { background: var(--wine); }
+.hvsi.st-cur { outline: 2px solid #F5C542; outline-offset: 1px; border-radius: 10px; }
+.hvsec-go { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: var(--wine); color: #fff; border-radius: 10px; padding: 7px 9px; text-decoration: none; }
+.hvsec-go small { display: block; font-size: .6rem; opacity: .85; }
+.hvsec-go b { font-size: .8rem; }
+.hvsec-go em { font-style: normal; font-weight: 800; font-size: .72rem; background: #F5C542; color: #3A2606; padding: 4px 8px; border-radius: 8px; }
+.hvc.tl .hvc-tip { left: auto; right: calc(100% + 6px); }
+.hv-secs { overflow-y: auto; scrollbar-width: none; }
+@media (max-height: 760px) {
+  .hvm-lab small { display: none; }
+  .hvm-panel .hvm-h { display: none; }
+  .hvm-tile .hvm { padding: 5px 2px 4px; }
+  .hvm-tile .hvm-ic { width: 36px; height: 36px; }
+  .hvsl { grid-template-columns: 40px minmax(0, 1fr) auto; padding-top: 1px; padding-bottom: 1px; }
+  .hvsl-t em { display: none; }
+  .hvsec { padding: 7px 7px; gap: 5px; }
+  .hv-secs { gap: 7px; }
+  .hvs-isle { width: min(150px, 100%); }
+}
+/* Me page with 8 tiles (News + Roleplay moved here from Home) */
+.me-tiles.t8 { gap: 8px; }
+.me-tiles.t8 .me-tile { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 10px; padding: 8px 10px; }
+.me-tiles.t8 .me-ic { width: 46px; height: 46px; }
+.me-tiles.t8 .me-tile b { font-size: .95rem; display: flex; align-items: center; gap: 6px; }
+.me-dot { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: #D93A3A; color: #fff; font-size: .66rem; font-weight: 800; display: inline-grid; place-items: center; font-family: var(--f-body, inherit); }
 </style>
 
 <header class="top">
@@ -2546,8 +2692,89 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
       (next ? '<a class="btn" href="#' + next.id + '">Next: ' + esc(next.n ? 'Training ' + next.n : next.title) + ' →</a>' : '<a class="btn" href="#pitch">Study the pitch →</a>') + '</div></div>';
     return h;
   }
+  // ---- Home = Masterquest (Dec 7, person asked for 5 options; preview pick via localStorage 'atlas-hv') ----
+  var HOME_V = 0; try { HOME_V = +(localStorage.getItem('atlas-hv') || 0) || 0; } catch (e) {}
+  function hvTr() { var tr = L.filter(function (l) { return l.n; }), cur = tr.filter(function (l) { var p = lessonProgress(l); return p.n < p.of; })[0] || null; return { tr: tr, cur: cur, done: tr.filter(function (l) { var p = lessonProgress(l); return p.n >= p.of; }).length }; }
+  function hvSt(l, cur) { var p = lessonProgress(l); return p.n >= p.of ? 'done' : l === cur ? 'cur' : 'lock'; }
+  function hvModes() {
+    var m = modeCounts(), ds = dsAllowed();
+    function lv(k) { return 'Lv ' + (Math.floor((+m[k] || 0) / 3) + 1); }
+    return [
+      { k: 'camp', href: '#quest', name: 'Master the pitch', art: houseSVG(QUEST_HOUSES[0], 'open'), tag: questStars() + '/' + questMax() + '★' },
+      { k: 'read', href: '#pitch', name: 'Read pitch', art: GM_ART.read, tag: lv('read') },
+      { k: 'say', href: '#pitch-say', name: 'Say it', art: GM_ART.say, tag: lv('say') },
+      { k: 'drill', href: '#drill', name: 'Roulette', art: GM_ART.drill, tag: lv('drill') },
+      { k: 'door', href: ds ? '#doorstep' : '#home', name: 'Doorstep', art: window.__atlasDoorIcon || '', tag: ds ? dsPct() + '%' : 'Soon', soon: !ds }
+    ];
+  }
+  function hvModesHTML(style) {
+    return '<nav class="hvm-col hvm-' + style + '" aria-label="Game modes">' + (style === 'panel' ? '<span class="hvm-h">Practice</span>' : '') + hvModes().map(function (o) {
+      return '<a class="hvm hvm-' + o.k + (o.soon ? ' soon' : '') + '" href="' + o.href + '"' + (o.soon ? ' data-dssoon="1" aria-disabled="true"' : '') + ' aria-label="' + esc(o.name + ', ' + o.tag) + '"><span class="hvm-ic">' + o.art + '</span><span class="hvm-lab">' + esc(o.name) + '<small>' + esc(o.tag) + '</small></span></a>';
+    }).join('') + '</nav>';
+  }
+  function hvRight() { return '<div class="hv-right">' + sideQuestsHTML() + '</div>'; }
+  function hvHead(t) {
+    var nm = window.__atlasName || '', pc = Math.round(t.done / Math.max(1, t.tr.length) * 100);
+    return '<div class="hv-head"><div class="hv-top"><h1>Welcome back' + (nm ? ', ' + esc(nm.split(' ')[0]) : '') + '.</h1><span class="hv-days"><b>' + daysToDoors() + '</b> days to doors</span></div>' +
+      '<div class="hv-prog"><span class="mq">Master<s>class</s><em>quest</em></span><span class="hv-bar"><i style="width:' + pc + '%"></i></span><b>' + t.done + '/' + t.tr.length + '</b></div></div>';
+  }
+  function hvIsleA(l, st, cls) {
+    var p = lessonProgress(l);
+    return '<a class="hvi st-' + st + (cls ? ' ' + cls : '') + '" href="#' + l.id + '" aria-label="Training ' + l.n + ': ' + esc(l.title) + '"><span class="hvi-art">' + isleSVG(l.id) + '<span class="hvi-n">' + (st === 'done' ? '✓' : l.n) + '</span></span>' +
+      '<span class="hvi-lab"><b>' + esc(l.short || l.title) + '</b><em>' + esc((ISLES[l.id] || [''])[0]) + '</em>' + (st === 'cur' ? '<span class="hvi-go">' + (p.n ? 'Continue' : 'Start') + ' · ' + p.n + '/' + p.of + '</span>' : '') + '</span></a>';
+  }
+  // winding island trail, Training 1 at the bottom, doors at the top (scrolls inside its box)
+  function hvTrail(t, amp, rowH, side) {
+    var n = t.tr.length, top = 110, H = top + n * rowH + 40, pts = [], h = '';
+    t.tr.forEach(function (l, i) {
+      var y = H - 40 - i * rowH - rowH / 2, x = 50 + Math.sin(i * 1.15) * amp, st = hvSt(l, t.cur);
+      pts.push([x, y, st]);
+      h += '<div class="hvt-node' + (side ? ' hvside ' + (x > 50 ? 'l' : 'r') : '') + '" style="left:' + x.toFixed(1) + '%;top:' + y + 'px">' + hvIsleA(l, st) + '</div>';
+    });
+    pts.push([50, 62, t.cur ? 'lock' : 'done']);
+    h += '<a class="hvt-sum" href="#pitch" style="top:6px"><i class="logo" aria-hidden="true"></i><b>Doors open</b></a>';
+    var path = function (a, b) { var my = (a[1] + b[1]) / 2; return 'M' + a[0] + ' ' + a[1] + ' C' + a[0] + ' ' + my + ' ' + b[0] + ' ' + my + ' ' + b[0] + ' ' + b[1]; }, all = '', walk = '';
+    for (var i = 0; i + 1 < pts.length; i++) { var s = path(pts[i], pts[i + 1]) + ' '; all += s; if (pts[i][2] === 'done' && pts[i + 1][2] !== 'lock') walk += s; }
+    return '<div class="hv-sea" id="hvScroll"><div class="hvt" style="height:' + H + 'px"><svg class="hvt-road" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path class="r0" d="' + all + '"/><path class="r1" d="' + walk + '"/></svg>' + h + '</div></div>';
+  }
+  function hvSnap() { var b = document.getElementById('hvScroll'), n = b && b.querySelector('.hvi.st-cur'); if (b && n) { var r = n.getBoundingClientRect(), br = b.getBoundingClientRect(); b.scrollTop += r.top - br.top - b.clientHeight / 2 + r.height / 2; } else if (b) b.scrollTop = b.scrollHeight; }
+  function hvSpot(t) {
+    var l = t.cur || t.tr[t.tr.length - 1], p = lessonProgress(l), pc = Math.round(p.n / p.of * 100);
+    var strip = t.tr.map(function (x) { var st = hvSt(x, t.cur); return '<a class="hvd st-' + st + '" href="#' + x.id + '" aria-label="Training ' + x.n + '">' + (st === 'done' ? '✓' : x.n) + '</a>'; }).join('');
+    return '<div class="hv-spot"><a class="hvs-isle" href="#' + l.id + '" style="--p:' + pc + '%"><span class="hvs-ring">' + isleSVG(l.id) + '</span></a>' +
+      '<small class="hvs-k">Training ' + l.n + ' of ' + t.tr.length + '</small><h2>' + esc(l.short || l.title) + '</h2><em class="hvs-isl">' + esc((ISLES[l.id] || [''])[0]) + '</em>' +
+      '<a class="hvs-go" href="#' + l.id + '">' + (t.cur ? (p.n ? 'Continue' : 'Start') + ' · ' + p.n + ' of ' + p.of + (p.of === 1 ? ' step' : ' steps') : 'Review') + '</a>' +
+      '<div class="hvs-strip" aria-label="All trainings">' + strip + '</div><a class="hvs-map" href="#climb">See the whole map →</a></div>';
+  }
+  function hvMountain(t) {
+    var n = t.tr.length, a = avState(), h = '', pts = [];
+    t.tr.forEach(function (l, i) { var f = i / (n - 1), y = 92 - f * 76, w = 38 * (1 - f * .8), x = 50 + (i % 2 ? w : -w) * .9; pts.push([x, y]); var st = hvSt(l, t.cur);
+      h += '<a class="hvc st-' + st + (x > 50 ? ' tl' : '') + '" href="#' + l.id + '" style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%" aria-label="Training ' + l.n + '">' + (st === 'done' ? '✓' : l.n) + (st === 'cur' ? '<span class="hvc-av">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g }, 46) + '</span><span class="hvc-tip">' + esc(l.short) + '</span>' : '') + '</a>'; });
+    var d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + (p[1] * 1.6).toFixed(1); }).join(' L') + ' L50 ' + (6 * 1.6);
+    return '<div class="hv-mtn"><svg class="hvc-bg" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M-4 160 L50 4 L104 160z" fill="#8A6F78"/><path d="M50 4 L104 160 H50z" fill="#6E5560"/><path d="M50 4 L38 38 L44 34 L50 40 L56 33 L62 37z" fill="#fff"/><path d="' + d + '" fill="none" stroke="#F5D27A" stroke-width="1.4" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/><path d="M50 6V-6" stroke="#2B0D13" stroke-width=".6"/></svg>' +
+      '<a class="hvc-top" href="#pitch"><b>Doors open</b></a>' + h + '</div>' +
+      (t.cur ? '<a class="hvs-go hv-cta" href="#' + t.cur.id + '">' + (lessonProgress(t.cur).n ? 'Continue' : 'Start') + ' Training ' + t.cur.n + ' →</a>' : '');
+  }
+  function hvSections(t) {
+    return '<div class="hv-secs">' + MAP_SECTIONS.map(function (sec) {
+      var ls = t.tr.filter(function (l) { return l.n >= sec.from && l.n <= sec.to; }), dn = ls.filter(function (l) { return hvSt(l, t.cur) === 'done'; }).length, here = t.cur && ls.indexOf(t.cur) >= 0;
+      var row = here ? '<ol class="hvsec-list">' + ls.map(function (l) { var st = hvSt(l, t.cur), p = lessonProgress(l); return '<li><a class="hvsl st-' + st + '" href="#' + l.id + '"><span class="hvsi st-' + st + '">' + isleSVG(l.id) + '<i>' + (st === 'done' ? '✓' : l.n) + '</i></span><span class="hvsl-t"><b>' + esc(l.short || l.title) + '</b><em>' + esc((ISLES[l.id] || [''])[0]) + '</em></span>' + (st === 'cur' ? '<span class="hvsl-go">' + (p.n ? 'Continue' : 'Start') + '</span>' : '') + '</a></li>'; }).join('') + '</ol>'
+        : '<div class="hvsec-row">' + ls.map(function (l) { var st = hvSt(l, t.cur); return '<a class="hvsi st-' + st + '" href="#' + l.id + '" aria-label="Training ' + l.n + '">' + isleSVG(l.id) + '<i>' + (st === 'done' ? '✓' : l.n) + '</i></a>'; }).join('') + '</div>';
+      return '<section class="hvsec' + (here ? ' here' : dn === ls.length ? ' fin' : '') + '"><div class="hvsec-h"><b>' + esc(sec.name) + '</b><span>' + dn + '/' + ls.length + '</span></div>' + row + '</section>';
+    }).join('') + '</div>';
+  }
+  function homeMQView(v) {
+    var t = hvTr(), body;
+    if (v === 1) body = hvModesHTML('bub') + hvTrail(t, 22, 108, false) + hvRight();
+    else if (v === 2) body = hvModesHTML('panel') + hvSpot(t) + hvRight();
+    else if (v === 3) body = hvModesHTML('bub') + '<div class="hv-mid">' + hvMountain(t) + '</div>' + hvRight();
+    else if (v === 4) body = hvTrail(t, 16, 112, true) + hvModesHTML('dock') + hvRight();
+    else body = hvModesHTML('tile') + hvSections(t) + hvRight();
+    return '<div class="view home"><section class="hero home-hero hv hv-' + v + '" id="homeStage"><i class="logo fig" aria-hidden="true"></i>' + hvHead(t) + '<div class="hv-body">' + body + '</div></section></div>';
+  }
   function homeView() {
     if (window.__atlasIsCoach) return leaderHomeView();
+    if (HOME_V) return homeMQView(HOME_V);
     var firstOpen = L.filter(function (l) { var p = lessonProgress(l); return p.n < p.of; })[0];
     var started = L.some(function (l) { return lessonProgress(l).n > 0; });
     var nm = window.__atlasName || '', tot = 0, dn = 0; L.forEach(function (l) { var p = lessonProgress(l); tot += p.of; dn += p.n; });
@@ -2692,6 +2919,7 @@ dailyBubbleHTML() +
   // ---- Me tab: your character, coins, charms, prizes ----
   // Me tab (Dec 6, person): tap the character to gear up, camera for your photo, name centered, four icon tiles.
   var ME_ART = {
+    roleplay: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="22" ry="3" fill="rgba(0,0,0,.15)"/><path d="M8 12h28a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H21l-8 7v-7H8a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5z" fill="#8E2A3A"/><path d="M28 24h24a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-3v7l-8-7H28a5 5 0 0 1-5-5V29a5 5 0 0 1 5-5z" fill="#F5C542" stroke="#8A6512" stroke-width="1.4" stroke-linejoin="round"/><circle cx="33" cy="35" r="2.2" fill="#4E141E"/><circle cx="40" cy="35" r="2.2" fill="#4E141E"/><circle cx="47" cy="35" r="2.2" fill="#4E141E"/><path d="M10 20h20M10 26h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
     trips: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="20" ry="3" fill="rgba(0,0,0,.15)"/><path d="M24 16v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4" fill="none" stroke="#5A2E17" stroke-width="3"/><rect x="12" y="16" width="40" height="38" rx="6" fill="#2F6B4F"/><path d="M12 30h40" stroke="#1F4A36" stroke-width="2"/><rect x="18" y="16" width="5" height="38" fill="#F5C542"/><rect x="41" y="16" width="5" height="38" fill="#F5C542"/><circle cx="32" cy="41" r="7" fill="#FFF5DC"/><path d="M28 43c2-5 6-6 8-2M32 37v8" stroke="#E0A82E" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="18" cy="56" r="2.4" fill="#333"/><circle cx="46" cy="56" r="2.4" fill="#333"/></svg>',
     recruiting: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="24" ry="3" fill="rgba(0,0,0,.15)"/><circle cx="21" cy="20" r="8" fill="#F2C9A5"/><path d="M8 52a13 13 0 0 1 26 0z" fill="#8E2A3A"/><circle cx="43" cy="22" r="7.5" fill="#D9A27A"/><path d="M30 52a13 13 0 0 1 26 0z" fill="#2F6B4F"/><path d="M14 17a7 7 0 0 1 14 0c-3-2-9-3-14 0z" fill="#3B2618"/><path d="M36 19a7 7 0 0 1 14 0c-3-2-9-3-14 0z" fill="#1E1E1E"/><circle cx="52" cy="12" r="7" fill="#F5C542" stroke="#8A6512" stroke-width="1.2"/><path d="M52 8.5v7M48.5 12h7" stroke="#8A6512" stroke-width="2.2" stroke-linecap="round"/></svg>',
     perks: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="20" ry="3" fill="rgba(0,0,0,.15)"/><g transform="rotate(-30 30 30)"><rect x="20" y="8" width="20" height="26" rx="10" fill="#8E2A3A"/><rect x="27" y="33" width="6" height="18" rx="2.5" fill="#5A2E17"/><g fill="#F3E3D3"><circle cx="26" cy="16" r="1.6"/><circle cx="34" cy="16" r="1.6"/><circle cx="30" cy="22" r="1.6"/><circle cx="26" cy="27" r="1.6"/><circle cx="34" cy="27" r="1.6"/></g></g><circle cx="47" cy="44" r="7" fill="#E6E94A" stroke="#9FA22A" stroke-width="1.2"/><g fill="#9FA22A"><circle cx="45" cy="42" r="1"/><circle cx="49" cy="42" r="1"/><circle cx="47" cy="46" r="1"/></g></svg>',
@@ -2712,7 +2940,7 @@ dailyBubbleHTML() +
       '<h2 class="me-name">' + esc(nm || 'Your profile') + '</h2>' +
       '<p class="me-sub">' + (ld ? esc(ld) + '’s team' : 'No team yet') + ' · <span class="me-st">★</span> ' + st + ' ' + (st === 1 ? 'star' : 'stars') + '</p></section>' +
       (S.fields.phone ? '' : '<a class="wt-note" href="#onboarding">Add your mobile number so your manager can text you →</a>') +
-      '<nav class="me-tiles" aria-label="Your stuff">' + tile('#book', 'training', 'Training') + tile('#swag', 'collection', 'Badges', ' data-inccol="collection"') + tile('#swag', 'trips', 'Trips', ' data-inccol="trips"') + tile('#swag', 'recruiting', 'Recruiting', ' data-inccol="recruiting"') + tile('#swag', 'perks', 'Perks', ' data-inccol="perks"') + tile('#swag', 'swag', 'Swag', ' data-inccol="swag"') + '</nav>' +
+      '<nav class="me-tiles' + (HOME_V ? ' t8' : '') + '" aria-label="Your stuff">' + tile('#book', 'training', 'Training') + tile('#swag', 'collection', 'Badges', ' data-inccol="collection"') + tile('#swag', 'trips', 'Trips', ' data-inccol="trips"') + tile('#swag', 'recruiting', 'Recruiting', ' data-inccol="recruiting"') + tile('#swag', 'perks', 'Perks', ' data-inccol="perks"') + tile('#swag', 'swag', 'Swag', ' data-inccol="swag"') + (HOME_V ? tile('#news', 'news', 'News' + (nn ? ' <span class="me-dot">' + (nn > 9 ? '9+' : nn) + '</span>' : '')) + tile('#practice', 'roleplay', 'Roleplay') : '') + '</nav>' +
       '</div>';
   }
   var practice = false, pmode = 'read';  var practice = false, pmode = 'read';
@@ -5282,7 +5510,7 @@ dailyBubbleHTML() +
     else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { coachData(); } }
     renderChrome(h); renderTabs(h); document.body.classList.toggle('on-home', h === 'home' && !window.__atlasIsCoach); document.documentElement.classList.toggle('on-home', document.body.classList.contains('on-home')); document.documentElement.classList.toggle('on-me', h === 'me'); if (h === 'me') window.scrollTo(0, 0); if (document.body.classList.contains('on-home')) window.scrollTo(0, 0); fitStage();
     slideTo(h); addBack(h); svSync();
-    setTimeout(function () { mapSnap(false); questSnap(); }, 0);
+    setTimeout(function () { mapSnap(false); questSnap(); hvSnap(); }, 0);
   }
   // ---- small Back button on every page that isn't a main tab ----
   var navInApp = false; window.addEventListener('hashchange', function () { navInApp = true; });
