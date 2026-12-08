@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-08-2200">
+<meta name="atlas-build" content="2026-12-08-2230">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -504,6 +504,34 @@ html, body { overscroll-behavior-y: none; }
 .merch.won { border-color: #2E7D4F; }
 .aw-swag button { font-size: .74rem; }
 .merch .swag-b small { color: var(--btn-ink); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.sw-road { display: flex; flex-direction: column; align-items: center; padding: 18px 0 10px; }
+.sw-node { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; max-width: 340px; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sw-ring { --rc: var(--rule); width: 210px; height: 210px; border-radius: 50%; padding: 10px; box-sizing: border-box; background: var(--rc); transform: scale(var(--s, 1)); transform-origin: 50% 50%; transition: transform .12s linear; }
+.sw-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 7px solid var(--bg); box-sizing: border-box; background: #DDE1E5; }
+.sw-node.won .sw-ring { --rc: var(--done); }
+.sw-node.next .sw-ring { --rc: var(--btn); }
+.sw-node.soon .sw-ring img { opacity: .75; }
+.sw-t { margin-top: calc(-210px * (1 - var(--s, 1)) / 2 + 10px); opacity: var(--o, 1); display: grid; gap: 4px; justify-items: center; padding: 0 12px; }
+.sw-t b { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+.sw-t span { font-size: .86rem; color: var(--ink); max-width: 300px; line-height: 1.35; }
+.sw-chip { margin-top: 4px; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; background: var(--blush-2); color: var(--mauve); font-style: normal; }
+.sw-node.won .sw-chip, .sw-sh-info.won .sw-chip { background: var(--done); color: #fff; }
+.sw-node.next .sw-chip, .sw-sh-info.next .sw-chip { background: var(--btn); color: var(--btn-fg); }
+.sw-line { width: 6px; height: 64px; border-radius: 3px; background: var(--rule); margin: 6px 0; }
+.sw-line.won { background: var(--done); }
+.sw-back { position: fixed; inset: 0; z-index: 9100; background: rgba(20, 8, 10, .45); animation: profIn .2s ease-out; }
+.sw-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9101; max-width: 560px; margin: 0 auto; background: var(--bg); color: var(--ink); border-radius: 18px 18px 0 0; padding: 8px 18px calc(22px + env(safe-area-inset-bottom)); max-height: 88vh; overflow-y: auto; box-shadow: 0 -10px 30px rgba(0,0,0,.18); animation: profUp .22s ease-out; }
+.sw-grab { width: 44px; height: 5px; border-radius: 3px; background: var(--rule); margin: 0 auto 6px; }
+.sw-sh-head { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; margin-bottom: 12px; }
+.sw-sh-head h2 { text-align: center; font-size: 1.15rem; margin: 0; }
+.sw-sh-x { width: 40px; height: 40px; border: 0; background: none; color: var(--ink); font-size: 1.4rem; cursor: pointer; display: grid; place-items: center; }
+.sw-sh-x svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sw-sheet > img { display: block; width: 100%; max-width: 380px; aspect-ratio: 1; object-fit: cover; margin: 0 auto; border-radius: 6px; }
+.sw-sh-info { max-width: 380px; margin: 12px auto 0; display: grid; gap: 6px; }
+.sw-sh-info p { margin: 0; font-size: .95rem; }
+.sw-sh-info p b { color: var(--wine-ink); }
+.sw-sh-info .sw-chip { justify-self: start; }
+.sw-sh-info .pick { justify-self: start; margin-top: 6px; }
 .m3-stage { width: min(84vw, 420px); height: min(84vw, 420px); position: relative; }
 .m3-stage .c3 { position: absolute; left: 0; right: 0; top: 50%; height: auto; }
 .m3-stage .c3 > * { background-size: 100% 100%; background-repeat: no-repeat; }
@@ -3813,13 +3841,49 @@ dailyBubbleHTML() +
     { id: 'tee-wolf', name: 'Wolf tee', note: 'Snow-washed black tee', ar: 563 / 700, glow: 'rgba(240,244,248,.6)' },
     { id: 'tee-mountain', name: 'ATLAS mountain tee', note: 'Cream tee, A and mountain logo', ar: 602 / 700, glow: 'rgba(240,244,248,.6)' }
   ];
+  // Dec 8 (person's screen recording): Swag is a vertical reward road. Big ring = the piece nearest the middle of the screen,
+  // green ring = won, wine ring = up next. Tap a piece -> bottom sheet with the photo, how to win, and Spin in 3D.
+  function merchState(m, aw, nextId) { return m.win && aw['sw_' + m.id] ? 'won' : !m.win ? 'soon' : m.id === nextId ? 'next' : ''; }
+  function merchNext(aw) { var n = MERCH.filter(function (m) { return m.win && !aw['sw_' + m.id]; })[0]; return n ? n.id : ''; }
+  var SW_CHIP = { won: '✓ Won', next: 'Up next', soon: 'Coming soon', '': 'Locked' };
   function merchHTML() {
-    var aw = window.__atlasMyAwards || {};
-    return '<div class="merch-grid">' + MERCH.map(function (m) {
-      var won = m.win && aw['sw_' + m.id];
-      return '<button type="button" class="merch' + (won ? ' won' : '') + '" data-merch="' + m.id + '"><img src="img/merch-' + m.id + '.jpg?v=4" alt="' + esc(m.name) + '" loading="lazy">' + (won ? '<span class="merch-won">✓ Won</span>' : '') + '<div class="swag-b"><h3>' + esc(m.name) + '</h3><p>' + esc(m.note) + '</p>' + (m.win ? '<p class="merch-win"><b>How to win:</b> ' + esc(m.win) + '</p>' : '') + '<small>Tap to spin in 3D</small></div></button>';
+    var aw = window.__atlasMyAwards || {}, nx = merchNext(aw);
+    return '<div class="sw-road" id="swRoad">' + MERCH.map(function (m, i) {
+      var st = merchState(m, aw, nx);
+      return (i ? '<div class="sw-line' + (merchState(MERCH[i - 1], aw, nx) === 'won' ? ' won' : '') + '"></div>' : '') +
+        '<button type="button" class="sw-node' + (st ? ' ' + st : '') + '" data-swnode="' + m.id + '"><div class="sw-ring"><img src="img/merch-' + m.id + '.jpg?v=4" alt="' + esc(m.name) + '" loading="lazy"></div>' +
+        '<div class="sw-t"><b>' + esc(m.name) + '</b><span>' + (m.win ? esc(m.win) : 'How to win it is coming soon.') + '</span><em class="sw-chip">' + SW_CHIP[st] + '</em></div></button>';
     }).join('') + '</div>';
   }
+  var swRaf = 0;
+  function swSize() {
+    swRaf = 0; var road = document.getElementById('swRoad'); if (!road) return;
+    var vh = window.innerHeight, mid = vh * .45, n = road.querySelectorAll('.sw-node');
+    for (var i = 0; i < n.length; i++) {
+      var ring = n[i].firstChild, r = ring.getBoundingClientRect(); if (r.bottom < -300 || r.top > vh + 300) continue;
+      var d = Math.min(1, Math.abs(r.top + r.height / 2 - mid) / (vh * .42)), s = 1 - d * .46;
+      n[i].style.setProperty('--s', s.toFixed(3)); n[i].style.setProperty('--o', (1 - d * .35).toFixed(3));
+    }
+  }
+  function swQueue() { if (!swRaf) swRaf = requestAnimationFrame(swSize); }
+  window.addEventListener('scroll', swQueue, true); window.addEventListener('resize', swQueue);
+  function swClose() { var a = document.getElementById('swBack'), b = document.getElementById('swSheet'); if (a) a.remove(); if (b) b.remove(); }
+  function openSwag(id) {
+    var m = MERCH.filter(function (q) { return q.id === id; })[0]; if (!m) return; swClose();
+    var aw = window.__atlasMyAwards || {}, st = merchState(m, aw, merchNext(aw));
+    var bk = document.createElement('div'); bk.className = 'sw-back'; bk.id = 'swBack'; bk.setAttribute('data-swx', '1');
+    var sh = document.createElement('div'); sh.className = 'sw-sheet'; sh.id = 'swSheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-labelledby', 'swShT');
+    sh.innerHTML = '<div class="sw-grab"></div><div class="sw-sh-head"><button type="button" class="sw-sh-x" aria-label="Close" data-swx="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><h2 id="swShT">' + esc(m.name) + '</h2><span></span></div>' +
+      '<img src="img/merch-' + m.id + '.jpg?v=4" alt="' + esc(m.name) + '">' +
+      '<div class="sw-sh-info' + (st ? ' ' + st : '') + '"><p>' + esc(m.note) + '</p><p><b>How to win:</b> ' + (m.win ? esc(m.win) : 'Coming soon.') + '</p><em class="sw-chip">' + SW_CHIP[st] + '</em>' +
+      '<button type="button" class="pick on" data-merch="' + m.id + '">Spin in 3D</button></div>';
+    document.body.appendChild(bk); document.body.appendChild(sh);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-swnode]'); if (t) { openSwag(t.dataset.swnode); return; }
+    if (e.target.closest && e.target.closest('[data-swx]')) swClose();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') swClose(); });
   function openMerch(id) {
     var m = MERCH.filter(function (q) { return q.id === id; })[0]; if (!m) return;
     var old = document.getElementById('c3'); if (old) old.remove();
@@ -3848,7 +3912,7 @@ dailyBubbleHTML() +
     stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
     d.addEventListener('click', function (e) { if (e.target === d || (e.target.closest && e.target.closest('[data-c3x]'))) { alive = false; d.remove(); } });
   }
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-merch]'); if (b) openMerch(b.dataset.merch); });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-merch]'); if (b) { swClose(); openMerch(b.dataset.merch); } });
   var incFilter = 'all';
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-inccol]')) { var v = e.target.closest('[data-inccol]').dataset.inccol; incFilter = v === '1' ? 'collection' : v; } }, true);
   var RW_PICK = ['Amazon, Visa or Starbucks gift card', '', '', '', ''];
@@ -3875,9 +3939,9 @@ dailyBubbleHTML() +
     if (show('trips')) h += tripsHTML();
     if (show('recruiting')) h += rewardsHTML() + (rec.length ? itemsHTML(rec) : '');
     if (show('perks')) h += perksHTML();
-    if (show('swag')) h += '<section class="inc-sec" id="inc-swag"><div class="rw-head"><h2>Swag</h2><p>Atlas gear. Win a piece by passing it off in person with a coach, who checks it off for you. Tap any piece to spin it in 3D.</p></div>' + merchHTML() + (swg.length ? itemsHTML(swg) : '') + '</section>';
+    if (show('swag')) h += '<section class="inc-sec" id="inc-swag"><div class="rw-head"><h2>Swag</h2><p>Atlas gear. Win a piece by passing it off in person with a coach, who checks it off for you. Tap any piece to see it up close.</p></div>' + merchHTML() + (swg.length ? itemsHTML(swg) : '') + '</section>';
     if (oth.length && show('other')) h += '<section class="inc-sec" id="inc-other"><div class="rw-head"><span class="eyebrow">Other incentives</span><h2>More to earn</h2></div>' + itemsHTML(oth) + '</section>';
-    out.innerHTML = h;
+    out.innerHTML = h; swSize();
   }
   pane.addEventListener('change', function (e) {
     if (e.target.id !== 'swagFile' || !e.target.files || !e.target.files[0]) return;
