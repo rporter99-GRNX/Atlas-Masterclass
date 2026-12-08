@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-07-2315">
+<meta name="atlas-build" content="2026-12-08-0600">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1904,6 +1904,8 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
 body.has-rail #pane { padding-left: 60px !important; }
 @media (min-width: 881px) { body.has-rail #pane { padding-left: 72px !important; } }
 body.ob-gate #modeRail, body:not(.has-rail) #modeRail { display: none; }
+body.has-rail .modes { display: flex; width: 100%; max-width: 420px; }
+body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: nowrap; }
 /* Me page with 8 tiles (News + Roleplay moved here from Home) */
 .me-tiles.t8 { gap: 8px; }
 .me-tiles.t8 .me-tile { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 10px; padding: 8px 10px; }
