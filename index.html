@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-08-0700">
+<meta name="atlas-build" content="2026-12-08-0720">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1286,6 +1286,18 @@ body.has-play .view { padding-bottom: 110px; }
 /* Dec 7 (person): Flashcards tab. Front = homeowner line (wine card), back = the answer (cream card, fixed dark text). */
 .fc-card { cursor: pointer; padding: 20px 20px 44px; min-height: 200px; -webkit-tap-highlight-color: transparent; }
 .fc-card.flip { animation: fcflip .28s ease-out; }
+.fc-card.fc-in-r { animation: fcinr .25s ease-out; }
+.fc-card.fc-in-l { animation: fcinl .25s ease-out; }
+@keyframes fcinr { from { transform: translateX(40px); opacity: 0; } }
+@keyframes fcinl { from { transform: translateX(-40px); opacity: 0; } }
+.fc-card { touch-action: pan-y; }
+.fc-mark { position: absolute; top: 12px; right: 14px; font-size: .75rem; font-weight: 800; padding: 3px 9px; border-radius: 99px; }
+.fc-mark.got { background: #EAF6EC; color: #1F5A33; }
+.fc-mark.miss { background: #FBE9E7; color: #7A1F18; }
+.fc-nav { width: min(420px, 100%); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fc-nav span { font-size: .8rem; color: var(--mauve); text-align: center; }
+.fc-arrow { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--rule); background: var(--bg); color: var(--ink); font: inherit; font-size: 1.8rem; line-height: 1; font-weight: 700; cursor: pointer; display: grid; place-items: center; padding-bottom: 4px; }
+.fc-arrow:disabled { opacity: .35; cursor: default; }
 @keyframes fcflip { from { transform: perspective(900px) rotateY(90deg); } to { transform: perspective(900px) rotateY(0); } }
 .fc-card .fc-tap { position: absolute; bottom: 16px; left: 0; right: 0; font-size: .8rem; font-weight: 700; letter-spacing: .04em; }
 .fc-card.fc-back { background: #FFF8EC; color: #2B0D13; box-shadow: 0 8px 0 #C9962B, 0 14px 30px rgba(0,0,0,.2); }
@@ -3615,7 +3627,7 @@ dailyBubbleHTML() +
   function placeGhosts(dx, W) { for (var k in ghosts) if (ghosts[k]) ghosts[k].style.transform = 'translateX(' + (dx + (+k) * W) + 'px)'; }
   pane.addEventListener('touchstart', function (e) {
     var h = (location.hash || '#home').slice(1) || 'home';
-    if (tabList().indexOf(h) < 0 || e.touches.length !== 1 || pane.classList.contains('swiping-out') || (e.target.closest && e.target.closest('.car-track, .tbl-wrap, input, textarea, select, .tchips, .dpick, .map-scroll'))) { sw = null; return; }
+    if (tabList().indexOf(h) < 0 || e.touches.length !== 1 || pane.classList.contains('swiping-out') || (e.target.closest && e.target.closest('.car-track, .tbl-wrap, .fc-card, input, textarea, select, .tchips, .dpick, .map-scroll'))) { sw = null; return; }
     var t = e.touches[0];
     sw = { x: t.clientX, y: t.clientY, h: tabOf(h) || h, lock: '', dx: 0, pts: [[t.clientX, Date.now()]] };
   }, { passive: true });
@@ -4747,24 +4759,39 @@ dailyBubbleHTML() +
   ];
   // Dec 7 (person): the bottom line on the back does NOT shuffle. It rotates through these in this order, one per card, whatever card comes up.
   var FLASH_NEXT = ['Are you the homeowner?', 'Did any of the neighbors mention I’d be stopping by?', 'How long have you been in the home for?', 'What was your name?'];
-  var fcTurn = 0;
   var fc = null; // { deck:[cards], i, got, miss, flip }
+  // Dec 8 (person): go back and forth. The deck is a list with a position (fc.i); arrows or a swipe on the card move it.
+  // Got it / Missed it mark the card and move forward; a missed card is added again at the end.
+  // The bottom question follows the position (FLASH_NEXT[i % 4]), so it stays in order going back too.
   function fcStart() {
     var a = FLASH.map(function (f) { return { t: f[0], k: 'Smoke screen', a: f[1], nx: 1 }; });
     a.sort(function () { return Math.random() - .5; });
-    fc = { deck: a, total: a.length, got: 0, miss: 0, flip: false, anim: false };
+    fc = { list: a, i: 0, total: a.length, got: {}, miss: 0, flip: false, anim: '' };
   }
+  function fcGo(d) { var j = fc.i + d; if (j < 0 || j > fc.list.length) return false; fc.i = j; fc.flip = false; fc.anim = d > 0 ? 'fc-in-r' : 'fc-in-l'; return true; }
   function fcHTML() {
-    if (!fc) fcStart();
-    var pct = Math.round(fc.got / fc.total * 100);
-    var bar = '<div class="fc-bar"><span><b>Got ' + fc.got + ' of ' + fc.total + '</b><b>' + (fc.deck.length ? fc.deck.length + ' left' : '') + '</b></span><i><em style="width:' + pct + '%"></em></i></div>';
-    if (!fc.deck.length) return '<section class="drill">' + bar + '<div class="dcard back"><i class="logo" aria-hidden="true"></i><b>Deck done!</b><small>You missed ' + fc.miss + (fc.miss === 1 ? ' time' : ' times') + ' on the way. Shuffle and go again.</small></div><button type="button" class="btn" data-fc="again">Shuffle again</button></section>';
-    var c = fc.deck[0], an = fc.anim ? ' flip' : ''; fc.anim = false;
+    if (!fc || !fc.list) fcStart();
+    var ng = Object.keys(fc.got).length, pct = Math.round(ng / fc.total * 100), done = fc.i >= fc.list.length;
+    var bar = '<div class="fc-bar"><span><b>Got ' + ng + ' of ' + fc.total + '</b><b>' + (done ? 'Done' : 'Card ' + (fc.i + 1) + ' of ' + fc.list.length) + '</b></span><i><em style="width:' + pct + '%"></em></i></div>';
+    var nav = '<div class="fc-nav"><button type="button" class="fc-arrow" data-fc="prev"' + (fc.i ? '' : ' disabled') + ' aria-label="Previous card">‹</button><span>Swipe or tap the arrows</span><button type="button" class="fc-arrow" data-fc="next"' + (done ? ' disabled' : '') + ' aria-label="Next card">›</button></div>';
+    var an = fc.anim ? ' ' + fc.anim : ''; fc.anim = '';
+    if (done) return '<section class="drill">' + bar + '<div class="dcard back fc-card' + an + '"><i class="logo" aria-hidden="true"></i><b>Deck done!</b><small>You missed ' + fc.miss + (fc.miss === 1 ? ' time' : ' times') + ' on the way. Go back to look again, or shuffle and go again.</small></div><button type="button" class="btn" data-fc="again">Shuffle again</button>' + nav + '</section>';
+    var c = fc.list[fc.i], m = c.mark ? '<span class="fc-mark ' + c.mark + '">' + (c.mark === 'got' ? '✓ Got it' : '✗ Missed') + '</span>' : '';
     var card = fc.flip
-      ? '<div class="dcard fc-card fc-back' + an + '" data-fc="flip" role="button" tabindex="0"><span class="eyebrow">You say</span><p class="fc-q">“' + esc(c.t) + '”</p><b>' + esc(c.a) + '</b>' + (c.nx ? '<p class="fc-note">' + esc(FLASH_NEXT[fcTurn % FLASH_NEXT.length]) + '</p>' : '') + '<span class="fc-tap">Tap to flip back</span></div>'
-      : '<div class="dcard fc-card' + an + '" data-fc="flip" role="button" tabindex="0"><span class="eyebrow">The homeowner says</span><b>“' + esc(c.t) + '”</b><small>Say your answer out loud first.</small><span class="fc-tap">Tap to flip</span></div>';
-    return '<section class="drill">' + bar + card + (fc.flip ? '<div class="fc-btns"><button type="button" class="fc-miss" data-fc="miss">✗ Missed it</button><button type="button" class="fc-got" data-fc="got">✓ Got it</button></div>' : '<button type="button" class="btn" data-fc="flip">Flip the card</button>') + '</section>';
+      ? '<div class="dcard fc-card fc-back' + an + '" data-fc="flip" role="button" tabindex="0">' + m + '<span class="eyebrow">You say</span><p class="fc-q">“' + esc(c.t) + '”</p><b>' + esc(c.a) + '</b>' + (c.nx ? '<p class="fc-note">' + esc(FLASH_NEXT[fc.i % FLASH_NEXT.length]) + '</p>' : '') + '<span class="fc-tap">Tap to flip back</span></div>'
+      : '<div class="dcard fc-card' + an + '" data-fc="flip" role="button" tabindex="0">' + m + '<span class="eyebrow">The homeowner says</span><b>“' + esc(c.t) + '”</b><small>Say your answer out loud first.</small><span class="fc-tap">Tap to flip</span></div>';
+    return '<section class="drill">' + bar + card + (fc.flip ? '<div class="fc-btns"><button type="button" class="fc-miss" data-fc="miss">✗ Missed it</button><button type="button" class="fc-got" data-fc="got">✓ Got it</button></div>' : '<button type="button" class="btn" data-fc="flip">Flip the card</button>') + nav + '</section>';
   }
+  (function () { // swipe left / right on a flashcard
+    var t0 = null;
+    pane.addEventListener('touchstart', function (e) { var c = e.target.closest && e.target.closest('.fc-card'); t0 = c && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+    pane.addEventListener('touchend', function (e) {
+      if (!t0 || !fc) return; var t = e.changedTouches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y; t0 = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      var o = document.getElementById('drillOut'); if (o && fcGo(dx < 0 ? 1 : -1)) { fcSwiped = Date.now(); o.innerHTML = drillHTML(); }
+    }, { passive: true });
+  })();
+  var fcSwiped = 0;
   var drill = { mode: 'smoke', card: null, show: false, end: 0, last: -1, set: false, res: null, opts: null, txt: '', on: false, rec: null, fin: '', tmp: '' };
   // Dec 5 (person's ask): a settings button to pick how you answer: Voice, Typing or Multiple choice. Saved per rep in fields['roul-how'].
   // Answers are checked with Ryan's method: acknowledge first, then ask one of his questions (lists live in doorstep-data.js).
@@ -4851,7 +4878,14 @@ dailyBubbleHTML() +
   pane.addEventListener('click', function (e) {
     if (!e.target.closest) return; var m = e.target.closest('[data-drillm]'), d = e.target.closest('[data-drill]'), hw = e.target.closest('[data-drhow]'), fb = e.target.closest('[data-fc]'), sw = e.target.closest('[data-fcsw]'), o = document.getElementById('drillOut'); if (!o || (!m && !d && !hw && !fb && !sw)) return;
     if (sw) { drStop(); drill.fcOn = sw.dataset.fcsw === '1'; drill.card = null; drill.res = null; o.innerHTML = drillHTML(); return; }
-    if (fb) { var fk = fb.dataset.fc; if (fk === 'flip') { fc.flip = !fc.flip; fc.anim = true; } if (fk === 'got' || fk === 'miss') fcTurn++; if (fk === 'got') { fc.deck.shift(); fc.got++; fc.flip = false; fc.anim = true; } if (fk === 'miss') { var mc = fc.deck.shift(); fc.deck.splice(Math.min(fc.deck.length, 3), 0, mc); fc.miss++; fc.flip = false; fc.anim = true; } if (fk === 'again') fcStart(); o.innerHTML = drillHTML(); return; }
+    if (fb) { if (Date.now() - fcSwiped < 400) return; var fk = fb.dataset.fc, cc = fc.list[fc.i];
+      if (fk === 'flip') { fc.flip = !fc.flip; fc.anim = 'flip'; }
+      if (fk === 'prev') fcGo(-1);
+      if (fk === 'next') fcGo(1);
+      if (fk === 'got' && cc) { cc.mark = 'got'; fc.got[cc.t] = 1; fcGo(1); }
+      if (fk === 'miss' && cc) { if (cc.mark !== 'miss') { fc.list.push({ t: cc.t, k: cc.k, a: cc.a, nx: cc.nx }); fc.miss++; } cc.mark = 'miss'; fcGo(1); }
+      if (fk === 'again') fcStart();
+      o.innerHTML = drillHTML(); return; }
     if (m) { drStop(); drill.mode = m.dataset.drillm; drill.card = null; drill.res = null; }
     if (hw) { var cur = drHows(), k0 = hw.dataset.drhow, ix = cur.indexOf(k0); if (ix >= 0) { if (cur.length === 1) { toast('Keep at least one way to answer.'); return; } cur.splice(ix, 1); } else cur.push(k0); S.fields['roul-how'] = cur.join(','); save(); if (!drill.res && cur.indexOf(drill.cur) < 0) { drStop(); drill.cur = cur[Math.floor(Math.random() * cur.length)]; } }
     var k = d && d.dataset.drill;
