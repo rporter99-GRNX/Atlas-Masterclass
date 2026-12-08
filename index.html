@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-08-2315">
+<meta name="atlas-build" content="2026-12-08-2330">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1919,15 +1919,15 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
 .hvt-road .r1 { stroke: #E6AE3E; }
 .hvt-node { position: absolute; transform: translate(-50%, -50%); z-index: 2; }
 .hvi { display: grid; justify-items: center; text-decoration: none; color: #2B0D13; -webkit-tap-highlight-color: transparent; }
-.hvi-art { position: relative; display: block; width: 78px; height: 62px; }
+.hvi-art { position: relative; display: block; width: 112px; height: 90px; }
 .hvi-art .isle { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 2px rgba(43,13,19,.25)); }
 .hvi:active .hvi-art { transform: translateY(2px); }
-.hvi-n { position: absolute; left: 0; top: 0; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 99px; display: grid; place-items: center; background: var(--wine); color: #fff; font-size: .68rem; font-weight: 800; border: 2px solid #fff; }
+.hvi-n { position: absolute; left: 4px; top: 4px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 99px; display: grid; place-items: center; background: var(--wine); color: #fff; font-size: .68rem; font-weight: 800; border: 2px solid #fff; }
 .hvi.st-done .hvi-n { background: #E6AE3E; color: #3A2606; }
 .hvi.st-lock .hvi-n { background: #9A8C90; }
 .hvi.st-lock .isle { filter: grayscale(.5) opacity(.8); }
 .hvi.st-cur .hvi-art::before { content: ""; position: absolute; inset: -8px -6px -2px; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,160,.95), rgba(255,236,160,0) 70%); z-index: -1; }
-.hvi-lab { position: absolute; top: 14px; width: 128px; display: grid; line-height: 1.15; }
+.hvi-lab { position: absolute; top: 22px; width: 128px; display: grid; line-height: 1.15; }
 .hvt-node.r .hvi-lab { left: calc(100% + 4px); justify-items: start; text-align: left; }
 .hvt-node.l .hvi-lab { right: calc(100% + 4px); justify-items: end; text-align: right; }
 .hvi-lab b { font-size: .78rem; font-weight: 700; }
@@ -2690,7 +2690,7 @@ body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: now
   }
   // winding island trail, Training 1 at the bottom, doors at the top; it scrolls inside its box and opens on the rep's island
   function hvTrail(t) {
-    var n = t.tr.length, amp = 18, rowH = 104, H = 110 + n * rowH + 40, pts = [], h = '';
+    var n = t.tr.length, amp = 18, rowH = 124, H = 110 + n * rowH + 40, pts = [], h = '';
     t.tr.forEach(function (l, i) {
       var y = H - 40 - i * rowH - rowH / 2, x = 50 + Math.sin(i * 1.15) * amp, st = hvSt(l, t.cur);
       pts.push([x, y, st]);
@@ -4523,7 +4523,7 @@ dailyBubbleHTML() +
     'setup': ['Gear Grove', '<circle cx="40" cy="32" r="11" fill="none" stroke="#8E8A96" stroke-width="6" stroke-dasharray="4.3 2.6"/><circle cx="40" cy="32" r="8.5" fill="#B9B4C2" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><circle cx="40" cy="32" r="3.5" fill="#2B0D13"/><rect x="38" y="42" width="4" height="4" fill="#8E8A96"/>'],
     'training-1': ['Signpost Sands', '<rect x="29" y="12" width="22" height="33" rx="2" fill="#7A4E2A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><rect x="32" y="15" width="16" height="30" rx="1.5" fill="#2E8B4F" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><rect x="35" y="18" width="10" height="9" rx="1" fill="#3FA463" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><rect x="35" y="30" width="10" height="11" rx="1" fill="#3FA463" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><circle cx="45.5" cy="31" r="1.6" fill="#F5C542" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><rect x="26" y="44" width="28" height="3" rx="1.2" fill="#B07A4A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/>'],
     'training-2': ['Megaphone Marsh', '<path d="M26 30h6l14-8v22l-14-8h-6a3 3 0 0 1-3-3v0a3 3 0 0 1 3-3z" fill="#F5D27A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="46" cy="33" rx="3" ry="11" fill="#D93A3A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M53 25q4 8 0 16M57 21q7 12 0 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'],
-    'training-3': ['Smoky Summit', '<path d="M28 46c0-7 4-11 10-11s10 4 10 11z" fill="#3E7BD6" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><circle cx="38" cy="27" r="9" fill="#F2C9A0" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M29 25c0-7 5-10 10-10 5 0 9 3 8 8-3-2-7-3-11-2-3 1-5 3-7 4z" fill="#5A3A22" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M39 26.5q1.5-1.5 3 0" fill="none" stroke="#2B0D13" stroke-width="1.3" stroke-linecap="round"/><circle cx="35" cy="30.5" r="1.6" fill="#F0A39A"/><path d="M42 31h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M42 31h10" stroke="#2B0D13" stroke-width="0" /><rect x="50" y="29.7" width="3" height="2.6" rx=".8" fill="#E0582F"/><rect x="41.5" y="29.4" width="10" height="3.2" rx="1.2" fill="none" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><circle cx="55" cy="23" r="3.5" fill="#E8E3E5"/><circle cx="59" cy="17" r="4.5" fill="#F2EEEF"/><circle cx="54" cy="11" r="3.8" fill="#E8E3E5"/>'],
+    'training-3': ['Smoky Summit', '<path d="M24 44c-5 0-7-6-3-9-1-5 4-8 8-6 1-5 8-7 11-3 3-4 10-3 11 2 5-1 9 4 6 8 4 2 3 8-2 8z" fill="#E4DFE2" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M30 30c0-5 5-8 9-6 2-4 9-4 10 1 4 0 6 4 4 7z" fill="#F4F1F2" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M27 40q4-2 8 0M44 41q4-2 8 0" fill="none" stroke="#C9C2C6" stroke-width="1.2" stroke-linecap="round"/><circle cx="36" cy="35.5" r="1.4" fill="#2B0D13"/><circle cx="45" cy="35.5" r="1.4" fill="#2B0D13"/><path d="M38.5 38q2 1.8 4 0" fill="none" stroke="#2B0D13" stroke-width="1.2" stroke-linecap="round"/><circle cx="33" cy="38" r="1.6" fill="#F0A39A" opacity=".8"/><circle cx="48" cy="38" r="1.6" fill="#F0A39A" opacity=".8"/><circle cx="47" cy="15" r="4" fill="#ECE8EA" stroke="#2B0D13" stroke-width="1.1"/><circle cx="53" cy="9" r="3" fill="#F4F1F2" stroke="#2B0D13" stroke-width="1.1"/><circle cx="57.5" cy="4.5" r="2" fill="#F8F6F7" stroke="#2B0D13" stroke-width="1"/>'],
     'training-4': ['Bug Bay', '<path d="M28 46c0-8 3-12 9-12s9 4 9 12z" fill="#D93A3A" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M43 37l8-6" stroke="#D93A3A" stroke-width="5" stroke-linecap="round"/><path d="M43 37l8-6" stroke="none"/><circle cx="52" cy="30" r="2.6" fill="#F2C9A0" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M53.5 29l5-3.5" stroke="#2B0D13" stroke-width="3.6" stroke-linecap="round"/><path d="M53.5 29l5-3.5" stroke="#F2C9A0" stroke-width="2" stroke-linecap="round"/><circle cx="37" cy="25" r="9" fill="#F2C9A0" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><path d="M28.5 23c0-6 4-9 8.5-9s8.5 3 8.5 8c-2-2-5-3-8-3s-6 2-9 4z" fill="#2B0D13"/><circle cx="34" cy="26" r="1.3" fill="#2B0D13"/><circle cx="40" cy="26" r="1.3" fill="#2B0D13"/><path d="M31.5 24.2l4-1.8M42.5 24.2l-4-1.8" stroke="#2B0D13" stroke-width="1.3" stroke-linecap="round"/><path d="M34.5 31q2.5-2 5 0" fill="none" stroke="#2B0D13" stroke-width="1.3" stroke-linecap="round"/><path d="M47 17q1.5 2.5 0 3.5q-1.5-1 0-3.5z" fill="#8FCBE3" stroke="#2B0D13" stroke-width=".9"/>'],
     'training-5': ['Present Peninsula', '<circle cx="40" cy="29" r="15" fill="#F5C542" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><circle cx="40" cy="29" r="11.5" fill="none" stroke="#C9962B" stroke-width="1.4"/><text x="40" y="36.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="21" fill="#2E8B4F" stroke="#2B0D13" stroke-width=".9">$</text>'],
     'training-6': ['Closer’s Cove', '<g transform="rotate(-10 40 31)"><rect x="24" y="19" width="32" height="22" rx="3" fill="#3E7BD6" stroke="#2B0D13" stroke-width="1.4" stroke-linejoin="round"/><rect x="24" y="23.5" width="32" height="4.5" fill="#2B0D13"/><rect x="28" y="31" width="7" height="5" rx="1" fill="#F5C542" stroke="#2B0D13" stroke-width="1"/><path d="M39 33h6M47 33h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="48" cy="37.5" r="1.8" fill="#D93A3A" opacity=".9"/><circle cx="50.5" cy="37.5" r="1.8" fill="#F5A52E" opacity=".9"/></g>'],
