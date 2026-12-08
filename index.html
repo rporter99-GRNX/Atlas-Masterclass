@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-08-0720">
+<meta name="atlas-build" content="2026-12-08-0800">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -832,6 +832,10 @@ body.has-play .view { padding-bottom: 110px; }
 .skin-row { display: flex; gap: 8px; }
 .skin { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); cursor: pointer; padding: 0; }
 .skin.on { border-color: #F5D27A; box-shadow: 0 0 0 2px #12261D, 0 0 0 4px #F5D27A; }
+.hair-row .skin { width: 24px; height: 24px; }
+.body-row { display: flex; gap: 6px; }
+.body-pick { font: inherit; font-weight: 700; font-size: .85rem; padding: 5px 14px; border-radius: 999px; border: 2px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer; }
+.body-pick.on { background: #F5D27A; border-color: #F5D27A; color: #12261D; }
 .earn { display: grid; gap: 2px; font-size: .78rem; color: rgba(255,255,255,.8); }
 .earn b { color: #F5D27A; font-size: .82rem; }
 .gear-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -2474,7 +2478,7 @@ body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: now
     var pc = Math.round(done / total * 100);
     var bd = document.getElementById('bellDot'); if (bd) { bd.hidden = !nn; bd.textContent = nn > 9 ? '9+' : nn || ''; document.getElementById('bell').setAttribute('aria-label', 'Announcements' + (nn ? ', ' + nn + ' new' : '')); }
     var a0 = avState(), wb = document.getElementById('whoBtn'), ct = document.getElementById('coinTop');
-    if (wb) { var face = avatarSVG({ s: a0.s, t: a0.t, h: a0.h, g: a0.g }, 36).replace('viewBox="0 0 120 140"', 'viewBox="22 14 76 76"'); if (wb.dataset.face !== face) { wb.innerHTML = face; wb.dataset.face = face; wb.classList.add('face'); } }
+    if (wb) { var face = avatarSVG({ s: a0.s, t: a0.t, h: a0.h, g: a0.g, b: a0.b, c: a0.c }, 36).replace('viewBox="0 0 120 140"', 'viewBox="22 14 76 76"'); if (wb.dataset.face !== face) { wb.innerHTML = face; wb.dataset.face = face; wb.classList.add('face'); } }
     if (ct) { ct.hidden = !!window.__atlasIsCoach; if (!ct.hidden) ct.innerHTML = coinIcon() + '<b>' + coinsLeft() + '</b>'; }
     document.body.classList.toggle('is-rep', !window.__atlasIsCoach);
     if (window.__atlasIsCoach) { var ts = teamStats(); document.getElementById('barFill').style.width = ts.avg + '%'; document.getElementById('pct').textContent = ts.n ? ts.n + ' rep' + (ts.n === 1 ? '' : 's') + ' · ' + ts.red + ' on red' : 'Your team'; return; }
@@ -2838,7 +2842,7 @@ dailyBubbleHTML() +
     try { nn = typeof newsUnread === 'function' ? newsUnread() : 0; } catch (e) { nn = 0; }
     var tile = function (href, k, label, extra) { return '<a class="me-tile" href="' + href + '"' + (extra || '') + '><span class="me-ic">' + ME_ART[k] + '</span><b>' + label + '</b></a>'; };
     pane.innerHTML = '<div class="view me-view"><h1 class="sr-only">Me</h1>' +
-      '<section class="me-hero"><div class="me-avw"><a class="me-av" href="#gear" aria-label="Your character. Tap to gear up">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g }, 150) + '</a>' +
+      '<section class="me-hero"><div class="me-avw"><a class="me-av" href="#gear" aria-label="Your character. Tap to gear up">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g, b: a.b, c: a.c }, 150) + '</a>' +
       '<button type="button" class="me-cam" data-myprof="1" aria-label="Your profile and photo">' + CAM_IC + '</button></div>' +
       '<h2 class="me-name">' + esc(nm || 'Your profile') + '</h2>' +
       '<p class="me-sub">' + (ld ? esc(ld) + '’s team' : 'No team yet') + ' · <span class="me-st">★</span> ' + st + ' ' + (st === 1 ? 'star' : 'stars') + '</p></section>' +
@@ -5115,7 +5119,7 @@ dailyBubbleHTML() +
         (o.play && nx >= 0 ? '<span class="gm-start">START</span>' : '') +
         '<span class="gm-btn"><span class="gm-ic">' + o.art + '</span></span><span class="gm-lab">' + (o.nameHTML || esc(o.name)) + '<small>' + esc(o.tag) + '</small></span></a>';
     }).join('') +
-      '<a class="stage-av" href="#gear" aria-label="Your character">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g }, 150) + '<span>Gear up</span></a></div>';
+      '<a class="stage-av" href="#gear" aria-label="Your character">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g, b: a.b, c: a.c }, 150) + '<span>Gear up</span></a></div>';
   }
   // size the ring to the space under the side bubbles
   function fitRing() {
@@ -5164,6 +5168,9 @@ dailyBubbleHTML() +
   // Spend: Greenix-style gear for your character. Coins are for looks only; real prizes stay separate.
   var QUEST_COINS = {}; QUEST_CH.forEach(function (c) { c.houses.forEach(function (h, i) { QUEST_COINS[h.id] = [1, 1, 2, 2, 3][i]; }); });
   var SKINS = ['#F6D3B3', '#E3B08A', '#B97E56', '#7A4A2C'];
+  // Dec 8 (person): boy or girl + hair color, free like skin tone. b: 'f' = girl; c = HAIRS index (default 1 = the original dark brown).
+  var HAIRS = ['#1C1512', '#3B2A20', '#7A4A26', '#A8492A', '#D9AE5F'], HAIR_NAMES = ['Black', 'Dark brown', 'Brown', 'Red', 'Blonde'];
+  function hairOf(w) { var i = w && w.c != null && w.c !== '' ? +w.c : 1; return HAIRS[i] || HAIRS[1]; }
   var GEAR = [
     { id: 'tee', slot: 't', name: 'Plain tee', price: 0, c: '#FFFFFF', c2: '#E5DDD8' },
     { id: 'grnx-tee', slot: 't', name: 'Black GRNX tee', price: 4, c: '#1E1E1E', c2: '#000', txt: 'GRNX', tc: '#fff' },
@@ -5184,19 +5191,22 @@ dailyBubbleHTML() +
     { id: 'chain', slot: 'g', name: 'Gold chain', price: 20 }
   ];
   var GEAR_BY = {}; GEAR.forEach(function (g) { GEAR_BY[g.id] = g; });
-  function avState() { var a; try { a = JSON.parse(S.fields.av || '{}') || {}; } catch (e) { a = {}; } a.own = a.own || []; a.s = a.s || 0; a.t = a.t || 'tee'; return a; }
-  function avSave(a) { S.fields.av = JSON.stringify({ own: a.own, s: a.s, t: a.t, h: a.h || '', g: a.g || '' }); save(); if (window.__atlasBoardSoon) window.__atlasBoardSoon(); }
+  function avState() { var a; try { a = JSON.parse(S.fields.av || '{}') || {}; } catch (e) { a = {}; } a.own = a.own || []; a.s = a.s || 0; a.t = a.t || 'tee'; a.b = a.b === 'f' ? 'f' : 'm'; a.c = a.c != null && HAIRS[+a.c] ? +a.c : 1; return a; }
+  function avSave(a) { S.fields.av = JSON.stringify({ own: a.own, s: a.s, t: a.t, h: a.h || '', g: a.g || '', b: a.b, c: a.c }); save(); if (window.__atlasBoardSoon) window.__atlasBoardSoon(); }
   function questCoins() { var q = questSave(), n = 0; Object.keys(QUEST_COINS).forEach(function (k) { if (+q[k]) n += QUEST_COINS[k]; }); return n; }
   function rpCoins(aw) { aw = aw || window.__atlasMyAwards || {}; var n = 0; Object.keys(aw).forEach(function (k) { if (/^rp_\d+$/.test(k)) n += Math.max(0, Math.min(10, +aw[k] || 0)); }); return n; }
   function coinsEarned() { return questCoins() + rpCoins() + dailyState().total + (window.__atlasDoorstepCoins ? window.__atlasDoorstepCoins(dsSave()) : 0); }
   function coinsLeft() { var a = avState(); return coinsEarned() - a.own.reduce(function (t, id) { return t + ((GEAR_BY[id] || {}).price || 0); }, 0); }
-  window.__atlasAvWear = function () { var a = avState(); return { s: a.s, t: a.t, h: a.h || '', g: a.g || '' }; };
+  window.__atlasAvWear = function () { var a = avState(); return { s: a.s, t: a.t, h: a.h || '', g: a.g || '', b: a.b, c: a.c }; };
   function coinIcon() { return '<svg class="coin-ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#E0A82E" stroke="#9A7420" stroke-width="1.5"/><circle cx="10" cy="10" r="5.6" fill="none" stroke="#FBE3A0" stroke-width="1.4"/><path d="M10 6.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#FBE3A0"/></svg>'; }
   function coinPill(n) { return '<span class="coin-pill">' + coinIcon() + '<b>' + n + '</b></span>'; }
   // the character, drawn in code (no images, no brand logos)
   function avatarSVG(w, size) {
     w = w || { s: 0, t: 'tee' }; var sk = SKINS[w.s] || SKINS[0], t = GEAR_BY[w.t] || GEAR_BY.tee, hat = GEAR_BY[w.h], g = GEAR_BY[w.g];
+    var hc = hairOf(w), girl = w.b === 'f';
     var o = '<svg class="avsvg" viewBox="0 0 120 140" width="' + (size || 120) + '" aria-hidden="true">';
+    // girl: long hair behind the head, falls to the shoulders (the shirt covers the ends)
+    if (girl) o += '<path d="M60 26 Q28 26 28 58 Q27 84 30 100 Q34 108 44 104 L46 78 L74 78 L76 104 Q86 108 90 100 Q93 84 92 58 Q92 26 60 26Z" fill="' + hc + '" stroke="rgba(0,0,0,.15)" stroke-width="1.2"/>';
     if (g && g.id === 'sprayer') o += '<rect x="22" y="78" width="20" height="42" rx="6" fill="#2F6B4F" stroke="#1F4A36" stroke-width="2"/><rect x="26" y="70" width="12" height="10" rx="3" fill="#E0A82E"/><path d="M30 120 q-14 6 -12 18" stroke="#333" stroke-width="3" fill="none"/>';
     // body + top
     o += '<path d="M24 140 Q24 92 60 90 Q96 92 96 140 Z" fill="' + t.c + '" stroke="' + t.c2 + '" stroke-width="2.5"/>';
@@ -5208,11 +5218,13 @@ dailyBubbleHTML() +
     if (t.txt) o += '<text x="60" y="' + (t.txt.length > 2 ? 124 : 128) + '" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="' + (t.txt.length > 2 ? 11 : 22) + '" fill="' + t.tc + '">' + t.txt + '</text>';
     // neck + head
     o += '<rect x="53" y="78" width="14" height="14" rx="4" fill="' + sk + '"/><circle cx="60" cy="56" r="27" fill="' + sk + '" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>';
-    o += '<circle cx="33" cy="58" r="5" fill="' + sk + '"/><circle cx="87" cy="58" r="5" fill="' + sk + '"/>';
-    if (!hat || hat.id === 'visor') o += '<path d="M33 50 Q35 26 60 27 Q86 26 87 50 Q80 38 60 38 Q42 38 33 50Z" fill="#3B2A20"/>';
+    if (!girl) o += '<circle cx="33" cy="58" r="5" fill="' + sk + '"/><circle cx="87" cy="58" r="5" fill="' + sk + '"/>';
+    if (girl) o += '<path d="M33 56 Q32 64 34 72 Q30 62 31 52Z M87 56 Q88 64 86 72 Q90 62 89 52Z" fill="' + hc + '"/>';
+    if (girl && (!hat || hat.id === 'visor')) o += '<path d="M32 58 Q30 26 60 27 Q90 26 88 58 Q84 42 72 38 Q62 48 40 44 Q34 48 32 58Z" fill="' + hc + '"/>';
+    else if (!hat || hat.id === 'visor') o += '<path d="M33 50 Q35 26 60 27 Q86 26 87 50 Q80 38 60 38 Q42 38 33 50Z" fill="' + hc + '"/>';
     // face
     if (g && g.id === 'shades') o += '<rect x="40" y="52" width="17" height="10" rx="4" fill="#111"/><rect x="63" y="52" width="17" height="10" rx="4" fill="#111"/><path d="M57 56 h6" stroke="#111" stroke-width="2.5"/>';
-    else o += '<circle cx="50" cy="57" r="3.2" fill="#2B0D13"/><circle cx="70" cy="57" r="3.2" fill="#2B0D13"/>';
+    else o += '<circle cx="50" cy="57" r="3.2" fill="#2B0D13"/><circle cx="70" cy="57" r="3.2" fill="#2B0D13"/>' + (girl ? '<path d="M47 56 l-3 -1 M47.8 54.2 l-2 -2.2 M73 56 l3 -1 M72.2 54.2 l2 -2.2" stroke="#2B0D13" stroke-width="1.6" stroke-linecap="round"/><circle cx="44" cy="65" r="3.6" fill="#E8828F" opacity=".35"/><circle cx="76" cy="65" r="3.6" fill="#E8828F" opacity=".35"/>' : '');
     o += '<path d="M50 68 Q60 76 70 68" fill="none" stroke="#2B0D13" stroke-width="3" stroke-linecap="round"/>';
     // hats
     if (hat) {
@@ -5233,14 +5245,16 @@ dailyBubbleHTML() +
   // ---- the character page (#gear) ----
   var gearTab = 't';
   function gearView() {
-    var a = avState(), left = coinsLeft(), wear = { s: a.s, t: a.t, h: a.h, g: a.g };
+    var a = avState(), left = coinsLeft(), wear = { s: a.s, t: a.t, h: a.h, g: a.g, b: a.b, c: a.c };
     var h = '<div class="view"><div class="lhead"><span class="eyebrow">Your character</span><h1>Gear up</h1><p>Earn coins in Pitch Quest and from coach-scored roleplays. Spend them on gear. Coins are just for looks.</p></div>' +
       '<section class="gear-hero"><div class="gear-stage">' + avatarSVG(wear, 170) + '</div><div class="gear-side">' + coinPill(left) + '<small>coins to spend</small>' +
       '<div class="skin-row" role="radiogroup" aria-label="Skin tone">' + SKINS.map(function (c, i) { return '<button type="button" class="skin' + (a.s === i ? ' on' : '') + '" style="background:' + c + '" data-skin="' + i + '" aria-label="Skin tone ' + (i + 1) + '"></button>'; }).join('') + '</div>' +
+      '<div class="body-row" role="radiogroup" aria-label="Boy or girl">' + [['m', 'Boy'], ['f', 'Girl']].map(function (x) { return '<button type="button" class="body-pick' + (a.b === x[0] ? ' on' : '') + '" data-body="' + x[0] + '" aria-pressed="' + (a.b === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="skin-row hair-row" role="radiogroup" aria-label="Hair color">' + HAIRS.map(function (c, i) { return '<button type="button" class="skin hair' + (a.c === i ? ' on' : '') + '" style="background:' + c + '" data-hair="' + i + '" aria-label="' + HAIR_NAMES[i] + ' hair"></button>'; }).join('') + '</div>' +
       '<div class="earn"><b>How to earn</b><span>Pitch Quest door: 1 to 3 coins the first time</span><span>Roleplay: your coach’s score out of 10</span></div></div></section>' +
       '<div class="cal-filter gear-tabs">' + [['t', 'Shirts'], ['h', 'Hats'], ['g', 'Gear']].map(function (x) { return '<button type="button" class="pick sm' + (gearTab === x[0] ? ' on' : '') + '" data-geartab="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div><div class="gear-grid">';
     GEAR.filter(function (g) { return g.slot === gearTab; }).forEach(function (g) {
-      var own = !g.price || a.own.indexOf(g.id) >= 0, on = a[g.slot] === g.id, can = left >= g.price, preview = { s: a.s, t: a.t, h: a.h, g: a.g }; preview[g.slot] = g.id;
+      var own = !g.price || a.own.indexOf(g.id) >= 0, on = a[g.slot] === g.id, can = left >= g.price, preview = { s: a.s, t: a.t, h: a.h, g: a.g, b: a.b, c: a.c }; preview[g.slot] = g.id;
       h += '<button type="button" class="gear-item' + (on ? ' on' : '') + (own ? ' own' : can ? '' : ' poor') + '" data-gear="' + g.id + '">' + avatarSVG(preview, 86) + '<b>' + esc(g.name) + '</b>' +
         '<span class="gear-act">' + (on ? '✓ Wearing' : own ? 'Wear' : coinIcon() + g.price) + '</span></button>';
     });
@@ -5249,10 +5263,12 @@ dailyBubbleHTML() +
   }
   pane.addEventListener('click', function (e) {
     if (!e.target.closest || !pane.querySelector('.gear-grid')) return;
-    var tb = e.target.closest('[data-geartab]'), sk = e.target.closest('[data-skin]'), it = e.target.closest('[data-gear]'); if (!tb && !sk && !it) return;
+    var tb = e.target.closest('[data-geartab]'), sk = e.target.closest('[data-skin]'), it = e.target.closest('[data-gear]'), bd = e.target.closest('[data-body]'), hr = e.target.closest('[data-hair]'); if (!tb && !sk && !it && !bd && !hr) return;
     var a = avState();
     if (tb) gearTab = tb.dataset.geartab;
     if (sk) { a.s = +sk.dataset.skin; avSave(a); }
+    if (bd) { a.b = bd.dataset.body; avSave(a); }
+    if (hr) { a.c = +hr.dataset.hair; avSave(a); }
     if (it) {
       var g = GEAR_BY[it.dataset.gear], own = !g.price || a.own.indexOf(g.id) >= 0;
       if (!own) { if (coinsLeft() < g.price) { toast('You need ' + (g.price - coinsLeft()) + ' more coins. Play a door or log a roleplay.'); return; } a.own.push(g.id); a[g.slot] = g.id; avSave(a); confetti(60); toast('Unlocked: ' + esc(g.name) + '!'); }
@@ -5262,7 +5278,7 @@ dailyBubbleHTML() +
   });
   function gearHomeHTML() {
     var a = avState();
-    return '<a class="gear-promo" href="#gear"><span class="gear-mini">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g }, 64) + '</span><span><span class="eyebrow">Your character</span><b>Gear up</b><small>Spend coins on hats, shirts and gear</small></span>' + coinPill(coinsLeft()) + '</a>';
+    return '<a class="gear-promo" href="#gear"><span class="gear-mini">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g, b: a.b, c: a.c }, 64) + '</span><span><span class="eyebrow">Your character</span><b>Gear up</b><small>Spend coins on hats, shirts and gear</small></span>' + coinPill(coinsLeft()) + '</a>';
   }
   // ---- coaches score roleplays (stored on /awards as rp_<time>: score) ----
   function rpScoreRow(uid, f) {
