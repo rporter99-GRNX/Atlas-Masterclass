@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-08-2230">
+<meta name="atlas-build" content="2026-12-08-2315">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -526,7 +526,8 @@ html, body { overscroll-behavior-y: none; }
 .sw-sh-head h2 { text-align: center; font-size: 1.15rem; margin: 0; }
 .sw-sh-x { width: 40px; height: 40px; border: 0; background: none; color: var(--ink); font-size: 1.4rem; cursor: pointer; display: grid; place-items: center; }
 .sw-sh-x svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.sw-sheet > img { display: block; width: 100%; max-width: 380px; aspect-ratio: 1; object-fit: cover; margin: 0 auto; border-radius: 6px; }
+.sw-sh-pic { display: block; width: 100%; max-width: 380px; margin: 0 auto; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sw-sh-pic img { display: block; width: 100%; max-width: 380px; aspect-ratio: 1; object-fit: cover; margin: 0 auto; border-radius: 6px; }
 .sw-sh-info { max-width: 380px; margin: 12px auto 0; display: grid; gap: 6px; }
 .sw-sh-info p { margin: 0; font-size: .95rem; }
 .sw-sh-info p b { color: var(--wine-ink); }
@@ -3874,9 +3875,8 @@ dailyBubbleHTML() +
     var bk = document.createElement('div'); bk.className = 'sw-back'; bk.id = 'swBack'; bk.setAttribute('data-swx', '1');
     var sh = document.createElement('div'); sh.className = 'sw-sheet'; sh.id = 'swSheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-labelledby', 'swShT');
     sh.innerHTML = '<div class="sw-grab"></div><div class="sw-sh-head"><button type="button" class="sw-sh-x" aria-label="Close" data-swx="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><h2 id="swShT">' + esc(m.name) + '</h2><span></span></div>' +
-      '<img src="img/merch-' + m.id + '.jpg?v=4" alt="' + esc(m.name) + '">' +
-      '<div class="sw-sh-info' + (st ? ' ' + st : '') + '"><p>' + esc(m.note) + '</p><p><b>How to win:</b> ' + (m.win ? esc(m.win) : 'Coming soon.') + '</p><em class="sw-chip">' + SW_CHIP[st] + '</em>' +
-      '<button type="button" class="pick on" data-merch="' + m.id + '">Spin in 3D</button></div>';
+      '<button type="button" class="sw-sh-pic" data-merch="' + m.id + '" aria-label="Spin ' + esc(m.name) + ' in 3D"><img src="img/merch-' + m.id + '.jpg?v=4" alt="' + esc(m.name) + '"></button>' +
+      '<div class="sw-sh-info' + (st ? ' ' + st : '') + '"><p>' + esc(m.note) + '</p><p><b>How to win:</b> ' + (m.win ? esc(m.win) : 'Coming soon.') + '</p><em class="sw-chip">' + SW_CHIP[st] + '</em></div>';
     document.body.appendChild(bk); document.body.appendChild(sh);
   }
   document.addEventListener('click', function (e) {
