@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-08-0830">
+<meta name="atlas-build" content="2026-12-08-0845">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -496,6 +496,12 @@ html, body { overscroll-behavior-y: none; }
 .merch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
 .merch { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .merch img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.merch { position: relative; }
+.merch .swag-b p.merch-win { font-size: .88rem; color: var(--ink); }
+.merch .swag-b p.merch-win b { color: var(--wine-ink); }
+.merch-won { position: absolute; top: 8px; left: 8px; background: #2E7D4F; color: #fff; font-size: .75rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+.merch.won { border-color: #2E7D4F; }
+.aw-swag button { font-size: .74rem; }
 .merch .swag-b small { color: var(--btn-ink); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .m3-stage { width: min(84vw, 420px); height: min(84vw, 420px); position: relative; }
 .m3-stage .c3 { position: absolute; left: 0; right: 0; top: 50%; height: auto; }
@@ -3270,12 +3276,15 @@ dailyBubbleHTML() +
     for (var i = 1; i <= 5; i++) h += '<button type="button" class="' + (a['r' + i] ? 'on' : '') + '" data-aw="' + esc(uid) + '"' + nm + ' data-n="' + i + '" aria-pressed="' + !!a['r' + i] + '" title="' + esc(REWARDS[i - 1].name) + '">' + (a['r' + i] ? '✓' : '') + i + '</button>';
     h += '</div><div class="aw-row"><span>Books read</span>';
     CHARMS.filter(function (c) { return c.bk; }).forEach(function (c, i) { var k = c.aw; h += '<button type="button" class="' + (a[k] ? 'on' : '') + '" data-aw="' + esc(uid) + '"' + nm + ' data-k="' + k + '" aria-pressed="' + !!a[k] + '" title="' + esc(c.name) + '">' + (a[k] ? '✓' : '') + esc(c.sh) + '</button>'; });
+    h += '</div><div class="aw-row aw-swag"><span>Swag won</span>';
+    MERCH.filter(function (m) { return m.win; }).forEach(function (m) { var k = 'sw_' + m.id; h += '<button type="button" class="' + (a[k] ? 'on' : '') + '" data-aw="' + esc(uid) + '"' + nm + ' data-k="' + k + '" aria-pressed="' + !!a[k] + '" title="' + esc(m.name + ': ' + m.win) + '">' + (a[k] ? '✓ ' : '') + esc(m.name) + '</button>'; });
     return h + '</div>';
   }
-  function awLabel(k) { var c = CHARMS.filter(function (q) { return awKey(q) === k; })[0]; return c ? c.name : k; }
+  function awLabel(k) { if (/^sw_/.test(k)) { var m = MERCH.filter(function (q) { return 'sw_' + q.id === k; })[0]; return m ? m.name : k; } var c = CHARMS.filter(function (q) { return awKey(q) === k; })[0]; return c ? c.name : k; }
   function awShout(uid, name, k, on) {
     var a = Object.assign({}, window.__atlasAwards[uid] || {}); a[k] = on;
     if (/^r\d$/.test(k)) { var n = +k.slice(1), key = uid + '_' + k; if (on) shoutOut(key, '🏆 ' + name + ' recruited ' + n + ' rep' + (n === 1 ? '' : 's') + ' and unlocked the ' + awLabel(k) + ' prize!'); else unShout(key); }
+    if (/^sw_/.test(k)) { var sk = uid + '_' + k; if (on) shoutOut(sk, '🎽 ' + name + ' won the ' + awLabel(k) + '!'); else unShout(sk); }
     if (/^b\d$/.test(k)) { var all = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].every(function (q) { return a[q]; }); if (all && on) shoutOut(uid + '_bookworm', '📚 ' + name + ' is a Bookworm: all 6 books read!'); else if (!on) unShout(uid + '_bookworm'); }
   }
   pane.addEventListener('click', function (e) {
@@ -3787,24 +3796,26 @@ dailyBubbleHTML() +
   }
   // Atlas merch (Reinhardt, Dec 3). Studio photos + 3D spin built from his front/back photos.
   var MERCH = [
-    { id: 'jersey', name: 'Atlas jersey', note: 'White #1 soccer jersey, green trim', ar: 555 / 700, glow: 'rgba(240,244,248,.6)' },
-    { id: 'tee-atlas', name: 'Atlas GRNX tee', note: 'White tee, Atlas graphic on the back', ar: 470 / 700, glow: 'rgba(240,244,248,.6)' },
-    { id: 'tee-gowhere', name: "Go Where Others Won't tee", note: 'Black tee, topo A on the front', ar: 592 / 700, glow: 'rgba(240,244,248,.6)' },
-    { id: 'tee-cream-arch', name: 'ATLAS cream tee', note: 'Cream tee, ATLAS arch print', ar: 592 / 700, glow: 'rgba(240,244,248,.6)' },
-    { id: 'quarter-zip', name: 'A-001 quarter-zip', note: 'Charcoal training quarter-zip', ar: 564 / 700, glow: 'rgba(240,244,248,.6)' },
+    { id: 'jersey', name: 'Atlas jersey', note: 'White #1 soccer jersey, green trim', ar: 555 / 700, glow: 'rgba(240,244,248,.6)', win: 'Pass off the intro and service.' },
+    { id: 'tee-cream-arch', name: 'ATLAS cream tee', note: 'Cream tee, ATLAS arch print', ar: 592 / 700, glow: 'rgba(240,244,248,.6)', win: 'Pass off the full pitch.' },
+    { id: 'tee-gowhere', name: "Go Where Others Won't tee", note: 'Black tee, topo A on the front', ar: 592 / 700, glow: 'rgba(240,244,248,.6)', win: 'Pass off 3 smoke screens.' },
+    { id: 'hoodie-green', name: 'Atlas Worldwide hoodie', note: 'Green hoodie, ATLAS Worldwide on the back', ar: 611 / 700, glow: 'rgba(240,244,248,.6)', win: 'Pass off 2 service RACs.' },
+    { id: 'shorts', name: 'ATLAS mesh shorts', note: 'Black mesh shorts', ar: 569 / 700, glow: 'rgba(240,244,248,.6)', win: 'Pass off 2 price RACs, each with a different business reason and close.' },
+    { id: 'rugby', name: 'Striped rugby', note: 'Black and white stripes, A on the chest', ar: 534 / 700, glow: 'rgba(240,244,248,.6)', win: 'Pass off 2 service RACs, 2 price RACs and 2 contract RACs back to back to back, each with a different business reason and close.' },
+    { id: 'polo', name: 'Laurel polo', note: 'Green polo, gold laurel on the sleeve', ar: 623 / 700, glow: 'rgba(240,244,248,.6)', win: 'Pass off the switchover intro.' },
+    { id: 'tee-atlas', name: 'Atlas GRNX tee', note: 'White tee, Atlas graphic on the back', ar: 470 / 700, glow: 'rgba(240,244,248,.6)', win: 'Pass off the switchover pitch.' },
+    { id: 'tee-statue-boxy', name: 'Boxy statue tee', note: 'Black boxy tee, Atlas statue on the back', ar: 414 / 700, glow: 'rgba(240,244,248,.6)', win: 'Win every piece above, and refer 1 friend who signs.' },
+    { id: 'quarter-zip', name: 'A-001 quarter-zip', note: 'Charcoal training quarter-zip', ar: 564 / 700, glow: 'rgba(240,244,248,.6)', win: 'Finish all prior training, and refer 2 friends who sign.' },
     { id: 'tee-statue-drop', name: 'Atlas statue tee', note: 'Black drop-shoulder tee, A. on the front', ar: 579 / 700, glow: 'rgba(240,244,248,.6)' },
     { id: 'hoodie-grnx', name: 'GRNX hoodie', note: 'Snow-wash hoodie, red Atlas on the back', ar: 611 / 700, glow: 'rgba(240,244,248,.6)' },
     { id: 'tee-wolf', name: 'Wolf tee', note: 'Snow-washed black tee', ar: 563 / 700, glow: 'rgba(240,244,248,.6)' },
-    { id: 'tee-statue-boxy', name: 'Boxy statue tee', note: 'Black boxy tee, Atlas statue on the back', ar: 414 / 700, glow: 'rgba(240,244,248,.6)' },
-    { id: 'tee-mountain', name: 'ATLAS mountain tee', note: 'Cream tee, A and mountain logo', ar: 602 / 700, glow: 'rgba(240,244,248,.6)' },
-    { id: 'polo', name: 'Laurel polo', note: 'Green polo, gold laurel on the sleeve', ar: 623 / 700, glow: 'rgba(240,244,248,.6)' },
-    { id: 'rugby', name: 'Striped rugby', note: 'Black and white stripes, A on the chest', ar: 534 / 700, glow: 'rgba(240,244,248,.6)' },
-    { id: 'shorts', name: 'ATLAS mesh shorts', note: 'Black mesh shorts', ar: 569 / 700, glow: 'rgba(240,244,248,.6)' },
-    { id: 'hoodie-green', name: 'Atlas Worldwide hoodie', note: 'Green hoodie, ATLAS Worldwide on the back', ar: 611 / 700, glow: 'rgba(240,244,248,.6)' }
+    { id: 'tee-mountain', name: 'ATLAS mountain tee', note: 'Cream tee, A and mountain logo', ar: 602 / 700, glow: 'rgba(240,244,248,.6)' }
   ];
   function merchHTML() {
+    var aw = window.__atlasMyAwards || {};
     return '<div class="merch-grid">' + MERCH.map(function (m) {
-      return '<button type="button" class="merch" data-merch="' + m.id + '"><img src="img/merch-' + m.id + '.jpg?v=4" alt="' + esc(m.name) + '" loading="lazy"><div class="swag-b"><h3>' + esc(m.name) + '</h3><p>' + esc(m.note) + '</p><small>Tap to spin in 3D</small></div></button>';
+      var won = m.win && aw['sw_' + m.id];
+      return '<button type="button" class="merch' + (won ? ' won' : '') + '" data-merch="' + m.id + '"><img src="img/merch-' + m.id + '.jpg?v=4" alt="' + esc(m.name) + '" loading="lazy">' + (won ? '<span class="merch-won">✓ Won</span>' : '') + '<div class="swag-b"><h3>' + esc(m.name) + '</h3><p>' + esc(m.note) + '</p>' + (m.win ? '<p class="merch-win"><b>How to win:</b> ' + esc(m.win) + '</p>' : '') + '<small>Tap to spin in 3D</small></div></button>';
     }).join('') + '</div>';
   }
   function openMerch(id) {
@@ -3816,7 +3827,7 @@ dailyBubbleHTML() +
     d.innerHTML = '<button type="button" class="c3-x" aria-label="Close" data-c3x="1">×</button><div class="c3-stage m3-stage" id="c3stage"><div class="m3-glow" style="background:radial-gradient(closest-side,' + m.glow + ',transparent)"></div><div class="c3" id="c3obj" style="height:' + (m.ar * 100).toFixed(2) + '%">' +
       '<div style="background-image:url(' + u + '-b.webp?v=4);transform:rotateY(180deg) translateZ(' + TH / 2 + 'px)"></div>' + layers +
       '<div style="background-image:url(' + u + '-f.webp?v=4);transform:translateZ(' + TH / 2 + 'px)"></div></div></div>' +
-      '<p class="c3-hint">Drag to spin</p><div class="c3-info"><b>' + esc(m.name) + '</b><p>' + esc(m.note) + '</p></div>';
+      '<p class="c3-hint">Drag to spin</p><div class="c3-info"><b>' + esc(m.name) + '</b><p>' + esc(m.note) + '</p>' + (m.win ? '<p><b>How to win:</b> ' + esc(m.win) + '</p>' : '') + '</div>';
     document.body.appendChild(d);
     var obj = document.getElementById('c3obj'), stage = document.getElementById('c3stage');
     var rx = 20, ry = -540, vx = 0, vy = 0, drag = null, t0 = performance.now(), intro = true, alive = true;
@@ -3862,7 +3873,7 @@ dailyBubbleHTML() +
     if (show('trips')) h += tripsHTML();
     if (show('recruiting')) h += rewardsHTML() + (rec.length ? itemsHTML(rec) : '');
     if (show('perks')) h += perksHTML();
-    if (show('swag')) h += '<section class="inc-sec" id="inc-swag"><div class="rw-head"><h2>Swag</h2><p>Atlas gear. Tap any piece to spin it in 3D.</p></div>' + merchHTML() + (swg.length ? itemsHTML(swg) : '') + '</section>';
+    if (show('swag')) h += '<section class="inc-sec" id="inc-swag"><div class="rw-head"><h2>Swag</h2><p>Atlas gear. Win a piece by passing it off in person with a coach, who checks it off for you. Tap any piece to spin it in 3D.</p></div>' + merchHTML() + (swg.length ? itemsHTML(swg) : '') + '</section>';
     if (oth.length && show('other')) h += '<section class="inc-sec" id="inc-other"><div class="rw-head"><span class="eyebrow">Other incentives</span><h2>More to earn</h2></div>' + itemsHTML(oth) + '</section>';
     out.innerHTML = h;
   }
