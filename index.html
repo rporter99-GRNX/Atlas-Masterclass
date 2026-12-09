@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-09-0245">
+<meta name="atlas-build" content="2026-12-09-0300">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -2750,7 +2750,6 @@ body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: now
       { k: 'slick', href: '#slick', name: 'The slick', art: SLICK_ART, tag: 'Front and back' },
       { k: 'camp', href: '#quest', name: 'Master the pitch', art: houseSVG(QUEST_HOUSES[0], 'open'), tag: questStars() + '/' + questMax() + ' stars' },
       { k: 'read', href: '#pitch', name: 'Read pitch', art: GM_ART.read, tag: lv('read') },
-      { k: 'say', href: '#pitch-say', name: 'Say it', art: GM_ART.say, tag: lv('say') },
       { k: 'drill', href: '#drill', name: 'Roulette', art: GM_ART.drill, tag: lv('drill') },
       { k: 'door', href: ds ? '#doorstep' : '#home', name: 'Doorstep', art: window.__atlasDoorIcon || '', tag: ds ? dsPct() + '%' : 'Coming soon', soon: !ds }
     ];
@@ -2790,7 +2789,7 @@ body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: now
       '<span class="hv-thin" role="progressbar" aria-label="' + t.done + ' of ' + t.tr.length + ' trainings done" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></span></div>';
   }
   // Dec 7 (person): the game-mode side bar stays on every page you open from Home, with the map on top to get back
-  var RAIL_KEY = { quest: 'camp', pitch: 'read', 'pitch-quiz': 'read', 'pitch-say': 'say', drill: 'drill', doorstep: 'door', climb: 'map', stars: '', practice: '', slick: 'slick' };
+  var RAIL_KEY = { quest: 'camp', pitch: 'read', 'pitch-quiz': 'read', 'pitch-say': 'read', drill: 'drill', doorstep: 'door', climb: 'map', stars: '', practice: '', slick: 'slick' };
   function railSync(h) {
     var old = document.getElementById('modeRail'), isLesson = L.some(function (x) { return x.id === h && x.n; });
     var on = !window.__atlasIsCoach && (h === 'home' || h in RAIL_KEY || /^pitch-/.test(h) || isLesson) && !document.body.classList.contains('ob-gate');
@@ -5277,7 +5276,7 @@ dailyBubbleHTML() +
   // ---- Home game modes (Dec 3, person's design): six paths in a ring around your character ----
   function modeCounts() { try { var m = JSON.parse(S.fields['mode-n'] || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } }
   function bumpMode(k) { var m = modeCounts(); m[k] = (+m[k] || 0) + 1; S.fields['mode-n'] = JSON.stringify(m); save(); }
-  var ROUTE_MODE = { pitch: 'read', 'pitch-quiz': 'quiz', 'pitch-say': 'say', drill: 'drill' };
+  var ROUTE_MODE = { pitch: 'read', 'pitch-quiz': 'quiz', 'pitch-say': 'read', drill: 'drill' };
   // ---- Doorstep Campaign (Dec 4): owner-only while it's being built; everyone else sees a gray "Coming soon" bubble ----
   function dsAllowed() { return !!window.__atlasIsOwner; } // Dec 5 (person): every owner can view everything
   function dsSave() { try { var o = JSON.parse(S.fields['doorstep'] || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
