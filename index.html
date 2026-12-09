@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-09-0510">
+<meta name="atlas-build" content="2026-12-09-0530">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -2403,8 +2403,19 @@ body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: now
     var b = e.target.closest && e.target.closest('[data-pcstart]'); if (!b || S.fields['pc-start']) return;
     S.fields['pc-start'] = String(Date.now()); save(); var y = window.scrollY; route(); window.scrollTo(0, y);
   });
+  // Board rows with the latest Masterquest % + stars (Dec 9): mine from this device, others from the copy coaches publish
+  // (/hours/pq_<uid>), so nobody has to reopen the app for their row to update.
+  function boardRows() {
+    var me = myUid(), H = window.__atlasHours || [], pq = {};
+    H.forEach(function (x) { if (x.kind === 'pq' && /^pq_/.test(x.id || '')) pq[x.id.slice(3)] = x; });
+    return (window.__atlasBoard || []).map(function (r) {
+      if (r.uid === me && !window.__atlasIsCoach) { var sm = summarize(S); return Object.assign({}, r, { pct: Math.round(sm.pct || 0), stars: sm.stars || 0 }); }
+      var p = pq[r.uid]; return p ? Object.assign({}, r, { pct: +p.pct || 0, stars: +p.stars || 0 }) : r;
+    });
+  }
+  window.__atlasSum = function (st) { return summarize(st); };
   function royUids() { // whoever is furthest on course progress (then stars) on the leaderboard
-    var b = (window.__atlasBoard || []).filter(function (r) { return (r.pct || 0) > 0; }); if (!b.length) return [];
+    var b = boardRows().filter(function (r) { return (r.pct || 0) > 0; }); if (!b.length) return [];
     var top = b.slice().sort(boardOrder)[0];
     return b.filter(function (r) { return boardOrder(r, top) === 0; }).map(function (r) { return r.uid; });
   }
@@ -4283,7 +4294,7 @@ dailyBubbleHTML() +
     var out = document.getElementById('boardOut'), f = document.getElementById('boardFilter'); if (!out) return;
     f.innerHTML = ['All'].concat(LEADERS).map(function (n) { return '<button type="button" class="pick sm' + (boardFilter === n ? ' on' : '') + '" data-boardf="' + n + '">' + (n === 'All' ? 'Everyone' : '<i class="sw ' + leaderClass(n) + '"></i>' + n + '’s team') + '</button>'; }).join('');
     if (window.__atlasBoard === null) { out.innerHTML = '<p class="hint">Loading…</p>'; return; }
-    var me = myUid(), list = (window.__atlasBoard || []).filter(function (r) { return boardFilter === 'All' || r.leader === boardFilter; })
+    var me = myUid(), list = boardRows().filter(function (r) { return boardFilter === 'All' || r.leader === boardFilter; })
       .sort(function (a, b) { return boardOrder(a, b) || String(a.name).localeCompare(String(b.name)); });
     if (!list.length) { out.innerHTML = '<p class="hint">No one on the board yet. Reps show up here as soon as they open the site.</p>'; return; }
     var rank = 0, prev = null, roy = royUids(); boardRank = {};
@@ -4305,7 +4316,7 @@ dailyBubbleHTML() +
     return '<span class="av av-' + (size || 'sm') + ' ' + leaderClass(r.leader) + '">' + (ok ? '<img src="' + esc(ph) + '" alt="" referrerpolicy="no-referrer" loading="lazy">' : '<i>' + esc(initials(r.name)) + '</i>') + '</span>';
   }
   function boardRowFor(uid) {
-    var r = (window.__atlasBoard || []).filter(function (x) { return x.uid === uid; })[0];
+    var r = boardRows().filter(function (x) { return x.uid === uid; })[0];
     if (!r && uid === myUid()) { var sm = summarize(S); r = { uid: uid, name: (document.getElementById('whoName') || {}).textContent || window.__atlasName || 'You', leader: S.fields['goal-leader'] || '', pct: Math.round(sm.pct || 0), stars: sm.stars || 0, ok: window.__atlasOkCount ? window.__atlasOkCount() : 0, charms: window.__atlas.charms(), streak: +((window.__atlasMyAwards || {}).st) || 0 }; }
     return r;
   }
@@ -5792,7 +5803,7 @@ dailyBubbleHTML() +
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796500000"></script>
+<script src="sync.js?v=1796500100"></script>
 <script>
 // Auto-update: the home screen app can keep an old copy for a while. When the app opens or comes back,
 // check the live page's build stamp (skipping every cache) and reload once if a newer one is out.
