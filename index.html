@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-09-0700">
+<meta name="atlas-build" content="2026-12-09-0720">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -5219,11 +5219,13 @@ dailyBubbleHTML() +
     var steps = hs.boss ? lines.map(function (ln, k) { return { k: 'build', i: k }; }) : [{ k: 'pick', i: hs.line }, { k: 'build', i: hs.line }];
     var total = steps.reduce(function (a, x) { return a + (x.k === 'pick' ? 1 : qChunks(lines[x.i]).length); }, 0);
     qg = { ch: ci, house: i, lines: lines, near: all, decoys: others, before: before.length ? before[before.length - 1] : '',
-      steps: steps, s: 0, miss: 0, picked: -1, opts: null, phase: 'learn', end: 0, good: 0, total: total, mad: false };
+      steps: steps, s: 0, miss: 0, picked: -1, opts: null, phase: 'learn', end: 0, good: 0, total: total, mad: false, hi: Q_HELLOS[Math.floor(Math.random() * Q_HELLOS.length)] };
   }
   // Boss door: same question, you build the line by tapping its words in order. Long lines come in short word groups so there are never too many tiles.
   function qChunks(t) { var w = t.split(' ').filter(Boolean), sz = Math.max(1, Math.ceil(w.length / 12)), ch = []; for (var a = 0; a < w.length; a += sz) ch.push(w.slice(a, a + sz).join(' ')); return ch; }
   // Dec 9 (person): homeowner mood bar. Every good answer warms them up, from arms crossed to smiling; the door is sold when the bar is full.
+  // Dec 9 (person): at the very first line, the homeowner opens the door and greets you instead of "Start of your pitch"
+  var Q_HELLOS = ['Can I help you?', 'Who is it?', 'Hello?', 'How’s it going?', 'Hey.'];
   var MOODS = ['Arms crossed', 'Listening', 'Warming up', 'Smiling', 'Sold!'];
   function moodSVG(lv, mad) {
     var skin = '#F2C9A5', shirt = ['#6E5A60', '#5B6B7A', '#3E5C76', '#2F6B4F', '#2F6B4F'][lv];
@@ -5263,7 +5265,7 @@ dailyBubbleHTML() +
       var li = hs.boss ? 0 : hs.line, pv = li ? qg.lines[li - 1] : qg.before;
       return top + moodHTML() + '<section class="q-card q-learn"><span class="eyebrow">' + (hs.boss ? 'Boss door' : 'New at this door · line ' + (li + 1) + ' of ' + qg.near.length) + '</span><h3>' + (hs.boss ? 'All of ' + esc(c.part.replace(/^The /, 'the ')) + ', word for word. For each line, tap the words in order.' : 'Learn this line, then knock.') + '</h3>' +
         (hs.boss ? '<ol class="q-lines" start="1">' + qg.lines.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>'
-          : (pv ? '<div class="q-said"><small>Right after</small>“' + esc(pv) + '”</div>' : '') + '<ol class="q-lines" start="' + (li + 1) + '"><li class="new">' + esc(qg.lines[li]) + '</li></ol>') +
+          : (pv ? '<div class="q-said"><small>Right after</small>“' + esc(pv) + '”</div>' : '<div class="q-said"><small>' + esc(hs.name) + ' opens the door</small>“' + esc(qg.hi) + '”</div>') + '<ol class="q-lines" start="' + (li + 1) + '"><li class="new">' + esc(qg.lines[li]) + '</li></ol>') +
         '<p class="hint">' + (hs.boss ? 'Every right word warms ' + esc(hs.name) + ' up.' : 'At the door: pick your next line, then build it word by word. Every right answer warms the homeowner up.') + '</p>' +
         '<button type="button" class="btn" data-qplay="1">Knock on the door →</button></section>';
     }
@@ -5278,7 +5280,7 @@ dailyBubbleHTML() +
     var step = qg.steps[qg.s], prog = '<div class="q-prog">' + qg.steps.map(function (x, k) { return '<i class="' + (k < qg.s ? 'on' : k === qg.s ? 'cur' : '') + '"></i>'; }).join('') + '</div>';
     // one question on every screen: the line you just said, then "What's your next line?"
     var last = step.i ? qg.lines[step.i - 1] : qg.before;
-    var said = '<div class="q-said"><small>' + (last ? 'You just said' : 'The door opens') + '</small>' + (last ? '“' + esc(last) + '”' : 'Start of your pitch') + '</div>';
+    var said = '<div class="q-said"><small>' + (last ? 'You just said' : esc(hs.name) + ' opens the door') + '</small>“' + esc(last || qg.hi) + '”</div>';
     var head = top + moodHTML() + prog + said + '<section class="q-card"><span class="eyebrow">Line ' + (step.i + 1) + ' of ' + qg.near.length + '</span><h3>' + (step.k === 'build' && !hs.boss ? 'Now say it word for word.' : 'What’s your next line?') + '</h3>';
     if (step.k === 'build') {
       if (!qg.words) questTiles();
