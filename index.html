@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-09-0200">
+<meta name="atlas-build" content="2026-12-09-0215">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1950,8 +1950,8 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
 .hvchip.hot { background: #F5C542; color: #3A2606; }
 .hvchip.hot::after { content: ""; position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: #D93A3A; border: 2px solid #fff; }
 /* side bar on every page opened from Home (Dec 7) */
-.hvm-fixed { position: fixed; left: max(8px, env(safe-area-inset-left, 0px)); top: calc(var(--top-h, 64px) + (100vh - var(--top-h, 64px) - 64px) / 2); z-index: 30; padding: 6px; gap: 6px; }
-.hvm-fixed .hvm-ic { width: 38px; height: 38px; }
+/* Dec 9 (person): the rail on game pages is the same size, spot and icons as on Home */
+.hvm-fixed { position: fixed; left: max(24px, env(safe-area-inset-left, 0px)); top: calc(var(--top-h, 64px) + (100vh - var(--top-h, 64px) - 64px) / 2 + 24px); z-index: 30; }
 .hvm-map .hvm-ic > svg { width: 100%; height: 100%; }
 .hvm.on .hvm-ic { box-shadow: 0 0 0 3px #F5C542; }
 /* The slick (Dec 9, person): Greenix price sheet, front + back */
@@ -1981,8 +1981,7 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
 .slz-stage { position: relative; overflow: hidden; touch-action: none; }
 .slz-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 0 0; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
 .slz-tip { text-align: center; font-size: .85rem; color: rgba(255,255,255,.7); padding: 8px 12px 12px; }
-body.has-rail #pane { padding-left: 60px !important; }
-@media (min-width: 881px) { body.has-rail #pane { padding-left: 72px !important; } }
+body.has-rail #pane { padding-left: 88px !important; }
 body.ob-gate #modeRail, body:not(.has-rail) #modeRail { display: none; }
 body.has-rail .modes { display: flex; width: 100%; max-width: 420px; }
 body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: nowrap; }
@@ -2695,7 +2694,7 @@ body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: now
   // star program + daily check-in as two chips top right, "days to doors" as plain text top right. News + Roleplay live on the Me page.
   function hvTr() { var tr = L.filter(function (l) { return l.n; }), cur = tr.filter(function (l) { var p = lessonProgress(l); return p.n < p.of; })[0] || null; return { tr: tr, cur: cur, done: tr.filter(function (l) { var p = lessonProgress(l); return p.n >= p.of; }).length }; }
   function hvSt(l, cur) { var p = lessonProgress(l); return p.n >= p.of ? 'done' : l === cur ? 'cur' : 'lock'; }
-  function hvModesHTML(cur, withMap) {
+  function hvModesHTML(cur, withMap, fixed) {
     var m = modeCounts(), ds = dsAllowed();
     function lv(k) { return 'Lv ' + (Math.floor((+m[k] || 0) / 3) + 1); }
     var modes = [
@@ -2707,7 +2706,7 @@ body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: now
       { k: 'door', href: ds ? '#doorstep' : '#home', name: 'Doorstep', art: window.__atlasDoorIcon || '', tag: ds ? dsPct() + '%' : 'Coming soon', soon: !ds }
     ];
     if (withMap) modes.unshift({ k: 'map', href: '#home', name: 'Masterquest map', art: MTN_SVG, tag: 'Home' });
-    return '<nav class="hvm-rail' + (withMap ? ' hvm-fixed' : '') + '" aria-label="Game modes">' + modes.map(function (o) {
+    return '<nav class="hvm-rail' + (fixed ? ' hvm-fixed' : '') + '" aria-label="Game modes">' + modes.map(function (o) {
       return '<a class="hvm hvm-' + o.k + (o.soon ? ' soon' : '') + (o.k === cur ? ' on' : '') + '"' + (o.k === cur ? ' aria-current="page"' : '') + ' href="' + o.href + '"' + (o.soon ? ' data-dssoon="1" aria-disabled="true"' : '') + ' aria-label="' + esc(o.name + ', ' + o.tag) + '" title="' + esc(o.name) + '"><span class="hvm-ic">' + o.art + '</span></a>';
     }).join('') + '</nav>';
   }
@@ -2749,12 +2748,12 @@ body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: now
     document.body.classList.toggle('has-rail', on);
     if (!on) { if (old) old.remove(); return; }
     var k = RAIL_KEY[h] != null ? RAIL_KEY[h] : /^pitch-/.test(h) ? 'read' : 'map', div = document.createElement('div');
-    div.innerHTML = hvModesHTML(k, true); var el = div.firstChild; el.id = 'modeRail';
+    div.innerHTML = hvModesHTML(k, true, true); var el = div.firstChild; el.id = 'modeRail';
     if (old) old.replaceWith(el); else document.body.appendChild(el);
   }
   function homeMQView() {
     var t = hvTr();
-    return '<div class="view home"><section class="hero home-hero hv" id="homeStage"><i class="logo fig" aria-hidden="true"></i>' + hvHead(t) + '<div class="hv-body">' + hvTrail(t) + hvModesHTML() + hvChips() + '</div></section></div>';
+    return '<div class="view home"><section class="hero home-hero hv" id="homeStage"><i class="logo fig" aria-hidden="true"></i>' + hvHead(t) + '<div class="hv-body">' + hvTrail(t) + hvModesHTML('map', true) + hvChips() + '</div></section></div>';
   }
   function homeView() {
     if (window.__atlasIsCoach) return leaderHomeView();
