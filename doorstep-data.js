@@ -200,9 +200,10 @@ window.DOORSTEP_DATA = {
       { name: 'Ticks and fleas',     say: ['ticks', 'fleas', 'mosquitoes', 'mosquitos'] }
     ] },
     { part: 'Frequency', points: [
-      { name: 'Monthly yard',        say: ['monthly', 'every month'] },
-      { name: 'Quarterly home',      say: ['quarter', 'quarterly', 'seasonally'] },
-      { name: 'Warranty',            say: ['warranty', 'warrantied', 'free re service', 'call me'] }
+      { name: 'Used a service',      say: ['used a service', 'service in the past', 'in the past'] },
+      { name: 'Monthly when warm',   say: ['every month', 'monthly', 'warm months'] },
+      { name: 'Quarterly when cold', say: ['quarterly', 'quarter', 'cold months'] },
+      { name: 'Guarantee',           say: ['guarantee', 'call me back', 'for free', 'in between visits'] }
     ] },
     { part: 'Pricing', points: [
       { name: 'Free acreage',        say: ['for free', 'bundling', 'acreage'] },
