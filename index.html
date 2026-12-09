@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-09-2130">
+<meta name="atlas-build" content="2026-12-10-0000">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -5453,7 +5453,10 @@ dailyBubbleHTML() +
   }
   function drillHTML() {
     var how = drHow();
-    var h = '<div class="dr-top"><div class="cal-filter">' + [['smoke', 'Smoke screens'], ['rac', 'Objections']].map(function (m) { return '<button type="button" class="pick sm' + (drill.mode === m[0] ? ' on' : '') + '" data-drillm="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>' +
+    // Dec 9 (person): Objections removed for now, so it's just Smoke screens (no tab row). Objection code + DRILL.rac kept; add ['rac', 'Objections'] back to bring it back.
+    drill.mode = 'smoke';
+    var DR_TABS = [['smoke', 'Smoke screens']];
+    var h = DR_TABS.length < 2 ? '' : '<div class="dr-top"><div class="cal-filter">' + DR_TABS.map(function (m) { return '<button type="button" class="pick sm' + (drill.mode === m[0] ? ' on' : '') + '" data-drillm="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>' +
       '</div>';
     // Dec 7 (person): flashcards live inside Smoke screens so they don't get mixed up with objections.
     if (drill.mode === 'smoke') h += '<div class="fc-sw" role="group" aria-label="Practice style">' + [[1, 'Flashcards'], [2, 'Smoke Blaster']].map(function (x) { return '<button type="button" class="dr-chip' + ((drill.sbOn ? 2 : 1) === x[0] ? ' on' : '') + '" data-fcsw="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
@@ -5469,7 +5472,7 @@ dailyBubbleHTML() +
       '<div class="dr-ans" id="drAns">' + drAnswerHTML() + '</div><button type="button" class="btn' + (drill.res ? '' : ' ghost') + '" data-drill="deal">Next card →</button></section>';
   }
   function drillView() {
-    pane.innerHTML = '<div class="view"><div class="lhead keep-p"><span class="eyebrow">Practice</span><h1>Objection roulette</h1><p> Read the homeowner’s line, then answer the way you would at the door. Smoke screens has flashcards and Smoke Blaster.</p></div><div id="drillOut">' + drillHTML() + '</div></div>';
+    pane.innerHTML = '<div class="view"><div class="lhead keep-p"><span class="eyebrow">Practice</span><h1>Objection roulette</h1><p> Practice your smoke screens with flashcards or Smoke Blaster.</p></div><div id="drillOut">' + drillHTML() + '</div></div>';
   }
   setInterval(function () { var t = document.getElementById('drillT'); if (!t) { if (drill.on && !document.getElementById('drillOut')) drStop(); return; } var left = Math.max(0, Math.ceil((drill.end - Date.now()) / 1000)); t.style.setProperty('--t', (left / drSecs() * 100) + '%'); t.firstChild.textContent = left || 'Time'; t.classList.toggle('up', !left); }, 250);
   function drMic() {
