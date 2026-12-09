@@ -206,10 +206,18 @@
   // so after the % changed to Masterquest-only, old numbers stayed until the rep reopened the app. A coach's device works out
   // every rep's % from /progress and copies it to /hours/pq_<uid> (leaders write, everyone reads; no rules change).
   var pqPubSent = {};
+  // Runs on every coach device in Coach AND Student view (coach screens may never open), so the board stays current.
+  var pqRows = null;
+  function startPqFeed() {
+    unsubTabs.push(db.collection('progress').onSnapshot(function (snap) {
+      pqRows = snap.docs.map(function (d) { return Object.assign({ uid: d.id }, d.data()); }); syncPqPub();
+    }, function () {}));
+  }
   function syncPqPub() {
     var H = window.__atlasHours, R = window.__atlasRemoved || {}, M = window.__atlasManagers || {};
-    if (!H || !coachRows || !coachRows.length || !window.__atlasSum) return;
-    coachRows.forEach(function (r) {
+    var rows = pqRows && pqRows.length ? pqRows : coachRows;
+    if (!H || !rows || !rows.length || !window.__atlasSum) return;
+    rows.forEach(function (r) {
       var uid = r.uid; if (R[uid] || M[uid] || !/^[A-Za-z0-9]{10,64}$/.test(uid)) return;
       var sm = window.__atlasSum({ done: r.done || {}, fields: r.fields || {} }), pct = Math.max(0, Math.min(100, Math.round(sm.pct || 0))), stars = Math.max(0, Math.min(5, sm.stars || 0)), key = pct + '|' + stars;
       var cur = H.filter(function (x) { return x.id === 'pq_' + uid; })[0];
@@ -323,7 +331,7 @@
     // If they confirmed their email since signing in, refresh so the database sees it (leaders must be verified).
     (u.emailVerified ? Promise.resolve() : u.reload().then(function () { return auth.currentUser && auth.currentUser.emailVerified ? auth.currentUser.getIdToken(true) : null; }).catch(function () {}))
       .then(function () { return db.collection('progress').limit(1).get(); })
-      .then(function () { window.__atlasCoachChecked = true; window.__atlasRealCoach = true; var sv = false; try { sv = localStorage.getItem('atlas-student') === '1'; } catch (e) {} window.__atlasIsCoach = !sv; db.collection('board').doc(u.uid).delete().catch(function () {}); A.route(); }).catch(function () { window.__atlasCoachChecked = true; A.route(); setTimeout(writeBoard, 1500); });
+      .then(function () { window.__atlasCoachChecked = true; window.__atlasRealCoach = true; var sv = false; try { sv = localStorage.getItem('atlas-student') === '1'; } catch (e) {} window.__atlasIsCoach = !sv; db.collection('board').doc(u.uid).delete().catch(function () {}); startPqFeed(); A.route(); }).catch(function () { window.__atlasCoachChecked = true; A.route(); setTimeout(writeBoard, 1500); });
     window.__atlasUid = u.uid;
     window.__atlasPhotoURL = /^https:\/\//.test(u.photoURL || '') ? u.photoURL : '';
     unsubTabs.forEach(function (f) { f(); }); unsubTabs = [];
