@@ -121,7 +121,7 @@
     window.__atlasRemovedChanged = rc;
     unsubCoach = db.collection('progress').onSnapshot(function (snap) {
       rowsNow = coachRows = snap.docs.map(function (d) { return Object.assign({ uid: d.id }, d.data()); });
-      rc(); syncCoaches();
+      rc(); syncCoaches(); syncPqPub();
     }, function () { var o = document.getElementById('coachOut'); if (o) o.innerHTML = '<p class="coach-bad">You don’t have access to the team view.</p>'; });
     // who has coach access (managers) and whether I'm an owner who can change it
     if (unsubMgr) unsubMgr();
@@ -202,6 +202,22 @@
       db.collection('hours').doc('aw_' + uid).set({ kind: 'aw', ids: w.ids, st: w.st, at: Date.now() }).catch(function () { delete awPubSent[uid]; });
     });
   }
+  // Masterquest % + stars for the leaderboard (Dec 9, person: "do it right now"). /board is written only by each rep's own device,
+  // so after the % changed to Masterquest-only, old numbers stayed until the rep reopened the app. A coach's device works out
+  // every rep's % from /progress and copies it to /hours/pq_<uid> (leaders write, everyone reads; no rules change).
+  var pqPubSent = {};
+  function syncPqPub() {
+    var H = window.__atlasHours, R = window.__atlasRemoved || {}, M = window.__atlasManagers || {};
+    if (!H || !coachRows || !coachRows.length || !window.__atlasSum) return;
+    coachRows.forEach(function (r) {
+      var uid = r.uid; if (R[uid] || M[uid] || !/^[A-Za-z0-9]{10,64}$/.test(uid)) return;
+      var sm = window.__atlasSum({ done: r.done || {}, fields: r.fields || {} }), pct = Math.max(0, Math.min(100, Math.round(sm.pct || 0))), stars = Math.max(0, Math.min(5, sm.stars || 0)), key = pct + '|' + stars;
+      var cur = H.filter(function (x) { return x.id === 'pq_' + uid; })[0];
+      if (cur && (+cur.pct || 0) + '|' + (+cur.stars || 0) === key) return;
+      if (pqPubSent[uid] === key) return; pqPubSent[uid] = key;
+      db.collection('hours').doc('pq_' + uid).set({ kind: 'pq', pct: pct, stars: stars, at: Date.now() }).catch(function () { delete pqPubSent[uid]; });
+    });
+  }
   // Recruit rewards: a coach checks off each reward a rep really earned; the rep reads their own and unlocks the charm.
   window.__atlasAwardSave = function (uid, patch) {
     return db.collection('awards').doc(uid).set(Object.assign({}, patch, { by: (me && me.email) || '', at: Date.now() }), { merge: true });
@@ -278,6 +294,7 @@
     b.delete(db.collection('board').doc(uid));
     b.delete(db.collection('awards').doc(uid));
     b.delete(db.collection('hours').doc('aw_' + uid));
+    b.delete(db.collection('hours').doc('pq_' + uid));
     return b.commit().then(function () {
       var more = [db.collection('reviews').where('repUid', '==', uid).get(), db.collection('meetings').where('repUid', '==', uid).get(), db.collection('slots').where('bookedBy', '==', uid).get()];
       return Promise.all(more.map(function (q) { return q.catch(function () { return { docs: [] }; }); })).then(function (res) {
@@ -321,7 +338,7 @@
     var y = new Date(); y.setDate(y.getDate() - 1);
     live(db.collection('swag'), '__atlasSwag');
     live(db.collection('hours'), '__atlasHours');
-    unsubTabs.push(db.collection('hours').onSnapshot(function () { setTimeout(syncAwPub, 0); }, function () {}));
+    unsubTabs.push(db.collection('hours').onSnapshot(function () { setTimeout(syncAwPub, 0); setTimeout(syncPqPub, 0); }, function () {}));
     unsubTabs.push(db.collection('awards').doc(u.uid).onSnapshot(function (d) {
       window.__atlasMyAwards = d.exists ? d.data() : {}; if (window.__atlasAwardsChanged) window.__atlasAwardsChanged(); boardSoon();
     }, function () {}));
