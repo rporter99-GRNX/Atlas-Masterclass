@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-09-1300">
+<meta name="atlas-build" content="2026-12-09-2130">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -2102,11 +2102,95 @@ body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: now
 .me-tiles.t8 .me-ic { width: 46px; height: 46px; }
 .me-tiles.t8 .me-tile b { font-size: .95rem; display: flex; align-items: center; gap: 6px; }
 .me-dot { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: #D93A3A; color: #fff; font-size: .66rem; font-weight: 800; display: inline-grid; place-items: center; font-family: var(--f-body, inherit); }
+/* ==== Polish pass (Dec 9, person asked: premium feel). One motion system for the whole app.
+   Everything that moves sits inside prefers-reduced-motion: no-preference, so reduced-motion devices get none of it. ==== */
+:root { --fx-out: cubic-bezier(.22, 1, .36, 1); --fx-spring: cubic-bezier(.34, 1.56, .64, 1); --fx-fast: 120ms; --fx-med: 240ms; }
+/* Doherty: every tap answers at once (our own pressed look instead of the grey iPhone flash) */
+:where(button, .btn, .tab, .me-tile, .stg-row, .crl-row, .tchip, .pick, summary, .board li[data-prof], .menu-btn, .back-btn) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+/* Visual focus: pop-ups dim AND softly blur what is behind them */
+:is(.sw-back, .prof-back, .cel-back, .occ-wrap, .revq-back) { -webkit-backdrop-filter: blur(6px) saturate(.85); backdrop-filter: blur(6px) saturate(.85); }
+.menu-back { background: rgba(20, 6, 10, .3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× stays sharp and tappable above the dimmed page */
+/* Fitts: small close (×) buttons get a 48px tap area without changing how they look */
+:is(.cel-x, .prof-x, .occ-x, .menu-btn)::after { content: ""; position: absolute; inset: -6px; }
+.toast button { min-height: 44px; padding: 8px 10px; }
+.btn { min-height: 44px; box-sizing: border-box; }
+.menu-btn { position: relative; }
+.btn.sm { min-height: 38px; }
+/* Doherty: sign-in shows it is working right away */
+.gate button:disabled { opacity: .75; cursor: progress; }
+#gSubmit:disabled::after { content: ""; width: 14px; height: 14px; margin-left: 8px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; display: inline-block; vertical-align: -2px; }
+/* ☰ menu button: the three lines and the × crossfade (icon transition) */
+.menu-btn svg { grid-area: 1 / 1; }
+.menu-btn .ic-x { opacity: 0; }
+.menu-btn[aria-expanded="true"] .ic-bars { opacity: 0; }
+.menu-btn[aria-expanded="true"] .ic-x { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  /* press: a quick, small squeeze that eases back (scale composes with any transform the button already has) */
+  :where(button, .btn, .me-tile, .stg-row, .crl-row, .tchip, .pick, .back-btn, .menu-btn, .board li[data-prof], .occ-check) { transition: scale var(--fx-fast) var(--fx-out), background-color .18s, border-color .18s, color .18s, box-shadow .18s, filter .18s; }
+  :where(button, .btn, .tchip, .pick, .back-btn, .menu-btn, .occ-check):not(:disabled):active { scale: .96; }
+  :where(.me-tile, .stg-row, .crl-row):active { scale: .98; }
+  .tab:active svg { scale: .88; }
+  .tab svg { transition: transform .32s var(--fx-spring), scale var(--fx-fast) var(--fx-out); }
+  #gSubmit:disabled::after { animation: fxSpin .7s linear infinite; }
+  @keyframes fxSpin { to { transform: rotate(360deg); } }
+  /* icon crossfade with a little blur */
+  .menu-btn svg { transition: opacity .22s var(--fx-out), filter .22s var(--fx-out), transform .28s var(--fx-out); }
+  .menu-btn .ic-x { filter: blur(3px); transform: rotate(-45deg) scale(.7); }
+  .menu-btn[aria-expanded="true"] .ic-bars { filter: blur(3px); transform: rotate(45deg) scale(.7); }
+  .menu-btn[aria-expanded="true"] .ic-x { filter: none; transform: none; }
+  /* bottom tabs: the active icon blurs in, the old one blurs out, and the white bar slides from the old tab */
+  .tab.fx-in svg { animation: fxIconIn .36s var(--fx-out); }
+  .tab.fx-out svg { animation: fxIconOut .3s var(--fx-out); }
+  .tab.fx-in::before { animation: fxBar .38s var(--fx-out); }
+  @keyframes fxIconIn { from { filter: blur(3px); opacity: .5; transform: none; } }
+  @keyframes fxIconOut { from { filter: blur(2px); transform: translateY(-2px) scale(1.12); } }
+  @keyframes fxBar { from { transform: translateX(var(--fx-dx, 0px)); } }
+  /* masked reveals: the ☰ menu unrolls from the top, drop-downs and "see more" sections wipe open */
+  body.menu-open .side { animation: fxUnroll .3s var(--fx-out) !important; }
+  body.menu-closing .side { display: block !important; animation: fxRollUp .18s ease-in forwards !important; pointer-events: none; }
+  body.menu-closing .menu-back { animation: fxFade .18s ease-in reverse forwards; pointer-events: none; }
+  @keyframes fxUnroll { from { clip-path: inset(0 0 100% 0 round 14px); opacity: .4; transform: translateY(-6px); } to { clip-path: inset(0 0 0 0 round 14px); opacity: 1; transform: none; } }
+  @keyframes fxRollUp { to { clip-path: inset(0 0 100% 0 round 14px); opacity: 0; transform: translateY(-4px); } }
+  @keyframes fxFade { from { opacity: 0; } }
+  .grp.fx-open .grp-body, details.fx-open > :not(summary) { animation: fxWipe .32s var(--fx-out); }
+  @keyframes fxWipe { from { clip-path: inset(0 0 100% 0); opacity: 0; transform: translateY(-6px); } to { clip-path: inset(0 0 -20px 0); opacity: 1; transform: none; } }
+  summary::marker { transition: color .2s; }
+  /* pop-ups grow out of the spot you tapped (origin set in JS), and every pop-up leaves softly instead of vanishing */
+  .fx-pop > :is(.occ-card, .revq) { animation: fxGrow .3s var(--fx-out); }
+  @keyframes fxGrow { from { opacity: 0; transform: scale(.88); } }
+  .menu-back:not([hidden]) { animation: fxFade .2s ease-out; }
+  .fx-leave { animation: fxFadeOut .2s ease-in forwards !important; pointer-events: none !important; }
+  .fx-leave > :is(.cel, .occ-card, .revq, .c3-stage) { animation: fxShrinkOut .2s ease-in forwards !important; }
+  .fx-leave > .prof, .sw-sheet.fx-leave { animation: fxDropOut .22s ease-in forwards !important; }
+  @keyframes fxFadeOut { to { opacity: 0; } }
+  @keyframes fxShrinkOut { to { opacity: 0; transform: scale(.94); } }
+  @keyframes fxDropOut { to { transform: translateY(70%); } }
+  /* Pulse to confirm: a green ring + check pop when something is saved or ticked off */
+  .fx-ok { animation: fxRing .7s var(--fx-out); }
+  @keyframes fxRing { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--done) 55%, transparent); } to { box-shadow: 0 0 0 14px color-mix(in srgb, var(--done) 0%, transparent); } }
+  .task.fx-ok { animation: fxRowFlash 1s ease-out; }
+  @keyframes fxRowFlash { from { background: color-mix(in srgb, var(--done) 16%, transparent); } }
+  .task.fx-ok input:checked { animation: fxRing .7s var(--fx-out), fxPop .42s var(--fx-spring); }
+  .task.fx-ok input:checked::after { animation: fxTick .34s var(--fx-out); }
+  @keyframes fxPop { 0% { scale: .7; } 100% { scale: 1; } }
+  @keyframes fxTick { from { opacity: 0; filter: blur(2px); } }
+  .fx-no { animation: fxShake .42s var(--fx-out); }
+  @keyframes fxShake { 20% { translate: -6px 0; } 40% { translate: 5px 0; } 60% { translate: -3px 0; } 80% { translate: 2px 0; } }
+  .toast { animation: fxToast .42s var(--fx-spring) !important; }
+  @keyframes fxToast { from { opacity: 0; transform: translate(-50%, 18px) scale(.96); } }
+  /* Shared element: a leaderboard row grows into the profile, a badge grows into the big spinning badge */
+  ::view-transition-group(fx-shared) { animation-duration: .42s; animation-timing-function: var(--fx-out); }
+  ::view-transition-old(fx-shared) { animation-duration: .16s; }
+  ::view-transition-new(fx-shared) { animation-duration: .3s; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+  .fx-vt > .prof, .fx-vt.prof-back, .fx-vt.c3-back { animation: none !important; }
+}
 </style>
 
 <header class="top">
   <div class="row gutter">
-    <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="sideMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="#home" aria-label="Atlas Masterclass home"><i class="logo" aria-hidden="true"></i><span><b>ATLAS</b><small>Masterclass</small></span></a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="sideMenu"><svg class="ic-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><a class="brand" href="#home" aria-label="Atlas Masterclass home"><i class="logo" aria-hidden="true"></i><span><b>ATLAS</b><small>Masterclass</small></span></a>
     <div class="meter">
       <a class="coin-top" id="coinTop" href="#gear" aria-label="Your coins" hidden></a><a class="bell" id="bell" href="#news" aria-label="Announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><i id="bellDot" hidden></i></a>
       <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
@@ -2137,6 +2221,72 @@ body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: now
 
 <script src="doorstep-data.js?v=1796500300"></script>
 <script src="doorstep.js?v=1796500000"></script>
+<script>
+// ---- Polish (Dec 9, person asked for a premium feel): small motion helpers the whole app shares.
+// Nothing here moves when the device asks for reduced motion.
+(function () {
+  var RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function still() { return RM.matches; }
+  function replay(el, cls, ms) { if (!el || still()) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el['__t' + cls]); el['__t' + cls] = setTimeout(function () { el.classList.remove(cls); }, ms); }
+  function pick(x) { return typeof x === 'string' ? document.querySelector(x) : (typeof x === 'function' ? x() : x); }
+  var fx = window.__atlasFx = {
+    still: still,
+    // green ring: "that worked"
+    pulse: function (x) { replay(pick(x), 'fx-ok', 1000); },
+    // after a re-render, find the new element and pulse it
+    pulseSoon: function (x) { requestAnimationFrame(function () { fx.pulse(x); }); },
+    // little shake: "that didn't work"
+    nudge: function (x) { replay(pick(x), 'fx-no', 500); },
+    // fade a pop-up out instead of making it vanish. Ids come off right away so the app treats it as closed.
+    leave: function (el) {
+      if (!el || !el.parentNode) return;
+      el.removeAttribute('id'); [].forEach.call(el.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+      if (still()) { el.remove(); return; }
+      var gone = false; function fin() { if (!gone) { gone = true; el.remove(); } }
+      el.classList.add('fx-leave'); el.addEventListener('animationend', function (e) { if (e.target === el) fin(); }); setTimeout(fin, 280);
+    },
+    // shared element: the thing you tapped turns into what opens (View Transitions where the browser has them)
+    shared: function (src, open, target) {
+      if (!src || still() || !document.startViewTransition || document.visibilityState !== 'visible') { open(); return; }
+      var t = null;
+      try {
+        src.style.viewTransitionName = 'fx-shared';
+        var vt = document.startViewTransition(function () {
+          src.style.viewTransitionName = '';
+          open();
+          t = pick(target); if (t) t.style.viewTransitionName = 'fx-shared';
+        });
+        var clear = function () { src.style.viewTransitionName = ''; if (t) t.style.viewTransitionName = ''; };
+        vt.finished.then(clear, clear);
+      } catch (e) { src.style.viewTransitionName = ''; open(); }
+    }
+  };
+  // pop-ups grow out of the spot you tapped
+  var tap = null;
+  document.addEventListener('pointerdown', function (e) { tap = { x: e.clientX, y: e.clientY, t: Date.now() }; }, true);
+  function fromTap(panel) {
+    if (!panel || !tap || Date.now() - tap.t > 1500) return;
+    var r = panel.getBoundingClientRect(); if (!r.width) return;
+    panel.style.transformOrigin = Math.max(0, Math.min(r.width, tap.x - r.left)).toFixed(0) + 'px ' + Math.max(0, Math.min(r.height, tap.y - r.top)).toFixed(0) + 'px';
+  }
+  if (window.MutationObserver) new MutationObserver(function (ms) {
+    if (still()) return;
+    ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) {
+      if (n.nodeType !== 1 || !n.classList || !n.matches('.cel-back, .occ-wrap, .revq-back')) return;
+      n.classList.add('fx-pop'); setTimeout(function () { n.classList.remove('fx-pop'); }, 450);
+      fromTap(n.querySelector('.cel, .occ-card, .revq'));
+      // a pop-up that fills in a moment later (occ panel, review queue) gets the tap origin once it has content
+      if (!n.firstElementChild) requestAnimationFrame(function () { fromTap(n.querySelector('.occ-card, .revq')); });
+    }); });
+  }).observe(document.body || document.documentElement, { childList: true });
+  // masked reveal for "see more" sections and ☰ menu drop-downs, only when YOU open one (not on every redraw)
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest && e.target.closest('summary, button[data-grp]'); if (!s || still()) return;
+    var box = s.tagName === 'SUMMARY' ? s.parentNode : s.closest('.grp');
+    setTimeout(function () { if (box && box.isConnected && (box.open || box.classList.contains('open'))) replay(box, 'fx-open', 450); }, 0);
+  });
+})();
+</script>
 <script>
 (function () {
   var SLIDE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M12 17v3M8 20h8M10 8.5v5l4-2.5-4-2.5Z"/></svg>';
@@ -2537,10 +2687,10 @@ body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: now
     stage.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY }; ry += dx * .6; rx = Math.max(-80, Math.min(80, rx - dy * .5)); vy = dx * .6; vx = -dy * .2; });
     function up() { drag = null; }
     stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-    d.addEventListener('click', function (e) { if (e.target === d || (e.target.closest && e.target.closest('[data-c3x]'))) { alive = false; d.remove(); } });
+    d.addEventListener('click', function (e) { if (e.target === d || (e.target.closest && e.target.closest('[data-c3x]'))) { alive = false; (window.__atlasFx ? window.__atlasFx.leave(d) : d.remove()); } });
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var d = document.getElementById('c3'); if (d) d.remove(); } });
-  document.addEventListener('click', function (e) { if (!e.target.closest) return; var b = e.target.closest('[data-charm]'); if (b) openCharm(b.dataset.charm); if (e.target.closest('[data-charmgo]')) setTimeout(function () { var c = document.getElementById('charmBox'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); });
+  document.addEventListener('click', function (e) { if (!e.target.closest) return; var b = e.target.closest('[data-charm]'); if (b) { if (window.__atlasFx) window.__atlasFx.shared(b, function () { openCharm(b.dataset.charm); var c3 = document.getElementById('c3'); if (c3) c3.classList.add('fx-vt'); }, '#c3stage'); else openCharm(b.dataset.charm); } if (e.target.closest('[data-charmgo]')) setTimeout(function () { var c = document.getElementById('charmBox'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); });
   function snapWins(st) { var d = {}, x = charmStats(st), c = {}; L.forEach(function (l) { var p = lessonProgress(l, st); if (p.of && p.n === p.of) d[l.id] = 1; }); CHARMS.forEach(function (q) { if (!q.ext && !awKey(q) && charmEarned(q, x)) c[q.id] = 1; }); return { d: d, s: starsEarned(st), c: c }; }
   var celebBase = snapWins(S);
   var CHEERS = [
@@ -2582,7 +2732,7 @@ body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: now
     var go = d.querySelector('[data-celgo]'); if (go) go.focus();
     confetti();
   }
-  function closeCeleb() { var d = document.getElementById('celeb'); if (d) d.remove(); }
+  function closeCeleb() { var d = document.getElementById('celeb'); if (d) (window.__atlasFx ? window.__atlasFx.leave(d) : d.remove()); }
   document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) return; if (t.id === 'celeb' || t.closest('[data-celx]') || t.closest('[data-celgo]')) closeCeleb(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCeleb(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var z = document.getElementById('zoom'); if (z) z.remove(); } });
@@ -2747,6 +2897,7 @@ body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: now
     S.fields['vid-' + id] = url; S.fields['vidat-' + id] = Date.now();
     S.done[id] = true; S.fields['progress-at'] = Date.now();
     save(); var y = window.scrollY; route(); window.scrollTo(0, y);
+    if (window.__atlasFx) window.__atlasFx.pulse(function () { var m = document.getElementById('vm-' + id) || document.getElementById('c-' + id); return m && m.closest('.task'); });
   }
   if (PC_ON) VIDEO_TASKS.push({ id: 'pc-video', label: 'the entire pitch ($100 challenge)', lesson: 'Training 1', lid: 'training-1', n: 1, title: 'Straight line selling', pc: 1 });
   window.__atlasVideoTasks = VIDEO_TASKS;
@@ -3005,7 +3156,7 @@ dailyBubbleHTML() +
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
     if (e.target.closest('[data-daily]')) { openDaily(); return; }
-    if (e.target.closest('[data-dailyx]') || e.target.id === 'dailySheet') { var o = document.getElementById('dailySheet'); if (o) o.remove(); return; }
+    if (e.target.closest('[data-dailyx]') || e.target.id === 'dailySheet') { var o = document.getElementById('dailySheet'); if (o) (window.__atlasFx ? window.__atlasFx.leave(o) : o.remove()); return; }
     if (e.target.closest('[data-dailyclaim]')) {
       var d = dailyState(); if (d.claimed) return;
       var c = dailyCoins(d.next); S.fields.daily = JSON.stringify({ last: ymd(new Date()), streak: d.next, total: d.total + c }); save();
@@ -3064,6 +3215,7 @@ dailyBubbleHTML() +
     var id = e.target.dataset.task; if (!id) return;
     S.done[id] = e.target.checked; if (e.target.checked) S.fields['progress-at'] = Date.now(); save();
     var y = window.scrollY; route(); window.scrollTo(0, y);
+    if (e.target.checked && window.__atlasFx) window.__atlasFx.pulse(function () { var c = document.getElementById('c-' + id); return c && c.closest('.task'); }); // Dec 9 polish: pulse to confirm
   });
   pane.addEventListener('change', function (e) { if (e.target.id === 'lsLevel') { if ((+e.target.value || 0) > (+S.fields.lsLevel || 0)) S.fields['progress-at'] = Date.now(); S.fields.lsLevel = e.target.value; save(); route(); } });
   pane.addEventListener('click', function (e) {
@@ -3100,7 +3252,7 @@ dailyBubbleHTML() +
     if (up) { e.preventDefault(); var fi = document.getElementById('vf-' + up.dataset.vidUp); if (fi) fi.click(); }
     else if (ln) {
       e.preventDefault(); var id = ln.dataset.vidLink, v = (document.getElementById('vl-' + id).value || '').trim();
-      if (!/^https?:\/\/\S+\.\S+/.test(v)) { document.getElementById('vm-' + id).textContent = 'Paste the full link, starting with https://'; return; }
+      if (!/^https?:\/\/\S+\.\S+/.test(v)) { document.getElementById('vm-' + id).textContent = 'Paste the full link, starting with https://'; if (window.__atlasFx) window.__atlasFx.nudge('#vl-' + id); return; }
       setVideo(id, v);
     }
     else if (rp) { e.preventDefault(); delete S.fields['vid-' + rp.dataset.vidReplace]; delete S.fields['vidat-' + rp.dataset.vidReplace]; save(); var y = window.scrollY; route(); window.scrollTo(0, y); }
@@ -3791,9 +3943,17 @@ dailyBubbleHTML() +
     var t = tabOf(cur), list = tabList();
     document.body.classList.toggle('on-tab', t !== 'home' && t !== '');
     tabBar.style.gridTemplateColumns = list.map(function (k) { return k === 'home' ? '1.35fr' : '1fr'; }).join(' ');
+    var was = tabBar.querySelector('.tab.on'), wasK = was && (was.getAttribute('href') || '').slice(1), wasX = was ? was.getBoundingClientRect() : null;
     tabBar.innerHTML = list.map(function (k) {
       return '<a href="#' + k + '" class="tab tab-' + k + (t === k ? ' on' : '') + '"' + (t === k ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + TAB_IC[k] + '</svg><span>' + TAB_NAME[k] + '</span>' + (k === 'videos' && window.__atlasIsCoach && reviewCount() ? '<em class="tab-n">' + reviewCount() + '</em>' : '') + '</a>';
     }).join('');
+    // Dec 9 polish: when the tab changes, the new icon blurs in, the old one settles, and the white bar slides over from the old tab
+    if (wasK && wasK !== t && wasX && !(window.__atlasFx && window.__atlasFx.still())) {
+      var on = tabBar.querySelector('.tab.on'), off = tabBar.querySelector('.tab-' + wasK);
+      if (on) { var nx = on.getBoundingClientRect(); on.style.setProperty('--fx-dx', Math.round((wasX.left + wasX.width / 2) - (nx.left + nx.width / 2)) + 'px'); on.classList.add('fx-in'); }
+      if (off) off.classList.add('fx-out');
+      setTimeout(function () { [].forEach.call(tabBar.querySelectorAll('.fx-in, .fx-out'), function (n) { n.classList.remove('fx-in', 'fx-out'); }); }, 420);
+    }
   }
   // swipe left/right between the tabs, on the tab pages themselves
   // Dec 6 (person): the page follows your finger at your pace, then finishes the slide at the speed you let go.
@@ -3841,7 +4001,8 @@ dailyBubbleHTML() +
     if (e.cancelable) e.preventDefault();
     var W = window.innerWidth, list = tabList(), i = list.indexOf(sw.h), dir = dx < 0 ? 1 : -1, j = i + dir, edge = dx !== 0 && (j < 0 || j >= list.length);
     if (dx !== 0 && !edge && !ghosts[dir]) ghosts[dir] = makeGhost(list[j]);
-    sw.dx = edge ? dx / 3 : dx; // rubbery at the ends
+    // rubbery at the ends: the further you pull, the harder it resists (like iPhone lists), then it springs back
+    sw.dx = edge ? (dx < 0 ? -1 : 1) * W * 0.22 * (1 - 1 / (Math.abs(dx) / (W * 0.4) + 1)) : dx; sw.edge = edge;
     pane.style.transform = 'translateX(' + sw.dx + 'px)'; placeGhosts(sw.dx, W);
     sw.pts.push([t.clientX, Date.now()]); if (sw.pts.length > 6) sw.pts.shift();
   }, { passive: false });
@@ -3855,7 +4016,7 @@ dailyBubbleHTML() +
     var speed = Math.max(Math.abs(v), 1.2); // px/ms, never slower than a quick slide
     pane.classList.remove('dragging');
     var anim = function (ms, ease, x) { pane.style.transition = 'transform ' + ms + 'ms ' + ease; pane.style.transform = x ? 'translateX(' + x + 'px)' : ''; for (var k in ghosts) if (ghosts[k]) { ghosts[k].style.transition = pane.style.transition; ghosts[k].style.transform = 'translateX(' + (x + (+k) * W) + 'px)'; } };
-    if (!go) { anim(220, 'cubic-bezier(.2,.8,.2,1)', 0); setTimeout(function () { pane.style.transition = ''; dropGhosts(); }, 240); return; }
+    if (!go) { anim(s0.edge ? 420 : 220, s0.edge ? 'cubic-bezier(.34,1.4,.64,1)' : 'cubic-bezier(.2,.8,.2,1)', 0); setTimeout(function () { pane.style.transition = ''; dropGhosts(); }, s0.edge ? 440 : 240); return; }
     var ms = Math.round(Math.min(280, Math.max(90, (W - Math.abs(s0.dx)) / speed)));
     pane.classList.add('swiping-out'); anim(ms, 'cubic-bezier(.25,.6,.4,1)', -dir * W);
     setTimeout(function () {
@@ -4031,7 +4192,7 @@ dailyBubbleHTML() +
   }
   function swQueue() { if (!swRaf) swRaf = requestAnimationFrame(swSize); }
   window.addEventListener('scroll', swQueue, true); window.addEventListener('resize', swQueue);
-  function swClose() { var a = document.getElementById('swBack'), b = document.getElementById('swSheet'); if (a) a.remove(); if (b) b.remove(); }
+  function swClose() { var a = document.getElementById('swBack'), b = document.getElementById('swSheet'); if (a) (window.__atlasFx ? window.__atlasFx.leave(a) : a.remove()); if (b) (window.__atlasFx ? window.__atlasFx.leave(b) : b.remove()); }
   function openSwag(id) {
     var m = MERCH.filter(function (q) { return q.id === id; })[0]; if (!m) return; swClose();
     var aw = window.__atlasMyAwards || {}, st = merchState(m, aw, merchNext(aw));
@@ -4073,7 +4234,7 @@ dailyBubbleHTML() +
     stage.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY }; ry += dx * .6; rx = Math.max(-60, Math.min(60, rx - dy * .5)); vy = dx * .6; vx = -dy * .2; });
     function up() { drag = null; }
     stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-    d.addEventListener('click', function (e) { if (e.target === d || (e.target.closest && e.target.closest('[data-c3x]'))) { alive = false; d.remove(); } });
+    d.addEventListener('click', function (e) { if (e.target === d || (e.target.closest && e.target.closest('[data-c3x]'))) { alive = false; (window.__atlasFx ? window.__atlasFx.leave(d) : d.remove()); } });
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-merch]'); if (b) { swClose(); openMerch(b.dataset.merch); } });
   var incFilter = 'all';
@@ -4390,7 +4551,7 @@ dailyBubbleHTML() +
       ((mine || r.av) ? '<div class="prof-av">' + avatarSVG(mine ? window.__atlasAvWear() : r.av, 120) + (mine ? '<a class="linkbtn" href="#gear">Change gear</a>' : '') + '</div>' : '') +
       '<div class="prof-stats"><div><b>' + (r.pct || 0) + '%</b><span>Masterquest</span></div><div><b class="prof-st">' + stars + '</b><span>Stars</span></div></div>' +
       '<div class="prof-sec"><h3>Charms <small>' + got.length + ' of ' + CHARMS.length + '</small></h3>' + grid + '</div></div>';
-    d.__pv = v; d.__pname = mine ? '' : (r.name || 'Rep');
+    d.__pv = v; d.__pname = mine ? '' : (r.name || 'Rep'); d.__uid = uid;
     document.body.appendChild(d); document.body.classList.add('noscroll');
     var fi = document.getElementById('profFile'); if (fi) fi.addEventListener('change', function () { if (fi.files && fi.files[0]) setPhoto(fi.files[0], uid); });
   }
@@ -4425,8 +4586,14 @@ dailyBubbleHTML() +
     stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
     stage.addEventListener('wheel', function (e) { e.preventDefault(); z *= e.deltaY < 0 ? 1.15 : 1 / 1.15; clamp(); apply(false); }, { passive: false });
   }
-  function closePhoto() { var d = document.getElementById('pview'); if (d) d.remove(); }
-  function closeProfile() { var d = document.getElementById('prof'); if (d) { d.remove(); document.body.classList.remove('noscroll'); } }
+  function closePhoto() { var d = document.getElementById('pview'); if (d) (window.__atlasFx ? window.__atlasFx.leave(d) : d.remove()); }
+  function closeProfile() {
+    var d = document.getElementById('prof'); if (!d) return;
+    var fx = window.__atlasFx, row = d.__uid && document.querySelector('.board [data-prof="' + d.__uid + '"]'), sheet = d.querySelector('.prof');
+    var rr = row && row.getBoundingClientRect(), seen = rr && rr.bottom > 0 && rr.top < window.innerHeight;
+    if (fx && seen && sheet && document.startViewTransition && !fx.still()) { d.removeAttribute('id'); fx.shared(sheet, function () { d.remove(); document.body.classList.remove('noscroll'); }, function () { return row; }); return; }
+    if (fx) fx.leave(d); else d.remove(); document.body.classList.remove('noscroll');
+  }
   // Shrink to a 400px square JPEG (about 30 KB) so it fits in the free database, no file storage needed.
   function setPhoto(file, uid) {
     var m = document.getElementById('profMsg'); if (m) m.textContent = 'Saving…';
@@ -4450,10 +4617,10 @@ dailyBubbleHTML() +
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
     var az = e.target.closest('[data-avzoom]'); if (az) { openPhoto(az.dataset.avzoom); return; }
-    var pc = e.target.closest('[data-pcharm]'); if (pc) { var pd = document.getElementById('prof'); openCharm(pc.dataset.pcharm, { vals: pd && pd.__pv, who: pd && pd.__pname }); return; }
+    var pc = e.target.closest('[data-pcharm]'); if (pc) { var pd = document.getElementById('prof'), oc = function () { openCharm(pc.dataset.pcharm, { vals: pd && pd.__pv, who: pd && pd.__pname }); var c3 = document.getElementById('c3'); if (c3) c3.classList.add('fx-vt'); }; if (window.__atlasFx) window.__atlasFx.shared(pc, oc, '#c3stage'); else oc(); return; }
     if (e.target.closest('[data-pvx]') || e.target.id === 'pview') { closePhoto(); return; }
     if (document.getElementById('pview')) return;
-    var p = e.target.closest('[data-prof]'); if (p) { openProfile(p.dataset.prof); return; }
+    var p = e.target.closest('[data-prof]'); if (p) { if (window.__atlasFx && p.closest('.board')) { window.__atlasFx.shared(p, function () { openProfile(p.dataset.prof); var pb = document.getElementById('prof'); if (pb) pb.classList.add('fx-vt'); }, '#prof .prof'); return; } openProfile(p.dataset.prof); return; }
     if (e.target.closest('[data-profx]') || e.target.id === 'prof') closeProfile();
     if (e.target.closest('[data-whox]')) { var wx = document.getElementById('whoMenu'); if (wx) wx.hidden = true; }
     if (e.target.closest('[data-signout]')) { var so = document.getElementById('signOut'); if (so) so.click(); }
@@ -5864,7 +6031,9 @@ dailyBubbleHTML() +
   // ---- ☰ menu open/close ----
   (function () {
     var mb = document.getElementById('menuBtn'), back = document.getElementById('menuBack');
-    function setMenu(on) { document.body.classList.toggle('menu-open', on); mb.setAttribute('aria-expanded', on ? 'true' : 'false'); back.hidden = !on; if (on) { var c = document.querySelector('#sideNav [aria-current]'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'nearest' }); } }
+    var mcT; function setMenu(on) { var bd = document.body, was = bd.classList.contains('menu-open'); clearTimeout(mcT); bd.classList.remove('menu-closing'); bd.classList.toggle('menu-open', on); mb.setAttribute('aria-expanded', on ? 'true' : 'false');
+      // Dec 9 polish: the menu rolls back up instead of vanishing
+      if (!on && was && !(window.__atlasFx && window.__atlasFx.still())) { bd.classList.add('menu-closing'); mcT = setTimeout(function () { bd.classList.remove('menu-closing'); back.hidden = true; }, 190); } else back.hidden = !on; if (on) { var c = document.querySelector('#sideNav [aria-current]'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'nearest' }); } }
     mb.addEventListener('click', function () { setMenu(!document.body.classList.contains('menu-open')); });
     back.addEventListener('click', function () { setMenu(false); });
     document.getElementById('sideMenu').addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
@@ -5989,6 +6158,7 @@ dailyBubbleHTML() +
     var was = starsEarned(), v = +b.dataset.stlv;
     S.fields.lsLevel = String(v); S.fields['ls-set'] = '1'; if (v > was) S.fields['progress-at'] = Date.now();
     save(); route(); if (v > was) confetti();
+    if (window.__atlasFx) { window.__atlasFx.pulse('[data-stlv="' + v + '"]'); } // Dec 9 polish: confirm the pick
   });
   function route() {
     snapHome(); prevPage = { html: pane.innerHTML, y: window.scrollY };
