@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-09-1130">
+<meta name="atlas-build" content="2026-12-09-1200">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -5084,11 +5084,12 @@ dailyBubbleHTML() +
   function sbOpen(i) { return !!window.__atlasIsOwner || i <= sbSave().d; }
   function sbNew() { sb = { view: 'levels' }; }
   function sbPlan(n) { // n smoke screens at n different spots in the intro, each one a card that fits that spot
-    var spots = sbShuffle([0, 1, 2, 3, 4, 5, 6, 7]).slice(0, n).sort(function (a, b) { return a - b; }), used = {}, out = {};
+    // Dec 9 (person): no "I already have a lawn care company" (FLASH 5) in Smoke Blaster
+    var spots = sbShuffle([0, 1, 2, 3, 4, 5, 6, 7]).slice(0, n).sort(function (a, b) { return a - b; }), used = { 5: 1 }, out = {};
     spots.forEach(function (at) {
       var fit = sbShuffle(FLASH.map(function (f, k) { return k; }).filter(function (k) { return !used[k] && SB_AT[k].indexOf(at) >= 0; }));
       var k = fit.length ? fit[0] : sbShuffle(FLASH.map(function (f, k2) { return k2; }).filter(function (k2) { return !used[k2] && SB_AT[k2].indexOf(4) < 0 && SB_AT[k2].indexOf(5) < 0 && SB_AT[k2].indexOf(7) < 0; }))[0];
-      if (k == null) k = Math.floor(Math.random() * FLASH.length);
+      if (k == null) k = sbShuffle(FLASH.map(function (f, k3) { return k3; }).filter(function (k3) { return k3 !== 5; }))[0];
       used[k] = 1; out[at] = k;
     });
     return { spots: spots, at: out };
