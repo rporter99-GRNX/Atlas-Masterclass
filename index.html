@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-09-0315">
+<meta name="atlas-build" content="2026-12-09-0320">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -5609,11 +5609,13 @@ dailyBubbleHTML() +
     var yard = home === 'Townhome' ? 'small yard' : pick(['1/4 acre', '1/2 acre', 'just over 1/2 acre']);
     var extra = some(['a shed', 'a deck', 'a pool', 'a pergola', 'a playset', 'a fire pit'], 0, 2);
     var bugs = some(['spiders in the basement', 'ants in the kitchen', 'wasps under the deck', 'mosquitoes in the evening', 'ticks after hikes', 'mice in the garage', 'earwigs by the door', 'boxelder bugs on the siding'], 1, 2);
-    slickHome = { who: who, home: home + ', ' + yard + (extra.length ? ', ' + extra.join(' and ') : ''), bugs: bugs.join(' and ') };
+    // Dec 9 (person): something about the home and the area too
+    var area = pick(['Brand-new development', 'Newer development, about 10 years old', 'Older neighborhood, big mature trees', 'Lots of trees around the house', 'Pond in the neighborhood', 'Backs up to a nature preserve', 'Next to a creek and an open field', 'Backs up to a golf course'].concat(home === 'Townhome' ? ['Townhome community with an HOA'] : ['Custom home', 'Neighbors spaced out, big lots']));
+    slickHome = { area: area, who: who, home: home + ', ' + yard + (extra.length ? ', ' + extra.join(' and ') : ''), bugs: bugs.join(' and ') };
   }
   function slickPracHTML() {
     var h = slickHome;
-    return '<section class="sl-prac" id="slPrac">' + (h ? '<div class="sl-home"><b>' + esc(h.who) + '</b><span>' + esc(h.home) + ' · ' + esc(h.bugs) + '</span></div>' : '') +
+    return '<section class="sl-prac" id="slPrac">' + (h ? '<div class="sl-home"><b>' + esc(h.who) + '</b><span>' + esc(h.area) + '</span><span>' + esc(h.home) + ' · ' + esc(h.bugs) + '</span></div>' : '') +
       '<button type="button" class="btn sm' + (h ? ' sl-re' : ' sl-go') + '" data-slnew="1"' + (h ? ' aria-label="New home" title="New home">↻' : '>Practice a home: get a random homeowner') + '</button></section>';
   }
   function slickView() {
@@ -5632,8 +5634,8 @@ dailyBubbleHTML() +
     var over = document.documentElement.scrollHeight - window.innerHeight; if (over > 0) v.style.height = Math.max(300, parseFloat(v.style.height) - over) + 'px';
     if (!c) return;
     var used = 0, kids = v.children, gap = parseFloat(getComputedStyle(v).rowGap) || 0;
-    for (var i = 0; i < kids.length; i++) if (kids[i] !== c) used += kids[i].offsetHeight + gap;
-    var ch = Math.max(160, v.clientHeight - used), cw = Math.min(v.clientWidth, ch * 0.7);
+    for (var i = 0; i < kids.length; i++) if (kids[i] !== c && getComputedStyle(kids[i]).position !== 'absolute') used += kids[i].offsetHeight + gap;
+    var ch = Math.max(160, v.clientHeight - used - 10), cw = Math.min(v.clientWidth, ch * 0.7);
     c.style.width = cw + 'px'; c.style.height = (cw / 0.7) + 'px';
   }
   window.addEventListener('resize', slickFit);
