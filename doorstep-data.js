@@ -193,10 +193,11 @@ window.DOORSTEP_DATA = {
       { name: 'Last treatment',      say: ['last time', 'home treated', 'had it treated'] }
     ] },
     { part: 'Service', points: [
-      { name: 'The yard',            say: ['yard', 'blade of grass', 'curb', 'property line'] },
-      { name: 'Foundation granular', say: ['granular', 'foundation', 'base of the home', 'bait'] },
-      { name: 'Eaves and peaks',     say: ['spider webs', 'spiderwebs', 'wasp', 'eaves', 'peaks', 'overhangs'] },
-      { name: 'Kid and pet friendly', say: ['kid', 'pet', 'eco friendly'] }
+      { name: 'Eaves and peaks',     say: ['spider webs', 'spiderwebs', 'wasp', 'overhangs', 'peaks', 'eaves'] },
+      { name: 'Granular barrier',    say: ['granular', 'barrier', 'the base', 'colonies'] },
+      { name: 'Kids or pets',        say: ['kids or pets', 'kid', 'pet', 'eco friendly'] },
+      { name: 'Fog the yard',        say: ['fog', 'grass', 'curb', 'fence', 'property line', 'tree line', 'yard'] },
+      { name: 'Ticks and fleas',     say: ['ticks', 'fleas', 'mosquitoes', 'mosquitos'] }
     ] },
     { part: 'Frequency', points: [
       { name: 'Monthly yard',        say: ['monthly', 'every month'] },
