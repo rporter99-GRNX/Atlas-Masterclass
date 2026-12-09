@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-09-1000">
+<meta name="atlas-build" content="2026-12-09-1030">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -5221,9 +5221,9 @@ dailyBubbleHTML() +
     var h = '<div class="dr-top"><div class="cal-filter">' + [['smoke', 'Smoke screens'], ['rac', 'Objections']].map(function (m) { return '<button type="button" class="pick sm' + (drill.mode === m[0] ? ' on' : '') + '" data-drillm="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>' +
       '</div>';
     // Dec 7 (person): flashcards live inside Smoke screens so they don't get mixed up with objections.
-    if (drill.mode === 'smoke') h += '<div class="fc-sw" role="group" aria-label="Practice style">' + [[0, 'Roulette'], [1, 'Flashcards'], [2, 'Smoke Blaster']].map(function (x) { return '<button type="button" class="dr-chip' + ((drill.sbOn ? 2 : drill.fcOn ? 1 : 0) === x[0] ? ' on' : '') + '" data-fcsw="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
-    if (drill.mode === 'smoke' && drill.fcOn) return h + fcHTML();
-    if (drill.mode === 'smoke' && drill.sbOn) return h + sbHTML();
+    if (drill.mode === 'smoke') h += '<div class="fc-sw" role="group" aria-label="Practice style">' + [[1, 'Flashcards'], [2, 'Smoke Blaster']].map(function (x) { return '<button type="button" class="dr-chip' + ((drill.sbOn ? 2 : 1) === x[0] ? ' on' : '') + '" data-fcsw="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+    // Dec 9 (person): Roulette, its answer chips and the timer are gone from Smoke screens. Flashcards (default) | Smoke Blaster.
+    if (drill.mode === 'smoke') return h + (drill.sbOn ? sbHTML() : fcHTML());
     h += '<div class="dr-hows" role="group" aria-label="How you answer">' + DR_HOW.map(function (o) { var on = drHows().indexOf(o[0]) >= 0; return '<button type="button" class="dr-chip' + (on ? ' on' : '') + '" data-drhow="' + o[0] + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + o[1] + '</button>'; }).join('') + '</div>' +
       '<label class="dr-secs"><span>Timer</span><input type="range" min="1" max="10" step="1" value="' + drSecs() + '" id="drSecs" aria-label="Countdown seconds"><b id="drSecsV">' + drSecs() + 's</b></label>';
     if (!drill.card) return h + '<section class="drill"><div class="dcard back"><i class="logo" aria-hidden="true"></i><b>Ready?</b><small>The homeowner says something. You answer before the timer runs out.</small></div><button type="button" class="btn" data-drill="deal">Deal a card</button></section>';
@@ -5234,7 +5234,7 @@ dailyBubbleHTML() +
       '<div class="dr-ans" id="drAns">' + drAnswerHTML() + '</div><button type="button" class="btn' + (drill.res ? '' : ' ghost') + '" data-drill="deal">Next card →</button></section>';
   }
   function drillView() {
-    pane.innerHTML = '<div class="view"><div class="lhead keep-p"><span class="eyebrow">Practice</span><h1>Objection roulette</h1><p> Read the homeowner’s line, then answer the way you would at the door. Pick how you answer: voice, typing, multiple choice, or mix them. Smoke screens also has flashcards.</p></div><div id="drillOut">' + drillHTML() + '</div></div>';
+    pane.innerHTML = '<div class="view"><div class="lhead keep-p"><span class="eyebrow">Practice</span><h1>Objection roulette</h1><p> Read the homeowner’s line, then answer the way you would at the door. Smoke screens has flashcards and Smoke Blaster.</p></div><div id="drillOut">' + drillHTML() + '</div></div>';
   }
   setInterval(function () { var t = document.getElementById('drillT'); if (!t) { if (drill.on && !document.getElementById('drillOut')) drStop(); return; } var left = Math.max(0, Math.ceil((drill.end - Date.now()) / 1000)); t.style.setProperty('--t', (left / drSecs() * 100) + '%'); t.firstChild.textContent = left || 'Time'; t.classList.toggle('up', !left); }, 250);
   function drMic() {
