@@ -145,7 +145,7 @@
     if (unsubAw) unsubAw();
     unsubAw = db.collection('awards').onSnapshot(function (snap) {
       var m = {}; snap.forEach(function (d) { m[d.id] = d.data(); });
-      window.__atlasAwards = m; rc();
+      window.__atlasAwards = m; rc(); syncAwPub(); if (window.__atlasTabsChanged) window.__atlasTabsChanged();
     }, function () {});
     unsubRev = db.collection('reviews').onSnapshot(function (snap) {
       var m = {}; snap.forEach(function (d) { m[d.id] = d.data(); });
@@ -184,6 +184,22 @@
     c.forEach(function (x) {
       var keep = x.uid.indexOf('p_') === 0 ? book[x.uid.slice(2)] && !matched[x.uid.slice(2)] : m[x.uid];
       if (!keep) db.collection('coaches').doc(x.uid).delete().catch(function () {});
+    });
+  }
+  // Coach-checked badges (books, prizes, recruit rewards, streak) for the leaderboard. Reps can't read other reps' /awards,
+  // so a coach's device copies just the badge ids + streak to /hours/aw_<uid> (leaders write, everyone reads; no rules change).
+  // Before Dec 9 these only reached the board when that rep opened the app again.
+  var awPubSent = {};
+  function syncAwPub() {
+    var A = window.__atlasAwards, H = window.__atlasHours, R = window.__atlasRemoved || {};
+    if (!A || !H || !window.__atlasAwCharms) return;
+    Object.keys(A).forEach(function (uid) {
+      if (R[uid] || !/^[A-Za-z0-9]{10,64}$/.test(uid)) return;
+      var w = window.__atlasAwCharms(A[uid]), cur = H.filter(function (x) { return x.id === 'aw_' + uid; })[0], key = w.ids.join(',') + '|' + w.st;
+      if (cur && (cur.ids || []).join(',') + '|' + (+cur.st || 0) === key) return;
+      if (!cur && !w.ids.length) return;
+      if (awPubSent[uid] === key) return; awPubSent[uid] = key;
+      db.collection('hours').doc('aw_' + uid).set({ kind: 'aw', ids: w.ids, st: w.st, at: Date.now() }).catch(function () { delete awPubSent[uid]; });
     });
   }
   // Recruit rewards: a coach checks off each reward a rep really earned; the rep reads their own and unlocks the charm.
@@ -261,6 +277,7 @@
     b.delete(db.collection('progress').doc(uid));
     b.delete(db.collection('board').doc(uid));
     b.delete(db.collection('awards').doc(uid));
+    b.delete(db.collection('hours').doc('aw_' + uid));
     return b.commit().then(function () {
       var more = [db.collection('reviews').where('repUid', '==', uid).get(), db.collection('meetings').where('repUid', '==', uid).get(), db.collection('slots').where('bookedBy', '==', uid).get()];
       return Promise.all(more.map(function (q) { return q.catch(function () { return { docs: [] }; }); })).then(function (res) {
@@ -304,6 +321,7 @@
     var y = new Date(); y.setDate(y.getDate() - 1);
     live(db.collection('swag'), '__atlasSwag');
     live(db.collection('hours'), '__atlasHours');
+    unsubTabs.push(db.collection('hours').onSnapshot(function () { setTimeout(syncAwPub, 0); }, function () {}));
     unsubTabs.push(db.collection('awards').doc(u.uid).onSnapshot(function (d) {
       window.__atlasMyAwards = d.exists ? d.data() : {}; if (window.__atlasAwardsChanged) window.__atlasAwardsChanged(); boardSoon();
     }, function () {}));

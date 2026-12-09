@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-08-2330">
+<meta name="atlas-build" content="2026-12-09-0130">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -4156,6 +4156,27 @@ dailyBubbleHTML() +
     renderBoard();
   }
   var CH_BY_ID = {}; CHARMS.forEach(function (c) { CH_BY_ID[c.id] = c; });
+  // Dec 9 fix: badges a coach checks off (books, prizes, recruit rewards, meeting streak, bookworm) used to reach the
+  // leaderboard only after that rep opened the app again. Now a coach's device posts them to a public doc per rep
+  // (/hours/aw_<uid>, a collection leaders write and everyone reads) and every leaderboard reads them from there.
+  var AW_IDS = CHARMS.filter(function (c) { return awKey(c); }).map(function (c) { return c.id; }).concat(['streak', 'bookworm']);
+  function awCharmIds(aw) {
+    aw = aw || {}; var nb = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].filter(function (k) { return aw[k]; }).length;
+    return CHARMS.filter(function (c) { return awKey(c) && aw[awKey(c)]; }).map(function (c) { return c.id; })
+      .concat((+aw.st || 0) >= 1 ? ['streak'] : []).concat(nb >= 6 ? ['bookworm'] : []);
+  }
+  window.__atlasAwCharms = function (aw) { return { ids: awCharmIds(aw), st: Math.max(0, Math.min(999, +((aw || {}).st) || 0)) }; };
+  function pubAw(uid) { // coach-checked badges for this person: straight from /awards on a coach's device, else the public copy
+    var A = window.__atlasAwards; if (A && A[uid]) return window.__atlasAwCharms(A[uid]);
+    var h = (window.__atlasHours || []).filter(function (x) { return x.id === 'aw_' + uid; })[0];
+    return h && Array.isArray(h.ids) ? { ids: h.ids, st: +h.st || 0 } : null;
+  }
+  function rowCharms(r) { // board charms with the coach-checked ones swapped for the latest copy
+    var p = r.uid === myUid() ? null : pubAw(r.uid), ids = (r.charms || []).filter(function (k) { return k !== 'roy'; });
+    if (p) ids = ids.filter(function (k) { return AW_IDS.indexOf(k) < 0; }).concat(p.ids);
+    return ids.concat(isRoy(r.uid) ? ['roy'] : []);
+  }
+  function rowStreak(r) { var p = r.uid === myUid() ? null : pubAw(r.uid); return p ? p.st : (r.streak || 0); }
   function boardCharms(ids, v) {
     var got = CHARMS.filter(function (c) { return (ids || []).indexOf(c.id) >= 0; }); if (!got.length) return '';
     return '<span class="bch">' + got.map(function (c) { var dc = charmDyn(c, v); return '<i class="' + (dc.rare ? 'rare' : '') + '" title="' + esc(c.name) + '">' + charmSVG(c, '', v) + '</i>'; }).join('') + '</span>';
@@ -4171,7 +4192,7 @@ dailyBubbleHTML() +
     out.innerHTML = '<ol class="board">' + list.map(function (r, i) {
       var key = (r.pct || 0) + '|' + (r.ok || 0) + '|' + (r.stars || 0); if (key !== prev) { rank = i + 1; prev = key; }
       boardRank[r.uid] = rank;
-      return '<li class="' + (rank <= 3 ? 'pod pod' + rank : '') + (r.uid === me ? ' me' : '') + '" data-prof="' + esc(r.uid) + '" tabindex="0" role="button" aria-label="See ' + esc(r.name || 'Rep') + '’s profile"><span class="rk">' + rank + '</span><span class="who"><span class="who-top">' + avatarHTML(r, 'sm') + '<b>' + esc(r.name || 'Rep') + (r.uid === me ? ' <small class="you">You</small>' : '') + '</b></span><small>' + (r.leader ? esc(r.leader) + '’s team' : '') + (r.ok ? ' · ' + r.ok + ' video' + (r.ok === 1 ? '' : 's') + ' approved' : '') + '</small>' + boardCharms((r.charms || []).filter(function (k) { return k !== 'roy'; }).concat(roy.indexOf(r.uid) >= 0 ? ['roy'] : []), { stars: r.stars || 0, streak: r.streak || 0, qperf: qpFrom(r.charms) }) + '</span>' +
+      return '<li class="' + (rank <= 3 ? 'pod pod' + rank : '') + (r.uid === me ? ' me' : '') + '" data-prof="' + esc(r.uid) + '" tabindex="0" role="button" aria-label="See ' + esc(r.name || 'Rep') + '’s profile"><span class="rk">' + rank + '</span><span class="who"><span class="who-top">' + avatarHTML(r, 'sm') + '<b>' + esc(r.name || 'Rep') + (r.uid === me ? ' <small class="you">You</small>' : '') + '</b></span><small>' + (r.leader ? esc(r.leader) + '’s team' : '') + (r.ok ? ' · ' + r.ok + ' video' + (r.ok === 1 ? '' : 's') + ' approved' : '') + '</small>' + boardCharms(rowCharms(r), { stars: r.stars || 0, streak: rowStreak(r), qperf: qpFrom(r.charms) }) + '</span>' +
         '<span class="bst">' + '★'.repeat(r.stars || 0) + '<i>' + '★'.repeat(5 - (r.stars || 0)) + '</i></span><span class="bpc"><b>' + (r.pct || 0) + '%</b><span class="pb"><i style="width:' + (r.pct || 0) + '%"></i></span></span></li>';
     }).join('') + '</ol>';
   }
@@ -4193,8 +4214,8 @@ dailyBubbleHTML() +
   function openProfile(uid) {
     var r = boardRowFor(uid); if (!r) return;
     var old = document.getElementById('prof'); if (old) old.remove();
-    var mine = uid === myUid(), v = { stars: r.stars || 0, streak: r.streak || 0, qperf: qpFrom(r.charms) };
-    var ids = (r.charms || []).filter(function (k) { return k !== 'roy'; }).concat(isRoy(uid) ? ['roy'] : []);
+    var mine = uid === myUid(), v = { stars: r.stars || 0, streak: rowStreak(r), qperf: qpFrom(r.charms) };
+    var ids = rowCharms(r);
     var got = CHARMS.filter(function (c) { return ids.indexOf(c.id) >= 0; });
     var stars = ''; for (var i = 1; i <= 5; i++) stars += i <= (r.stars || 0) ? '★' : '<i>★</i>';
     var grid = got.length ? '<div class="prof-grid">' + got.map(function (c) { var dc = charmDyn(c, v); return '<button type="button" class="prof-charm' + (dc.rare ? ' rare' : '') + '" data-pcharm="' + c.id + '" aria-label="' + esc(c.name) + ', tap to spin">' + charmSVG(c, '', v) + '<span>' + esc(c.name) + '</span></button>'; }).join('') + '</div>'
@@ -5574,7 +5595,7 @@ dailyBubbleHTML() +
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796490000"></script>
+<script src="sync.js?v=1796500000"></script>
 <script>
 // Auto-update: the home screen app can keep an old copy for a while. When the app opens or comes back,
 // check the live page's build stamp (skipping every cache) and reload once if a newer one is out.
