@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-09-1200">
+<meta name="atlas-build" content="2026-12-09-1230">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -5072,10 +5072,12 @@ dailyBubbleHTML() +
   // where in the intro each flashcard smoke screen can come up (the line you just said), same order as FLASH
   var SB_AT = [[0, 2, 3, 6], [0, 2, 3], [0, 3, 6], [5], [7], [4], [0, 3], [1], [0, 2], [0], [2, 3, 6]];
   // the homeowner's normal answer to each of the person's 4 questions (FLASH_NEXT order)
-  var SB_ANS = [['Yeah, that’s me.', 'Yep, that’s me.'], ['No, nobody said anything.', 'Uh, no.'], ['About five years.', 'Couple years now.'], ['Dave.', 'It’s Mike.', 'Jen.']];
+  var SB_ANS = [['Yes, I am.', 'Yeah, why?', 'Yeah.', 'Uh-huh.'], ['No, nobody said anything.', 'Uh, no.'], ['About five years.', 'Couple years now.'], ['Dave.', 'It’s Mike.', 'Jen.']];
   var SB_BAD_ACK = ['Oh, okay. No worries, have a good one!', 'Are you sure? Most people regret that.', 'Can I come back another time?', 'That’s fine, I’ll leave a flyer on the door.', 'Wait, why not?'];
   var SB_BAD_Q = ['So do you want to sign up today?', 'Can I leave you a flyer?', 'Why don’t you like pest control?', 'Can I tell you about our prices?', 'Should I come back when you’re less busy?'];
   var SB_NOD = [['Hi.', 'Okay…', 'Mm-hm.', 'Sure.'], ['Uh huh…', 'Okay…', 'Yeah?'], ['…', 'Uh huh.', 'Get to the point.'], ['Look, man…', 'Mm.', '…']];
+  // Dec 9 (person): what the homeowner says back after each intro line, so it fits what you just said
+  var SB_REPLY = [['Good.', 'Not bad.', 'Fine, what’s up?'], ['Yes, I am.', 'Yeah, why?', 'Yeah.', 'Uh-huh.'], ['Okay…', 'Hi.', 'Mm-hm.'], ['Yeah, I’ve seen them.', 'I think so.', 'Mm-hm.'], ['Oh, okay.', 'Huh.', 'Mm-hm.'], ['Yeah, we get some spiders.', 'Uh huh.', 'Okay.'], ['Okay…', 'Mm-hm.', 'Uh huh.'], ['It’s been a while.', 'Never, really.']];
   var SB_HUH = ['Huh?', 'You already said that.', 'What are you talking about?', 'Um… what?'];
   var SB_LV = [['Peaceful', 1], ['Easy', 2], ['Medium', 3], ['Hard', 4], ['Expert', 5], ['Real door', 6]];
   var sb = null;
@@ -5184,7 +5186,7 @@ dailyBubbleHTML() +
       return;
     }
     if (Lsaid >= SB_LAST) { sbWin(); return; }
-    sb.phase = 'pitch'; var a = sbAnger(); sbSay(drPick(SB_NOD[a > .7 ? 2 : a > .35 ? 1 : 0])); sbOpts();
+    sb.phase = 'pitch'; sbSay(drPick(SB_REPLY[Lsaid] || SB_NOD[1])); sbOpts();
   }
   function sbWin() {
     sb.view = 'end'; sb.won = true; sb.stars = sb.miss === 0 ? 3 : sb.miss <= 2 ? 2 : 1;
