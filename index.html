@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-09-0230">
+<meta name="atlas-build" content="2026-12-09-0245">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -2010,6 +2010,27 @@ body.game-fit #drillOut .drill > .btn { padding-top: 9px; padding-bottom: 9px; }
 body.game-fit .view > .modes { margin-top: 0; }
 body.game-fit .view > .lhead .eyebrow, body.game-fit .view > .lhead > p { display: none; }
 body.game-fit .view > .lhead h1 { font-size: 1.55rem; line-height: 1.25; }
+/* Dec 9 (person): training pages fit one screen too: title, simple slides link, the task box without the extra text, prev/next */
+body.game-fit .view { gap: 12px; }
+body.game-fit .view > .lhead .aside { display: none; }
+body.game-fit .view > .slides-card { grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 10px 14px; border-radius: 12px; }
+body.game-fit .view > .slides-card .ic { width: 30px; height: 30px; background: none; }
+body.game-fit .view > .slides-card .ic svg { width: 24px; height: 24px; }
+body.game-fit .view > .slides-card b { font-family: var(--f-body); font-size: 1rem; font-weight: 700; }
+body.game-fit .view > .slides-card b::after { content: " ↗"; }
+body.game-fit .view > .slides-card small, body.game-fit .view > .slides-card .go { display: none; }
+body.game-fit .view > .tasks h2 { padding: 9px 14px; }
+body.game-fit .view > .tasks .task { padding: 10px 14px; gap: 10px; }
+body.game-fit .view > .tasks .task small { display: none; }
+body.game-fit .view > .tasks .task b { line-height: 1.35; }
+body.game-fit .view > .tasks .vid { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+body.game-fit .view > .tasks .vid .vid-or { display: none; }
+body.game-fit .view > .tasks .vid .vid-link { flex: 1 1 160px; width: auto; }
+body.game-fit .view > .celebrate { padding: 8px 14px; gap: 10px; grid-template-columns: 26px minmax(0, 1fr); }
+body.game-fit .view > .celebrate svg { width: 24px; height: 24px; }
+body.game-fit .view > .nextrow { padding-top: 10px; gap: 8px; flex-wrap: nowrap; }
+body.game-fit .view > .nextrow .btn { padding: 9px 14px; font-size: .92rem; white-space: nowrap; }
+body.game-fit .view > .practice-link { padding: 8px 12px; }
 body.ob-gate #modeRail, body:not(.has-rail) #modeRail { display: none; }
 body.has-rail .modes { display: flex; width: 100%; max-width: 420px; }
 body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: nowrap; }
@@ -2774,7 +2795,7 @@ body.has-rail .modes button { flex: 1 1 auto; padding: 8px 6px; white-space: now
     var old = document.getElementById('modeRail'), isLesson = L.some(function (x) { return x.id === h && x.n; });
     var on = !window.__atlasIsCoach && (h === 'home' || h in RAIL_KEY || /^pitch-/.test(h) || isLesson) && !document.body.classList.contains('ob-gate');
     document.body.classList.toggle('has-rail', on);
-    document.body.classList.toggle('game-fit', on && (h === 'slick' || h === 'drill' || /^pitch/.test(h)));
+    document.body.classList.toggle('game-fit', on && (h === 'slick' || h === 'drill' || /^pitch/.test(h) || isLesson));
     if (!on) { if (old) old.remove(); return; }
     var k = h === 'home' ? 'map' : RAIL_KEY[h] != null ? RAIL_KEY[h] : /^pitch-/.test(h) ? 'read' : 'map', div = document.createElement('div');
     div.innerHTML = hvModesHTML(k, true, true); var el = div.firstChild; el.id = 'modeRail';
