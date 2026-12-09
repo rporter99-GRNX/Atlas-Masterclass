@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-09-1030">
+<meta name="atlas-build" content="2026-12-09-1200">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1364,66 +1364,55 @@ body.has-play .view { padding-bottom: 110px; }
 .fc-btns button { padding: 14px; border-radius: 14px; font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; border: 2px solid; }
 .fc-miss { background: #FBE9E7; border-color: #B8453E !important; color: #7A1F18; }
 .fc-got { background: #EAF6EC; border-color: #3E8E57 !important; color: #1F5A33; }
-/* Dec 9 (preview): Smoke Blaster. Scene is a fixed light picture, so its text is fixed dark. */
-.sb { gap: 10px; grid-template-columns: minmax(0, 1fr); }
+/* Dec 9 (person): Smoke Blaster, homeowner at the door. Scene is a fixed light picture, so its text is fixed dark. */
+.sb { gap: 9px; grid-template-columns: minmax(0, 1fr); }
 .fc-sw .dr-chip { white-space: nowrap; font-size: .8rem; padding: 6px 9px; }
 .fc-sw { flex-wrap: wrap; }
-.sb-hud { width: min(420px, 100%); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px; align-items: stretch; }
-.sb-hud > span { display: grid; gap: 0; padding: 5px 10px; border-radius: 12px; background: var(--blush); border: 1.5px solid var(--rule); }
-.sb-hud small { font-size: .62rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--mauve); }
-.sb-hud b { font-size: 1.05rem; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.2; }
-.sb-hud .sb-cb.hot { background: #E6AE3E; border-color: #C9962B; animation: sbpulse .5s ease-out; }
-.sb-hud .sb-cb.hot small, .sb-hud .sb-cb.hot b { color: #2A0A10; }
-@keyframes sbpulse { 40% { transform: scale(1.12); } }
-.sb-doors { display: flex !important; align-items: center; gap: 4px; }
-.sb-life { width: 14px; height: 22px; border-radius: 3px 3px 1px 1px; background: #7A2233; box-shadow: inset 0 0 0 2px #3B1018; position: relative; }
-.sb-life::after { content: ''; position: absolute; right: 3px; top: 11px; width: 3px; height: 3px; border-radius: 50%; background: #E6AE3E; }
-.sb-life.gone { background: transparent; box-shadow: inset 0 0 0 2px var(--rule); }
-.sb-life.gone::after { display: none; }
-.sb-scene { position: relative; width: min(420px, 100%); height: 196px; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #FCEEF1 0%, #F8F1EA 68%, #CFE0BF 68%, #B9D2A4 100%); box-shadow: inset 0 0 0 1.5px rgba(78,20,30,.15); color: #2B0D13; }
-.sb-said { position: absolute; left: 10px; right: 96px; top: 8px; margin: 0; font-size: .76rem; line-height: 1.25; color: #4A2A33; font-style: italic; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-.sb-said span { display: block; font-style: normal; font-size: .6rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8A5A12; }
-.sb-door { position: absolute; right: 0; bottom: 0; width: 90px; height: 150px; }
-.sb-door svg { width: 100%; height: 100%; display: block; }
-.sb-cloud { --p: 0; position: absolute; bottom: 8px; left: calc(-6px + var(--p) * (100% - 196px)); width: 160px; height: 100px; transition: filter .3s; }
-.sb-cloud svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.sb-cloud b { position: absolute; left: 20px; right: 14px; top: 30px; height: 42px; display: grid; place-items: center; text-align: center; font-size: .78rem; font-weight: 800; line-height: 1.15; color: #2B0D13; }
-.sb-cloud.in { animation: sbin .45s ease-out; }
-.sb-cloud.near svg { animation: sbwob .35s ease-in-out infinite; }
-.sb-cloud.near svg path:first-child { fill: #E3D3D7; stroke: #B8453E; }
-.sb-cloud.pop { animation: sbpop .5s ease-out forwards; }
-@keyframes sbin { from { opacity: 0; transform: translateX(-30px) scale(.8); } }
-@keyframes sbwob { 50% { transform: translateY(-3px) rotate(-2deg); } }
-@keyframes sbpop { 40% { transform: scale(1.25); opacity: .8; filter: blur(1px); } to { transform: scale(1.6); opacity: 0; filter: blur(6px); } }
-.sb-scene.slam .sb-door { animation: sbslam .4s ease-out 2; }
-.sb-scene.slam .sb-leaf { fill: #3B1018; }
-.sb-scene.slam { box-shadow: inset 0 0 0 3px #B8453E; }
+.sb > * { width: min(420px, 100%); }
+.sb-intro { display: grid; gap: 2px; }
+.sb-intro b { font-family: var(--f-display); font-size: 1.25rem; color: var(--ink); }
+.sb-intro small { color: var(--mauve); font-size: .85rem; line-height: 1.35; }
+.sb-lvs { display: grid; gap: 7px; }
+.sb-lvb { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 10px; text-align: left; padding: 9px 12px; border-radius: 14px; border: 2px solid var(--rule); background: var(--bg); font: inherit; color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--rule); }
+.sb-lvb.cur { border-color: #C9962B; box-shadow: 0 3px 0 #C9962B; }
+.sb-lvb.lock { opacity: .5; cursor: default; box-shadow: none; }
+.sb-lvn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(160deg, var(--wine), var(--wine-deep)); color: #fff; font-weight: 800; }
+.sb-lvt { display: grid; } .sb-lvt b { font-size: 1rem; } .sb-lvt small { color: var(--mauve); font-size: .78rem; }
+.sb-stars i { font-style: normal; color: var(--rule); font-size: 1rem; } .sb-stars i.on { color: #E6AE3E; }
+.sb-stars.big i { font-size: 1.6rem; } .sb-end .sb-stars i { color: rgba(255,255,255,.25); } .sb-end .sb-stars i.on { color: #E6AE3E; }
+.sb-hud { display: flex; align-items: center; gap: 8px; }
+.sb-lvchip { padding: 6px 11px; border-radius: 99px; border: 0; background: linear-gradient(160deg, var(--wine), var(--wine-deep)); color: #fff; font: inherit; font-weight: 800; font-size: .82rem; cursor: pointer; }
+.sb-x { display: flex; gap: 3px; } .sb-x i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 900; border: 1.5px solid var(--rule); color: var(--rule-ink); }
+.sb-x i.on { background: #C0392B; border-color: #C0392B; color: #fff; }
+.sb-sc { margin-left: auto; display: flex; align-items: baseline; gap: 6px; } .sb-sc small { font-size: .62rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--mauve); } .sb-sc b { font-size: 1.15rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sb-mood { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: .7rem; font-weight: 800; color: var(--mauve); text-transform: uppercase; letter-spacing: .06em; }
+.sb-mood i { display: block; height: 8px; border-radius: 99px; background: var(--rule); overflow: hidden; } .sb-mood em { display: block; height: 100%; border-radius: 99px; transition: width .4s, background .4s; }
+.sb-scene2 { position: relative; height: 172px; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #F1E2D2 0%, #F1E2D2 86%, #C9B29C 86%); box-shadow: inset 0 0 0 1.5px rgba(78,20,30,.15); color: #2B0D13; }
+.sb-scene2::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 17px, #E2CDB8 17px 19px); opacity: .7; }
+.sb-scene2.shake { animation: sbslam .3s ease-out; }
 @keyframes sbslam { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-.sb-msg { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); display: grid; justify-items: center; padding: 8px 18px; border-radius: 14px; background: rgba(255,255,255,.92); box-shadow: 0 6px 18px rgba(43,13,19,.18); animation: sbmsg .35s ease-out; white-space: nowrap; }
-.sb-msg b { font-family: var(--f-display); font-size: 1.5rem; color: #4E141E; }
-.sb-msg b.good { color: #1F7A43; }
-.sb-msg b.bad { color: #A3291F; }
-.sb-msg small { font-size: .8rem; font-weight: 700; color: #5A3A42; }
-@keyframes sbmsg { from { transform: translate(-50%, -30%) scale(.8); opacity: 0; } }
-.sb-steps { width: min(420px, 100%); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr) minmax(0, 1.25fr); gap: 4px; }
-.sb-steps span { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 5px 3px; border-radius: 99px; font-size: .68rem; font-weight: 800; color: var(--mauve); border: 1.5px solid var(--rule); white-space: nowrap; overflow: hidden; }
-.sb-steps i { flex: none; font-style: normal; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; background: var(--rule); color: var(--ink); }
-.sb-steps .cur { border-color: #C9962B; background: #E6AE3E; color: #2A0A10; }
-.sb-steps .cur i { background: #2A0A10; color: #E6AE3E; }
-.sb-steps .done { color: #1F5A33; background: #EAF6EC; border-color: #3E8E57; }
-.sb-steps .done i { background: #3E8E57; color: #fff; }
-.sb-opts { width: min(420px, 100%); display: grid; gap: 7px; }
-.sb-opt { text-align: left; padding: 11px 14px; border-radius: 14px; border: 2px solid var(--rule); background: var(--bg); font: inherit; font-weight: 700; font-size: .92rem; line-height: 1.3; cursor: pointer; color: var(--ink); box-shadow: 0 3px 0 var(--rule); -webkit-tap-highlight-color: transparent; }
+.sb-doorway { position: absolute; right: 12px; bottom: 24px; width: 104px; height: 140px; background: #2A1A1E; border: 6px solid #7A2233; border-bottom: 0; border-radius: 4px 4px 0 0; overflow: hidden; }
+.sb-ho { position: absolute; left: 4px; right: 4px; bottom: -2px; }
+.sb-ho svg { width: 100%; display: block; }
+.sb-ho.mad { animation: sbmad .25s ease-in-out infinite; }
+@keyframes sbmad { 50% { transform: translateX(1.5px) rotate(.8deg); } }
+.sb-steam { animation: sbsteam .9s ease-out infinite; } @keyframes sbsteam { from { opacity: .9; transform: translateY(4px); } to { opacity: .2; transform: translateY(-6px); } }
+.sb-bub { position: absolute; margin: 0; max-width: calc(100% - 150px); padding: 8px 12px; border-radius: 14px; font-size: .86rem; font-weight: 700; line-height: 1.3; box-shadow: 0 3px 10px rgba(43,13,19,.12); }
+.sb-bub span { display: block; font-size: .6rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.sb-bub.ho { top: 14px; right: 128px; left: 12px; max-width: none; background: #fff; color: #2B0D13; border-bottom-right-radius: 4px; }
+.sb-bub.ho.smoke { background: #FBE3E1; color: #7A1F18; box-shadow: 0 0 0 2px #C0392B; } .sb-bub.ho.smoke span { color: #A3291F; }
+.sb-bub.ho.pop { animation: sbbub .3s ease-out; } @keyframes sbbub { from { transform: scale(.85); opacity: 0; } }
+.sb-bub.me { position: static; max-width: none; background: #FFF3D6; color: #3A2A08; border-top-left-radius: 4px; font-weight: 600; font-size: .82rem; box-shadow: none; border: 1.5px solid #E8CF8E; } .sb-bub.me span { color: #8A5A12; }
+.sb-step { margin: 0; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--mauve); }
+.sb-step.ack, .sb-step.ask { color: var(--wine-ink); } .sb-step.back { color: var(--gold-ink); }
+.sb-opts { display: grid; gap: 7px; }
+.sb-opt { text-align: left; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--rule); background: var(--bg); font: inherit; font-weight: 700; font-size: .9rem; line-height: 1.3; cursor: pointer; color: var(--ink); box-shadow: 0 3px 0 var(--rule); -webkit-tap-highlight-color: transparent; }
 .sb-opt:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--rule); }
-.sb-opt.no { background: #FBE9E7; border-color: #B8453E; color: #7A1F18; box-shadow: none; text-decoration: line-through; opacity: .75; animation: sbslam .3s ease-out; }
-.sb-start { min-height: 0; padding: 18px 20px 20px; gap: 6px; }
-.sb-start .sb-hero { width: 110px; height: 70px; display: block; }
-.sb-start .sb-hero svg { width: 100%; height: 100%; }
-.sb-how { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 5px; text-align: left; }
-.sb-how li { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .92rem; }
-.sb-how i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #E6AE3E; color: #2A0A10; font-size: .78rem; font-weight: 800; }
-.sb-best { margin-top: 4px; font-size: .8rem; font-weight: 800; letter-spacing: .06em; padding: 3px 12px; border-radius: 99px; background: rgba(255,255,255,.14); color: var(--on-wine-soft); }
-.sb-best.new { background: #E6AE3E; color: #2A0A10; }
+.sb-opt.no { background: #FBE9E7; border-color: #B8453E; color: #7A1F18; box-shadow: none; text-decoration: line-through; opacity: .75; }
+.sb-wait { display: flex; gap: 6px; justify-content: center; padding: 18px; } .sb-wait span { width: 9px; height: 9px; border-radius: 50%; background: var(--mauve); animation: pulse 1s ease-in-out infinite; } .sb-wait span:nth-child(2) { animation-delay: .2s; } .sb-wait span:nth-child(3) { animation-delay: .4s; }
+.sb-end { min-height: 0; padding: 16px 20px 20px; gap: 6px; } .sb-endface { width: 84px; height: 110px; display: block; background: #F1E2D2; border-radius: 14px; overflow: hidden; } .sb-endface svg { width: 100%; height: 100%; }
+.sb-best { margin-top: 4px; font-size: .8rem; font-weight: 800; letter-spacing: .06em; padding: 3px 12px; border-radius: 99px; background: rgba(255,255,255,.14); color: var(--on-wine-soft); } .sb-best.new { background: #E6AE3E; color: #2A0A10; }
+.sb-endb { display: grid; gap: 8px; justify-items: center; } .sb-endb .linkbtn { color: var(--wine-ink); font-weight: 700; }
 body.game-fit #drillOut .sb { margin-top: 8px; gap: 8px; }
 .dr-mc { display: grid; gap: 8px; }
 .dr-opt { text-align: left; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--rule); background: var(--bg); font: inherit; font-weight: 600; line-height: 1.35; cursor: pointer; color: var(--ink); }
@@ -5072,100 +5061,151 @@ dailyBubbleHTML() +
     }, { passive: true });
   })();
   var fcSwiped = 0;
-  // Dec 9 (PREVIEW, person asked to see option 1): Smoke Blaster, a 3rd chip on Smoke screens.
-  // You're mid-pitch and a smoke cloud with a smoke screen drifts toward the door. Clear it with 3 taps, in order:
-  // acknowledge (the person's own flashcard answers), one question (FLASH_NEXT), then the pitch line you left off on.
-  // Faster clears = more points; clean clears in a row build a combo (x2..x5). A cloud that reaches the door shuts it.
-  // 3 doors, then game over. Every 4 clouds is a new wave and the clouds get faster. Best score in fields['sb-best'].
-  var SB_PITCH = ['Hey, how’s it going?', 'Are you the homeowner?', 'Cool, I’m ___, with Greenix.', 'I’m sure you’ve seen the trucks in the neighborhood.', 'I’m taking care of the Jacksons, Johnsons, Jordans, and about 15 other neighbors.', 'It’s mostly been for the ants, spiders and mosquitos.', 'While my trucks are here today we’re doing a group rate.', 'When was the last time you had your home treated?', 'So you know how everyone gets the spiderwebs and wasps’ nests around the peaks of the home?'];
-  // where in the pitch each flashcard smoke screen can come up (index of the line you just said), same order as FLASH
-  var SB_AT = [[0, 2, 3], [0, 2], [0, 3], [5], [7], [4], [0], [1], [0], [0], [2, 3]];
+  // Dec 9 (person): Smoke Blaster, homeowner version. A homeowner opens the door ("Can I help you?") and you tap the next
+  // line of the intro, in order. His face gets redder line by line; when he's fully red he throws a smoke screen.
+  // You tap an acknowledge (the person's flashcard answer), a question (FLASH_NEXT), he answers like a normal person,
+  // then you tap the line that gets you right back to where you left off. Get through the whole intro = points.
+  // 6 levels, one more smoke screen each: Peaceful 1 ... Real door 6. 3 wrong taps and he shuts the door.
+  // Levels unlock in order (owners see all). Saved in fields['sb-lv'] = JSON { d: levels cleared, s: {i: stars}, b: {i: best} }.
+  var SB_PITCH = ['Hey, how’s it going?', 'Are you the homeowner?', 'Cool, I’m ___, with Greenix.', 'I’m sure you’ve seen the trucks in the neighborhood.', 'I’m taking care of the Jacksons, Johnsons, Jordans, and about 15 other neighbors.', 'It’s mostly been for the ants, spiders and mosquitos. Just the normal stuff everyone gets.', 'While my trucks are here today we’re doing a group rate.', 'When was the last time you had your home treated?', 'So you know how everyone gets the spiderwebs and wasps’ nests around the peaks of the home?'];
+  var SB_LAST = 7; // the intro ends after line 7; line 8 is the first service line (used only to get back in after "I do it myself")
+  // where in the intro each flashcard smoke screen can come up (the line you just said), same order as FLASH
+  var SB_AT = [[0, 2, 3, 6], [0, 2, 3], [0, 3, 6], [5], [7], [4], [0, 3], [1], [0, 2], [0], [2, 3, 6]];
+  // the homeowner's normal answer to each of the person's 4 questions (FLASH_NEXT order)
+  var SB_ANS = [['Yeah, that’s me.', 'Yep, that’s me.'], ['No, nobody said anything.', 'Uh, no.'], ['About five years.', 'Couple years now.'], ['Dave.', 'It’s Mike.', 'Jen.']];
   var SB_BAD_ACK = ['Oh, okay. No worries, have a good one!', 'Are you sure? Most people regret that.', 'Can I come back another time?', 'That’s fine, I’ll leave a flyer on the door.', 'Wait, why not?'];
   var SB_BAD_Q = ['So do you want to sign up today?', 'Can I leave you a flyer?', 'Why don’t you like pest control?', 'Can I tell you about our prices?', 'Should I come back when you’re less busy?'];
-  var SB_STEPS = ['Acknowledge', 'Ask', 'Back to pitch'];
-  var sb = null, sbRaf = 0;
+  var SB_NOD = [['Hi.', 'Okay…', 'Mm-hm.', 'Sure.'], ['Uh huh…', 'Okay…', 'Yeah?'], ['…', 'Uh huh.', 'Get to the point.'], ['Look, man…', 'Mm.', '…']];
+  var SB_HUH = ['Huh?', 'You already said that.', 'What are you talking about?', 'Um… what?'];
+  var SB_LV = [['Peaceful', 1], ['Easy', 2], ['Medium', 3], ['Hard', 4], ['Expert', 5], ['Real door', 6]];
+  var sb = null;
   function sbShuffle(a) { return a.slice().sort(function () { return Math.random() - .5; }); }
-  function sbNew() { sb = { on: false, over: false, wave: 1, n: 0, score: 0, combo: 0, bestCombo: 0, clears: 0, doors: 3, c: null, msg: '', fx: '' }; }
-  function sbDur() { return Math.max(4.5, 12.5 - (sb.wave - 1) * 1.6) * 1000; } // seconds a cloud takes to reach the door
-  function sbSpawn() {
-    var k; do { k = Math.floor(Math.random() * FLASH.length); } while (sb.c && FLASH.length > 1 && k === sb.c.k);
-    var at = drPick(SB_AT[k]), next = SB_PITCH[at + 1];
-    var qs = FLASH_NEXT.filter(function (q) { return q !== next && !(at >= 1 && /homeowner/.test(q)); });
-    // wrong 'back to pitch' picks: starting over, and skipping ahead
-    var ahead = SB_PITCH.filter(function (l, i) { return i > at + 1; }), wrongP = [SB_PITCH[0], drPick(ahead.length ? ahead : SB_PITCH.filter(function (l, i) { return i && i !== at + 1; }))];
-    sb.c = { k: k, t: FLASH[k][0], at: at, step: 0, wrong: {}, clean: true, t0: Date.now(), push: 0, fresh: true,
-      opts: [
-        sbShuffle([{ t: FLASH[k][1], ok: 1 }].concat(sbShuffle(SB_BAD_ACK).slice(0, 2).map(function (t) { return { t: t }; }))),
-        sbShuffle([{ t: drPick(qs), ok: 1 }].concat(sbShuffle(SB_BAD_Q).slice(0, 2).map(function (t) { return { t: t }; }))),
-        sbShuffle([{ t: next, ok: 1 }].concat(wrongP.map(function (t) { return { t: t }; })))
-      ] };
+  function sbSave() { try { var o = JSON.parse(S.fields['sb-lv'] || '{}'); o.s = o.s || {}; o.b = o.b || {}; o.d = +o.d || 0; return o; } catch (e) { return { d: 0, s: {}, b: {} }; } }
+  function sbOpen(i) { return !!window.__atlasIsOwner || i <= sbSave().d; }
+  function sbNew() { sb = { view: 'levels' }; }
+  function sbPlan(n) { // n smoke screens at n different spots in the intro, each one a card that fits that spot
+    // Dec 9 (person): no "I already have a lawn care company" (FLASH 5) in Smoke Blaster
+    var spots = sbShuffle([0, 1, 2, 3, 4, 5, 6, 7]).slice(0, n).sort(function (a, b) { return a - b; }), used = { 5: 1 }, out = {};
+    spots.forEach(function (at) {
+      var fit = sbShuffle(FLASH.map(function (f, k) { return k; }).filter(function (k) { return !used[k] && SB_AT[k].indexOf(at) >= 0; }));
+      var k = fit.length ? fit[0] : sbShuffle(FLASH.map(function (f, k2) { return k2; }).filter(function (k2) { return !used[k2] && SB_AT[k2].indexOf(4) < 0 && SB_AT[k2].indexOf(5) < 0 && SB_AT[k2].indexOf(7) < 0; }))[0];
+      if (k == null) k = sbShuffle(FLASH.map(function (f, k3) { return k3; }).filter(function (k3) { return k3 !== 5; }))[0];
+      used[k] = 1; out[at] = k;
+    });
+    return { spots: spots, at: out };
   }
-  function sbP() { var c = sb && sb.c; if (!c) return 0; return Math.min(1, (Date.now() - c.t0) / sbDur() + c.push); }
-  var SB_CLOUD = '<svg viewBox="0 0 160 100" aria-hidden="true"><path d="M30 88c-16 0-26-10-26-23 0-12 9-21 21-22 1-17 15-30 32-30 11 0 21 6 27 14 4-3 10-5 16-5 16 0 29 12 30 28 13 1 24 11 24 24 0 13-11 24-25 24z" fill="#EEE9EB" stroke="#B9AEB3" stroke-width="3" stroke-linejoin="round"/><path d="M22 64c4-10 14-14 22-12M96 40c6-4 14-4 20 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/><circle cx="66" cy="78" r="3.4" fill="#4A2A33"/><circle cx="94" cy="78" r="3.4" fill="#4A2A33"/><path d="M60 71l9 3M100 71l-9 3" stroke="#4A2A33" stroke-width="2.4" stroke-linecap="round"/><path d="M74 88q6-4 12 0" fill="none" stroke="#4A2A33" stroke-width="2.4" stroke-linecap="round"/><circle cx="56" cy="84" r="4" fill="#F4B9C4" opacity=".8"/><circle cx="104" cy="84" r="4" fill="#F4B9C4" opacity=".8"/></svg>';
-  var SB_DOOR = '<svg viewBox="0 0 90 150" aria-hidden="true"><rect x="0" y="0" width="90" height="150" fill="#F1E2D2"/><path d="M0 18h90M0 36h90M0 54h90M0 72h90M0 90h90M0 108h90M0 126h90" stroke="#E2CDB8" stroke-width="2"/><rect x="14" y="20" width="62" height="118" rx="3" fill="#3B1018"/><g class="sb-leaf"><rect x="18" y="24" width="54" height="114" rx="2" fill="#7A2233"/><rect x="25" y="32" width="40" height="34" rx="3" fill="none" stroke="#5A1624" stroke-width="3"/><rect x="25" y="76" width="40" height="50" rx="3" fill="none" stroke="#5A1624" stroke-width="3"/><circle cx="63" cy="74" r="4" fill="#E6AE3E" stroke="#9C6F14" stroke-width="1.5"/></g><rect x="6" y="138" width="78" height="12" fill="#C9B29C"/><rect x="20" y="140" width="50" height="6" rx="2" fill="#8E6B4E"/></svg>';
-  function sbHUD() {
-    var doors = ''; for (var i = 0; i < 3; i++) doors += '<i class="sb-life' + (i < sb.doors ? '' : ' gone') + '" aria-hidden="true"></i>';
-    return '<div class="sb-hud"><span class="sb-sc"><small>Score</small><b>' + sb.score + '</b></span><span class="sb-cb' + (sb.combo > 1 ? ' hot' : '') + '"><small>Combo</small><b>x' + Math.max(1, Math.min(5, sb.combo)) + '</b></span><span><small>Wave</small><b>' + sb.wave + '</b></span><span class="sb-doors" aria-label="' + sb.doors + ' doors left">' + doors + '</span></div>';
+  function sbStart(i) {
+    var p = sbPlan(SB_LV[i][1]);
+    sb = { view: 'play', lv: i, plan: p, nx: 0, phase: 'pitch', strikes: 0, score: 0, miss: 0, cleared: 0, ho: 'Can I help you?', hoKey: 1, me: '', cur: null, wrong: {}, anger: 0, last: -1, tok: Math.random() };
+    sbOpts();
   }
+  function sbLineOpts(L) {
+    var w = sbShuffle([L - 1, L + 1, L + 2, 0, L + 3].filter(function (j, x, a) { return j >= 0 && j <= 8 && j !== L && a.indexOf(j) === x; })).slice(0, 2);
+    return sbShuffle([{ t: SB_PITCH[L], ok: 1 }].concat(w.map(function (j) { return { t: SB_PITCH[j] }; })));
+  }
+  function sbOpts() {
+    var c = sb.cur;
+    if (sb.phase === 'pitch') sb.opts = sbLineOpts(sb.nx);
+    else if (sb.phase === 'back') sb.opts = sbLineOpts(c.at + 1);
+    else if (sb.phase === 'ack') sb.opts = sbShuffle([{ t: FLASH[c.k][1], ok: 1 }].concat(sbShuffle(SB_BAD_ACK).slice(0, 2).map(function (t) { return { t: t }; })));
+    else if (sb.phase === 'ask') {
+      var qi = sbShuffle([0, 1, 2, 3].filter(function (q) { return !(q === 0 && c.at >= 1); }))[0]; c.q = qi;
+      sb.opts = sbShuffle([{ t: FLASH_NEXT[qi], ok: 1 }].concat(sbShuffle(SB_BAD_Q).slice(0, 2).map(function (t) { return { t: t }; })));
+    } else sb.opts = [];
+    sb.wrong = {};
+  }
+  function sbAnger() { // 0..1: climbs line by line toward the next smoke screen
+    if (!sb || sb.view !== 'play') return 0;
+    if (sb.phase === 'ack' || sb.phase === 'ask') return 1;
+    if (sb.phase === 'back') return .25;
+    var nextAt = sb.plan.spots.filter(function (a) { return a >= sb.nx; })[0], from = sb.last + 1;
+    var base = nextAt == null ? .1 : Math.min(.9, (sb.nx - from + 1) / (nextAt - from + 1.5));
+    return Math.min(1, base + sb.strikes * .08);
+  }
+  function sbFace(a) {
+    var mix = function (x, y) { return Math.round(x + (y - x) * a); };
+    var skin = 'rgb(' + mix(242, 226) + ',' + mix(201, 92) + ',' + mix(168, 78) + ')', cheek = a > .5 ? '#C9302C' : '#EE9C94';
+    var br = 4 + a * 12, mouth = a < .3 ? 'M43 74q9 6 18 0' : a < .7 ? 'M44 75h16' : 'M43 77q9-7 18 0';
+    var steam = a >= .95 ? '<g class="sb-steam" fill="#fff" stroke="#C9BFC3" stroke-width="2"><circle cx="18" cy="22" r="7"/><circle cx="12" cy="12" r="5"/><circle cx="86" cy="22" r="7"/><circle cx="92" cy="12" r="5"/></g>' : '';
+    return '<svg viewBox="0 0 104 150" aria-hidden="true">' + steam +
+      '<path d="M14 150c2-30 16-44 38-44s36 14 38 44z" fill="#4E6E8E"/><path d="M40 106l12 14 12-14" fill="#F4EFE6"/>' +
+      '<rect x="44" y="92" width="16" height="16" fill="' + skin + '"/>' +
+      '<ellipse cx="52" cy="58" rx="30" ry="34" fill="' + skin + '" stroke="rgba(60,20,20,.25)" stroke-width="2"/>' +
+      '<path d="M22 50c0-22 14-30 30-30s30 8 30 30c-6-10-16-14-30-14s-24 4-30 14z" fill="#5A3A2A"/>' +
+      '<ellipse cx="21" cy="60" rx="5" ry="8" fill="' + skin + '"/><ellipse cx="83" cy="60" rx="5" ry="8" fill="' + skin + '"/>' +
+      '<path d="M33 ' + (50 - br / 4) + 'l14 ' + br / 2 + 'M71 ' + (50 - br / 4) + 'l-14 ' + br / 2 + '" stroke="#3A2218" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<circle cx="41" cy="58" r="3.6" fill="#2B0D13"/><circle cx="63" cy="58" r="3.6" fill="#2B0D13"/>' +
+      '<circle cx="33" cy="68" r="5" fill="' + cheek + '" opacity=".55"/><circle cx="71" cy="68" r="5" fill="' + cheek + '" opacity=".55"/>' +
+      '<path d="' + mouth + '" fill="none" stroke="#3A1810" stroke-width="3" stroke-linecap="round"/></svg>';
+  }
+  function sbLevelsHTML() {
+    var sv = sbSave();
+    return '<section class="drill sb"><div class="sb-intro"><b>Smoke Blaster</b><small>Say the intro one line at a time. When the homeowner turns red he throws a smoke screen: acknowledge, ask, then right back to the pitch.</small></div><div class="sb-lvs">' +
+      SB_LV.map(function (l, i) {
+        var open = sbOpen(i), st = +sv.s[i] || 0, stars = '';
+        for (var j = 0; j < 3; j++) stars += '<i class="' + (j < st ? 'on' : '') + '">★</i>';
+        return '<button type="button" class="sb-lvb' + (open ? '' : ' lock') + (sv.d === i && !window.__atlasIsOwner ? ' cur' : '') + '" data-sb="lv" data-k="' + i + '"' + (open ? '' : ' disabled') + '><span class="sb-lvn">' + (i + 1) + '</span><span class="sb-lvt"><b>' + l[0] + '</b><small>' + l[1] + (l[1] === 1 ? ' smoke screen' : ' smoke screens') + (sv.b[i] ? ' · best ' + sv.b[i] : '') + '</small></span><span class="sb-stars">' + (open ? stars : '🔒') + '</span></button>';
+      }).join('') + '</div></section>';
+  }
+  var SB_STEP = { pitch: 'Say the next line', ack: 'Acknowledge', ask: 'Ask one question', ans: 'Listen…', back: 'Back to the pitch' };
   function sbHTML() {
     if (!sb) sbNew();
-    var best = +S.fields['sb-best'] || 0;
-    if (!sb.on) {
-      var over = sb.over;
-      return '<section class="drill sb"><div class="dcard back sb-start">' + (over ? '<span class="eyebrow">The door shut</span><b>' + sb.score + ' points</b><small>' + sb.clears + (sb.clears === 1 ? ' cloud' : ' clouds') + ' cleared · best combo x' + Math.max(1, Math.min(5, sb.bestCombo)) + ' · wave ' + sb.wave + '</small>' + (sb.newBest ? '<span class="sb-best new">New best!</span>' : '<span class="sb-best">Best: ' + best + '</span>')
-        : '<span class="sb-hero" aria-hidden="true">' + SB_CLOUD + '</span><b>Smoke Blaster</b><small>A smoke screen is floating toward the door. Clear it before it gets there.</small><ol class="sb-how"><li><i>1</i>Acknowledge</li><li><i>2</i>Ask one question</li><li><i>3</i>Right back to the pitch</li></ol>' + (best ? '<span class="sb-best">Best: ' + best + '</span>' : '')) +
-        '</div><button type="button" class="btn" data-sb="start">' + (over ? 'Play again' : 'Start') + '</button></section>';
+    if (sb.view === 'levels') return sbLevelsHTML();
+    var L = SB_LV[sb.lv];
+    if (sb.view === 'end') {
+      var won = sb.won, st = sb.stars || 0, stars = '';
+      for (var j = 0; j < 3; j++) stars += '<i class="' + (j < st ? 'on' : '') + '">★</i>';
+      return '<section class="drill sb"><div class="dcard back sb-end"><span class="sb-endface">' + sbFace(won ? 0 : 1) + '</span>' +
+        (won ? '<span class="eyebrow">' + L[0] + ' cleared</span><b>' + sb.score + ' points</b><span class="sb-stars big">' + stars + '</span><small>' + sb.cleared + (sb.cleared === 1 ? ' smoke screen' : ' smoke screens') + ' cleared · ' + sb.miss + (sb.miss === 1 ? ' wrong tap' : ' wrong taps') + '</small>' + (sb.newBest ? '<span class="sb-best new">New best!</span>' : '')
+          : '<span class="eyebrow">' + L[0] + '</span><b>He shut the door</b><small>3 wrong taps. Take a breath and run it again.</small>') +
+        '</div><div class="sb-endb">' + (won && sb.lv < SB_LV.length - 1 ? '<button type="button" class="btn" data-sb="lv" data-k="' + (sb.lv + 1) + '">Next level: ' + SB_LV[sb.lv + 1][0] + '</button>' : '') +
+        '<button type="button" class="btn' + (won && sb.lv < SB_LV.length - 1 ? ' ghost' : '') + '" data-sb="lv" data-k="' + sb.lv + '">' + (won ? 'Play again' : 'Try again') + '</button><button type="button" class="linkbtn" data-sb="levels">All levels</button></div></section>';
     }
-    var c = sb.c, p = sbP(), fresh = c.fresh; c.fresh = false;
-    var steps = '<div class="sb-steps">' + SB_STEPS.map(function (s, i) { return '<span class="' + (i < c.step ? 'done' : i === c.step ? 'cur' : '') + '"><i>' + (i < c.step ? '✓' : i + 1) + '</i>' + s + '</span>'; }).join('') + '</div>';
-    var opts = c.step < 3 ? '<div class="sb-opts">' + c.opts[c.step].map(function (o, j) { var no = c.wrong[c.step + ':' + j]; return '<button type="button" class="sb-opt' + (no ? ' no' : '') + '" data-sb="pick" data-k="' + j + '"' + (no ? ' disabled' : '') + '>' + esc(o.t) + '</button>'; }).join('') + '</div>' : '';
-    return '<section class="drill sb">' + sbHUD() +
-      '<div class="sb-scene' + (sb.fx ? ' ' + sb.fx : '') + '" id="sbScene"><p class="sb-said"><span>You just said</span>“' + esc(SB_PITCH[c.at]) + '”</p>' +
-      '<div class="sb-cloud' + (fresh ? ' in' : '') + (c.step >= 3 && sb.fx !== 'slam' ? ' pop' : '') + '" id="sbCloud" style="--p:' + p.toFixed(3) + '">' + SB_CLOUD + '<b>“' + esc(c.t) + '”</b></div>' +
-      '<div class="sb-door">' + SB_DOOR + '</div>' + (sb.msg ? '<div class="sb-msg">' + sb.msg + '</div>' : '') + '</div>' +
-      steps + opts + '</section>';
+    var a = sbAnger(), x = ''; for (var s = 0; s < 3; s++) x += '<i class="' + (s < sb.strikes ? 'on' : '') + '">✗</i>';
+    var smokeLeft = sb.plan.spots.filter(function (p) { return p >= sb.nx; }).length + (sb.cur && sb.phase !== 'pitch' ? 0 : 0);
+    var hud = '<div class="sb-hud"><button type="button" class="sb-lvchip" data-sb="levels" aria-label="All levels">‹ ' + L[0] + '</button><span class="sb-x" aria-label="' + sb.strikes + ' of 3 wrong taps">' + x + '</span><span class="sb-sc"><small>Score</small><b>' + sb.score + '</b></span></div>' +
+      '<div class="sb-mood"><span>Mood</span><i><em style="width:' + Math.round(a * 100) + '%;background:' + (a > .8 ? '#C0392B' : a > .45 ? '#E07B39' : '#3E8E57') + '"></em></i><span>Line ' + Math.min(SB_LAST + 1, sb.nx + 1) + ' of ' + (SB_LAST + 1) + '</span></div>';
+    var hoNew = sb.hoKey !== sb.hoShown; sb.hoShown = sb.hoKey;
+    var scene = '<div class="sb-scene2' + (sb.shake ? ' shake' : '') + '"><div class="sb-doorway"><span class="sb-ho' + (a >= .95 ? ' mad' : '') + '">' + sbFace(a) + '</span></div>' +
+      (sb.ho ? '<p class="sb-bub ho' + (hoNew ? ' pop' : '') + (sb.phase === 'ack' ? ' smoke' : '') + '">' + (sb.phase === 'ack' ? '<span>Smoke screen</span>' : '') + esc(sb.ho) + '</p>' : '') +
+      '</div>' + (sb.me ? '<p class="sb-bub me"><span>You said</span>' + esc(sb.me) + '</p>' : '');
+    sb.shake = false;
+    var opts = sb.opts.length ? '<div class="sb-opts">' + sb.opts.map(function (o, j) { var no = sb.wrong[j]; return '<button type="button" class="sb-opt' + (no ? ' no' : '') + '" data-sb="pick" data-k="' + j + '"' + (no || sb.wait ? ' disabled' : '') + '>' + esc(o.t) + '</button>'; }).join('') + '</div>' : '<div class="sb-opts sb-wait"><span></span><span></span><span></span></div>';
+    return '<section class="drill sb">' + hud + scene + '<p class="sb-step ' + sb.phase + '">' + SB_STEP[sb.phase] + '</p>' + opts + '</section>';
   }
   function sbDraw() { var o = document.getElementById('drillOut'); if (o) o.innerHTML = drillHTML(); }
-  function sbLoop() {
-    cancelAnimationFrame(sbRaf);
-    sbRaf = requestAnimationFrame(function tick() {
-      var cl = document.getElementById('sbCloud');
-      if (!cl || !sb || !sb.on) { if (sb && sb.on && !document.getElementById('sbScene')) sbNew(); return; } // left the page: reset
-      if (sb.c && sb.c.step < 3 && !sb.wait) {
-        var p = sbP(); cl.style.setProperty('--p', p.toFixed(3)); cl.classList.toggle('near', p > .72);
-        if (p >= 1) { sbShut(); return; }
-      }
-      sbRaf = requestAnimationFrame(tick);
-    });
+  function sbLater(ms, fn) { var t = sb.tok; sb.wait = true; setTimeout(function () { if (!sb || sb.tok !== t || sb.view !== 'play') return; sb.wait = false; fn(); sbDraw(); }, ms); }
+  function sbSay(t) { sb.ho = t; sb.hoKey++; }
+  function sbAfterLine(Lsaid) { // you just said line Lsaid correctly
+    sb.score += 50; sb.nx = Lsaid + 1;
+    if (sb.plan.at[Lsaid] != null && !(sb.cur && sb.cur.at === Lsaid)) {
+      sb.cur = { at: Lsaid, k: sb.plan.at[Lsaid] }; sb.phase = 'ans'; sb.opts = []; sbSay(drPick(SB_NOD[3]));
+      sbLater(700, function () { sb.phase = 'ack'; sbSay(FLASH[sb.cur.k][0]); sbOpts(); });
+      return;
+    }
+    if (Lsaid >= SB_LAST) { sbWin(); return; }
+    sb.phase = 'pitch'; var a = sbAnger(); sbSay(drPick(SB_NOD[a > .7 ? 2 : a > .35 ? 1 : 0])); sbOpts();
   }
-  function sbAfter(ms, fn) { sb.wait = true; var me = sb; setTimeout(function () { if (sb !== me || !sb.on) return; sb.wait = false; fn(); }, ms); }
-  function sbNext() {
-    sb.msg = ''; sb.fx = '';
-    if (sb.n >= 4) { sb.n = 0; sb.wave++; sb.msg = '<b>Wave ' + sb.wave + '</b><small>The smoke gets faster</small>'; sbDraw(); sbAfter(1300, function () { sb.msg = ''; sbSpawn(); sb.n++; sbDraw(); sbLoop(); }); return; }
-    sbSpawn(); sb.n++; sbDraw(); sbLoop();
-  }
-  function sbShut() {
-    sb.doors--; sb.combo = 0; sb.fx = 'slam'; sb.c.step = 3;
-    sb.msg = '<b class="bad">Door shut!</b><small>' + (sb.doors ? sb.doors + (sb.doors === 1 ? ' door' : ' doors') + ' left' : 'That was your last door') + '</small>';
-    sbDraw();
-    sbAfter(1400, function () {
-      if (sb.doors > 0) { sbNext(); return; }
-      sb.on = false; sb.over = true; var best = +S.fields['sb-best'] || 0; sb.newBest = sb.score > best;
-      if (sb.newBest) { S.fields['sb-best'] = String(sb.score); save(); }
-      sbDraw();
-    });
+  function sbWin() {
+    sb.view = 'end'; sb.won = true; sb.stars = sb.miss === 0 ? 3 : sb.miss <= 2 ? 2 : 1;
+    var sv = sbSave(); sv.d = Math.max(sv.d, sb.lv + 1); sv.s[sb.lv] = Math.max(+sv.s[sb.lv] || 0, sb.stars);
+    sb.newBest = sb.score > (+sv.b[sb.lv] || 0); if (sb.newBest) sv.b[sb.lv] = sb.score;
+    S.fields['sb-lv'] = JSON.stringify(sv); save();
   }
   function sbPick(j) {
-    var c = sb.c; if (!c || c.step >= 3 || sb.wait) return;
-    var o = c.opts[c.step][j];
-    if (!o.ok) { c.wrong[c.step + ':' + j] = 1; c.clean = false; sb.combo = 0; c.push += .12; if (navigator.vibrate) navigator.vibrate(60); sbDraw(); sbLoop(); return; }
-    c.step++;
-    if (c.step < 3) { sbDraw(); sbLoop(); return; }
-    var p = sbP(); if (c.clean) sb.combo++; sb.bestCombo = Math.max(sb.bestCombo, sb.combo);
-    var mult = c.clean ? Math.max(1, Math.min(5, sb.combo)) : 1, pts = (100 + Math.round(150 * (1 - p))) * mult;
-    sb.score += pts; sb.clears++;
-    sb.msg = '<b class="good">+' + pts + '</b><small>' + (mult > 1 ? 'Combo x' + mult + '!' : c.clean ? 'Clean clear' : 'Cleared') + '</small>';
-    sbDraw(); sbAfter(900, sbNext);
+    if (!sb || sb.view !== 'play' || sb.wait) return;
+    var o = sb.opts[j]; if (!o) return;
+    if (!o.ok) {
+      sb.wrong[j] = 1; sb.strikes++; sb.miss++; sb.score = Math.max(0, sb.score - 25); sb.shake = true; sbSay(drPick(SB_HUH));
+      if (navigator.vibrate) navigator.vibrate(60);
+      if (sb.strikes >= 3) { sb.opts = []; sbSay('Yeah… I’m good. Have a good one.'); sbDraw(); sbLater(1400, function () { sb.view = 'end'; sb.won = false; }); return; }
+      sbDraw(); return;
+    }
+    if (sb.phase === 'pitch') { sb.me = o.t; sbAfterLine(sb.nx); }
+    else if (sb.phase === 'ack') { sb.me = o.t; sb.phase = 'ask'; sbOpts(); }
+    else if (sb.phase === 'ask') { sb.me = o.t; sb.phase = 'ans'; sb.opts = []; var qi = sb.cur.q; sbLater(650, function () { sbSay(drPick(SB_ANS[qi])); sb.phase = 'back'; sbOpts(); }); }
+    else if (sb.phase === 'back') { sb.me = o.t; sb.score += 150; sb.cleared++; var at = sb.cur.at; sb.last = at; sb.cur = null; if (at + 1 > SB_LAST) { sb.score += 50; sbWin(); } else sbAfterLine(at + 1); }
+    sbDraw();
   }
   var drill = { mode: 'smoke', card: null, show: false, end: 0, last: -1, set: false, res: null, opts: null, txt: '', on: false, rec: null, fin: '', tmp: '' };
   // Dec 5 (person's ask): a settings button to pick how you answer: Voice, Typing or Multiple choice. Saved per rep in fields['roul-how'].
@@ -5253,7 +5293,7 @@ dailyBubbleHTML() +
   pane.addEventListener('change', function (e) { if (e.target.id === 'drSecs') save(); });
   pane.addEventListener('click', function (e) {
     if (!e.target.closest) return; var m = e.target.closest('[data-drillm]'), d = e.target.closest('[data-drill]'), hw = e.target.closest('[data-drhow]'), fb = e.target.closest('[data-fc]'), sbb = e.target.closest('[data-sb]'), sw = e.target.closest('[data-fcsw]'), o = document.getElementById('drillOut'); if (!o || (!m && !d && !hw && !fb && !sw && !sbb)) return;
-    if (sbb) { if (sbb.dataset.sb === 'start') { sbNew(); sb.on = true; sbNext(); } else sbPick(+sbb.dataset.k); return; }
+    if (sbb) { var sk = sbb.dataset.sb; if (sk === 'lv') { if (sbOpen(+sbb.dataset.k)) sbStart(+sbb.dataset.k); } else if (sk === 'levels') sbNew(); else { sbPick(+sbb.dataset.k); return; } o.innerHTML = drillHTML(); return; }
     if (sw) { drStop(); drill.fcOn = sw.dataset.fcsw === '1'; drill.sbOn = sw.dataset.fcsw === '2'; sbNew(); drill.card = null; drill.res = null; o.innerHTML = drillHTML(); return; }
     if (fb) { if (Date.now() - fcSwiped < 400) return; var fk = fb.dataset.fc, cc = fc.list[fc.i];
       if (fk === 'flip') { fc.flip = !fc.flip; fc.anim = 'flip'; }
