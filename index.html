@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-09-1230">
+<meta name="atlas-build" content="2026-12-09-1300">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -5070,9 +5070,14 @@ dailyBubbleHTML() +
   var SB_PITCH = ['Hey, how’s it going?', 'Are you the homeowner?', 'Cool, I’m ___, with Greenix.', 'I’m sure you’ve seen the trucks in the neighborhood.', 'I’m taking care of the Jacksons, Johnsons, Jordans, and about 15 other neighbors.', 'It’s mostly been for the ants, spiders and mosquitos. Just the normal stuff everyone gets.', 'While my trucks are here today we’re doing a group rate.', 'When was the last time you had your home treated?', 'So you know how everyone gets the spiderwebs and wasps’ nests around the peaks of the home?'];
   var SB_LAST = 7; // the intro ends after line 7; line 8 is the first service line (used only to get back in after "I do it myself")
   // where in the intro each flashcard smoke screen can come up (the line you just said), same order as FLASH
-  var SB_AT = [[0, 2, 3, 6], [0, 2, 3], [0, 3, 6], [5], [7], [4], [0, 3], [1], [0, 2], [0], [2, 3, 6]];
+  var SB_AT = [[0, 2, 3, 6], [0, 2, 3], [0, 3, 6], [5], [6], [4], [0, 3], [1], [0, 2], [0], [2, 3, 6]];
   // the homeowner's normal answer to each of the person's 4 questions (FLASH_NEXT order)
-  var SB_ANS = [['Yes, I am.', 'Yeah, why?', 'Yeah.', 'Uh-huh.'], ['No, nobody said anything.', 'Uh, no.'], ['About five years.', 'Couple years now.'], ['Dave.', 'It’s Mike.', 'Jen.']];
+  // Dec 9 (person): the 6 redirect questions, ALWAYS used in this order. One already said (in the pitch or as a redirect) is burned.
+  // If the next pitch line is one of them and it isn't burned, that line is the redirect (it overrides the order).
+  var SB_Q6 = ['Are you the homeowner?', 'Did anyone mention I’d be stopping by?', 'What was your name?', 'How long have you been in the home?', 'When’s the last time you had the home treated?', 'Do you have a company or not yet?'];
+  var SB_QLINE = { 0: 1, 4: 7 }, SB_LINEQ = { 1: 0, 7: 4 }; // redirect question <-> the intro line that asks the same thing
+  // the homeowner's normal answer to each redirect (SB_Q6 order)
+  var SB_ANS = [['Yes, I am.', 'Yeah, why?', 'Yeah.', 'Uh-huh.'], ['No, nobody said anything.', 'Uh, no.'], ['Dave.', 'It’s Mike.', 'Jen.'], ['About five years.', 'Couple years now.'], ['It’s been a while.', 'Never, really.'], ['Not right now.', 'No, not yet.']];
   var SB_BAD_ACK = ['Oh, okay. No worries, have a good one!', 'Are you sure? Most people regret that.', 'Can I come back another time?', 'That’s fine, I’ll leave a flyer on the door.', 'Wait, why not?'];
   var SB_BAD_Q = ['So do you want to sign up today?', 'Can I leave you a flyer?', 'Why don’t you like pest control?', 'Can I tell you about our prices?', 'Should I come back when you’re less busy?'];
   var SB_NOD = [['Hi.', 'Okay…', 'Mm-hm.', 'Sure.'], ['Uh huh…', 'Okay…', 'Yeah?'], ['…', 'Uh huh.', 'Get to the point.'], ['Look, man…', 'Mm.', '…']];
@@ -5087,7 +5092,13 @@ dailyBubbleHTML() +
   function sbNew() { sb = { view: 'levels' }; }
   function sbPlan(n) { // n smoke screens at n different spots in the intro, each one a card that fits that spot
     // Dec 9 (person): no "I already have a lawn care company" (FLASH 5) in Smoke Blaster
-    var spots = sbShuffle([0, 1, 2, 3, 4, 5, 6, 7]).slice(0, n).sort(function (a, b) { return a - b; }), used = { 5: 1 }, out = {};
+    // Dec 9 (person): never more than 6 smoke screens, one per redirect question. Spots are after lines 0-6;
+    // with 6 smoke screens the first one is right after "Hey, how's it going?" so "Are you the homeowner?" can be a redirect.
+    var spots = sbShuffle([0, 1, 2, 3, 4, 5, 6]).slice(0, Math.min(6, n)), used = { 5: 1 }, out = {};
+    if (n >= 6) spots = [0, 2, 3, 4, 5, 6];
+    // after a smoke screen right at the start, "Are you the homeowner?" is the redirect, so line 1 is already said: no smoke screen there
+    if (spots.indexOf(0) >= 0 && spots.indexOf(1) >= 0) { var free = [2, 3, 4, 5, 6].filter(function (x) { return spots.indexOf(x) < 0; }); spots[spots.indexOf(1)] = drPick(free); }
+    spots.sort(function (a, b) { return a - b; });
     spots.forEach(function (at) {
       var fit = sbShuffle(FLASH.map(function (f, k) { return k; }).filter(function (k) { return !used[k] && SB_AT[k].indexOf(at) >= 0; }));
       var k = fit.length ? fit[0] : sbShuffle(FLASH.map(function (f, k2) { return k2; }).filter(function (k2) { return !used[k2] && SB_AT[k2].indexOf(4) < 0 && SB_AT[k2].indexOf(5) < 0 && SB_AT[k2].indexOf(7) < 0; }))[0];
@@ -5098,7 +5109,7 @@ dailyBubbleHTML() +
   }
   function sbStart(i) {
     var p = sbPlan(SB_LV[i][1]);
-    sb = { view: 'play', lv: i, plan: p, nx: 0, phase: 'pitch', strikes: 0, score: 0, miss: 0, cleared: 0, ho: 'Can I help you?', hoKey: 1, me: '', cur: null, wrong: {}, anger: 0, last: -1, tok: Math.random() };
+    sb = { view: 'play', lv: i, plan: p, nx: 0, saidL: {}, burnQ: {}, phase: 'pitch', strikes: 0, score: 0, miss: 0, cleared: 0, ho: 'Can I help you?', hoKey: 1, me: '', cur: null, wrong: {}, anger: 0, last: -1, tok: Math.random() };
     sbOpts();
   }
   function sbLineOpts(L) {
@@ -5108,11 +5119,17 @@ dailyBubbleHTML() +
   function sbOpts() {
     var c = sb.cur;
     if (sb.phase === 'pitch') sb.opts = sbLineOpts(sb.nx);
-    else if (sb.phase === 'back') sb.opts = sbLineOpts(c.at + 1);
+    else if (sb.phase === 'back') sb.opts = sbLineOpts(c.back);
     else if (sb.phase === 'ack') sb.opts = sbShuffle([{ t: FLASH[c.k][1], ok: 1 }].concat(sbShuffle(SB_BAD_ACK).slice(0, 2).map(function (t) { return { t: t }; })));
     else if (sb.phase === 'ask') {
-      var qi = sbShuffle([0, 1, 2, 3].filter(function (q) { return !(q === 0 && c.at >= 1); }))[0]; c.q = qi;
-      sb.opts = sbShuffle([{ t: FLASH_NEXT[qi], ok: 1 }].concat(sbShuffle(SB_BAD_Q).slice(0, 2).map(function (t) { return { t: t }; })));
+      var nl = sbNextLine(c.at), lq = SB_LINEQ[nl], qi, txt;
+      if (nl <= SB_LAST && lq != null && !sb.burnQ[lq]) { qi = lq; txt = SB_PITCH[nl]; } // the next pitch line is a redirect: use it
+      else { qi = [0, 1, 2, 3, 4, 5].filter(function (q) { return !sb.burnQ[q]; })[0]; if (qi == null) qi = 2; txt = SB_Q6[qi]; }
+      c.q = qi;
+      // wrong picks: a burned or out-of-order redirect, plus a bad question
+      var burned = [0, 1, 2, 3, 4, 5].filter(function (q) { return q !== qi && sb.burnQ[q]; }), later = [0, 1, 2, 3, 4, 5].filter(function (q) { return q > qi && !sb.burnQ[q]; });
+      var wq = drPick(burned.length && (Math.random() < .5 || !later.length) ? burned : later.length ? later : [0, 1, 2, 3, 4, 5].filter(function (q) { return q !== qi; }));
+      sb.opts = sbShuffle([{ t: txt, ok: 1 }, { t: SB_Q6[wq], burned: !!sb.burnQ[wq] }, { t: drPick(SB_BAD_Q) }]);
     } else sb.opts = [];
     sb.wrong = {};
   }
@@ -5142,14 +5159,14 @@ dailyBubbleHTML() +
   }
   function sbLevelsHTML() {
     var sv = sbSave();
-    return '<section class="drill sb"><div class="sb-intro"><b>Smoke Blaster</b><small>Say the intro one line at a time. When the homeowner turns red he throws a smoke screen: acknowledge, ask, then right back to the pitch.</small></div><div class="sb-lvs">' +
+    return '<section class="drill sb"><div class="sb-intro"><b>Smoke Blaster</b><small>Say the intro one line at a time. When the homeowner turns red he throws a smoke screen: acknowledge, ask the next redirect question in order, then right back to the pitch.</small></div><div class="sb-lvs">' +
       SB_LV.map(function (l, i) {
         var open = sbOpen(i), st = +sv.s[i] || 0, stars = '';
         for (var j = 0; j < 3; j++) stars += '<i class="' + (j < st ? 'on' : '') + '">★</i>';
         return '<button type="button" class="sb-lvb' + (open ? '' : ' lock') + (sv.d === i && !window.__atlasIsOwner ? ' cur' : '') + '" data-sb="lv" data-k="' + i + '"' + (open ? '' : ' disabled') + '><span class="sb-lvn">' + (i + 1) + '</span><span class="sb-lvt"><b>' + l[0] + '</b><small>' + l[1] + (l[1] === 1 ? ' smoke screen' : ' smoke screens') + (sv.b[i] ? ' · best ' + sv.b[i] : '') + '</small></span><span class="sb-stars">' + (open ? stars : '🔒') + '</span></button>';
       }).join('') + '</div></section>';
   }
-  var SB_STEP = { pitch: 'Say the next line', ack: 'Acknowledge', ask: 'Ask one question', ans: 'Listen…', back: 'Back to the pitch' };
+  var SB_STEP = { pitch: 'Say the next line', ack: 'Acknowledge', ask: 'Redirect question (in order)', ans: 'Listen…', back: 'Back to the pitch' };
   function sbHTML() {
     if (!sb) sbNew();
     if (sb.view === 'levels') return sbLevelsHTML();
@@ -5178,14 +5195,16 @@ dailyBubbleHTML() +
   function sbDraw() { var o = document.getElementById('drillOut'); if (o) o.innerHTML = drillHTML(); }
   function sbLater(ms, fn) { var t = sb.tok; sb.wait = true; setTimeout(function () { if (!sb || sb.tok !== t || sb.view !== 'play') return; sb.wait = false; fn(); sbDraw(); }, ms); }
   function sbSay(t) { sb.ho = t; sb.hoKey++; }
+  function sbNextLine(L) { L++; while (L <= SB_LAST && sb.saidL[L]) L++; return L; } // next intro line not said yet
   function sbAfterLine(Lsaid) { // you just said line Lsaid correctly
-    sb.score += 50; sb.nx = Lsaid + 1;
+    sb.saidL[Lsaid] = 1; if (SB_LINEQ[Lsaid] != null) sb.burnQ[SB_LINEQ[Lsaid]] = 1;
+    sb.score += 50; sb.nx = sbNextLine(Lsaid);
     if (sb.plan.at[Lsaid] != null && !(sb.cur && sb.cur.at === Lsaid)) {
       sb.cur = { at: Lsaid, k: sb.plan.at[Lsaid] }; sb.phase = 'ans'; sb.opts = []; sbSay(drPick(SB_NOD[3]));
       sbLater(700, function () { sb.phase = 'ack'; sbSay(FLASH[sb.cur.k][0]); sbOpts(); });
       return;
     }
-    if (Lsaid >= SB_LAST) { sbWin(); return; }
+    if (sb.nx > SB_LAST) { sbWin(); return; }
     sb.phase = 'pitch'; sbSay(drPick(SB_REPLY[Lsaid] || SB_NOD[1])); sbOpts();
   }
   function sbWin() {
@@ -5198,15 +5217,22 @@ dailyBubbleHTML() +
     if (!sb || sb.view !== 'play' || sb.wait) return;
     var o = sb.opts[j]; if (!o) return;
     if (!o.ok) {
-      sb.wrong[j] = 1; sb.strikes++; sb.miss++; sb.score = Math.max(0, sb.score - 25); sb.shake = true; sbSay(drPick(SB_HUH));
+      sb.wrong[j] = 1; sb.strikes++; sb.miss++; sb.score = Math.max(0, sb.score - 25); sb.shake = true; sbSay(o.burned ? 'You already asked me that.' : drPick(SB_HUH));
       if (navigator.vibrate) navigator.vibrate(60);
       if (sb.strikes >= 3) { sb.opts = []; sbSay('Yeah… I’m good. Have a good one.'); sbDraw(); sbLater(1400, function () { sb.view = 'end'; sb.won = false; }); return; }
       sbDraw(); return;
     }
     if (sb.phase === 'pitch') { sb.me = o.t; sbAfterLine(sb.nx); }
     else if (sb.phase === 'ack') { sb.me = o.t; sb.phase = 'ask'; sbOpts(); }
-    else if (sb.phase === 'ask') { sb.me = o.t; sb.phase = 'ans'; sb.opts = []; var qi = sb.cur.q; sbLater(650, function () { sbSay(drPick(SB_ANS[qi])); sb.phase = 'back'; sbOpts(); }); }
-    else if (sb.phase === 'back') { sb.me = o.t; sb.score += 150; sb.cleared++; var at = sb.cur.at; sb.last = at; sb.cur = null; if (at + 1 > SB_LAST) { sb.score += 50; sbWin(); } else sbAfterLine(at + 1); }
+    else if (sb.phase === 'ask') {
+      sb.me = o.t; sb.phase = 'ans'; sb.opts = []; var qi = sb.cur.q; sb.burnQ[qi] = 1; if (SB_QLINE[qi] != null) sb.saidL[SB_QLINE[qi]] = 1;
+      sbLater(650, function () {
+        sbSay(drPick(SB_ANS[qi])); sb.cur.back = sbNextLine(sb.cur.at);
+        if (sb.cur.back > SB_LAST) { sb.score += 150; sb.cleared++; sbLater(1000, sbWin); return; } // the redirect was the last intro line
+        sb.phase = 'back'; sbOpts();
+      });
+    }
+    else if (sb.phase === 'back') { sb.me = o.t; sb.score += 150; sb.cleared++; var bk = sb.cur.back; sb.last = sb.cur.at; sb.cur = null; sbAfterLine(bk); }
     sbDraw();
   }
   var drill = { mode: 'smoke', card: null, show: false, end: 0, last: -1, set: false, res: null, opts: null, txt: '', on: false, rec: null, fin: '', tmp: '' };
