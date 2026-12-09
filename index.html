@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-09-0300">
+<meta name="atlas-build" content="2026-12-09-0305">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -5276,7 +5276,7 @@ dailyBubbleHTML() +
   // ---- Home game modes (Dec 3, person's design): six paths in a ring around your character ----
   function modeCounts() { try { var m = JSON.parse(S.fields['mode-n'] || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } }
   function bumpMode(k) { var m = modeCounts(); m[k] = (+m[k] || 0) + 1; S.fields['mode-n'] = JSON.stringify(m); save(); }
-  var ROUTE_MODE = { pitch: 'read', 'pitch-quiz': 'quiz', 'pitch-say': 'read', drill: 'drill' };
+  var ROUTE_MODE = { pitch: 'read', 'pitch-quiz': 'quiz', 'pitch-say': 'say', drill: 'drill' };
   // ---- Doorstep Campaign (Dec 4): owner-only while it's being built; everyone else sees a gray "Coming soon" bubble ----
   function dsAllowed() { return !!window.__atlasIsOwner; } // Dec 5 (person): every owner can view everything
   function dsSave() { try { var o = JSON.parse(S.fields['doorstep'] || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
