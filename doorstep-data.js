@@ -194,9 +194,9 @@ window.DOORSTEP_DATA = {
     ] },
     { part: 'Service', points: [
       { name: 'Eaves and peaks',     say: ['spider webs', 'spiderwebs', 'wasp', 'overhangs', 'peaks', 'eaves'] },
-      { name: 'Granular barrier',    say: ['granular', 'barrier', 'the base', 'colonies'] },
+      { name: 'Granular barrier',    say: ['granular', 'barrier', 'the base', 'colonies', 'source'] },
       { name: 'Kids or pets',        say: ['kids or pets', 'kid', 'pet', 'eco friendly'] },
-      { name: 'Fog the yard',        say: ['fog', 'grass', 'curb', 'fence', 'property line', 'tree line', 'yard'] },
+      { name: 'The yard',            say: ['blade of grass', 'grass', 'shrubs', 'curb', 'property line', 'yard'] },
       { name: 'Ticks and fleas',     say: ['ticks', 'fleas', 'mosquitoes', 'mosquitos'] }
     ] },
     { part: 'Frequency', points: [
