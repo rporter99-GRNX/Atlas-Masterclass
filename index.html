@@ -2280,6 +2280,21 @@ body.calm :focus-visible { outline: 3px solid #C99A2E; outline-offset: 2px; bord
 .calm-lesson .task .vid-open { background: none !important; color: #6E1A2A !important; border: 0 !important; padding: 4px 0 !important; text-decoration: underline; font-weight: 700; box-shadow: none !important; }
 .calm-lesson .task.cl-cur .vid-open, .calm-lesson .task.cl-cur .cl-link { display: none; }
 @media (min-width: 881px) { body.calm .pane { padding-top: 44px; } }
+
+/* Dec 16 (person): onboarding steps in the same calm look */
+body.calm.ob-gate .who-calm { display: none; }
+body.calm .view.ob { display: grid; gap: 18px; }
+body.calm .ob-top .eyebrow { color: #A9781E; letter-spacing: .14em; font-weight: 800; font-size: .78rem; }
+body.calm .ob-count { background: none; border: 0; padding: 0; color: #8A7B7E; font-weight: 600; }
+body.calm .ob-bar i { background: #EDE3E6; } body.calm .ob-bar i.done { background: #6E1A2A; } body.calm .ob-bar i.cur { background: #C99A2E; }
+body.calm .ob-card { border: 1px solid #EEE4E6; border-radius: 20px; padding: 26px 22px; gap: 16px; }
+body.calm .ob-card h1 { color: #1E1416; font-size: clamp(1.5rem, 5vw, 1.9rem); }
+body.calm .ob-card p { color: #6E6264; font-size: 1.05rem; }
+body.calm .ob-card .ob-link { color: #6E1A2A; }
+body.calm .ob-nav { flex-direction: column-reverse; align-items: stretch; gap: 10px; }
+body.calm .ob-nav .btn:not(.ghost) { padding: 17px; border-radius: 14px; font-size: 1.08rem; font-weight: 800; background: #6E1A2A; color: #fff; border: 0; }
+body.calm .ob-nav .btn.ghost { background: none; border: 0; color: #6E1A2A; font-weight: 700; align-self: center; padding: 10px; }
+body.calm .ob-done .btn { padding: 17px 28px; border-radius: 14px; font-weight: 800; background: #6E1A2A; color: #fff; border: 0; }
 /* sign-in: shown first, nothing behind or over it */
 body.auth-wait > :not(#gate):not(#authWait):not(script):not(style) { visibility: hidden; }
 #authWait { display: none; }
@@ -3236,7 +3251,7 @@ body.signed-out { padding: 0 !important; }
     var g = e.target.closest('[data-calmgo]'); if (g) { e.preventDefault(); var el = document.getElementById(g.dataset.calmgo); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
   function calmChrome(h, l) {
-    var on = calmOn() && !document.body.classList.contains('ob-gate');
+    var on = calmOn();
     document.body.classList.toggle('calm', on);
     document.body.classList.toggle('calm-focus', on && !!(l && l.n));
     var wc = document.getElementById('whoChip'); if (on && wc) wc.hidden = false;
@@ -6223,7 +6238,7 @@ body.signed-out { padding: 0 !important; }
     var chk = /^ob-/.test(x.id), label = chk ? (ok ? 'Next →' : 'I did it →') : 'Next →';
     if (last) label = ok || chk ? 'Finish →' : label;
     var bar = OB.map(function (o, i) { return '<i class="' + (i === obIdx ? 'cur' : obOk(o.id) ? 'done' : '') + '"></i>'; }).join('');
-    return '<div class="view ob"><div class="ob-top"><span class="eyebrow">Onboarding</span><span class="ob-count">' + (obIdx + 1) + '/' + OB.length + '</span></div><div class="ob-bar" aria-hidden="true">' + bar + '</div>' +
+    return '<div class="view ob"><div class="ob-top"><span class="eyebrow">Getting set up</span><span class="ob-count">Step ' + (obIdx + 1) + ' of ' + OB.length + '</span></div><div class="ob-bar" aria-hidden="true">' + bar + '</div>' +
       '<div class="ob-card"><h1>' + esc(x.t) + '</h1><p>' + esc(x.d) + '</p>' + ctl + '</div><p class="ob-msg" id="obMsg"></p>' +
       '<div class="ob-nav">' + (obIdx > 0 ? '<button type="button" class="btn ghost" data-ob="back">← Back</button>' : '') + '<button type="button" class="btn" data-ob="next"' + (chk || ok || x.id === 'phone' || x.id === 'goal-revenue' ? '' : ' disabled') + '>' + label + '</button></div></div>';
   }
@@ -6379,7 +6394,7 @@ body.signed-out { padding: 0 !important; }
     if (h !== lastRoute) { var tt = document.getElementById('toast'); if (tt) tt.remove(); var zm = document.getElementById('zoom'); if (zm) zm.remove(); closeProfile(); closePhoto(); var rq = document.getElementById('revq'); if (rq) { revQ = null; rq.remove(); document.body.classList.remove('noscroll'); } if (lastRoute === 'doorstep' && window.__atlasDoorstepLeave) window.__atlasDoorstepLeave(); lastRoute = h; if (ROUTE_MODE[h] && !window.__atlasIsCoach) bumpMode(ROUTE_MODE[h]); }
     var l = L.filter(function (x) { return x.id === h; })[0];
     var gated = obGate(); document.body.classList.toggle('ob-gate', gated);
-    if (gated) { pane.innerHTML = obView(); renderChrome('onboarding'); document.body.classList.remove('on-home'); document.documentElement.classList.remove('on-home', 'on-me'); svSync(); return; }
+    if (gated) { pane.innerHTML = obView(); renderChrome('onboarding'); calmChrome('onboarding', null); document.body.classList.remove('on-home'); document.documentElement.classList.remove('on-home', 'on-me'); svSync(); return; }
     if (h === 'news') newsView();
     else if (h === 'swag') swagView();
     else if (h === 'book') bookView();
