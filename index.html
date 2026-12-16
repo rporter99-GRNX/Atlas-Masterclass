@@ -414,7 +414,7 @@ body.game-fit .view > .slides-card.soon { margin-top: 0; }
 .tabbar { display: none; }
 @media all {
   body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
-  .tabbar { display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: linear-gradient(180deg, var(--wine), var(--wine-deep)); border-top: 1px solid rgba(255,255,255,.12); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -6px 18px rgba(0,0,0,.18); }
+  .tabbar { display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; transform: translateZ(0); -webkit-transform: translateZ(0); will-change: transform; background: linear-gradient(180deg, var(--wine), var(--wine-deep)); border-top: 1px solid rgba(255,255,255,.12); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -6px 18px rgba(0,0,0,.18); }
   .tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 64px; color: rgba(255,255,255,.62); text-decoration: none; font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-left: 1px solid rgba(0,0,0,.22); position: relative; }
   .tab:first-child { border-left: 0; }
   .tab svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
@@ -2015,6 +2015,11 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
 .hvchip { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px 0 4px; border-radius: 99px; background: rgba(255,255,255,.92); color: #2B0D13; font: inherit; font-size: .8rem; font-weight: 800; text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 2px 6px rgba(43,13,19,.15); position: relative; }
 .hvchip-ic { width: 26px; height: 26px; display: grid; place-items: center; }
 .hvchip-ic svg { width: 100%; height: 100%; }
+.hvchip .house-svg, .hvchip-ic > svg { max-width: 26px; max-height: 26px; }
+.dr-in #drillOut { margin-top: 4px; }
+.my-face { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: grid; place-items: center; font-style: normal; font-weight: 800; background: #F3E7E9; color: #4E141E; }
+.me-pic { border: 0; padding: 0; cursor: pointer; overflow: hidden; border-radius: 50%; }
+.me-pic .my-face.ini { font-size: 3rem; }
 .hvchip.hot { background: #F5C542; color: #3A2606; }
 .hvchip.hot::after { content: ""; position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: #D93A3A; border: 2px solid #fff; }
 /* side bar on every page opened from Home (Dec 7) */
@@ -2060,7 +2065,7 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
 .slz-stage { position: relative; overflow: hidden; touch-action: none; }
 .slz-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 0 0; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
 .slz-tip { text-align: center; font-size: .85rem; color: rgba(255,255,255,.7); padding: 8px 12px 12px; }
-body.has-rail:not(.on-home) #pane { padding-left: 88px !important; }
+
 /* Dec 9 (person): game pages fit one screen: Back + title on one line, no intro text */
 body.game-fit #pane { padding-top: 10px !important; padding-bottom: 8px !important; }
 @media (max-width: 880px) { body.game-fit { padding-bottom: calc(64px + env(safe-area-inset-bottom)); } }
@@ -2329,7 +2334,7 @@ body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× sta
     { id: 'training-3', n: 2, title: 'Smoke screens', short: 'Smoke screens', unlockAfter: 'training-1', slides: G + '1gi6dD5q-V55a4tJA49l35VOwY8fvRMuEYb-pabcmkWc/edit?usp=drivesdk', star: 3,
       intro: 'Understanding buyers are liars through the acknowledge and transition method to re-qualifying customers in the intro.',
       meeting: ['Go through the Training 3 slides together', 'The 7 smoke screens you\u2019ll hear in the intro (not interested, too busy, do you have a card, I don\u2019t need lawn care, no soliciting, I don\u2019t have any bugs, I do it myself), and why they\u2019re not a real \u201cno\u201d', 'Acknowledge (for sure, I\u2019m with ya, totally\u2026), resolve with a question (Are you the homeowner? When\u2019s the last time you had the home treated?\u2026), then go right back to where you left off in the pitch', 'Live drill: your trainer throws smoke screens, you answer'],
-      tasks: [ { id: 'l2-game', t: 'Pass the smoke screen drills', d: 'Flashcards and Smoke Blaster in Objection roulette. Tick this when you pass.', go: '#drill', goText: 'Open Objection roulette' }, { id: 't3-video', t: 'Record a video of the intro, then answering all 7 smoke screens', d: 'Have someone play the homeowner and throw each smoke screen at you.' }, { id: 't3-read', t: 'Keep reading Way of the Wolf, chapters 7 to 9', d: 'Listen on Audible.' }, { id: 't4-star', t: 'Complete the 3 Star course on LightSpeed', d: 'Work through the 3 Star course in the GRNX Training Center.', star: 3, ls: 1 } ] },
+      tasks: [ { id: 'l2-game', t: 'Pass the smoke screen drills', d: 'Flashcards and Smoke Blaster are right below. Tick this when you pass.' }, { id: 't3-video', t: 'Record a video of the intro, then answering all 7 smoke screens', d: 'Have someone play the homeowner and throw each smoke screen at you.' }, { id: 't3-read', t: 'Keep reading Way of the Wolf, chapters 7 to 9', d: 'Listen on Audible.' }, { id: 't4-star', t: 'Complete the 3 Star course on LightSpeed', d: 'Work through the 3 Star course in the GRNX Training Center.', star: 3, ls: 1 } ] },
     { id: 'training-4', n: 3, title: 'Service, problem, feature, benefit', short: 'Service / PFB', soon: [['Mini game: Bug safari', 'Coming soon']], slides: G + '12eoK_EaJ_Zc2WjePIY9PEmewFmOvjUZSqGdEcB-SS38/edit?usp=sharing', star: 4,
       intro: 'Learning to create and meet need through knowing the entire service inside and out.',
       practice: ['pitch-service', 'Practice the service'],
@@ -2815,7 +2820,7 @@ body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× sta
     var h = '<div class="group">Start</div>' + link({ id: 'home' }, 'Course overview', '', cur) + link({ id: 'news' }, 'Announcements', nn ? nn + ' new' : '', cur) + link({ id: 'swag' }, 'Incentives', 'Rewards and perks', cur) + link({ id: 'book' }, 'Calendar', 'Book a meeting with a leader', cur) + link({ id: 'board' }, 'Leaderboard', 'Progress and stars', cur) + '<div class="group">Onboarding</div>' + link(L[0], L[0].title, 'Step 1', cur) + link(L[1], L[1].title, 'Step 2', cur);
     h += '<div class="group">Trainings</div>';
     L.filter(function (x) { return x.n; }).forEach(function (l) { h += link(l, l.short, '', cur); });
-    h += '<div class="group">Study</div>' + link({ id: 'stars' }, 'Star program', 'LightSpeed stars', cur) + link({ id: 'pitch' }, 'The pitch', 'Read, quiz, say it', cur) + link({ id: 'quest' }, 'Pitch Quest', 'Story mode', cur) + link({ id: 'gear' }, 'Your character', 'Coins and gear', cur) + link({ id: 'drill' }, 'Objection roulette', 'Practice', cur) + link({ id: 'charms' }, 'Your charms', 'Collection', cur);
+    h += '<div class="group">Study</div>' + link({ id: 'stars' }, 'Star program', 'LightSpeed stars', cur) + link({ id: 'pitch' }, 'The pitch', 'Read, quiz, say it', cur) + link({ id: 'quest' }, 'Pitch Quest', 'Story mode', cur) + link({ id: 'charms' }, 'Your charms', 'Collection', cur);
     if (window.__atlasIsCoach) h += '<div class="group">Coach</div>' + link({ id: 'home' }, 'Today', 'What needs you', cur) + link({ id: 'coach' }, 'Team', 'Every rep', cur) + link({ id: 'meetings' }, 'Calendar', 'Weekly trainings', cur) + link({ id: 'videos' }, 'Review', 'Videos and roleplays', cur) + link({ id: 'csettings' }, 'Coach settings', 'Your number, coach numbers', cur);
     if (cur !== sideCur) { sideCur = cur; sideOpen = {}; }
     h = h.split('<div class="group">').map(function (part, i) {
@@ -2832,8 +2837,8 @@ body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× sta
     var pc = summarize(S).pct;
     var bd = document.getElementById('bellDot'); if (bd) { bd.hidden = !nn; bd.textContent = nn > 9 ? '9+' : nn || ''; document.getElementById('bell').setAttribute('aria-label', 'Announcements' + (nn ? ', ' + nn + ' new' : '')); }
     var a0 = avState(), wb = document.getElementById('whoBtn'), ct = document.getElementById('coinTop');
-    if (wb) { var face = avatarSVG({ s: a0.s, t: a0.t, h: a0.h, g: a0.g, b: a0.b, c: a0.c }, 36).replace('viewBox="0 0 120 140"', 'viewBox="22 14 76 76"'); if (wb.dataset.face !== face) { wb.innerHTML = face; wb.dataset.face = face; wb.classList.add('face'); } }
-    if (ct) { ct.hidden = !!window.__atlasIsCoach; if (!ct.hidden) ct.innerHTML = coinIcon() + '<b>' + coinsLeft() + '</b>'; }
+    if (wb) { var face = myFaceHTML(); if (wb.dataset.face !== face) { wb.innerHTML = face; wb.dataset.face = face; wb.classList.add('face'); } }
+    if (ct) { ct.hidden = true; if (false) ct.innerHTML = coinIcon() + '<b>' + coinsLeft() + '</b>'; }
     document.body.classList.toggle('is-rep', !window.__atlasIsCoach);
     if (window.__atlasIsCoach) { var ts = teamStats(); document.getElementById('barFill').style.width = ts.avg + '%'; document.getElementById('pct').textContent = ts.n ? ts.n + ' rep' + (ts.n === 1 ? '' : 's') + ' · ' + ts.red + ' on red' : 'Your team'; return; }
     document.getElementById('barFill').style.width = pc + '%';
@@ -2971,7 +2976,7 @@ body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× sta
     h += '</div>';
     // Dec 16 (person): Lesson 2 stays locked until the rep passes BOTH Lesson 1's mini game and video. Coaches can always look.
     var gate = l.unlockAfter && !window.__atlasIsCoach && L.filter(function (x) { return x.id === l.unlockAfter; })[0];
-    if (gate && lessonProgress(gate).n < lessonProgress(gate).of) return h + '<section class="tasks"><h2>Locked<span>' + lessonProgress(gate).n + ' of ' + lessonProgress(gate).of + '</span></h2><div class="task"><div><b>Finish Training ' + gate.n + ' first: pass the mini game and send your video</b></div></div></section>' +
+    if (false && gate) return h + '<section class="tasks"><h2>Locked<span>' + lessonProgress(gate).n + ' of ' + lessonProgress(gate).of + '</span></h2><div class="task"><div><b>Finish Training ' + gate.n + ' first: pass the mini game and send your video</b></div></div></section>' +
       '<div class="nextrow"><a class="btn" href="#' + gate.id + '">← Go to Training ' + gate.n + '</a></div></div>';
     if (l.slides) h += '<a class="slides-card" href="' + l.slides + '" target="_blank" rel="noopener"><span class="ic">' + SLIDE_IC + '</span><span><b>' + esc(l.slidesLabel || 'Training ' + l.n + ' slides') + '</b><small>Opens in Google Slides</small></span><span class="go">Open slides ↗</span></a>';
     if (l.slides2) h += '<a class="slides-card" href="' + l.slides2[0] + '" target="_blank" rel="noopener"><span class="ic">' + SLIDE_IC + '</span><span><b>' + esc(l.slides2[1]) + '</b><small>Opens in Google Slides</small></span><span class="go">Open slides ↗</span></a>';
@@ -2982,6 +2987,8 @@ body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× sta
     else if (l.tasks) h += tasksBlock('Your tasks', l.tasks);
     if (l.id === 'onboarding' && !window.__atlasIsCoach) h += '<section class="tasks phone-box"><h2>Your mobile number</h2><div class="task"><div><b>So your manager can text you</b><small>Reminders before training and a heads-up when something needs you. Only your managers can see it.</small><div class="field"><input type="tel" inputmode="tel" autocomplete="tel" data-field="phone" maxlength="20" placeholder="(555) 555-5555" value="' + esc(S.fields.phone || '') + '" aria-label="Your mobile number"></div></div></div></section>';
     if (l.n === 1 && !window.__atlasIsCoach) h += pcCardHTML();
+    // Dec 16 (person): Flashcards + Smoke Blaster live right inside the Smoke screens island
+    if (l.id === 'training-3') h += '<section class="card dr-in"><div class="sec-head"><div><span class="eyebrow">Practice</span><h2>Smoke screen drills</h2></div></div><div id="drillOut">' + drillHTML() + '</div></section>';
     if (l.practice) h += '<a class="practice-link" href="#' + l.practice[0] + '">' + esc(l.practice[1]) + ' →</a>';
     if (p.n === p.of) h += '<div class="celebrate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12.5 10.5 16 17 9"/></svg><span>' + (l.n ? 'Training ' + l.n : l.title) + ' complete. ' + (next ? 'On to the next one.' : 'You have finished the Atlas Masterclass.') + '</span></div>';
     h += '<div class="nextrow">' + (prev ? '<a class="btn ghost" href="#' + prev.id + '">← ' + esc(prev.n ? 'Training ' + prev.n : prev.title) + '</a>' : '<a class="btn ghost" href="#home">← Overview</a>') +
@@ -3042,7 +3049,9 @@ body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× sta
   function hvChips() {
     var d = dailyState(), st = starsEarned();
     return '<div class="hv-chips"><a class="hvchip" href="#stars" aria-label="Star program, ' + st + ' stars"><span class="hvchip-ic">' + STAR_ART + '</span>' + st + '</a>' +
-      '<button type="button" class="hvchip' + (d.claimed ? '' : ' hot') + '" data-daily="1" aria-label="Daily check-in"><span class="hvchip-ic">' + calSVG(d.claimed) + '</span>' + (d.claimed ? 'Day ' + d.streak : '+' + dailyCoins(d.next)) + '</button></div>';
+      // Dec 16 (person): daily check-in streak removed; the slick and Master the pitch sit here instead of the side bar
+      '<a class="hvchip" href="#slick" aria-label="The slick"><span class="hvchip-ic">' + SLICK_ART + '</span>Slick</a>' +
+      '<a class="hvchip" href="#quest" aria-label="Master the pitch"><span class="hvchip-ic">' + houseSVG(QUEST_HOUSES[0], 'open') + '</span>Pitch</a></div>';
   }
   function hvHead(t) {
     var pc = Math.round(t.done / Math.max(1, t.tr.length) * 100);
@@ -3056,7 +3065,8 @@ body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× sta
     var on = !window.__atlasIsCoach && (h === 'home' || h in RAIL_KEY || /^pitch-/.test(h) || isLesson) && !document.body.classList.contains('ob-gate');
     document.body.classList.toggle('has-rail', on);
     document.body.classList.toggle('game-fit', on && (h === 'slick' || h === 'drill' || /^pitch/.test(h) || isLesson));
-    if (!on) { if (old) old.remove(); return; }
+    // Dec 16 (person): no side bar anymore. Slick + Master the pitch are chips on the Home map; roulette lives in the Smoke screens island.
+    if (old) old.remove(); return;
     var k = h === 'home' ? 'map' : RAIL_KEY[h] != null ? RAIL_KEY[h] : /^pitch-/.test(h) ? 'slick' : 'map', div = document.createElement('div');
     div.innerHTML = hvModesHTML(k, true, true); var el = div.firstChild; el.id = 'modeRail';
     if (old) old.replaceWith(el); else document.body.appendChild(el);
@@ -3107,7 +3117,6 @@ body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× sta
     return '<div class="sq-col" aria-label="Side quests">' +
       bub('#stars', STAR_ART, starsEarned() + '<span class="sq-st">\u2605</span>', starsEarned() >= 5 ? ' gold' : '', 'Star program') +
       (PC_ON ? bub('#training-1', billSVG(x.won ? 'gold' : x.over && !x.inTime ? 'gray' : ''), pcLab, pcCls, '$100 Pitch Challenge') : '') +
-dailyBubbleHTML() +
 '</div>';
   }
   function sqIc(p) { return '<svg viewBox="0 0 24 24" class="sq-ic" aria-hidden="true">' + p + '</svg>'; }
@@ -3225,7 +3234,7 @@ dailyBubbleHTML() +
     try { nn = typeof newsUnread === 'function' ? newsUnread() : 0; } catch (e) { nn = 0; }
     var tile = function (href, k, label, extra) { return '<a class="me-tile" href="' + href + '"' + (extra || '') + '><span class="me-ic">' + ME_ART[k] + '</span><b>' + label + '</b></a>'; };
     pane.innerHTML = '<div class="view me-view"><h1 class="sr-only">Me</h1>' +
-      '<section class="me-hero"><div class="me-avw"><a class="me-av" href="#gear" aria-label="Your character. Tap to gear up">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g, b: a.b, c: a.c }, 150) + '</a>' +
+      '<section class="me-hero"><div class="me-avw"><button type="button" class="me-av me-pic" data-myprof="1" aria-label="Your profile picture">' + myFaceHTML() + '</button>' +
       '<button type="button" class="me-cam" data-myprof="1" aria-label="Your profile and photo">' + CAM_IC + '</button></div>' +
       '<h2 class="me-name">' + esc(nm || 'Your profile') + '</h2>' +
       '<p class="me-sub">' + (ld ? esc(ld) + '’s team' : 'No team yet') + ' · <span class="me-st">★</span> ' + st + ' ' + (st === 1 ? 'star' : 'stars') + '</p></section>' +
@@ -4562,6 +4571,8 @@ dailyBubbleHTML() +
   // Only what the leaderboard already shows: name, team, %, stars, approved videos, earned charms. Photo = their own upload, else their Google photo, else initials.
   var boardRank = {};
   function myPhoto() { return (S.fields || {}).photo || window.__atlasPhotoURL || ''; }
+  // Dec 16 (person): your profile picture (or initials) everywhere the cartoon character used to be
+  function myFaceHTML() { var ph = myPhoto(), ok = /^(data:image\/(jpeg|png|webp);base64,|https:\/\/)/.test(ph || ''); return ok ? '<img class="my-face" src="' + esc(ph) + '" alt="" referrerpolicy="no-referrer">' : '<i class="my-face ini">' + esc(initials(window.__atlasName || 'Me')) + '</i>'; }
   function initials(n) { var p = String(n || 'Rep').trim().split(/\s+/); return ((p[0] || '')[0] || '').toUpperCase() + ((p.length > 1 ? p[p.length - 1][0] : '') || '').toUpperCase(); }
   function avatarHTML(r, size) {
     var ph = r.uid === myUid() ? myPhoto() || r.photo : r.photo, ok = /^(data:image\/(jpeg|png|webp);base64,|https:\/\/)/.test(ph || '');
@@ -4585,7 +4596,6 @@ dailyBubbleHTML() +
     d.innerHTML = '<div class="prof" role="dialog" aria-modal="true" aria-label="' + esc(r.name || 'Rep') + '’s profile"><button type="button" class="prof-x" data-profx="1" aria-label="Close">×</button>' +
       '<div class="prof-top"><button type="button" class="av-zoom" data-avzoom="' + esc(uid) + '" aria-label="See ' + esc(r.name || 'Rep') + '’s picture bigger">' + avatarHTML(r, 'lg') + '</button>' + '<h2>' + esc(r.name || 'Rep') + '</h2><p>' + (r.leader ? esc(r.leader) + '’s team' : 'No team picked yet') + (boardRank[uid] ? ' · #' + boardRank[uid] + ' on the board' : '') + '</p>' +
       (mine ? '<label class="pick sm prof-photo">' + (myPhoto() ? 'Change photo' : 'Add a photo') + '<input type="file" accept="image/*" id="profFile" hidden></label><span class="prof-msg" id="profMsg"></span>' : '') + '</div>' +
-      ((mine || r.av) ? '<div class="prof-av">' + avatarSVG(mine ? window.__atlasAvWear() : r.av, 120) + (mine ? '<a class="linkbtn" href="#gear">Change gear</a>' : '') + '</div>' : '') +
       '<div class="prof-stats"><div><b>' + (r.pct || 0) + '%</b><span>Masterquest</span></div><div><b class="prof-st">' + stars + '</b><span>Stars</span></div></div>' +
       '<div class="prof-sec"><h3>Charms <small>' + got.length + ' of ' + CHARMS.length + '</small></h3>' + grid + '</div></div>';
     d.__pv = v; d.__pname = mine ? '' : (r.name || 'Rep'); d.__uid = uid;
@@ -4825,7 +4835,7 @@ dailyBubbleHTML() +
         '<div><button type="button" class="pick on" data-rp="save"' + (rpWith ? '' : ' disabled') + '>Save roleplay</button> <button type="button" class="linkbtn" data-rp="cancel">Cancel</button></div></div>';
     }
     if (rpDone) h += '<p class="rp-ok">Logged. Nice work!</p>';
-    if (list.length) h += '<ul class="rp-recent">' + list.slice(0, 3).map(function (x) { var sc = +((window.__atlasMyAwards || {})['rp_' + x.at]) || 0; return '<li><b>' + esc(x.w || 'Someone') + '</b> · ' + esc(agoShort(x.at)) + (sc ? ' · <span class="rp-sc">' + sc + '/10 +' + sc + ' ' + coinIcon() + '</span>' : ' · <small>waiting for a score</small>') + '</li>'; }).join('') + '</ul>';
+    if (list.length) h += '<ul class="rp-recent">' + list.slice(0, 3).map(function (x) { var sc = +((window.__atlasMyAwards || {})['rp_' + x.at]) || 0; return '<li><b>' + esc(x.w || 'Someone') + '</b> · ' + esc(agoShort(x.at)) + (sc ? ' · <span class="rp-sc">' + sc + '/10</span>' : ' · <small>waiting for a score</small>') + '</li>'; }).join('') + '</ul>';
     return h + '</section>';
   }
   function renderRp() { var b = document.getElementById('rpBox'), i = document.getElementById('rpName'), v = i ? i.value : ''; if (b) b.outerHTML = rpHTML(); i = document.getElementById('rpName'); if (i && v) i.value = v; }
@@ -5632,14 +5642,14 @@ dailyBubbleHTML() +
     var n = chLines(c).length, nm = c.houses.length;
     h += '<div class="qmap"><div class="q-ch"><span class="eyebrow">Chapter ' + (ci + 1) + ' · ' + esc(c.part) + '</span><h2>' + esc(c.name) + '</h2>' +
       '<p>One new line at every door. Pick it, build it, and win the homeowner over.</p>' +
-      '<div class="q-total"><b>' + cs + '</b>/' + chMax(c) + ' ★ · ' + total + ' total · ' + coinPill(coinsLeft()) + (cs >= chMax(c) ? ' · <span class="q-clear">Perfect!</span>' : '') + '</div></div>';
+      '<div class="q-total"><b>' + cs + '</b>/' + chMax(c) + ' ★ · ' + total + ' total' + (cs >= chMax(c) ? ' · <span class="q-clear">Perfect!</span>' : '') + '</div></div>';
     if (!chOpen(c)) return h + '<div class="q-gate">' + mapIcon('lock') + '<b>' + esc(c.name) + ' opens at ' + c.need + ' ★</b><small>You have ' + total + ' ★. Earn ' + (c.need - total) + ' more in the chapters you’ve opened.</small></div></div>';
     h += '<ol class="q-street">';
     c.houses.slice().reverse().forEach(function (hs) {
       var i = c.houses.indexOf(hs), open = houseOpen(c, i), st = +q[hs.id] || 0, state = !open ? 'locked' : i === cur ? 'cur' : st ? 'done' : 'open', ln = hs.boss ? '' : (chLines(c)[hs.line] || '').split(' ').slice(0, 4).join(' ');
       h += '<li class="q-house q-' + state + (hs.boss ? ' q-boss' : '') + (i % 2 ? ' q-r' : ' q-l') + '">' +
         '<button type="button" class="q-hbtn" data-qhouse="' + i + '"' + (open ? '' : ' disabled') + ' aria-label="' + esc(hs.name + (open ? '' : ', locked')) + '">' + houseSVG(hs, state) + (state === 'cur' ? '<span class="q-go">' + (hs.boss ? 'Boss door' : 'Knock') + '</span>' : '') + '</button>' +
-        '<div class="q-lab">' + (hs.boss ? '<span class="q-bosstag">BOSS</span>' : '') + '<b>' + esc(hs.name) + '</b><small>' + (hs.boss ? 'The whole part, word by word' : 'Line ' + (hs.line + 1) + ' · “' + esc(ln) + '…”') + ' · ' + (QUEST_COINS[hs.id] || 1) + ' ' + coinIcon() + '</small>' + (open ? starRow(st) : '') + '</div></li>';
+        '<div class="q-lab">' + (hs.boss ? '<span class="q-bosstag">BOSS</span>' : '') + '<b>' + esc(hs.name) + '</b><small>' + (hs.boss ? 'The whole part, word by word' : 'Line ' + (hs.line + 1) + ' · “' + esc(ln) + '…”') + '</small>' + (open ? starRow(st) : '') + '</div></li>';
     });
     h += '</ol><div class="q-start">Start of ' + esc(c.name) + '</div></div>';
     return h;
@@ -5704,7 +5714,7 @@ dailyBubbleHTML() +
     }
     if (qg.phase === 'won' || qg.phase === 'lost') {
       var st = qg.phase === 'won' ? Math.max(1, 3 - qg.miss) : 0, best = +questSave()[hs.id] || 0, nxt = c.houses[qg.house + 1];
-      return top + (qg.phase === 'won' ? moodHTML() : '') + '<section class="q-card q-end ' + qg.phase + '">' + (qg.phase === 'won' ? '<div class="q-bigstars">' + starRow(st) + '</div><h3>' + (hs.boss ? 'You beat ' + esc(hs.name) + '!' : 'Sold! ' + esc(hs.who) + ' is in.') + '</h3><p>' + (st === 3 ? 'Perfect door. Word for word.' : 'Go again for 3 stars.') + (best > st ? ' Your best here is ' + best + ' ★.' : '') + '</p>' + (qg.coins ? '<p class="q-coins">+' + qg.coins + ' ' + coinIcon() + ' coin' + (qg.coins === 1 ? '' : 's') + ' · <a href="#gear">Spend them</a></p>' : '') +
+      return top + (qg.phase === 'won' ? moodHTML() : '') + '<section class="q-card q-end ' + qg.phase + '">' + (qg.phase === 'won' ? '<div class="q-bigstars">' + starRow(st) + '</div><h3>' + (hs.boss ? 'You beat ' + esc(hs.name) + '!' : 'Sold! ' + esc(hs.who) + ' is in.') + '</h3><p>' + (st === 3 ? 'Perfect door. Word for word.' : 'Go again for 3 stars.') + (best > st ? ' Your best here is ' + best + ' ★.' : '') + '</p>' + (false ? '<p class="q-coins">+' + qg.coins + ' ' + coinIcon() + ' coin' + (qg.coins === 1 ? '' : 's') + ' · <a href="#gear">Spend them</a></p>' : '') +
         (qg.perfect ? '<p class="q-perf">Every star on ' + esc(c.name) + '! Your Perfect street badge now shows ' + qg.perfect + '. <a href="#charms">See it</a></p>' : '') +
         (qg.opened ? '<p class="q-perf">You hit ' + qg.opened.need + ' ★. ' + esc(qg.opened.name) + ' is open!</p>' : '') +
         '<div class="q-endbtns">' + (nxt ? '<button type="button" class="btn" data-qhouse="' + (qg.house + 1) + '">Next door →</button>' : '<button type="button" class="btn" data-qback="1">Back to the street</button>') + '<button type="button" class="pick sm" data-qhouse="' + qg.house + '">Try again</button></div>'
@@ -5799,7 +5809,7 @@ dailyBubbleHTML() +
         (o.play && nx >= 0 ? '<span class="gm-start">START</span>' : '') +
         '<span class="gm-btn"><span class="gm-ic">' + o.art + '</span></span><span class="gm-lab">' + (o.nameHTML || esc(o.name)) + '<small>' + esc(o.tag) + '</small></span></a>';
     }).join('') +
-      '<a class="stage-av" href="#gear" aria-label="Your character">' + avatarSVG({ s: a.s, t: a.t, h: a.h, g: a.g, b: a.b, c: a.c }, 150) + '<span>Gear up</span></a></div>';
+      '</div>';
   }
   // size the ring to the space under the side bubbles
   function fitRing() {
@@ -5963,7 +5973,7 @@ dailyBubbleHTML() +
   // ---- coaches score roleplays (stored on /awards as rp_<time>: score) ----
   function rpScoreRow(uid, f) {
     var aw = (window.__atlasAwards || {})[uid] || {}, list = rpList(f).slice(0, 8); if (!list.length) return '';
-    return '<div class="rps"><span class="rps-h">Roleplays · score out of 10 = coins</span>' + list.map(function (x) {
+    return '<div class="rps"><span class="rps-h">Roleplays · score out of 10</span>' + list.map(function (x) {
       var k = 'rp_' + x.at, sc = +aw[k] || 0;
       return '<div class="rps-row"><span><b>' + esc(x.w || 'Someone') + '</b> · ' + esc(agoShort(x.at)) + '</span>' + (sc ? '<span class="rps-done">' + sc + '/10 <button type="button" class="linkbtn" data-rpsc="' + esc(uid) + '" data-k="' + k + '" data-v="0">change</button></span>' :
         '<span class="rps-pick">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return '<button type="button" data-rpsc="' + esc(uid) + '" data-k="' + k + '" data-v="' + n + '">' + n + '</button>'; }).join('') + '</span>') + '</div>';
@@ -5973,7 +5983,7 @@ dailyBubbleHTML() +
   pane.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-rpsc]'); if (!b) return;
     var uid = b.dataset.rpsc, p = {}; p[b.dataset.k] = +b.dataset.v || 0; b.disabled = true; tpOpen[uid] = true;
-    window.__atlasAwardSave(uid, p).then(function () { if (+b.dataset.v) toast('Scored ' + b.dataset.v + '/10 · ' + b.dataset.v + ' coins sent'); }).catch(function () { b.disabled = false; toast('Couldn’t save the score.'); });
+    window.__atlasAwardSave(uid, p).then(function () { if (+b.dataset.v) toast('Scored ' + b.dataset.v + '/10'); }).catch(function () { b.disabled = false; toast('Couldn’t save the score.'); });
   });
 
   window.__atlasTabsChanged = function () {
@@ -6221,10 +6231,9 @@ dailyBubbleHTML() +
     else if (h.indexOf('rep-') === 0 && window.__atlasIsCoach) repView(h.slice(4));
     else if (h === 'csettings' && window.__atlasIsCoach) settingsView();
     else if (h === 'charms') charmsView();
-    else if (h === 'drill') drillView();
+    else if (h === 'drill') { location.replace('#training-3'); return; }
     else if (h === 'quest') questView();
     else if (h === 'doorstep' && dsAllowed() && window.__atlasDoorstep) window.__atlasDoorstep(pane, dsStore());
-    else if (h === 'gear') gearView();
     else if (h === 'stars') starsView();
     else if (h === 'slick') slickView();
     else if (h === 'practice') practiceView();
@@ -6235,8 +6244,12 @@ dailyBubbleHTML() +
     else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { coachData(); } }
     renderChrome(h); renderTabs(h); document.body.classList.toggle('on-home', h === 'home' && !window.__atlasIsCoach); document.documentElement.classList.toggle('on-home', document.body.classList.contains('on-home')); document.documentElement.classList.toggle('on-me', h === 'me'); if (h === 'me') window.scrollTo(0, 0); if (document.body.classList.contains('on-home')) window.scrollTo(0, 0); fitStage(); hvSnap();
     slideTo(h); addBack(h); svSync(); railSync(h);
-    setTimeout(function () { mapSnap(false); questSnap(); hvSnap(); }, 0);
+    setTimeout(function () { mapSnap(false); questSnap(); hvSnap(); tbReseat(); }, 0); setTimeout(tbReseat, 400);
   }
+  // Dec 16 (person): on iPhone the bottom bar sometimes floated up mid-screen after a page change. Re-seat it so it sticks to the bottom.
+  function tbReseat() { var t = document.querySelector('.tabbar'); if (!t) return; t.style.display = 'none'; void t.offsetHeight; t.style.display = ''; }
+  if (window.visualViewport) { var tbRaf = 0; window.visualViewport.addEventListener('resize', function () { cancelAnimationFrame(tbRaf); tbRaf = requestAnimationFrame(tbReseat); }); }
+  window.addEventListener('pageshow', tbReseat); window.addEventListener('orientationchange', function () { setTimeout(tbReseat, 300); });
   // ---- small Back button on every page that isn't a main tab ----
   var navInApp = false; window.addEventListener('hashchange', function () { navInApp = true; });
   function addBack(h) {
