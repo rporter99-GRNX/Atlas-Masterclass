@@ -1,16 +1,63 @@
 rules_version = '2';
+// Atlas Masterclass: Firestore rules, reconciled Dec 16 with the collections the app actually uses (sync.js).
+// Model: OWNERS are listed by email below (verified email only). MANAGERS are anyone with a doc in /managers
+// (owners add/remove them in the app). Managers see Coach view; everyone else is a rep and only sees their own data.
+// Before publishing: replace OWNER_EMAILS_HERE with the owners' emails, then compare against the rules
+// published in the Firebase console (Firestore > Rules). The app checks "am I a manager?" by trying to read
+// all of /progress, and "am I an owner?" by reading /ownercheck/me, so those two rules decide Coach access.
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Leaders (listed by email, verified only) can read everyone; each rep reads and writes only their own progress.
-    // Keep this list the same as ATLAS_COACHES in firebase-config.js.
-    function isLeader() {
-      return request.auth != null
-        && request.auth.token.email_verified == true
-        && request.auth.token.email.lower() in ['LEADER_EMAILS_HERE'];
+    function signedIn() { return request.auth != null; }
+    function isOwner() {
+      return signedIn() && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['OWNER_EMAILS_HERE'];
     }
+    function isManager() {
+      return isOwner() || (signedIn() && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/managers/$(request.auth.uid)));
+    }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // each rep's saved progress (tasks, fields, videos, Today's Rep)
     match /progress/{uid} {
-      allow read: if request.auth != null && (request.auth.uid == uid || isLeader());
-      allow write: if request.auth != null && request.auth.uid == uid;
+      allow read: if isMe(uid) || isManager();
+      allow write: if isMe(uid);
+      allow delete: if isManager();          // removing a rep from the team
+    }
+    // who has Coach access; only owners grant or revoke it
+    match /managers/{uid} { allow read: if signedIn(); allow write: if isOwner(); }
+    match /ownercheck/{doc} { allow read: if isOwner(); allow write: if false; }
+
+    // manager-written data the rep needs to read about themselves
+    match /reviews/{id} {
+      allow read: if isManager() || (signedIn() && resource.data.repUid == request.auth.uid);
+      allow write: if isManager();
+    }
+    match /awards/{uid} { allow read: if isMe(uid) || isManager(); allow write: if isManager(); }
+    match /meetings/{id} { allow read, write: if isManager(); }
+
+    // team-wide info every signed-in member reads, managers write
+    match /announcements/{id} { allow read: if signedIn(); allow write: if isManager(); }
+    match /swag/{id} { allow read: if signedIn(); allow write: if isManager(); }
+    match /coaches/{id} { allow read: if signedIn(); allow write: if isManager(); }
+    match /hours/{id} { allow read: if signedIn(); allow write: if isManager(); }
+    match /removed/{uid} { allow read: if signedIn(); allow write: if isManager(); }
+
+    // leaderboard row: each rep writes their own; managers can clear one
+    match /board/{uid} { allow read: if signedIn(); allow write: if isMe(uid) || isManager(); }
+    // profile photos
+    match /photos/{uid} { allow read: if signedIn(); allow write: if isMe(uid) || isManager(); }
+
+    // roleplay times: managers open/close them; a rep can only book an open time for themselves or cancel their own
+    match /slots/{id} {
+      allow read: if signedIn();
+      allow delete: if isManager();
+      // a weekly time has no doc until the first booking, so a rep may create one booked to themselves
+      allow create: if isManager() || (signedIn() && request.resource.data.bookedBy == request.auth.uid);
+      allow update: if isManager() || (signedIn() && resource.data.get('closed', false) != true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bookedBy', 'bookedName', 'bookedAt'])
+        && ((resource.data.bookedBy == '' && request.resource.data.bookedBy == request.auth.uid)
+            || (resource.data.bookedBy == request.auth.uid && request.resource.data.bookedBy == '')));
     }
   }
 }
