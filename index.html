@@ -2300,6 +2300,34 @@ body.calm .ob-done .btn { padding: 17px 28px; border-radius: 14px; font-weight: 
 body:not(.is-rep) .picker, .who-sv { display: none !important; }
 .cal-note { margin: -4px 0 14px; color: var(--mauve); font-size: .92rem; }
 .cal-note a { font-weight: 700; color: var(--wine-ink); }
+
+/* Today's Rep */
+.tr-card { display: grid; gap: 4px; padding: 18px 20px; border-radius: 18px; border: 1px solid #EBDCC0; background: #FBF6EC; color: #1E1416; text-decoration: none; }
+.tr-card.main { background: linear-gradient(160deg, #6E1A2A, #4E141E); color: #fff; border: 0; }
+.tr-card.main small { color: rgba(255,255,255,.75); }
+.tr-eye, .tr-eye2 { font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #A9781E; }
+.tr-card.main .tr-eye { color: #E7C36B; }
+.tr-card b { font-size: 1.15rem; }
+.tr-card small { color: #6E6264; }
+.tr-card.done { background: #fff; border-color: #EEE4E6; }
+.tr-go { margin-top: 10px; display: block; text-align: center; padding: 12px; border-radius: 12px; border: 2px solid #6E1A2A; color: #6E1A2A; font-weight: 800; }
+.tr-card.main .tr-go { border: 0; background: linear-gradient(180deg, #DDB24F, #C2912C); color: #2B1A05; }
+.ch-goal { margin: 8px 0 0; color: #6E1A2A; font-weight: 600; }
+.tr-ask { font-size: 1.25rem; font-weight: 700; color: #1E1416; margin: 0; }
+.tr-ans { padding: 16px 18px; border-radius: 14px; background: #F7EFE6; font-size: 1.1rem; font-weight: 600; color: #4E141E; }
+.tr-hint, .tr-small { margin: 0; color: #8A7B7E; }
+.tr-not { justify-self: center; color: #6E1A2A !important; font-weight: 700; padding: 10px; }
+.tr-words ol { margin: 0 0 14px; padding-left: 1.2em; display: grid; gap: 8px; color: #3A2C2F; }
+.tr-plan { display: grid; gap: 18px; }
+.tr-plan fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.tr-plan legend { font-weight: 800; color: #1E1416; margin-bottom: 8px; }
+.tr-opt { display: flex; align-items: center; gap: 10px; padding: 13px 14px; border: 1px solid #EEE4E6; border-radius: 12px; min-height: 48px; cursor: pointer; }
+.tr-opt:has(input:checked) { border-color: #C99A2E; background: #FBF6EC; }
+.tr-opt input { accent-color: #6E1A2A; width: 18px; height: 18px; }
+.tr-goal { display: grid; gap: 8px; font-weight: 800; color: #1E1416; }
+.tr-goal input { font: inherit; font-weight: 400; padding: 13px 14px; border-radius: 12px; border: 1px solid #DCCFD2; }
+.tr-plan-ch { justify-self: center; color: #8A7B7E !important; font-size: .9rem; margin-top: 8px; }
+.tr-coach h2 { margin: 0 0 6px; } .tr-coach p { margin: 4px 0; }
 /* sign-in: shown first, nothing behind or over it */
 body.auth-wait > :not(#gate):not(#authWait):not(script):not(style) { visibility: hidden; }
 #authWait { display: none; }
@@ -3195,6 +3223,123 @@ body.signed-out { padding: 0 !important; }
     return '<div class="view home"><section class="hero home-hero hv" id="homeStage"><i class="logo fig" aria-hidden="true"></i>' + hvHead(t) + '<div class="hv-body">' + hvTrail(t) + hvChips() + '</div></section></div>';
   }
 
+
+  // ---- Today's Rep (Dec 16, person's brief): one button, one 2-5 minute thing, done. The app picks; the rep never chooses.
+  // Pool = items from trainings the rep has reached. 3 successes retires an item for good. Never the same item two days in a row.
+  // One video day a week (Wednesday). No backlog: missed days just disappear. Weekly goal 4 days, weekends optional.
+  // Saved on the rep's own progress: tr-pass {id: successes}, tr-days [dates done], tr-pick "date|id", tr-prev "date|id", tr-time, tr-focus, summer-goal.
+  function trJSON(k, d) { try { var v = JSON.parse(S.fields[k] || ''); return v == null ? d : v; } catch (e) { return d; } }
+  function trToday() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() < 9 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); }
+  function trDayK(off) { var d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + '-' + (d.getMonth() < 9 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); }
+  var trScriptCache = null;
+  function trScript(i) { // lines of pitch section i (0 Intro, 1 Service, 2 Frequency, 3 Pricing, 4 Close) straight from the script
+    if (!trScriptCache) { trScriptCache = []; var t = document.getElementById('scriptTpl'); if (t && t.content) [].forEach.call(t.content.querySelectorAll('details'), function (d) { trScriptCache.push([].map.call(d.querySelectorAll('.lines p'), function (p) { return p.textContent.replace(/\s+/g, ' ').trim(); })); }); }
+    return trScriptCache[i] || [];
+  }
+  function trItems() {
+    var out = [], sec = [['training-1', 0, 'intro', 'the intro'], ['training-4', 1, 'service', 'the service part'], ['training-5', 2, 'freq', 'the frequency part'], ['training-5', 3, 'price', 'the pricing part'], ['training-6', 4, 'close', 'the close']];
+    sec.forEach(function (x) {
+      var lines = trScript(x[1]);
+      out.push({ id: x[2] + '-say', tr: x[0], kind: 'say', title: 'Say ' + x[3] + ' out loud from memory, 3 times', words: lines });
+      if (lines.length > 3) { var k = Math.floor(lines.length / 2) - 1; out.push({ id: x[2] + '-next', tr: x[0], kind: 'q', title: 'What comes next?', ask: lines[k], answer: lines[k + 1] }); }
+    });
+    out.push({ id: 'intro-quest', tr: 'training-1', kind: 'game', title: 'Play one round of Practice the pitch', go: '#quest', goText: 'Play a round' });
+    out.push({ id: 'smoke-flash', tr: 'training-3', kind: 'game', title: 'Play one round of smoke screen flashcards', go: '#training-3', goText: 'Open the flashcards' });
+    if (typeof FLASH_NEXT !== 'undefined') out.push({ id: 'smoke-order', tr: 'training-3', kind: 'q', title: 'Say the questions in line, in order', ask: 'After you handle a smoke screen, which questions come next, in order?', answer: FLASH_NEXT.join(' → ') });
+    if (typeof FLASH !== 'undefined') FLASH.forEach(function (c, i) { out.push({ id: 'smoke-' + i, tr: 'training-3', kind: 'obj', title: 'Handle this smoke screen out loud', ask: 'Homeowner: “' + c[0] + '”', answer: c[1] }); });
+    out.push({ id: 'pitch-quiz', tr: 'training-6', kind: 'game', title: 'Take one pitch quiz', go: '#pitch-quiz', goText: 'Start the quiz' });
+    L.filter(function (l) { return l.n >= 6; }).forEach(function (l) { out.push({ id: 'neg-' + l.id, tr: l.id, kind: 'obj', title: 'Run the ' + l.title.toLowerCase() + ' out loud, start to finish' }); });
+    return out;
+  }
+  function trReachedN() { var t = hvTr(); return t.cur ? t.cur.n : 99; }
+  function trTrN(id) { var l = L.filter(function (x) { return x.id === id; })[0]; return l ? l.n : 99; }
+  function trHash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function trVideoItem() { // Wednesday: the one video day of the week, only if a reached training still needs its video
+    if (new Date().getDay() !== 3) return null;
+    var rn = trReachedN(), v = L.filter(function (l) { return l.n && l.n <= rn; }).map(function (l) { return l.all.filter(function (t) { return isVideoTask(t) && !S.fields['vid-' + t.id]; }).map(function (t) { return { l: l, t: t }; })[0]; }).filter(Boolean)[0];
+    return v ? { id: 'video-' + v.t.id, tr: v.l.id, kind: 'video', title: 'Record your video for Training ' + v.l.n, ask: v.t.t, go: '#' + v.l.id, goText: 'Go to Training ' + v.l.n } : null;
+  }
+  function trPick() {
+    var today = trToday(), saved = String(S.fields['tr-pick'] || '').split('|');
+    var items = trItems(), byId = {}; items.forEach(function (x) { byId[x.id] = x; });
+    byId['review-all'] = { id: 'review-all', tr: 'training-1', kind: 'say', title: 'Say everything you know so far, start to finish', words: [] };
+    if (saved[0] === today) { if (byId[saved[1]]) return byId[saved[1]]; var vv = trVideoItem(); if (vv && vv.id === saved[1]) return vv; }
+    var vid = trVideoItem();
+    var pass = trJSON('tr-pass', {}), rn = trReachedN(), prev = String(S.fields['tr-pick'] || '').split('|'), yest = trDayK(-1);
+    var lastId = prev[0] === yest ? prev[1] : (String(S.fields['tr-prev'] || '').split('|')[0] === yest ? String(S.fields['tr-prev']).split('|')[1] : '');
+    var pool = items.filter(function (x) { return trTrN(x.tr) <= rn && (pass[x.id] || 0) < 3 && x.id !== lastId && !(x.kind === 'q' && !x.answer); });
+    var m = new Date().getMonth(), pref = (m === 11 || m === 0) ? ['say', 'game'] : (m === 1 || m === 2) ? ['obj', 'q'] : ['say', 'obj', 'q', 'game'];
+    var focus = S.fields['tr-focus'] || '';
+    function score(x) { return (pref.indexOf(x.kind) >= 0 ? 0 : 10) - (focus === 'objections' && (x.kind === 'obj') ? 3 : 0) - (focus === 'closing' && /^(close|price|freq)/.test(x.id) ? 3 : 0) - (focus === 'intro' && /^intro/.test(x.id) ? 3 : 0) + (pass[x.id] || 0) + (m === 3 ? -trTrN(x.tr) / 5 : 0); }
+    pool.sort(function (a, b) { return score(a) - score(b) || (trHash(today + a.id) - trHash(today + b.id)); });
+    // nothing new left for today (all memorized, or the only one left was yesterday's): a whole-run review that never retires
+    var pick = vid || pool[0] || { id: 'review-all', tr: 'training-1', kind: 'say', title: 'Say everything you know so far, start to finish', words: [] };
+    if (saved[0] && saved[0] !== today) S.fields['tr-prev'] = S.fields['tr-pick'];
+    S.fields['tr-pick'] = today + '|' + pick.id; save();
+    return pick;
+  }
+  function trDoneToday() { return trJSON('tr-days', []).indexOf(trToday()) >= 0; }
+  function trWeek() { var d = new Date(), dow = d.getDay(), mon = new Date(d); mon.setDate(d.getDate() - (dow === 0 ? 6 : dow - 1)); var ks = []; for (var i = 0; i < 7; i++) { var x = new Date(mon); x.setDate(mon.getDate() + i); ks.push(x.getFullYear() + '-' + (x.getMonth() < 9 ? '0' : '') + (x.getMonth() + 1) + '-' + (x.getDate() < 10 ? '0' : '') + x.getDate()); } var days = trJSON('tr-days', []); return ks.filter(function (k) { return days.indexOf(k) >= 0; }).length; }
+  function trCardHTML(main) {
+    var done = trDoneToday(), wk = trWeek(), we = [0, 6].indexOf(new Date().getDay()) >= 0;
+    return '<a class="tr-card' + (main ? ' main' : '') + (done ? ' done' : '') + '" href="#today"><span class="tr-eye">Today’s Rep' + (we && !done ? ' · optional today' : '') + '</span><b>' + (done ? '✓ Done for today' : 'One quick rep, 2 to 5 minutes') + '</b><small>This week: ' + Math.min(wk, 4) + ' of 4 days</small>' + (done ? '' : '<span class="tr-go">Start today’s rep →</span>') + '</a>';
+  }
+  var trShow = false;
+  function trView() {
+    var h = '<div class="view calm-lesson tr-view"><div class="cl-top"><a class="cl-back" href="#home">← Home</a><span>2 to 5 minutes</span></div>';
+    if (!S.fields['tr-time']) { // first time: they set their own plan (calm defaults)
+      var t = hvTr(), def = t.cur && t.cur.n >= 3 ? 'objections' : 'intro';
+      h += '<h1>Make it yours</h1><p class="cl-intro">Three quick choices. You can change them any time.</p><form class="tr-plan" data-trplan="1">' +
+        '<fieldset><legend>When will you do your rep?</legend>' + [['morning', 'Morning'], ['lunch', 'Lunch'], ['evening', 'Evening']].map(function (o, i) { return '<label class="tr-opt"><input type="radio" name="trt" value="' + o[0] + '"' + (o[0] === 'evening' ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') + '</fieldset>' +
+        '<fieldset><legend>What do you want to get better at?</legend>' + [['intro', 'The intro'], ['objections', 'Smoke screens and objections'], ['closing', 'Pricing and the close']].map(function (o) { return '<label class="tr-opt"><input type="radio" name="trf" value="' + o[0] + '"' + (o[0] === def ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') + '</fieldset>' +
+        '<label class="tr-goal"><span>Your goal for the summer, in your own words</span><input type="text" name="trg" maxlength="120" placeholder="Optional, like “Pay off my car”"></label>' +
+        '<button type="submit" class="btn cl-primary">Save and start →</button></form></div>';
+      return h;
+    }
+    var x = trPick(), done = trDoneToday(), pass = trJSON('tr-pass', {});
+    h += '<span class="ch-eye tr-eye2">Today’s Rep</span><h1>' + esc(x.title) + '</h1>';
+    if (done) return h + '<div class="cl-fin"><b>✓ Done for today.</b><span>This week: ' + Math.min(trWeek(), 4) + ' of 4 days. Anything more is a bonus.</span><a class="btn cl-primary" href="#home">Back to Home →</a></div></div>';
+    if (x.ask) h += '<p class="tr-ask">' + esc(x.ask) + '</p>';
+    if (x.kind === 'say') {
+      if (x.words && x.words.length) h += '<details class="ch-more tr-words"><summary>Show the words</summary><ol>' + x.words.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ol></details>';
+      h += '<button type="button" class="btn cl-primary" data-trres="1">Done, I said it 3 times</button><button type="button" class="linkbtn tr-not" data-trres="0">Not yet, I stumbled</button>';
+    } else if (x.kind === 'q' || x.kind === 'obj') {
+      if (x.answer && !trShow) h += '<p class="tr-hint">Say your answer out loud first.</p><button type="button" class="btn cl-primary" data-trshow="1">Show the answer</button>';
+      else { if (x.answer) h += '<div class="tr-ans">' + esc(x.answer) + '</div>'; h += '<button type="button" class="btn cl-primary" data-trres="1">' + (x.answer ? 'I got it' : 'Done, I ran it') + '</button><button type="button" class="linkbtn tr-not" data-trres="0">' + (x.answer ? 'Missed it' : 'Not yet') + '</button>'; }
+    } else { // game or video: go do it, come back, one tap
+      h += '<a class="btn cl-primary" href="' + x.go + '" data-trgo="1">' + esc(x.goText) + ' →</a><button type="button" class="linkbtn tr-not tr-back" data-trres="1">I did it, mark today done</button>';
+    }
+    var left = 3 - (pass[x.id] || 0); if (x.kind !== 'video' && left < 3) h += '<p class="tr-small">' + (left === 1 ? 'Get it once more and it’s memorized.' : 'Get it ' + left + ' more times and it’s memorized.') + '</p>';
+    return h + '<button type="button" class="linkbtn tr-plan-ch" data-trreplan="1">Change my plan</button></div>';
+  }
+  function trResult(ok) {
+    var x = trPick(), today = trToday(), days = trJSON('tr-days', []), pass = trJSON('tr-pass', {});
+    if (days.indexOf(today) < 0) days.push(today); days = days.slice(-30);
+    if (ok && x.kind !== 'video' && x.id !== 'review-all') pass[x.id] = Math.min(3, (pass[x.id] || 0) + 1);
+    S.fields['tr-days'] = JSON.stringify(days); S.fields['tr-pass'] = JSON.stringify(pass); S.fields['progress-at'] = Date.now(); trShow = false; save(); route(); window.scrollTo(0, 0);
+    if (ok && pass[x.id] === 3 && typeof confetti === 'function') confetti();
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var r = e.target.closest('[data-trres]'); if (r) { trResult(r.dataset.trres === '1'); return; }
+    if (e.target.closest('[data-trreplan]')) { delete S.fields['tr-time']; save(); route(); window.scrollTo(0, 0); return; }
+    if (e.target.closest('[data-trshow]')) { trShow = true; var y = window.scrollY; route(); window.scrollTo(0, y); }
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target.closest && e.target.closest('[data-trplan]'); if (!f) return; e.preventDefault();
+    var g = function (n) { var el = f.querySelector('[name="' + n + '"]:checked') || f.querySelector('[name="' + n + '"]'); return el ? el.value : ''; };
+    S.fields['tr-time'] = g('trt') || 'evening'; S.fields['tr-focus'] = g('trf') || 'intro'; var goal = (f.querySelector('[name=trg]') || {}).value || ''; if (goal.trim()) S.fields['summer-goal'] = goal.trim().slice(0, 120);
+    save(); route(); window.scrollTo(0, 0);
+  });
+  // coach side: what this rep has memorized and how their week is going
+  function trCoachHTML(f) {
+    var pass = {}, days = []; try { pass = JSON.parse(f['tr-pass'] || '{}') || {}; } catch (e) {} try { days = JSON.parse(f['tr-days'] || '[]') || []; } catch (e) {}
+    var items = trItems(), mem = items.filter(function (x) { return (pass[x.id] || 0) >= 3; }), wk = 0, w = weekStartMs();
+    days.forEach(function (k) { var p = k.split('-'); if (new Date(+p[0], +p[1] - 1, +p[2]).getTime() >= w - 3600000) wk++; });
+    return '<section class="card tr-coach"><h2>Today’s Rep</h2><p>' + (days.indexOf(trToday()) >= 0 ? '✓ Did today’s rep. ' : 'Not done today. ') + 'This week: ' + Math.min(wk, 7) + ' of 4 days.' + (f['summer-goal'] ? ' Summer goal: “' + esc(f['summer-goal']) + '”' : '') + '</p>' +
+      '<p><b>Memorized (' + mem.length + '):</b> ' + (mem.length ? mem.map(function (x) { return esc(x.ask ? x.ask.replace(/^Homeowner: /, '') : x.title); }).join(' · ') : 'Nothing passed off yet.') + '</p></section>';
+  }
+  function trDidToday(f) { try { return (JSON.parse(f['tr-days'] || '[]') || []).indexOf(trToday()) >= 0; } catch (e) { return false; } }
   // ---- Calm mode (Dec 16, person's brief): brand-new reps get ONE path. Home = one Continue button, lessons = focus mode,
   // one header (logo + profile menu), no bottom tab bar. Coaches keep their views. Old views stay in the code.
   function calmOn() { return !window.__atlasIsCoach; }
@@ -3210,10 +3355,11 @@ body.signed-out { padding: 0 !important; }
   function calmHomeView() {
     var t = hvTr(), n = t.tr.length, cur = t.cur, nm = window.__atlasName || '', hr = new Date().getHours();
     var greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening', pc = Math.round(t.done / Math.max(1, n) * 100);
-    var h = '<div class="view calm-home"><section class="ch-hello"><h1>' + greet + (nm ? ', ' + esc(nm) : '') + '</h1><p>' + (t.done ? 'Pick up right where you left off.' : 'Start with Training 1. One step at a time.') + '</p></section>' +
+    var h = '<div class="view calm-home"><section class="ch-hello"><h1>' + greet + (nm ? ', ' + esc(nm) : '') + '</h1><p>' + (t.done ? 'Pick up right where you left off.' : 'Start with Training 1. One step at a time.') + '</p>' + (S.fields['summer-goal'] ? '<p class="ch-goal">Your summer goal: “' + esc(S.fields['summer-goal']) + '”</p>' : '') + '</section>' +
       '<section class="ch-prog" aria-label="Your progress"><b>' + t.done + ' of ' + n + ' trainings</b><span class="ch-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></span></section>';
     if (cur) { var p = lessonProgress(cur); h += '<a class="ch-next" href="#' + cur.id + '"><span class="ch-eye">Training ' + cur.n + '</span><b>' + esc(cur.title) + '</b><small>' + p.of + ' tasks' + (p.n ? ' · ' + p.n + ' done' : '') + '</small><span class="ch-go">' + (p.n ? 'Continue' : 'Start') + ' Training ' + cur.n + ' →</span></a>'; }
     else h += '<div class="ch-next ch-fin"><span class="ch-eye">All ' + n + ' done</span><b>You finished the Atlas Masterclass</b><small>Keep the pitch sharp with the practice below.</small></div>';
+    h += trCardHTML(!cur);
     h += '<section class="ch-sec"><h2>The pitch</h2>' + calmPathHTML() + '</section>';
     h += '<details class="ch-more"><summary>All ' + n + ' trainings</summary><ol class="ch-list">' + t.tr.map(function (l) {
       var p = lessonProgress(l), fin = p.n >= p.of, c = l === cur;
@@ -3259,7 +3405,7 @@ body.signed-out { padding: 0 !important; }
   function calmChrome(h, l) {
     var on = calmOn();
     document.body.classList.toggle('calm', on);
-    document.body.classList.toggle('calm-focus', on && !!(l && l.n));
+    document.body.classList.toggle('calm-focus', on && (!!(l && l.n) || h === 'today'));
     var wc = document.getElementById('whoChip'); if (on && wc) wc.hidden = false;
     var wm = document.getElementById('whoMenu');
     if (wm && on && !wm.querySelector('.who-calm')) { var b = wm.querySelector('.who-prof'); var x = document.createElement('div'); x.className = 'who-calm'; x.innerHTML = '<a class="who-prof" href="#me" data-whox="1">Profile and rewards</a><a class="who-prof" href="#board" data-whox="1">Leaderboard</a><a class="who-prof" href="#news" data-whox="1">News</a>'; wm.insertBefore(x, b); }
@@ -3982,6 +4128,7 @@ body.signed-out { padding: 0 !important; }
     var okN = vids.filter(function (x) { return x.st === 'ok'; }).length, waitN = vids.filter(function (x) { return x.st === 'wait'; }).length;
     var w = weekStartMs(), rpWeek = rpList(f).filter(function (x) { return x.at >= w; }).length;
     function kv(k, v) { return '<div class="kv"><span>' + k + '</span><b>' + v + '</b></div>'; }
+    var trBox = trCoachHTML(f);
     var h = '<div class="rpg-head">' + repAv(name, act) + '<div><h1>' + esc(name) + (mg ? ' <span class="role role-' + (mg.owner ? 'owner' : 'manager') + '">' + (mg.owner ? 'Owner' : 'Manager') + '</span>' : '') + '</h1>' +
       '<small>' + (f['goal-leader'] ? esc(f['goal-leader']) + '’s team · ' : '') + shortCur(sum.current) + ' · ' + quietText(act) + '</small></div></div>' +
       '<div class="pb rp-bar"><i style="width:' + sum.pct + '%"></i></div><p class="rp-line"><b>' + sum.pct + '% done</b> · ' + starsHTML(sum.stars) + (streak ? ' · ' + streak + '-week meeting streak' : '') + '</p>' +
@@ -3994,6 +4141,7 @@ body.signed-out { padding: 0 !important; }
       (f['goal-revenue'] ? kv('Revenue goal', esc(f['goal-revenue'])) : '') + kv('Mobile', f.phone ? esc(fmtPhone(f.phone)) : 'Not added yet') + '</div>';
     if (vids.length) h += '<h2 class="rv-h">Videos' + (waitN ? ' <a class="btn sm" href="#videos">Review</a>' : '') + '</h2><ul class="rp-vids">' + vids.map(function (x) {
       return '<li><span><b>' + esc(x.v.lesson) + '</b> · ' + esc(x.v.label) + '<small>' + agoShort(x.at) + '</small></span><span class="rv-st ' + x.st + '">' + (x.st === 'ok' ? 'Approved' + (x.score ? ' · ' + x.score + '/10' : '') : x.st === 'needs' ? 'Sent back' : 'Waiting') + '</span><a href="' + esc(x.url) + '" target="_blank" rel="noopener">Open ↗</a></li>'; }).join('') + '</ul>';
+    h += trBox;
     var rps = rpScoreRow(uid, f); if (rps) h += '<h2 class="rv-h">Roleplays</h2>' + rps;
     h += '<h2 class="rv-h">Check off</h2>' + awRow(uid, name);
     if (window.__atlasIsOwner && uid !== window.__atlasUid) h += '<details class="rep-set"' + (repSetOpen || rmAsk === uid ? ' open' : '') + '><summary>Owner settings <small>Coach access, remove</small></summary>' +
@@ -4918,7 +5066,7 @@ body.signed-out { padding: 0 !important; }
     var rpWk = 0, wk = weekStartMs(); ts.reps.forEach(function (r) { rpWk += rpList(r.fields || {}).filter(function (x) { return x.at >= wk; }).length; });
     var dname = now.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
     var h = '<section class="hero lh-hero ty-hero"><i class="logo fig" aria-hidden="true"></i><div class="ty-top"><div><h1>' + (me ? 'Hey ' + esc(me) + '.' : 'Your team') + '</h1><p class="lh-line">' + esc(dname) + '</p></div><div class="scope-slot">' + scopeHTML() + '</div></div>' +
-      '<div class="ty-stats"><div><b>' + ts.n + '</b><span>Reps</span></div><div><b>' + ts.avg + '%</b><span>Avg done</span></div><div class="' + (ts.red ? 'bad' : '') + '"><b>' + ts.red + '</b><span>On red</span></div><div><b>' + rpWk + '</b><span>Roleplays/wk</span></div></div></section>';
+      '<div class="ty-stats"><div><b>' + ts.n + '</b><span>Reps</span></div><div><b>' + ts.avg + '%</b><span>Avg done</span></div><div class="' + (ts.red ? 'bad' : '') + '"><b>' + ts.red + '</b><span>On red</span></div><div><b>' + ts.reps.filter(function (r) { return trDidToday(r.fields || {}); }).length + '</b><span>Did today’s rep</span></div></div></section>';
     n = (rows.match(/class="ty-row/g) || []).length; // count = rows on screen, so it stays small
     h += '<section class="ty-sec"><h2>Needs you' + (n ? ' <em class="ct">' + n + '</em>' : '') + '</h2>' + (rows ? '<ul class="ty-list">' + rows + '</ul>' : '<p class="today-clear">✓ All caught up.</p>') + '</section>';
     if (todays.length) h += '<section class="ty-sec"><h2>Later today</h2><ul class="ty-list">' + todays.map(function (x) {
@@ -6425,6 +6573,7 @@ body.signed-out { padding: 0 !important; }
     else if (h === 'csettings' && window.__atlasIsCoach) settingsView();
     else if (h === 'charms') charmsView();
     else if (h === 'drill') { location.replace('#training-3'); return; }
+    else if (h === 'today' && !window.__atlasIsCoach) { pane.innerHTML = trView(); }
     else if (h === 'quest') questView();
     else if (h === 'doorstep' && dsAllowed() && window.__atlasDoorstep) window.__atlasDoorstep(pane, dsStore());
     else if (h === 'stars') starsView();
