@@ -5054,11 +5054,11 @@ body.signed-out { padding: 0 !important; }
     // Dec 16 (person's brief): Home is a short summary of today. Only today's/yesterday's trainings to mark, a few confirms and nudges; the rest is one link into Calendar.
     var ydK = ymd(addDays(now, -1)); outcome = outcome.filter(function (o) { return o.date >= ydK; });
     outcome.slice(0, 3).forEach(function (o) { n++; rows += li(repAv(o.rep.name, o.rep.act), esc(o.rep.name), 'Did training happen? ' + (o.date === todayK ? 'Today' : fmtDay(o.date)) + ', ' + esc(o.time), '<span class="ty-2"><button type="button" class="pick sm yes" data-quick="' + esc(o.id) + '" data-set="held">Held</button><button type="button" class="pick sm no" data-quick="' + esc(o.id) + '" data-set="missed">Missed</button></span>'); });
-    if (outcome.length > 3) rows += li(ic('cal'), (outcome.length - 3) + ' more to mark', 'In Calendar', '<a class="btn sm ghost" href="#meetings">Open</a>');
-    if (confirm.length > 3) rows += li(ic('cal'), confirm.length + ' trainings to confirm', 'Today and tomorrow, in Calendar', '<a class="btn sm ghost" href="#meetings">Open</a>');
+    // everything else about trainings is ONE row that opens Calendar
+    var calBits = []; if (outcome.length > 3) calBits.push((outcome.length - 3) + ' more to mark'); if (confirm.length > 3) calBits.push(confirm.length + ' to confirm'); if (resched) calBits.push(resched + ' need a new time');
+    if (calBits.length) rows += li(ic('cal'), 'Calendar', calBits.join(' · '), '<a class="btn sm ghost" href="#meetings">Open</a>');
     if (confirm.length <= 3) confirm.slice(0, 3).forEach(function (o) { var fl = o.date === tomK ? 'confDay' : 'confMorning'; n++;
       rows += li(repAv(o.rep.name, o.rep.act), esc(o.rep.name), 'Confirm training ' + (fl === 'confDay' ? 'tomorrow' : 'today') + ', ' + esc(o.time), '<span class="ty-2"><a class="pick sm" href="' + esc(smsHref(o.rep.f.phone, remindText(o.rep.name, o.time, fl === 'confDay' ? 'tomorrow' : 'today'))) + '" data-quick="' + esc(o.id) + '" data-set="' + fl + '">Text</a><button type="button" class="pick sm ghost" data-quick="' + esc(o.id) + '" data-set="' + fl + '" aria-label="Already texted">✓</button></span>'); });
-    if (resched) { n += resched; rows += li(ic('cal'), resched + ' missed, needs a new time', 'Pick a makeup time', '<a class="btn sm" href="#meetings">Pick</a>'); }
     red.slice(0, 3).forEach(function (r) { var f = r.fields || {}, sm = summarize({ done: r.done || {}, fields: f }); n++;
       rows += li('<a href="#rep-' + esc(r.uid) + '" class="ty-av">' + repAv(r.name, lastProgress(r)) + '</a>', '<a href="#rep-' + esc(r.uid) + '">' + esc(r.name || 'Rep') + '</a>', quietText(lastProgress(r)) + ' · ' + shortCur(sm.current), textBtn(r.name, f, nudgeText(r.name, sm.current), 'Text')); });
     if (red.length > 3) rows += li(ic('msg'), (red.length - 3) + ' more quiet reps', 'On Team', '<a class="btn sm ghost" href="#coach">Team</a>');
