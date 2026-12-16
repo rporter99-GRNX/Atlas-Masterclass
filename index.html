@@ -10,7 +10,8 @@
 <meta name="theme-color" content="#4E141E">
 <style>:root{padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
-<body>
+<body class="auth-wait">
+<div id="authWait" role="status">Loading Atlas…</div>
 
 <div class="gate" id="gate" hidden>
   <div class="gate-card">
@@ -2201,6 +2202,91 @@ body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× sta
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
   .fx-vt > .prof, .fx-vt.prof-back, .fx-vt.c3-back { animation: none !important; }
 }
+
+/* ===== Calm mode (Dec 16, person's brief): light, one path, one header, no tab bar ===== */
+body.calm { background: #fff; padding-bottom: env(safe-area-inset-bottom) !important; }
+body.calm .tabbar, body.calm .menu-btn, body.calm #bell, body.calm .top .bar, body.calm #pct, body.calm .side, body.calm .picker, body.calm #coinTop { display: none !important; }
+body.calm header.top { background: rgba(255,255,255,.96); color: var(--wine, #4E141E); border-bottom: 1px solid #EEE4E6; box-shadow: none; backdrop-filter: saturate(1.2) blur(8px); }
+body.calm .brand b { color: #4E141E; }
+body.calm .brand small { color: #A9781E; display: block; }
+body.calm .who-btn { border-color: #E6D9DC; background: #F7EFE6; color: #4E141E; width: 40px; height: 40px; }
+body.calm .who-btn .my-face.ini { font-size: .9rem; }
+body.calm .shell { display: block; max-width: 680px; padding-inline: 20px; }
+body.calm .pane { padding: 28px 0 56px; }
+body.calm.calm-focus header.top { display: none; }
+body.calm.calm-focus { padding-top: env(safe-area-inset-top, 0px); }
+body.calm.calm-focus .back-btn { display: none !important; }
+body.calm :focus-visible { outline: 3px solid #C99A2E; outline-offset: 2px; border-radius: 6px; }
+.who-calm { display: grid; gap: 2px; margin-bottom: 6px; }
+/* home */
+.calm-home { display: grid; gap: 22px; }
+.ch-hello h1 { font-size: clamp(1.8rem, 5vw, 2.3rem); line-height: 1.15; margin: 0 0 6px; color: #1E1416; }
+.ch-hello p { margin: 0; color: #6E6264; font-size: 1.05rem; }
+.ch-prog { display: grid; gap: 10px; }
+.ch-prog b { font-size: 1.05rem; color: #1E1416; }
+.ch-bar { display: block; height: 10px; border-radius: 99px; background: #F1E8EA; overflow: hidden; }
+.ch-bar i { display: block; height: 100%; min-width: 10px; border-radius: inherit; background: linear-gradient(90deg, #6E1A2A, #C99A2E); }
+.ch-next { display: grid; gap: 6px; padding: 24px; border-radius: 20px; background: linear-gradient(160deg, #6E1A2A, #4E141E); color: #fff; text-decoration: none; box-shadow: 0 10px 28px rgba(78,20,30,.18); }
+.ch-eye { font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #E7C36B; }
+.ch-next b { font-size: 1.5rem; line-height: 1.2; }
+.ch-next small { color: rgba(255,255,255,.75); font-size: .98rem; }
+.ch-go { margin-top: 12px; display: block; text-align: center; padding: 16px; border-radius: 14px; background: linear-gradient(180deg, #DDB24F, #C2912C); color: #2B1A05; font-weight: 800; font-size: 1.08rem; }
+.ch-next:hover .ch-go { filter: brightness(1.04); }
+.ch-fin { background: #F7EFE6; color: #1E1416; box-shadow: none; }
+.ch-fin small { color: #6E6264; }
+.ch-sec h2 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #8A7B7E; margin: 0 0 12px; }
+.cp-path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+.cp-path::before { content: ""; position: absolute; left: 10%; right: 10%; top: 7px; height: 2px; background: #E8DDE0; }
+.cp-path li { display: grid; justify-items: center; gap: 8px; position: relative; font-size: .85rem; color: #9A8C90; }
+.cp-path i { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid #D9CCD0; position: relative; z-index: 1; }
+.cp-path li.done { color: #4E141E; } .cp-path li.done i { background: #6E1A2A; border-color: #6E1A2A; }
+.cp-path li.cur { color: #4E141E; font-weight: 800; } .cp-path li.cur i { background: #C99A2E; border-color: #C99A2E; box-shadow: 0 0 0 4px rgba(201,154,46,.25); }
+.ch-more { border-top: 1px solid #EEE4E6; }
+.ch-more:last-of-type { border-bottom: 1px solid #EEE4E6; }
+.ch-more > summary { list-style: none; cursor: pointer; padding: 18px 2px; font-weight: 700; color: #1E1416; display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
+.ch-more > summary::-webkit-details-marker { display: none; }
+.ch-more > summary::after { content: "⌄"; color: #6E1A2A; font-size: 1.2rem; line-height: 1; transition: transform .2s; }
+.ch-more[open] > summary::after { transform: rotate(180deg); }
+.ch-list, .ch-res { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 4px; }
+.ch-list a { display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: center; padding: 12px 10px; border-radius: 12px; text-decoration: none; color: #1E1416; min-height: 48px; }
+.ch-list a:hover, .ch-res a:hover { background: #FAF5F6; }
+.ch-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #F3ECEE; font-weight: 800; font-size: .85rem; color: #6E6264; }
+.ch-list a.fin .ch-n { background: #6E1A2A; color: #fff; }
+.ch-list a.cur { background: #FBF4E6; } .ch-list a.cur .ch-n { background: #C99A2E; color: #fff; }
+.ch-s { font-size: .85rem; color: #8A7B7E; }
+.ch-res a { display: grid; gap: 2px; padding: 12px 10px; border-radius: 12px; text-decoration: none; color: #1E1416; font-weight: 700; }
+.ch-res small { font-weight: 400; color: #8A7B7E; font-size: .9rem; }
+.ch-help { text-align: center; color: #8A7B7E; font-size: .95rem; margin: 6px 0 0; }
+/* lesson focus mode */
+.calm-lesson { display: grid; gap: 16px; }
+.cl-top { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
+.cl-back { color: #6E1A2A; font-weight: 700; text-decoration: none; padding: 10px 4px; }
+.cl-top span { color: #8A7B7E; font-size: .95rem; }
+.calm-lesson h1 { font-size: clamp(1.7rem, 5vw, 2.2rem); line-height: 1.15; margin: 4px 0 0; color: #1E1416; }
+.cl-intro { margin: 0; color: #6E6264; font-size: 1.05rem; }
+.cl-prog { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.cl-segs { display: flex; gap: 6px; } .cl-segs i { width: 28px; height: 6px; border-radius: 99px; background: #EDE3E6; } .cl-segs i.on { background: #6E1A2A; }
+.cl-prog b { font-size: .95rem; color: #4E141E; }
+.cl-tasks { border: 0 !important; background: none !important; display: grid; gap: 12px; }
+.cl-tasks > .task { border: 1px solid #EEE4E6 !important; border-radius: 16px !important; padding: 16px 18px !important; background: #fff; }
+.cl-tasks > .task.cl-cur { border: 2px solid #C99A2E !important; box-shadow: 0 0 0 4px rgba(201,154,46,.15); }
+.cl-tasks > .task.cl-done { opacity: .7; }
+.cl-tasks > .task:not(.cl-cur):not(.cl-done) { opacity: .75; }
+.btn.cl-primary { display: block; width: 100%; text-align: center; padding: 17px; border-radius: 14px; font-size: 1.08rem; font-weight: 800; background: #6E1A2A; color: #fff; border: 0; text-decoration: none; cursor: pointer; }
+.cl-fin { display: grid; gap: 12px; text-align: center; padding: 18px; border-radius: 16px; background: #F7EFE6; }
+.cl-links { margin: 0; font-size: .95rem; color: #8A7B7E; }
+.cl-links a, a.cl-link { color: #6E1A2A; font-weight: 700; }
+.dr-in { border-radius: 16px; }
+.calm-lesson .task .vid-open { background: none !important; color: #6E1A2A !important; border: 0 !important; padding: 4px 0 !important; text-decoration: underline; font-weight: 700; box-shadow: none !important; }
+.calm-lesson .task.cl-cur .vid-open, .calm-lesson .task.cl-cur .cl-link { display: none; }
+@media (min-width: 881px) { body.calm .pane { padding-top: 44px; } }
+/* sign-in: shown first, nothing behind or over it */
+body.auth-wait > :not(#gate):not(#authWait):not(script):not(style) { visibility: hidden; }
+#authWait { display: none; }
+body.auth-wait #authWait { display: grid; position: fixed; inset: 0; place-items: center; background: #fff; z-index: 70; color: #8A7B7E; font-weight: 600; }
+body.signed-out > :not(#gate):not(script):not(style) { display: none !important; }
+body.signed-out { padding: 0 !important; }
+.gate { z-index: 80 !important; overflow-y: auto; align-items: safe center; padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); }
 </style>
 
 <header class="top">
@@ -2859,7 +2945,7 @@ body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× sta
 
   // ---- views ----
   function taskHTML(t) {
-    var f = isVideoTask(t) ? videoHTML(t) + exampleHTML(t.id) : t.go ? '<div class="field"><a class="pick sm on" style="text-decoration:none" href="' + t.go + '">' + esc(t.goText) + ' →</a></div>' : t.meeting ? meetingHTML(t) : t.range ? rangeHTML(t) : t.choose ? chooseHTML(t) : t.field ? '<div class="field"><input type="text" id="f-' + t.id + '" data-field="' + t.id + '" placeholder="' + esc(t.field) + '" value="' + esc(S.fields[t.id] || '') + '" aria-label="' + esc(t.t) + '"></div>' : '';
+    var f = isVideoTask(t) ? videoHTML(t) + exampleHTML(t.id) : t.go ? (calmOn() ? '<div class="field"><a class="cl-link" href="' + t.go + '">' + esc(calmGoText(t)) + ' →</a></div>' : '<div class="field"><a class="pick sm on" style="text-decoration:none" href="' + t.go + '">' + esc(t.goText) + ' →</a></div>') : t.meeting ? meetingHTML(t) : t.range ? rangeHTML(t) : t.choose ? chooseHTML(t) : t.field ? '<div class="field"><input type="text" id="f-' + t.id + '" data-field="' + t.id + '" placeholder="' + esc(t.field) + '" value="' + esc(S.fields[t.id] || '') + '" aria-label="' + esc(t.t) + '"></div>' : '';
     var head = '<b>' + esc(t.t) + (t.star ? ' <span class="s">' + '★'.repeat(t.star) + '</span>' : '') + '</b>' + (t.d ? '<small>' + esc(t.d) + (t.ls ? ' <a href="https://vt.lightspeedvt.com/index.cfm" target="_blank" rel="noopener" style="font-weight:600;color:var(--mauve)">Open LightSpeed ↗</a>' : '') + (t.link ? ' <a href="' + t.link + '" target="_blank" rel="noopener" style="font-weight:600;color:var(--mauve)">' + esc(t.linkText) + ' ↗</a>' : '') + '</small>' : '');
     var box = '<input type="checkbox" id="c-' + t.id + '" data-task="' + t.id + '"' + (S.done[t.id] ? ' checked' : '') + '>';
     // A task with buttons or inputs inside is a div, not a label: on iPhone Safari a label swallows taps on the buttons inside it.
@@ -2871,11 +2957,14 @@ body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× sta
   var VIDEO_TASKS = []; // [{id, label, lesson}]
   L.forEach(function (l) { (l.tasks || []).forEach(function (t) { if (isVideoTask(t)) VIDEO_TASKS.push({ id: t.id, label: t.t.replace(/^Record a video of /, ''), lesson: l.n ? 'Training ' + l.n : l.short || '', lid: l.id, n: l.n || 0, title: l.short || l.title }); }); });
   function agoShort(t) { if (!t) return ''; var m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; var h = Math.round(m / 60); if (h < 24) return h + ' hr ago'; var dd = Math.round(h / 24); return dd <= 1 ? 'yesterday' : dd + ' days ago'; }
-  var vidBusy = {};
+  var vidBusy = {}, vidOpen = {};
+  // Dec 16 (person's brief): video submission is one button first, then upload or paste a link
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-vid-open]'); if (!b) return; vidOpen[b.dataset.vidOpen] = 1; var y = window.scrollY; route(); window.scrollTo(0, y); var c = document.querySelector('[data-tid="' + b.dataset.vidOpen + '"]') || document.getElementById('c-' + b.dataset.vidOpen); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center' }); });
   function videoHTML(t) {
     var url = S.fields['vid-' + t.id], at = +S.fields['vidat-' + t.id] || 0, busy = vidBusy[t.id];
     if (busy) return '<div class="vid"><div class="vid-prog"><i style="width:' + busy + '%"></i></div><small>Uploading… ' + busy + '%. Keep this page open.</small></div>';
     if (url) return '<div class="vid done"><span class="vid-ok">✓ Video submitted' + (at ? ' · ' + agoShort(at) : '') + '</span><a href="' + esc(url) + '" target="_blank" rel="noopener">Watch ↗</a><button type="button" class="linkbtn" data-vid-replace="' + t.id + '">Replace</button>' + myReviewHTML(t.id, at) + '</div>';
+    if (!vidOpen[t.id]) return '<div class="vid"><button type="button" class="pick sm on vid-open" data-vid-open="' + t.id + '">Submit your video</button></div>';
     var up = window.__atlasUpload ? '<button type="button" class="pick sm on" data-vid-up="' + t.id + '">⬆ Upload video</button><input type="file" accept="video/*" hidden id="vf-' + t.id + '" data-vid-file="' + t.id + '"><span class="vid-or">or paste a link</span>' : '<span class="vid-or">Upload it to Google Drive or YouTube (Unlisted), set it so anyone with the link can view, then paste the link here.</span>';
     return '<div class="vid">' + up + '<div class="field vid-link"><input type="text" inputmode="url" id="vl-' + t.id + '" placeholder="https://…" aria-label="Video link"><button type="button" class="pick sm" data-vid-link="' + t.id + '">Submit</button></div><small class="vid-msg" id="vm-' + t.id + '"></small></div>';
   }
@@ -3084,9 +3173,79 @@ body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× sta
     var t = hvTr();
     return '<div class="view home"><section class="hero home-hero hv" id="homeStage"><i class="logo fig" aria-hidden="true"></i>' + hvHead(t) + '<div class="hv-body">' + hvTrail(t) + hvChips() + '</div></section></div>';
   }
+
+  // ---- Calm mode (Dec 16, person's brief): brand-new reps get ONE path. Home = one Continue button, lessons = focus mode,
+  // one header (logo + profile menu), no bottom tab bar. Coaches keep their views. Old views stay in the code.
+  function calmOn() { return !window.__atlasIsCoach; }
+  var PITCH_PATH = [['Intro', ['training-1', 'training-3']], ['Service', ['training-4']], ['Frequency', ['training-5']], ['Pricing', ['training-5']], ['Close', ['training-6']]];
+  function lDoneId(id) { var l = L.filter(function (x) { return x.id === id; })[0]; if (!l) return true; var p = lessonProgress(l); return p.n >= p.of; }
+  function calmPathHTML() {
+    var curSeen = false;
+    return '<ol class="cp-path" aria-label="The pitch, in order">' + PITCH_PATH.map(function (s) {
+      var done = s[1].every(lDoneId), st = done ? 'done' : curSeen ? '' : 'cur'; if (!done) curSeen = true;
+      return '<li class="' + st + '"><i aria-hidden="true"></i><span>' + s[0] + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  function calmHomeView() {
+    var t = hvTr(), n = t.tr.length, cur = t.cur, nm = window.__atlasName || '', hr = new Date().getHours();
+    var greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening', pc = Math.round(t.done / Math.max(1, n) * 100);
+    var h = '<div class="view calm-home"><section class="ch-hello"><h1>' + greet + (nm ? ', ' + esc(nm) : '') + '</h1><p>' + (t.done ? 'Pick up right where you left off.' : 'Start with Training 1. One step at a time.') + '</p></section>' +
+      '<section class="ch-prog" aria-label="Your progress"><b>' + t.done + ' of ' + n + ' trainings</b><span class="ch-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pc + '%"></i></span></section>';
+    if (cur) { var p = lessonProgress(cur); h += '<a class="ch-next" href="#' + cur.id + '"><span class="ch-eye">Training ' + cur.n + '</span><b>' + esc(cur.title) + '</b><small>' + p.of + ' tasks' + (p.n ? ' · ' + p.n + ' done' : '') + '</small><span class="ch-go">' + (p.n ? 'Continue' : 'Start') + ' Training ' + cur.n + ' →</span></a>'; }
+    else h += '<div class="ch-next ch-fin"><span class="ch-eye">All ' + n + ' done</span><b>You finished the Atlas Masterclass</b><small>Keep the pitch sharp with the practice below.</small></div>';
+    h += '<section class="ch-sec"><h2>The pitch</h2>' + calmPathHTML() + '</section>';
+    h += '<details class="ch-more"><summary>All ' + n + ' trainings</summary><ol class="ch-list">' + t.tr.map(function (l) {
+      var p = lessonProgress(l), fin = p.n >= p.of, c = l === cur;
+      return '<li><a class="' + (fin ? 'fin' : c ? 'cur' : '') + '" href="#' + l.id + '"><span class="ch-n">' + (fin ? '✓' : l.n) + '</span><span class="ch-t">' + esc(l.title) + '</span><span class="ch-s">' + (fin ? 'Done' : p.n + ' of ' + p.of) + '</span></a></li>';
+    }).join('') + '</ol></details>';
+    h += '<details class="ch-more"><summary>Practice and resources</summary><ul class="ch-res">' +
+      '<li><a href="#slick">The pitch sheet<small>The full pitch, front and back</small></a></li>' +
+      '<li><a href="#quest">Practice the pitch<small>Say it line by line, house by house</small></a></li>' +
+      '<li><a href="#training-3">Smoke screen drills<small>Flashcards and Smoke Blaster</small></a></li>' +
+      '<li><a href="#stars">Star program<small>LightSpeed courses</small></a></li></ul></details>';
+    return h + '<p class="ch-help">Stuck on something? Ask your manager.</p></div>';
+  }
+  // plain words for new reps (no 'world map', 'quest', 'slick')
+  function calmGoText(t) { return t.go === '#quest' ? 'Practice the intro' : t.go === '#slick' ? 'Open the pitch sheet' : (t.goText || 'Start').replace(/world map/i, 'practice'); }
+  function calmNextTask(l) { return l.all.filter(function (t) { return !S.done[t.id]; })[0] || null; }
+  function calmLessonView(l) {
+    var tr = L.filter(function (x) { return x.n; }), i = tr.indexOf(l), next = tr[i + 1], p = lessonProgress(l), nt = calmNextTask(l);
+    var h = '<div class="view calm-lesson"><div class="cl-top"><a class="cl-back" href="#home">← Home</a><span>Training ' + l.n + ' of ' + tr.length + '</span></div>' +
+      '<h1>' + esc(l.title) + '</h1><p class="cl-intro">' + esc(l.intro || '') + '</p>' +
+      '<div class="cl-prog"><span class="cl-segs" aria-hidden="true">' + l.all.map(function (t) { return '<i class="' + (S.done[t.id] ? 'on' : '') + '"></i>'; }).join('') + '</span><b>' + p.n + ' of ' + p.of + ' tasks</b></div>';
+    h += '<section class="tasks cl-tasks">' + l.all.map(function (t) { return taskHTML(t).replace(/^<(div|label) class="task"/, '<$1 class="task' + (nt && t.id === nt.id ? ' cl-cur' : '') + (S.done[t.id] ? ' cl-done' : '') + '" data-tid="' + t.id + '"'); }).join('') + '</section>';
+    if (nt) {
+      if (nt.go) h += '<a class="btn cl-primary" href="' + nt.go + '">' + esc(calmGoText(nt)) + ' →</a>';
+      else if (nt.id === 'l2-game') h += '<a class="btn cl-primary" href="#drills" data-calmgo="drills">Practice the smoke screens</a>';
+      else if (isVideoTask(nt) && vidOpen[nt.id]) h += '';
+      else if (isVideoTask(nt) && !S.fields['vid-' + nt.id]) h += '<button type="button" class="btn cl-primary" data-vid-open="' + nt.id + '">Submit your video</button>';
+      else h += '<button type="button" class="btn cl-primary" data-calmdone="' + nt.id + '">Mark done: ' + esc(nt.t) + '</button>';
+    } else h += '<div class="cl-fin"><b>Training ' + l.n + ' complete.</b>' + (next ? '<a class="btn cl-primary" href="#' + next.id + '">Continue to Training ' + next.n + ' →</a>' : '<a class="btn cl-primary" href="#home">Back to Home →</a>') + '</div>';
+    if (l.id === 'training-3') h += '<section class="card dr-in" id="drills"><div class="sec-head"><div><h2>Smoke screen drills</h2></div></div><div id="drillOut">' + drillHTML() + '</div></section>';
+    var more = [];
+    if (l.slides) more.push('<a href="' + l.slides + '" target="_blank" rel="noopener">' + esc(l.slidesLabel || 'Training ' + l.n + ' slides') + ' ↗</a>');
+    if (l.slides2) more.push('<a href="' + l.slides2[0] + '" target="_blank" rel="noopener">' + esc(l.slides2[1]) + ' ↗</a>');
+    if (l.practice) more.push('<a href="#' + l.practice[0] + '">' + esc(l.practice[1]) + '</a>');
+    if (more.length) h += '<p class="cl-links">' + more.join('<span aria-hidden="true"> · </span>') + '</p>';
+    if (l.n === 1 && !window.__atlasIsCoach && typeof pcCardHTML === 'function') h += '<details class="ch-more cl-extra"><summary>$100 Pitch Challenge</summary>' + pcCardHTML() + '</details>';
+    return h + '</div>';
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var d = e.target.closest('[data-calmdone]'); if (d) { var id = d.dataset.calmdone; S.done[id] = true; S.fields['progress-at'] = Date.now(); save(); var y = window.scrollY; route(); window.scrollTo(0, y); return; }
+    var g = e.target.closest('[data-calmgo]'); if (g) { e.preventDefault(); var el = document.getElementById(g.dataset.calmgo); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+  function calmChrome(h, l) {
+    var on = calmOn() && !document.body.classList.contains('ob-gate');
+    document.body.classList.toggle('calm', on);
+    document.body.classList.toggle('calm-focus', on && !!(l && l.n));
+    var wc = document.getElementById('whoChip'); if (on && wc) wc.hidden = false;
+    var wm = document.getElementById('whoMenu');
+    if (wm && on && !wm.querySelector('.who-calm')) { var b = wm.querySelector('.who-prof'); var x = document.createElement('div'); x.className = 'who-calm'; x.innerHTML = '<a class="who-prof" href="#me" data-whox="1">Profile and rewards</a><a class="who-prof" href="#board" data-whox="1">Leaderboard</a><a class="who-prof" href="#news" data-whox="1">News</a>'; wm.insertBefore(x, b); }
+  }
   function homeView() {
     if (window.__atlasIsCoach) return leaderHomeView();
-    return homeMQView();
+    return calmHomeView();
   }
   // Home: the trainings as a short list (the person didn't want them as a map): what's next, then the rest folded away
   function trainListHTML() {
@@ -6240,9 +6399,9 @@ body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× sta
     else if (h === 'climb') pane.innerHTML = '<div class="view">' + mapHTML() + '</div>';
     else if (h === 'me') meView();
     else if (h.indexOf('pitch') === 0) pitchView(h);
-    else if (l) pane.innerHTML = lessonView(l);
+    else if (l) pane.innerHTML = (calmOn() && l.n) ? calmLessonView(l) : lessonView(l);
     else { h = 'home'; pane.innerHTML = homeView(); if (window.__atlasIsCoach) { coachData(); } }
-    renderChrome(h); renderTabs(h); document.body.classList.toggle('on-home', h === 'home' && !window.__atlasIsCoach); document.documentElement.classList.toggle('on-home', document.body.classList.contains('on-home')); document.documentElement.classList.toggle('on-me', h === 'me'); if (h === 'me') window.scrollTo(0, 0); if (document.body.classList.contains('on-home')) window.scrollTo(0, 0); fitStage(); hvSnap();
+    renderChrome(h); renderTabs(h); document.body.classList.toggle('on-home', false); calmChrome(h, l); document.documentElement.classList.toggle('on-home', document.body.classList.contains('on-home')); document.documentElement.classList.toggle('on-me', h === 'me'); if (h === 'me') window.scrollTo(0, 0); if (document.body.classList.contains('on-home')) window.scrollTo(0, 0); fitStage(); hvSnap();
     slideTo(h); addBack(h); svSync(); railSync(h);
     setTimeout(function () { mapSnap(false); questSnap(); hvSnap(); tbReseat(); }, 0); setTimeout(tbReseat, 400);
   }
@@ -6290,7 +6449,8 @@ body:is(.menu-open, .menu-closing) header.top { z-index: 56; } /* the ☰/× sta
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796500200"></script>
+<script src="sync.js?v=1796600000"></script>
+<script>if (!window.firebase) document.body.classList.remove('auth-wait'); setTimeout(function () { document.body.classList.remove('auth-wait'); }, 12000);</script>
 <script>
 // Auto-update: the home screen app can keep an old copy for a while. When the app opens or comes back,
 // check the live page's build stamp (skipping every cache) and reload once if a newer one is out.

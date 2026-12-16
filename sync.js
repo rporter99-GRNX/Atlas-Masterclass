@@ -321,6 +321,7 @@
   auth.onAuthStateChanged(function (u) {
     me = u; removedMe = false; var rn = document.getElementById('removedNote'); if (rn) rn.remove();
     document.getElementById('whoChip').hidden = !u;
+    document.body.classList.remove('auth-wait'); document.body.classList.toggle('signed-out', !u);
     if (!u) { ref = null; gate.hidden = false; if (unsubNews) { unsubNews(); unsubNews = null; } unsubTabs.forEach(function (f) { f(); }); unsubTabs = []; return; }
     gate.hidden = true;
     document.getElementById('whoName').textContent = u.displayName || pendingName || u.email || '';
