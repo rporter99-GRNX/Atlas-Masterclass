@@ -1,63 +1,101 @@
+// Atlas Masterclass Firestore rules. This file mirrors the rules PUBLISHED in the Firebase console (checked Dec 16, 2026),
+// with the owners' emails replaced by OWNER_EMAILS_HERE because this repo is public. Edit + publish in the console,
+// then copy the change here so the two stay the same.
+// Known gap: there is no rule for /photos (uploaded profile pictures), so those reads/writes are refused and the app
+// falls back to the Google photo or initials. To allow them, add inside 'documents':
+//   match /photos/{uid} { allow read: if request.auth != null; allow write: if request.auth != null && request.auth.uid == uid; allow delete: if isOwner(); }
 rules_version = '2';
-// Atlas Masterclass: Firestore rules, reconciled Dec 16 with the collections the app actually uses (sync.js).
-// Model: OWNERS are listed by email below (verified email only). MANAGERS are anyone with a doc in /managers
-// (owners add/remove them in the app). Managers see Coach view; everyone else is a rep and only sees their own data.
-// Before publishing: replace OWNER_EMAILS_HERE with the owners' emails, then compare against the rules
-// published in the Firebase console (Firestore > Rules). The app checks "am I a manager?" by trying to read
-// all of /progress, and "am I an owner?" by reading /ownercheck/me, so those two rules decide Coach access.
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
+    // Owners: the only people who can turn coach access on or off.
     function isOwner() {
-      return signedIn() && request.auth.token.email_verified == true
-        && request.auth.token.email.lower() in ['OWNER_EMAILS_HERE'];
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in [
+          'OWNER_EMAILS_HERE'
+        ];
     }
-    function isManager() {
-      return isOwner() || (signedIn() && request.auth.token.email_verified == true
-        && exists(/databases/$(database)/documents/managers/$(request.auth.uid)));
+    // Accounts an owner removed (duplicates or mistakes).
+    function removed(uid) {
+      return exists(/databases/$(database)/documents/removed/$(uid));
     }
-    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
-
-    // each rep's saved progress (tasks, fields, videos, Today's Rep)
+    // Leaders: owners, plus anyone an owner gave coach access to.
+    function isLeader() {
+      return isOwner()
+        || (request.auth != null && exists(/databases/$(database)/documents/managers/$(request.auth.uid)));
+    }
     match /progress/{uid} {
-      allow read: if isMe(uid) || isManager();
-      allow write: if isMe(uid);
-      allow delete: if isManager();          // removing a rep from the team
+      allow read: if request.auth != null && (request.auth.uid == uid || isLeader());
+      allow create, update: if request.auth != null && request.auth.uid == uid && !removed(uid);
+      allow delete: if isOwner() || (request.auth != null && request.auth.uid == uid);
     }
-    // who has Coach access; only owners grant or revoke it
-    match /managers/{uid} { allow read: if signedIn(); allow write: if isOwner(); }
-    match /ownercheck/{doc} { allow read: if isOwner(); allow write: if false; }
-
-    // manager-written data the rep needs to read about themselves
-    match /reviews/{id} {
-      allow read: if isManager() || (signedIn() && resource.data.repUid == request.auth.uid);
-      allow write: if isManager();
+    // Removed accounts (duplicates or mistakes): owners add them; everyone signed in can read the list so removed reps stay hidden.
+    match /removed/{uid} {
+      allow read: if request.auth != null;
+      allow write: if isOwner();
     }
-    match /awards/{uid} { allow read: if isMe(uid) || isManager(); allow write: if isManager(); }
-    match /meetings/{id} { allow read, write: if isManager(); }
-
-    // team-wide info every signed-in member reads, managers write
-    match /announcements/{id} { allow read: if signedIn(); allow write: if isManager(); }
-    match /swag/{id} { allow read: if signedIn(); allow write: if isManager(); }
-    match /coaches/{id} { allow read: if signedIn(); allow write: if isManager(); }
-    match /hours/{id} { allow read: if signedIn(); allow write: if isManager(); }
-    match /removed/{uid} { allow read: if signedIn(); allow write: if isManager(); }
-
-    // leaderboard row: each rep writes their own; managers can clear one
-    match /board/{uid} { allow read: if signedIn(); allow write: if isMe(uid) || isManager(); }
-    // profile photos
-    match /photos/{uid} { allow read: if signedIn(); allow write: if isMe(uid) || isManager(); }
-
-    // roleplay times: managers open/close them; a rep can only book an open time for themselves or cancel their own
+    // Leaders' meeting tracking: happened/missed, confirmation texts, reschedules.
+    match /meetings/{id} {
+      allow read, write: if isLeader();
+    }
+    // Who has coach access. Only owners can change it.
+    match /managers/{uid} {
+      allow read: if isLeader();
+      allow write: if isOwner();
+    }
+    // Announcements: everyone signed in can read; leaders post, pin and delete.
+    match /announcements/{id} {
+      allow read: if request.auth != null;
+      allow write: if isLeader();
+    }
+    // Swag: everyone reads; leaders add and delete.
+    match /swag/{id} {
+      allow read: if request.auth != null;
+      allow write: if isLeader();
+    }
+    // Book a meeting: leaders open/remove times; a rep may only book an open time for themselves or cancel their own.
     match /slots/{id} {
-      allow read: if signedIn();
-      allow delete: if isManager();
-      // a weekly time has no doc until the first booking, so a rep may create one booked to themselves
-      allow create: if isManager() || (signedIn() && request.resource.data.bookedBy == request.auth.uid);
-      allow update: if isManager() || (signedIn() && resource.data.get('closed', false) != true
+      allow read: if request.auth != null;
+      allow delete: if isLeader();
+      // a rep may create a booking for themselves on a weekly time that has no doc yet
+      allow create: if isLeader() || (request.auth != null
+        && request.resource.data.bookedBy == request.auth.uid
+        && request.resource.data.keys().hasOnly(['leader', 'date', 'time', 'bookedBy', 'bookedName', 'bookedAt', 'by']));
+      allow update: if isLeader() || (request.auth != null
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bookedBy', 'bookedName', 'bookedAt'])
         && ((resource.data.bookedBy == '' && request.resource.data.bookedBy == request.auth.uid)
-            || (resource.data.bookedBy == request.auth.uid && request.resource.data.bookedBy == '')));
+          || (resource.data.bookedBy == request.auth.uid && request.resource.data.bookedBy == '')));
+    }
+    // Leaderboard: everyone reads; each rep writes only their own row, with sane numbers.
+    match /board/{uid} {
+      allow read: if request.auth != null;
+      allow delete: if isOwner() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if request.auth != null && request.auth.uid == uid && !removed(uid)
+        && request.resource.data.pct is int && request.resource.data.pct >= 0 && request.resource.data.pct <= 100
+        && request.resource.data.stars is int && request.resource.data.stars >= 0 && request.resource.data.stars <= 5;
+    }
+    // Video reviews: leaders check off and leave feedback; each rep reads only their own.
+    match /reviews/{id} {
+      allow read: if isLeader() || (request.auth != null && resource.data.repUid == request.auth.uid);
+      allow write: if isLeader();
+    }
+    // Who has coach access, names only (no emails), so reps can pick a roleplay partner. Owners keep it updated.
+    match /coaches/{uid} {
+      allow read: if request.auth != null;
+      allow write: if isOwner();
+    }
+    // Recruit rewards: coaches check off what each rep earned; a rep reads only their own.
+    match /awards/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isLeader());
+      allow write: if isLeader();
+    }
+    // Calendar: each leader's weekly hours. Everyone reads; leaders set them.
+    match /hours/{leader} {
+      allow read: if request.auth != null;
+      allow write: if isLeader();
+    }
+    match /ownercheck/{x} {
+      allow read: if isOwner();
     }
   }
 }
