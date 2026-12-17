@@ -41,7 +41,7 @@
   --blush: #F8F1F1;
   --blush-2: #EFE4E6;
   --ink: #2B0D13;
-  --mauve: #8A5A66;
+  --mauve: #6B4452; /* Dec 16 (person): darker so pinkish text is readable on white */
   --rule: #E3D2D5;
   --wine-ink: var(--wine); --btn-ink: var(--btn); --gold-ink: #6B4A0B; --rule-ink: #D9C4C9;
   --wine: #4E141E;
@@ -1993,7 +1993,7 @@ nav.me-links { gap: 0; border-top: 1px solid var(--rule); }
 .hvi:active .hvi-art { transform: translateY(2px); }
 .hvi-n { position: absolute; left: 4px; top: 4px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 99px; display: grid; place-items: center; background: var(--wine); color: #fff; font-size: .68rem; font-weight: 800; border: 2px solid #fff; }
 .hvi.st-done .hvi-n { background: #E6AE3E; color: #3A2606; }
-.hvi.st-lock .hvi-n { background: #9A8C90; }
+.hvi.st-lock .hvi-n { background: #6E6264; }
 .hvi.st-lock .isle { filter: grayscale(.5) opacity(.8); }
 .hvi.st-cur .hvi-art::before { content: ""; position: absolute; inset: -8px -6px -2px; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,160,.95), rgba(255,236,160,0) 70%); z-index: -1; }
 .hvi-lab { position: absolute; top: 22px; width: 128px; display: grid; line-height: 1.15; }
@@ -2208,7 +2208,7 @@ body.calm { background: #fff; padding-bottom: env(safe-area-inset-bottom) !impor
 body.calm .tabbar, body.calm .menu-btn, body.calm #bell, body.calm .top .bar, body.calm #pct, body.calm .side, body.calm .picker, body.calm #coinTop { display: none !important; }
 body.calm header.top { background: rgba(255,255,255,.96); color: var(--wine, #4E141E); border-bottom: 1px solid #EEE4E6; box-shadow: none; backdrop-filter: saturate(1.2) blur(8px); }
 body.calm .brand b { color: #4E141E; }
-body.calm .brand small { color: #A9781E; display: block; }
+body.calm .brand small { color: #7A5410; display: block; }
 body.calm .who-btn { border-color: #E6D9DC; background: #F7EFE6; color: #4E141E; width: 40px; height: 40px; }
 body.calm .who-btn .my-face.ini { font-size: .9rem; }
 body.calm .shell { display: block; max-width: 680px; padding-inline: 20px; }
@@ -2234,10 +2234,10 @@ body.calm :focus-visible { outline: 3px solid #C99A2E; outline-offset: 2px; bord
 .ch-next:hover .ch-go { filter: brightness(1.04); }
 .ch-fin { background: #F7EFE6; color: #1E1416; box-shadow: none; }
 .ch-fin small { color: #6E6264; }
-.ch-sec h2 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #8A7B7E; margin: 0 0 12px; }
+.ch-sec h2 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #5F5254; margin: 0 0 12px; }
 .cp-path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
 .cp-path::before { content: ""; position: absolute; left: 10%; right: 10%; top: 7px; height: 2px; background: #E8DDE0; }
-.cp-path li { display: grid; justify-items: center; gap: 8px; position: relative; font-size: .85rem; color: #9A8C90; }
+.cp-path li { display: grid; justify-items: center; gap: 8px; position: relative; font-size: .85rem; color: #6E6264; }
 .cp-path i { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid #D9CCD0; position: relative; z-index: 1; }
 .cp-path li.done { color: #4E141E; } .cp-path li.done i { background: #6E1A2A; border-color: #6E1A2A; }
 .cp-path li.cur { color: #4E141E; font-weight: 800; } .cp-path li.cur i { background: #C99A2E; border-color: #C99A2E; box-shadow: 0 0 0 4px rgba(201,154,46,.25); }
@@ -2253,15 +2253,15 @@ body.calm :focus-visible { outline: 3px solid #C99A2E; outline-offset: 2px; bord
 .ch-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #F3ECEE; font-weight: 800; font-size: .85rem; color: #6E6264; }
 .ch-list a.fin .ch-n { background: #6E1A2A; color: #fff; }
 .ch-list a.cur { background: #FBF4E6; } .ch-list a.cur .ch-n { background: #C99A2E; color: #fff; }
-.ch-s { font-size: .85rem; color: #8A7B7E; }
+.ch-s { font-size: .85rem; color: #5F5254; }
 .ch-res a { display: grid; gap: 2px; padding: 12px 10px; border-radius: 12px; text-decoration: none; color: #1E1416; font-weight: 700; }
-.ch-res small { font-weight: 400; color: #8A7B7E; font-size: .9rem; }
-.ch-help { text-align: center; color: #8A7B7E; font-size: .95rem; margin: 6px 0 0; }
+.ch-res small { font-weight: 400; color: #5F5254; font-size: .9rem; }
+.ch-help { text-align: center; color: #5F5254; font-size: .95rem; margin: 6px 0 0; }
 /* lesson focus mode */
 .calm-lesson { display: grid; gap: 16px; }
 .cl-top { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
 .cl-back { color: #6E1A2A; font-weight: 700; text-decoration: none; padding: 10px 4px; }
-.cl-top span { color: #8A7B7E; font-size: .95rem; }
+.cl-top span { color: #5F5254; font-size: .95rem; }
 .calm-lesson h1 { font-size: clamp(1.7rem, 5vw, 2.2rem); line-height: 1.15; margin: 4px 0 0; color: #1E1416; }
 .cl-intro { margin: 0; color: #6E6264; font-size: 1.05rem; }
 .cl-prog { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
@@ -2274,7 +2274,7 @@ body.calm :focus-visible { outline: 3px solid #C99A2E; outline-offset: 2px; bord
 .cl-tasks > .task:not(.cl-cur):not(.cl-done) { opacity: .75; }
 .btn.cl-primary { display: block; width: 100%; text-align: center; padding: 17px; border-radius: 14px; font-size: 1.08rem; font-weight: 800; background: #6E1A2A; color: #fff; border: 0; text-decoration: none; cursor: pointer; }
 .cl-fin { display: grid; gap: 12px; text-align: center; padding: 18px; border-radius: 16px; background: #F7EFE6; }
-.cl-links { margin: 0; font-size: .95rem; color: #8A7B7E; }
+.cl-links { margin: 0; font-size: .95rem; color: #5F5254; }
 .cl-links a, a.cl-link { color: #6E1A2A; font-weight: 700; }
 .dr-in { border-radius: 16px; }
 .calm-lesson .task .vid-open { background: none !important; color: #6E1A2A !important; border: 0 !important; padding: 4px 0 !important; text-decoration: underline; font-weight: 700; box-shadow: none !important; }
@@ -2284,8 +2284,8 @@ body.calm :focus-visible { outline: 3px solid #C99A2E; outline-offset: 2px; bord
 /* Dec 16 (person): onboarding steps in the same calm look */
 body.calm.ob-gate .who-calm { display: none; }
 body.calm .view.ob { display: grid; gap: 18px; }
-body.calm .ob-top .eyebrow { color: #A9781E; letter-spacing: .14em; font-weight: 800; font-size: .78rem; }
-body.calm .ob-count { background: none; border: 0; padding: 0; color: #8A7B7E; font-weight: 600; }
+body.calm .ob-top .eyebrow { color: #7A5410; letter-spacing: .14em; font-weight: 800; font-size: .78rem; }
+body.calm .ob-count { background: none; border: 0; padding: 0; color: #5F5254; font-weight: 600; }
 body.calm .ob-bar i { background: #EDE3E6; } body.calm .ob-bar i.done { background: #6E1A2A; } body.calm .ob-bar i.cur { background: #C99A2E; }
 body.calm .ob-card { border: 1px solid #EEE4E6; border-radius: 20px; padding: 26px 22px; gap: 16px; }
 body.calm .ob-card h1 { color: #1E1416; font-size: clamp(1.5rem, 5vw, 1.9rem); }
@@ -2305,7 +2305,7 @@ body:not(.is-rep) .picker, .who-sv { display: none !important; }
 .tr-card { display: grid; gap: 4px; padding: 18px 20px; border-radius: 18px; border: 1px solid #EBDCC0; background: #FBF6EC; color: #1E1416; text-decoration: none; }
 .tr-card.main { background: linear-gradient(160deg, #6E1A2A, #4E141E); color: #fff; border: 0; }
 .tr-card.main small { color: rgba(255,255,255,.75); }
-.tr-eye, .tr-eye2 { font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #A9781E; }
+.tr-eye, .tr-eye2 { font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #7A5410; }
 .tr-card.main .tr-eye { color: #E7C36B; }
 .tr-card b { font-size: 1.15rem; }
 .tr-card small { color: #6E6264; }
@@ -2315,7 +2315,7 @@ body:not(.is-rep) .picker, .who-sv { display: none !important; }
 .ch-goal { margin: 8px 0 0; color: #6E1A2A; font-weight: 600; }
 .tr-ask { font-size: 1.25rem; font-weight: 700; color: #1E1416; margin: 0; }
 .tr-ans { padding: 16px 18px; border-radius: 14px; background: #F7EFE6; font-size: 1.1rem; font-weight: 600; color: #4E141E; }
-.tr-hint, .tr-small { margin: 0; color: #8A7B7E; }
+.tr-hint, .tr-small { margin: 0; color: #5F5254; }
 .tr-not { justify-self: center; color: #6E1A2A !important; font-weight: 700; padding: 10px; }
 .tr-words ol { margin: 0 0 14px; padding-left: 1.2em; display: grid; gap: 8px; color: #3A2C2F; }
 .tr-plan { display: grid; gap: 18px; }
@@ -2326,12 +2326,46 @@ body:not(.is-rep) .picker, .who-sv { display: none !important; }
 .tr-opt input { accent-color: #6E1A2A; width: 18px; height: 18px; }
 .tr-goal { display: grid; gap: 8px; font-weight: 800; color: #1E1416; }
 .tr-goal input { font: inherit; font-weight: 400; padding: 13px 14px; border-radius: 12px; border: 1px solid #DCCFD2; }
-.tr-plan-ch { justify-self: center; color: #8A7B7E !important; font-size: .9rem; margin-top: 8px; }
+.tr-plan-ch { justify-self: center; color: #5F5254 !important; font-size: .9rem; margin-top: 8px; }
 .tr-coach h2 { margin: 0 0 6px; } .tr-coach p { margin: 4px 0; }
+
+/* tasks: tap opens, "I've done it" completes */
+.cl-tasks > .task.cl-task { padding: 0 !important; display: block; }
+.clt-head { display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: center; width: 100%; padding: 16px 18px; background: none; border: 0; text-align: left; font: inherit; color: #1E1416; cursor: pointer; min-height: 56px; border-radius: 16px; }
+.clt-num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #F3ECEE; color: #6E6264; font-weight: 800; font-size: .9rem; }
+.cl-cur .clt-num, .clt-num.on { background: #6E1A2A; color: #fff; }
+.clt-t { font-weight: 700; font-size: 1.02rem; }
+.clt-chev { color: #6E1A2A; transition: transform .2s; }
+.cl-task.open .clt-chev { transform: rotate(180deg); }
+.clt-body { padding: 0 18px 18px 62px; display: grid; gap: 12px; }
+.clt-d { margin: 0; color: #6E6264; }
+.clt-d a { color: #6E1A2A; font-weight: 700; margin-left: 4px; }
+.clt-how { margin: 0; }
+.btn.clt-did { justify-self: start; padding: 12px 20px; border-radius: 12px; background: #fff; color: #6E1A2A; border: 2px solid #6E1A2A; font-weight: 800; cursor: pointer; }
+.clt-done { margin: 0; color: #2E6B3A; font-weight: 700; }
+.clt-done .linkbtn { color: #5F5254 !important; font-weight: 600; margin-left: 8px; }
+.cl-tasks > .task.cl-task:not(.cl-cur):not(.cl-done) { opacity: 1; }
+.calm-lesson .task.cl-cur .clt-how .cl-link { display: inline; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 480px) { .clt-body { padding-left: 18px; } }
+
+/* Dec 16 (person): never pink on white or white on pink. Rep screens always use the light palette, even when the phone is in dark mode. */
+body.calm { color-scheme: light; --bg: #FFFFFF; --blush: #F8F1F1; --blush-2: #EFE4E6; --ink: #2B0D13; --mauve: #6B4452; --rule: #E3D2D5;
+  --wine: #4E141E; --wine-deep: #360C14; --on-wine: #FFFFFF; --on-wine-soft: #F6E9EC; --btn: #4E141E; --btn-fg: #FFFFFF; --gold: #C98A12; --done: #2F7A4F;
+  --wine-ink: #4E141E; --btn-ink: #4E141E; --gold-ink: #6B4A0B; --rule-ink: #D9C4C9; color: var(--ink); }
+.ch-list a.cur .ch-n { background: #C99A2E; color: #2B1A05; }
+.ch-list a.cur .ch-s { color: #4A3A3D; }
+.tr-card .tr-eye { color: #7A5410; }
+.tr-card.main .tr-eye, .ch-next .ch-eye { color: #F3D58A; }
+.cp-path li { color: #5F5254; }
+body.calm { --q-road: #E9DFD6; }
+body.calm .stg-row .stg-stars { color: #9C7F88; }
+body.calm .stg-row.done .stg-stars, body.calm .stg-row.cur .stg-stars { color: #A86F0C; }
+body.calm .q-total { color: #6B4A0B; }
 /* sign-in: shown first, nothing behind or over it */
 body.auth-wait > :not(#gate):not(#authWait):not(script):not(style) { visibility: hidden; }
 #authWait { display: none; }
-body.auth-wait #authWait { display: grid; position: fixed; inset: 0; place-items: center; background: #fff; z-index: 70; color: #8A7B7E; font-weight: 600; }
+body.auth-wait #authWait { display: grid; position: fixed; inset: 0; place-items: center; background: #fff; z-index: 70; color: #5F5254; font-weight: 600; }
 body.signed-out > :not(#gate):not(script):not(style) { display: none !important; }
 body.signed-out { padding: 0 !important; }
 .gate { z-index: 80 !important; overflow-y: auto; align-items: safe center; padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); }
@@ -3374,19 +3408,32 @@ body.signed-out { padding: 0 !important; }
   }
   // plain words for new reps (no 'world map', 'quest', 'slick')
   function calmGoText(t) { return t.go === '#quest' ? 'Practice the intro' : t.go === '#slick' ? 'Open the pitch sheet' : (t.goText || 'Start').replace(/world map/i, 'practice'); }
+  var calmOpen = {};
+  // Dec 16 (person's brief): tapping a task never checks it off. Tapping opens what it is and how to practice;
+  // only the separate "I've done it" button completes it (video tasks complete when the video is submitted).
+  function calmTaskHTML(t, isCur, num) {
+    var done = !!S.done[t.id], open = calmOpen[t.id] != null ? calmOpen[t.id] : (isCur && !done);
+    var f = isVideoTask(t) ? videoHTML(t) + exampleHTML(t.id) : t.go ? '<p class="clt-how"><a class="cl-link" href="' + t.go + '">' + esc(calmGoText(t)) + ' →</a></p>' : t.meeting ? meetingHTML(t) : t.range ? rangeHTML(t) : t.choose ? chooseHTML(t) : t.field ? '<div class="field"><input type="text" id="f-' + t.id + '" data-field="' + t.id + '" placeholder="' + esc(t.field) + '" value="' + esc(S.fields[t.id] || '') + '" aria-label="' + esc(t.t) + '"></div>' : '';
+    var more = (t.ls ? ' <a href="https://vt.lightspeedvt.com/index.cfm" target="_blank" rel="noopener">Open LightSpeed ↗</a>' : '') + (t.link ? ' <a href="' + t.link + '" target="_blank" rel="noopener">' + esc(t.linkText) + ' ↗</a>' : '');
+    var act = done ? '<p class="clt-done">✓ Done <button type="button" class="linkbtn" data-calmundo="' + t.id + '">Undo</button></p>'
+      : isVideoTask(t) ? '' : '<button type="button" class="btn clt-did" data-calmdone="' + t.id + '">I’ve done it</button>';
+    return '<div class="task cl-task' + (isCur ? ' cl-cur' : '') + (done ? ' cl-done' : '') + (open ? ' open' : '') + '" data-tid="' + t.id + '">' +
+      '<button type="button" class="clt-head" data-calmopen="' + t.id + '" aria-expanded="' + open + '"><span class="clt-num' + (done ? ' on' : '') + '" aria-hidden="true">' + (done ? '✓' : num) + '</span><span class="clt-t">' + esc(t.t) + (done ? '<span class="sr-only"> (done)</span>' : '') + '</span><span class="clt-chev" aria-hidden="true">⌄</span></button>' +
+      (open ? '<div class="clt-body">' + ((t.d || more) ? '<p class="clt-d">' + esc((t.d || '').replace(/in the world map/gi, 'in Practice the pitch').replace(/the world map/gi, 'Practice the pitch').replace(/\s*Tick this when ([^.]*)\./i, ' When you $1, tap “I’ve done it.”').replace(/\s*Tick this\.?/i, ' Then tap “I’ve done it.”')) + more + '</p>' : '') + f + act + '</div>' : '') + '</div>';
+  }
   function calmNextTask(l) { return l.all.filter(function (t) { return !S.done[t.id]; })[0] || null; }
   function calmLessonView(l) {
     var tr = L.filter(function (x) { return x.n; }), i = tr.indexOf(l), next = tr[i + 1], p = lessonProgress(l), nt = calmNextTask(l);
     var h = '<div class="view calm-lesson"><div class="cl-top"><a class="cl-back" href="#home">← Home</a><span>Training ' + l.n + ' of ' + tr.length + '</span></div>' +
       '<h1>' + esc(l.title) + '</h1><p class="cl-intro">' + esc(l.intro || '') + '</p>' +
       '<div class="cl-prog"><span class="cl-segs" aria-hidden="true">' + l.all.map(function (t) { return '<i class="' + (S.done[t.id] ? 'on' : '') + '"></i>'; }).join('') + '</span><b>' + p.n + ' of ' + p.of + ' tasks</b></div>';
-    h += '<section class="tasks cl-tasks">' + l.all.map(function (t) { return taskHTML(t).replace(/^<(div|label) class="task"/, '<$1 class="task' + (nt && t.id === nt.id ? ' cl-cur' : '') + (S.done[t.id] ? ' cl-done' : '') + '" data-tid="' + t.id + '"'); }).join('') + '</section>';
+    h += '<section class="tasks cl-tasks">' + l.all.map(function (t, i) { return calmTaskHTML(t, !!(nt && t.id === nt.id), i + 1); }).join('') + '</section>';
     if (nt) {
       if (nt.go) h += '<a class="btn cl-primary" href="' + nt.go + '">' + esc(calmGoText(nt)) + ' →</a>';
       else if (nt.id === 'l2-game') h += '<a class="btn cl-primary" href="#drills" data-calmgo="drills">Practice the smoke screens</a>';
       else if (isVideoTask(nt) && vidOpen[nt.id]) h += '';
       else if (isVideoTask(nt) && !S.fields['vid-' + nt.id]) h += '<button type="button" class="btn cl-primary" data-vid-open="' + nt.id + '">Submit your video</button>';
-      else h += '<button type="button" class="btn cl-primary" data-calmdone="' + nt.id + '">Mark done: ' + esc(nt.t) + '</button>';
+      else h += '<button type="button" class="btn cl-primary" data-calmopen="' + nt.id + '" data-calmforce="1">Start: ' + esc(nt.t) + '</button>';
     } else h += '<div class="cl-fin"><b>Training ' + l.n + ' complete.</b>' + (next ? '<a class="btn cl-primary" href="#' + next.id + '">Continue to Training ' + next.n + ' →</a>' : '<a class="btn cl-primary" href="#home">Back to Home →</a>') + '</div>';
     if (l.id === 'training-3') h += '<section class="card dr-in" id="drills"><div class="sec-head"><div><h2>Smoke screen drills</h2></div></div><div id="drillOut">' + drillHTML() + '</div></section>';
     var more = [];
@@ -3399,6 +3446,8 @@ body.signed-out { padding: 0 !important; }
   }
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
+    var o = e.target.closest('[data-calmopen]'); if (o) { var oid = o.dataset.calmopen, el0 = document.querySelector('.cl-task[data-tid="' + oid + '"]'); calmOpen[oid] = o.dataset.calmforce ? true : !(el0 && el0.classList.contains('open')); var y0 = window.scrollY; route(); window.scrollTo(0, y0); var el1 = document.querySelector('.cl-task[data-tid="' + oid + '"]'); if (el1 && o.dataset.calmforce) el1.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    var u = e.target.closest('[data-calmundo]'); if (u) { delete S.done[u.dataset.calmundo]; S.fields['progress-at'] = Date.now(); save(); var yu = window.scrollY; route(); window.scrollTo(0, yu); return; }
     var d = e.target.closest('[data-calmdone]'); if (d) { var id = d.dataset.calmdone; S.done[id] = true; S.fields['progress-at'] = Date.now(); save(); var y = window.scrollY; route(); window.scrollTo(0, y); return; }
     var g = e.target.closest('[data-calmgo]'); if (g) { e.preventDefault(); var el = document.getElementById(g.dataset.calmgo); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
@@ -5916,7 +5965,7 @@ body.signed-out { padding: 0 !important; }
       names: ['Bella Barker', 'Wes Webster', 'Gail Granger', 'Sid Sutton', 'Holly Hayes', 'Kyle Keller', 'Nora Nash', 'Paul Pratt', 'Fiona Fox', 'Marty Moss', 'Della Diaz', 'Ricky Reed', 'Tess Tucker', 'Gabe Gibson'] },
     { id: 'freq', s: 2, part: 'Frequency', name: 'Flat-Rate Falls', c: '#2F6B4F', pre: 'f', boss: { id: 'fboss', name: 'Warranty Warden', roof: '#183A2B' },
       names: ['Molly Monroe', 'Quinn Quigley', 'Sadie Summers', 'Wendy Winters', 'Felix Ford', 'Hattie Hale'] },
-    { id: 'price', s: 3, part: 'Pricing', name: 'Price Point Plaza', c: '#B07A4F', pre: 'p', boss: { id: 'pboss', name: 'Penny-Pincher Palace', roof: '#4A2E14' },
+    { id: 'price', s: 3, part: 'Pricing', name: 'Price Point Plaza', c: '#7E5233', pre: 'p', boss: { id: 'pboss', name: 'Penny-Pincher Palace', roof: '#4A2E14' },
       names: ['Penny Pierce', 'Doug Dalton', 'Sam Sterling', 'Bucky Bundy', 'Cash Collins', 'Rita Rowe', 'Bart Bishop'] },
     { id: 'close', s: 4, part: 'The Close', name: 'Credit Card Canyon', c: '#4E141E', pre: 'c', boss: { id: 'cboss', name: 'Closer’s Castle', roof: '#2B0D13' },
       names: ['Carl Carter', 'Lily Lawson', 'Tina Tate', 'Ellie Evans', 'Gus Gordon', 'Vera Vance', 'Jill Jensen'] }
