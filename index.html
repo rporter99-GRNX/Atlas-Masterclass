@@ -3419,7 +3419,7 @@ body.signed-out { padding: 0 !important; }
       : isVideoTask(t) ? '' : '<button type="button" class="btn clt-did" data-calmdone="' + t.id + '">I’ve done it</button>';
     return '<div class="task cl-task' + (isCur ? ' cl-cur' : '') + (done ? ' cl-done' : '') + (open ? ' open' : '') + '" data-tid="' + t.id + '">' +
       '<button type="button" class="clt-head" data-calmopen="' + t.id + '" aria-expanded="' + open + '"><span class="clt-num' + (done ? ' on' : '') + '" aria-hidden="true">' + (done ? '✓' : num) + '</span><span class="clt-t">' + esc(t.t) + (done ? '<span class="sr-only"> (done)</span>' : '') + '</span><span class="clt-chev" aria-hidden="true">⌄</span></button>' +
-      (open ? '<div class="clt-body">' + ((t.d || more) ? '<p class="clt-d">' + esc((t.d || '').replace(/in the world map/gi, 'in Practice the pitch').replace(/the world map/gi, 'Practice the pitch').replace(/\s*Tick this when ([^.]*)\./i, ' When you $1, tap “I’ve done it.”').replace(/\s*Tick this\.?/i, ' Then tap “I’ve done it.”')) + more + '</p>' : '') + f + act + '</div>' : '') + '</div>';
+      (open ? '<div class="clt-body">' + ((t.d || more) ? '<p class="clt-d">' + esc((t.d || '').replace(/in the world map/gi, 'in Practice the pitch').replace(/the world map/gi, 'Practice the pitch').replace(/\s*Tick this when ([^.]*)\./i, ' When $1, tap “I’ve done it.”').replace(/\s*Tick this\.?/i, ' Then tap “I’ve done it.”')) + more + '</p>' : '') + f + act + '</div>' : '') + '</div>';
   }
   function calmNextTask(l) { return l.all.filter(function (t) { return !S.done[t.id]; })[0] || null; }
   function calmLessonView(l) {
