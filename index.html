@@ -3452,6 +3452,8 @@ body.signed-out { padding: 0 !important; }
     var g = e.target.closest('[data-calmgo]'); if (g) { e.preventDefault(); var el = document.getElementById(g.dataset.calmgo); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
   function calmChrome(h, l) {
+    // Dec 16 (person): a submitted video always counts as that task done (fixes older saves where the box stayed unticked)
+    if (window.__atlasStateLoaded !== false && typeof VIDEO_TASKS !== 'undefined') { var vfix = false; VIDEO_TASKS.forEach(function (v) { if (S.fields['vid-' + v.id] && !S.done[v.id]) { S.done[v.id] = true; vfix = true; } }); if (vfix) { save(); setTimeout(route, 0); } }
     var on = calmOn();
     document.body.classList.toggle('calm', on);
     document.body.classList.toggle('calm-focus', on && (!!(l && l.n) || h === 'today'));
