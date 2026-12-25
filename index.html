@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="atlas-build" content="2026-12-10-0000">
+<meta name="atlas-build" content="2026-12-25-2210">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Atlas">
@@ -1312,6 +1312,15 @@ body.has-play .view { padding-bottom: 110px; }
 .sw-ok { color: #2E7D4F; }
 .sw-miss { color: #C0392B; text-decoration: underline wavy rgba(192,57,43,.5); text-underline-offset: 3px; }
 .sw-b { color: var(--mauve); }
+/* Dec 25: lesson pass-off */
+.po { display: grid; gap: 12px; justify-items: start; margin-top: 4px; }
+.po .say-res, .po .po-words { justify-self: stretch; }
+.po .po-words { padding: 12px 14px; border-radius: 12px; background: var(--blush); }
+.po .po-words p:last-child { margin-bottom: 0; }
+.po .say-mic span { text-align: left; }
+.po-clock { font-variant-numeric: tabular-nums; }
+.po-best, .po-note { margin: 0; font-weight: 700; }
+.po-best.ok { color: #2E6B3A; }
 /* objection roulette */
 .dr-top { display: flex; align-items: flex-start; gap: 8px; }
 .dr-top .cal-filter { flex: 1; }
@@ -2427,6 +2436,8 @@ body.signed-out { padding: 0 !important; }
 
 <script src="doorstep-data.js?v=1796500300"></script>
 <script src="doorstep.js?v=1796500000"></script>
+<script src="passoff-data.js?v=1798236600"></script>
+<script src="passoff.js?v=1798236600"></script>
 <script>
 // ---- Polish (Dec 9, person asked for a premium feel): small motion helpers the whole app shares.
 // Nothing here moves when the device asks for reduced motion.
@@ -2595,10 +2606,15 @@ body.signed-out { padding: 0 !important; }
       if (WENT_ON && !l.tasks.some(function (t) { return /^Record a video/.test(t.t); })) l.tasks.unshift({ id: 'went-' + l.id, t: 'I went to Training ' + l.n, d: 'Tick this after the meeting.' }); } });
     L.forEach(function (l) { if (l.n && l.tasks) l.all = l.tasks = l.tasks.filter(function (t) { return !/-read$/.test(t.id); }).map(function (t, i) { return [t, i]; }).sort(function (a, b) { return (rank(a[0]) - rank(b[0])) || (a[1] - b[1]); }).map(function (x) { return x[0]; }); });
   })();
+  // Dec 25 (person): every lesson is passed off by saying its words from memory, 80% to pass (passoff-data.js has the words).
+  // The task only shows up when the lesson has words and the Deepgram web app is connected. Only a passing score checks it off.
+  var PO = window.__atlasPassoff;
+  L.forEach(function (l) { if (l.n && PO && PO.on(l.id)) l.tasks.push({ id: 'po-' + l.id, po: l.id, t: 'Pass off ' + PO.name(l.id), d: 'Say it out loud from memory. You need ' + PO.pass + '% of the words to pass.' }); });
   var CODE_ORDER = ['goal-revenue', 'goal-meeting', 'goal-comfy', 'ob-clothing', 'ob-lightspeed', 'ob-rippling', 'ob-enzy', 'ob-audible', 'ob-weekly', 't1-slides', 't1-intro', 't1-star', 't2-slides', 't2-service', 't2-star', 't3-slides', 't3-smoke', 't4-slides', 't4-pitch', 't4-star', 't5-slides', 't6-slides', 't7-slides', 't7-garage', 't7-deck', 't7-initial', 't7-contract', 't7-monthly', 't8-slides', 't1-roleplay', 't1-read', 't1-video', 't2-video', 't2-read', 't3-video', 't3-read', 't4-video', 't4-read', 't4-star4', 't5-video', 't5-read', 't5-star', 't6-video', 't6-read', 't6-simon', 't7-read', 't7-stack', 't8-read', 't8-stack', 't9-video', 't9-read', 't9-stack', 't10-video', 't10-read', 't10-stack', 't11-video', 't11-read', 't11-stack', 't12-video', 't12-read', 't12-final', 't12-simon', 'goal-leader',
     // Dec 16: these used to be appended automatically in lesson order; pinned here so reordering lessons can't shift old codes
     'ob-homescreen', 'went-training-3', 'went-training-4', 'went-training-5', 'went-training-7', 'went-training-8', 'went-training-9', 'went-training-10', 'went-training-11', 'went-training-upselling', 'went-training-12',
-    'l1-game', 'l2-game', 'went-training-6', 'went-training-package-drop', 'went-training-catering', 'went-training-contract-flow'];
+    'l1-game', 'l2-game', 'went-training-6', 'went-training-package-drop', 'went-training-catering', 'went-training-contract-flow',
+    'po-training-1', 'po-training-3', 'po-training-4', 'po-training-5', 'po-training-6', 'po-training-7', 'po-training-8', 'po-training-9', 'po-training-10', 'po-training-11', 'po-training-12', 'po-training-upselling', 'po-training-package-drop', 'po-training-catering', 'po-training-contract-flow'];
   function allIds() { var ids = CODE_ORDER.slice(); L.forEach(function (l) { l.all.forEach(function (t) { if (ids.indexOf(t.id) < 0) ids.push(t.id); }); }); return ids; }
   function makeCode() {
     var n = 0n; allIds().forEach(function (id, i) { if (S.done[id]) n |= (1n << BigInt(i)); });
@@ -3051,9 +3067,9 @@ body.signed-out { padding: 0 !important; }
 
   // ---- views ----
   function taskHTML(t) {
-    var f = isVideoTask(t) ? videoHTML(t) + exampleHTML(t.id) : t.go ? (calmOn() ? '<div class="field"><a class="cl-link" href="' + t.go + '">' + esc(calmGoText(t)) + ' →</a></div>' : '<div class="field"><a class="pick sm on" style="text-decoration:none" href="' + t.go + '">' + esc(t.goText) + ' →</a></div>') : t.meeting ? meetingHTML(t) : t.range ? rangeHTML(t) : t.choose ? chooseHTML(t) : t.field ? '<div class="field"><input type="text" id="f-' + t.id + '" data-field="' + t.id + '" placeholder="' + esc(t.field) + '" value="' + esc(S.fields[t.id] || '') + '" aria-label="' + esc(t.t) + '"></div>' : '';
+    var f = t.po ? PO.html(t.po) : isVideoTask(t) ? videoHTML(t) + exampleHTML(t.id) : t.go ? (calmOn() ? '<div class="field"><a class="cl-link" href="' + t.go + '">' + esc(calmGoText(t)) + ' →</a></div>' : '<div class="field"><a class="pick sm on" style="text-decoration:none" href="' + t.go + '">' + esc(t.goText) + ' →</a></div>') : t.meeting ? meetingHTML(t) : t.range ? rangeHTML(t) : t.choose ? chooseHTML(t) : t.field ? '<div class="field"><input type="text" id="f-' + t.id + '" data-field="' + t.id + '" placeholder="' + esc(t.field) + '" value="' + esc(S.fields[t.id] || '') + '" aria-label="' + esc(t.t) + '"></div>' : '';
     var head = '<b>' + esc(t.t) + (t.star ? ' <span class="s">' + '★'.repeat(t.star) + '</span>' : '') + '</b>' + (t.d ? '<small>' + esc(t.d) + (t.ls ? ' <a href="https://vt.lightspeedvt.com/index.cfm" target="_blank" rel="noopener" style="font-weight:600;color:var(--mauve)">Open LightSpeed ↗</a>' : '') + (t.link ? ' <a href="' + t.link + '" target="_blank" rel="noopener" style="font-weight:600;color:var(--mauve)">' + esc(t.linkText) + ' ↗</a>' : '') + '</small>' : '');
-    var box = '<input type="checkbox" id="c-' + t.id + '" data-task="' + t.id + '"' + (S.done[t.id] ? ' checked' : '') + '>';
+    var box = '<input type="checkbox" id="c-' + t.id + '" data-task="' + t.id + '"' + (S.done[t.id] ? ' checked' : '') + (t.po ? ' disabled' : '') + '>';
     // A task with buttons or inputs inside is a div, not a label: on iPhone Safari a label swallows taps on the buttons inside it.
     if (f) return '<div class="task">' + box + '<div><label class="task-head" for="c-' + t.id + '">' + head + '</label>' + f + '</div></div>';
     return '<label class="task" for="c-' + t.id + '">' + box + '<div>' + head + '</div></label>';
@@ -3443,9 +3459,9 @@ body.signed-out { padding: 0 !important; }
   // only the separate "I've done it" button completes it (video tasks complete when the video is submitted).
   function calmTaskHTML(t, isCur, num) {
     var done = !!S.done[t.id], open = calmOpen[t.id] != null ? calmOpen[t.id] : (isCur && !done);
-    var f = isVideoTask(t) ? videoHTML(t) + exampleHTML(t.id) : t.go ? '<p class="clt-how"><a class="cl-link" href="' + t.go + '">' + esc(calmGoText(t)) + ' →</a></p>' : t.meeting ? meetingHTML(t) : t.range ? rangeHTML(t) : t.choose ? chooseHTML(t) : t.field ? '<div class="field"><input type="text" id="f-' + t.id + '" data-field="' + t.id + '" placeholder="' + esc(t.field) + '" value="' + esc(S.fields[t.id] || '') + '" aria-label="' + esc(t.t) + '"></div>' : '';
+    var f = t.po ? PO.html(t.po) : isVideoTask(t) ? videoHTML(t) + exampleHTML(t.id) : t.go ? '<p class="clt-how"><a class="cl-link" href="' + t.go + '">' + esc(calmGoText(t)) + ' →</a></p>' : t.meeting ? meetingHTML(t) : t.range ? rangeHTML(t) : t.choose ? chooseHTML(t) : t.field ? '<div class="field"><input type="text" id="f-' + t.id + '" data-field="' + t.id + '" placeholder="' + esc(t.field) + '" value="' + esc(S.fields[t.id] || '') + '" aria-label="' + esc(t.t) + '"></div>' : '';
     var more = (t.ls ? ' <a href="https://vt.lightspeedvt.com/index.cfm" target="_blank" rel="noopener">Open LightSpeed ↗</a>' : '') + (t.link ? ' <a href="' + t.link + '" target="_blank" rel="noopener">' + esc(t.linkText) + ' ↗</a>' : '');
-    var act = done ? '<p class="clt-done">✓ Done <button type="button" class="linkbtn" data-calmundo="' + t.id + '">Undo</button></p>'
+    var act = t.po ? '' : done ? '<p class="clt-done">✓ Done <button type="button" class="linkbtn" data-calmundo="' + t.id + '">Undo</button></p>'
       : isVideoTask(t) ? '' : '<button type="button" class="btn clt-did" data-calmdone="' + t.id + '">I’ve done it</button>';
     return '<div class="task cl-task' + (isCur ? ' cl-cur' : '') + (done ? ' cl-done' : '') + (open ? ' open' : '') + '" data-tid="' + t.id + '">' +
       '<button type="button" class="clt-head" data-calmopen="' + t.id + '" aria-expanded="' + open + '"><span class="clt-num' + (done ? ' on' : '') + '" aria-hidden="true">' + (done ? '✓' : num) + '</span><span class="clt-t">' + esc(t.t) + (done ? '<span class="sr-only"> (done)</span>' : '') + '</span><span class="clt-chev" aria-hidden="true">⌄</span></button>' +
@@ -5552,6 +5568,16 @@ body.signed-out { padding: 0 !important; }
     return '<a class="ex-link" href="' + esc(x.url) + '" target="_blank" rel="noopener"><span>▶</span> Watch how ' + esc(firstName(x.name)) + ' did it</a>';
   }
 
+  if (PO) PO.use({
+    get: function (k) { return S.fields[k]; }, pitch: pitchLines,
+    done: function (id, r) {
+      var k = 'po-' + id, was = !!S.done[k];
+      if (r.pct > (+S.fields[k] || 0)) S.fields[k] = String(r.pct);
+      if (r.pass && !was) { S.done[k] = true; S.fields['progress-at'] = Date.now(); }
+      save(); if (!r.pass || was) return;
+      confetti(80); calmOpen[k] = true; var y = window.scrollY; route(); window.scrollTo(0, y); // keep the result open after it checks off
+    }
+  });
   // ---- pitch practice: next-line quiz and say-it-out-loud score ----
   function pitchLines() {
     var box = document.createElement('div'); box.innerHTML = document.getElementById('scriptTpl').innerHTML;
@@ -6722,7 +6748,7 @@ body.signed-out { padding: 0 !important; }
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="sync.js?v=1796600000"></script>
+<script src="sync.js?v=1798236600"></script>
 <script>if (!window.firebase) document.body.classList.remove('auth-wait'); setTimeout(function () { document.body.classList.remove('auth-wait'); }, 12000);</script>
 <script>
 // Auto-update: the home screen app can keep an old copy for a while. When the app opens or comes back,

@@ -112,6 +112,15 @@
         .then(function (j) { onProgress(100); return j.link; });
     };
   }
+  // Lesson pass-offs: the recording goes to passoff.gs, which holds the Deepgram key and sends back the words.
+  if (window.ATLAS_PASSOFF_URL) window.__atlasTranscribe = function (blob) {
+    if (!me) return Promise.reject({ friendly: 'Sign in first, then try again.' });
+    return Promise.all([me.getIdToken(), new Promise(function (ok, no) {
+      var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1] || ''); }; r.onerror = no; r.readAsDataURL(blob);
+    })]).then(function (x) {
+      return fetch(window.ATLAS_PASSOFF_URL, { method: 'POST', body: JSON.stringify({ idToken: x[0], type: blob.type, audio: x[1] }) }); // text/plain: no CORS preflight
+    }).then(function (r) { return r.json(); }).then(function (j) { if (j.error) throw { friendly: j.error }; return j.text; });
+  };
   window.__atlasChanged = function () { clearTimeout(timer); timer = setTimeout(push, 800); };
 
   window.__atlasCoach = function () {
